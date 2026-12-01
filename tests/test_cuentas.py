@@ -86,10 +86,12 @@ class TestGenerador(unittest.TestCase):
             self.assertIn('class="calendariohoy-contador"', (tmp / "insertar/index.html").read_text(encoding="utf-8"))
 
     def test_ingles(self):
+        # El inglés vive en su propio dominio (thecalendartoday.com): se genera solo, en la raíz de la salida.
         with tempfile.TemporaryDirectory() as raiz:
-            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-11-24",
-                            "--sitio", "https://ejemplo.test", "--salida", raiz], check=True, capture_output=True)
-            en = Path(raiz) / "en/countdown"
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-11-24", "--idioma", "en",
+                            "--sitio", "https://ejemplo.test", "--sitio-en", "https://thecalendartoday.test", "--salida", raiz],
+                           check=True, capture_output=True)
+            en = Path(raiz)
             uk = (en / "mothers-day/uk/index.html").read_text(encoding="utf-8")
             self.assertIn("When is Mother&#x27;s Day 2027 in the UK?", uk)
             self.assertIn("Sunday 7 March 2027", uk)  # Mothering Sunday 2027, formato británico
@@ -104,9 +106,8 @@ class TestGenerador(unittest.TestCase):
             memorial = (en / "memorial-day/index.html").read_text(encoding="utf-8")
             self.assertIn("Monday, May 31, 2027", memorial)
             for slug in ("about", "privacy", "contact"):
-                self.assertTrue((Path(raiz) / "en" / slug / "index.html").exists())
-            portada = (Path(raiz) / "cuenta-regresiva/index.html").read_text(encoding="utf-8")
-            self.assertIn('hreflang="en" href="https://ejemplo.test/en/countdown/"', portada)
+                self.assertTrue((en / slug / "index.html").exists())
+            self.assertEqual((en / "CNAME").read_text(encoding="utf-8").strip(), "thecalendartoday.test")
 
 
 class TestFechasNuevas(unittest.TestCase):
