@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-11-19-1887d97053@calendariohoy
+DTSTAMP:20271119T000000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:Día del Hombre en Argentina
+URL:https://calendariohoy.com/cuenta-regresiva/dia-del-hombre/argentina/
+END:VEVENT
+END:VCALENDAR

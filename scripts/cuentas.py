@@ -1,0 +1,1153 @@
+#!/usr/bin/env python3
+"""Genera las secciones de cuentas regresivas en español e inglés.
+
+- Español: docs/cuenta-regresiva/ (data/cuentas/). Inglés: docs/en/countdown/ (data/cuentas/en/).
+- Las fechas salen de reglas: fija, n-ésimo día de la semana o Pascua. Nada escrito a mano por año.
+- Cada evento tiene su tema (colores, letra, partículas y escena ilustrada en SVG).
+- Si la fecha cambia según el país, hay una página por país y una página resumen del evento.
+- El número de días va escrito en el HTML (Google lo lee) y el JavaScript lo corrige con el reloj del visitante.
+- Contador para insertar en otras webs: contador.js + datos.json + página "insertar"/"embed".
+- Se regenera cada día desde el workflow "Publicar sitio". Escribe urls.json para el sitemap.
+
+Uso:
+  python scripts/cuentas.py                  # respeta config.json "cuentas_activas"
+  python scripts/cuentas.py --forzar --sitio http://localhost:8765 --hoy 2026-11-24 --salida /tmp/prev
+"""
+import argparse
+import hashlib
+import html
+import json
+import random
+import re
+import shutil
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parent.parent
+PLANT = RAIZ / "plantillas/cuentas"
+FORMAS = {"circulo": "50%", "confeti": "1px", "petalo": "50% 50% 0 50%", "hoja": "60% 0 60% 0"}
+esc = html.escape
+
+# ---------- Idiomas ----------
+IDIOMAS = {
+    "es": {
+        "datos": RAIZ / "data/cuentas", "seccion": "cuenta-regresiva", "html_lang": "es", "zona": "America/Bogota",
+        "dias": ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
+        "meses": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+        "ord": {1: "primer", 2: "segundo", 3: "tercer", 4: "cuarto", -1: "último"},
+        "confianza": [("acerca", "Acerca de"), ("metodologia", "Metodología"), ("privacidad", "Privacidad"), ("contacto", "Contacto"), ("aviso-legal", "Aviso legal")],
+        "nav": [("", "Calendario laboral"), ("SECCION", "Cuenta regresiva"), ("SECCION/insertar", "Ponla en tu web")],
+        "pie": "Fechas calculadas con reglas públicas y revisadas cada día.",
+        "marca_inicio": "Calendario Hoy", "marca_seccion": "Cuenta regresiva",
+    },
+    "en": {
+        "datos": RAIZ / "data/cuentas/en", "seccion": "en/countdown", "html_lang": "en", "zona": "America/New_York",
+        "dias": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "meses": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        "ord": {1: "first", 2: "second", 3: "third", 4: "fourth", -1: "last"},
+        "confianza": [("en/about", "About"), ("en/privacy", "Privacy"), ("en/contact", "Contact")],
+        "nav": [("SECCION", "Countdowns"), ("SECCION/embed", "Add to your site"), ("cuenta-regresiva", "En español")],
+        "pie": "Dates calculated from public rules and checked every day.",
+        "marca_inicio": "Calendar Today", "marca_seccion": "Countdowns",
+    },
+}
+L = IDIOMAS["es"]
+LANG = "es"
+_ESTILO_FECHA = None  # "uk" para "Friday 25 December 2026"
+
+
+def rutas(cfg, args):
+    """Direcciones base. Con "sitio_en" (o --sitio-en) el inglés vive en su propio dominio; si no, en {sitio}/en/countdown."""
+    sitio = (args.sitio or cfg["sitio"]).rstrip("/")
+    sitio_en = (getattr(args, "sitio_en", None) or cfg.get("sitio_en") or "").rstrip("/")
+    es_base = f"{sitio}/cuenta-regresiva"
+    if sitio_en:
+        return {"sitio": sitio, "sitio_en": sitio_en, "es_base": es_base, "en_base": sitio_en, "en_root": sitio_en, "en_assets": sitio_en, "separado": True}
+    return {"sitio": sitio, "sitio_en": "", "es_base": es_base, "en_base": f"{sitio}/en/countdown", "en_root": f"{sitio}/en", "en_assets": es_base, "separado": False}
+
+
+def set_idioma(lang):
+    global L, LANG
+    L, LANG = IDIOMAS[lang], lang
+
+
+def T(es, en):
+    return es if LANG == "es" else en
+
+
+# ---------- Fechas ----------
+def pascua(y):
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    dia = (h + l - 7 * m + 114) % 31 + 1
+    return date(y, mes, dia)
+
+
+def fecha_de(regla, y):
+    """Fecha del año y. Tipos: fija, enesimo, pascua y fechas (lista explícita, p. ej. un calendario escolar).
+    "traslado": "lunes" aplica la Ley 51 de 1983 (Colombia). Con "fechas" devuelve None si ese año no tiene fecha."""
+    t = regla["tipo"]
+    if t == "fechas":
+        fs = [date.fromisoformat(x) for x in regla["fechas"] if x.startswith(str(y))]
+        return fs[0] if fs else None
+    if t == "fija":
+        f = date(y, regla["mes"], regla["dia"])
+    elif t == "pascua":
+        f = pascua(y) + timedelta(days=regla["desplazamiento"])
+    elif t == "enesimo":
+        mes, dia_sem, n = regla["mes"], regla["dia_semana"], regla["n"]
+        if n > 0:
+            p = date(y, mes, 1)
+            f = p + timedelta(days=(dia_sem - p.weekday()) % 7 + 7 * (n - 1))
+        else:
+            u = (date(y + (mes == 12), mes % 12 + 1, 1) - timedelta(days=1))
+            f = u - timedelta(days=(u.weekday() - dia_sem) % 7)
+    elif t == "lunes_antes":
+        # Lunes anterior a una fecha (Victoria Day / Journée nationale des patriotes: lunes antes del 25 de mayo).
+        ref = date(y, regla["mes"], regla["dia"])
+        f = ref - timedelta(days=ref.weekday() or 7)
+    else:
+        raise ValueError(f"Regla desconocida: {t}")
+    if regla.get("domingo") == "lunes" and f.weekday() == 6:
+        f += timedelta(days=1)  # Holidays Act (Canadá): si el 1 de julio es domingo, el feriado es el 2
+    return traslado_lunes(f) if regla.get("traslado") == "lunes" else f
+
+
+def proxima(regla, hoy, fin=None):
+    """Próxima fecha (o la que está en curso si hay fin). Con "fechas" ya vencidas devuelve la última."""
+    if regla["tipo"] == "fechas":
+        fs = [date.fromisoformat(x) for x in regla["fechas"]]
+        ff = [date.fromisoformat(x) for x in fin["fechas"]] if fin and fin["tipo"] == "fechas" else fs
+        for a, b in zip(fs, ff):
+            if b >= hoy:
+                return a
+        return fs[-1]
+    f = fecha_de(regla, hoy.year)
+    return f if f >= hoy else fecha_de(regla, hoy.year + 1)
+
+
+def fin_para(ev, f):
+    """Fecha de fin del periodo que empieza en f (Semana Santa, vacaciones)."""
+    fr = ev.get("fin")
+    if not fr:
+        return None
+    if fr["tipo"] == "fechas":
+        return next((d for d in (date.fromisoformat(x) for x in fr["fechas"]) if d >= f), None)
+    d = fecha_de(fr, f.year)
+    return d if d and d > f else None
+
+
+def regla_para(ev, pais):
+    return ev["reglas"].get(pais) or ev["reglas"].get("todos")
+
+
+def describe(regla):
+    """Regla en palabras: 'cada 10 de mayo', 'el tercer domingo de junio' / 'every May 10', 'on the third Sunday in June'."""
+    if regla.get("texto"):
+        return regla["texto"].get(LANG) if isinstance(regla["texto"], dict) else regla["texto"]
+    t, M, D, O = regla["tipo"], L["meses"], L["dias"], L["ord"]
+    if t == "fija" and regla.get("traslado") == "lunes":
+        return T(f"el lunes siguiente al {regla['dia']} de {M[regla['mes'] - 1]} (o ese día, si cae en lunes)",
+                 f"on the Monday on or after {M[regla['mes'] - 1]} {regla['dia']}")
+    if t == "fija" and regla.get("domingo") == "lunes":
+        return T(f"cada {regla['dia']} de {M[regla['mes'] - 1]} (el lunes siguiente si cae en domingo)",
+                 f"every {M[regla['mes'] - 1]} {regla['dia']} (the next day when it falls on a Sunday)")
+    if t == "fija":
+        return T(f"cada {regla['dia']} de {M[regla['mes'] - 1]}", f"every {M[regla['mes'] - 1]} {regla['dia']}")
+    if t == "lunes_antes":
+        return T(f"el lunes anterior al {regla['dia']} de {M[regla['mes'] - 1]}", f"on the Monday before {M[regla['mes'] - 1]} {regla['dia']}")
+    if t == "enesimo":
+        return T(f"el {O[regla['n']]} {D[regla['dia_semana']]} de {M[regla['mes'] - 1]}",
+                 f"on the {O[regla['n']]} {D[regla['dia_semana']]} in {M[regla['mes'] - 1]}")
+    d = regla["desplazamiento"]
+    if d == 0:
+        return T("el Domingo de Resurrección", "on Easter Sunday")
+    if d == -7:
+        return T("desde el Domingo de Ramos, una semana antes de Pascua", "from Palm Sunday, one week before Easter")
+    return T(f"{abs(d)} días {'antes' if d < 0 else 'después'} de Pascua", f"{abs(d)} days {'before' if d < 0 else 'after'} Easter Sunday")
+
+
+def secundarias_para(ev, pais):
+    sec = ev.get("secundarias", {})
+    return sec.get(pais, sec.get("todos", [])) if pais else sec.get("todos", [])
+
+
+def traslado_lunes(f):
+    """Ley 51 de 1983 (Colombia): el festivo que no cae en lunes se pasa al lunes siguiente."""
+    return f if f.weekday() == 0 else f + timedelta(days=7 - f.weekday())
+
+
+def larga(f):
+    D, M = L["dias"], L["meses"]
+    if LANG == "es":
+        return f"{D[f.weekday()]} {f.day} de {M[f.month - 1]} de {f.year}"
+    if _ESTILO_FECHA == "uk":
+        return f"{D[f.weekday()]} {f.day} {M[f.month - 1]} {f.year}"
+    return f"{D[f.weekday()]}, {M[f.month - 1]} {f.day}, {f.year}"
+
+
+def frase_dias(n):
+    if LANG == "es":
+        if n <= 0:
+            return "Es hoy", "", ""
+        if n == 1:
+            return "Falta", "1", "día"
+        return "Faltan", str(n), "días"
+    if n <= 0:
+        return "It's today", "", ""
+    return "", str(n), "day to go" if n == 1 else "days to go"
+
+
+def dias_txt(n):
+    if LANG == "es":
+        return "hoy" if n <= 0 else ("1 día" if n == 1 else f"{n} días")
+    return "today" if n <= 0 else ("1 day" if n == 1 else f"{n} days")
+
+
+def semanas_txt(n):
+    s, d = divmod(max(n, 0), 7)
+    partes = []
+    if LANG == "es":
+        if s:
+            partes.append(f"{s} semana" + ("s" if s != 1 else ""))
+        if d or not s:
+            partes.append(f"{d} día" + ("s" if d != 1 else ""))
+        return " y ".join(partes)
+    if s:
+        partes.append(f"{s} week" + ("s" if s != 1 else ""))
+    if d or not s:
+        partes.append(f"{d} day" + ("s" if d != 1 else ""))
+    return " and ".join(partes)
+
+
+# ---------- Dibujo ----------
+def rgba(hexa, alfa):
+    hexa = hexa.lstrip("#")
+    r, g, b = (int(hexa[i:i + 2], 16) for i in (0, 2, 4))
+    return f"rgba({r},{g},{b},{alfa})"
+
+
+def svg_figura(tipo, c="#FFFFFF", c2="#FFFFFF"):
+    f = {
+        "arbol": '<rect x="44" y="86" width="12" height="14" fill="#7A4B2A"/><polygon points="50,8 72,42 28,42" fill="#45BF80"/><polygon points="50,26 80,66 20,66" fill="#36A86C"/><polygon points="50,46 88,88 12,88" fill="#2B9159"/><circle cx="50" cy="8" r="6" fill="#F2C94C"/><circle cx="42" cy="56" r="4" fill="#FF7A7A"/><circle cx="60" cy="46" r="3.5" fill="#F2C94C"/><circle cx="62" cy="76" r="4" fill="#FF7A7A"/><circle cx="36" cy="80" r="3.5" fill="#F2C94C"/>',
+        "regalo": f'<rect x="20" y="46" width="60" height="54" fill="{c}"/><rect x="15" y="34" width="70" height="16" fill="{c2}"/><rect x="46" y="34" width="8" height="66" fill="#F2C94C"/><ellipse cx="41" cy="28" rx="9" ry="6" fill="#F2C94C"/><ellipse cx="59" cy="28" rx="9" ry="6" fill="#F2C94C"/>',
+        "calabaza": '<rect x="47" y="20" width="6" height="16" rx="2" fill="#5E8C3A"/><ellipse cx="34" cy="66" rx="22" ry="28" fill="#E8731A"/><ellipse cx="66" cy="66" rx="22" ry="28" fill="#E8731A"/><ellipse cx="50" cy="66" rx="24" ry="31" fill="#FF8A2A"/><polygon points="37,58 47,58 42,48" fill="#17121F"/><polygon points="53,58 63,58 58,48" fill="#17121F"/><path d="M34 72 Q50 88 66 72 L60 75 L55 70 L50 77 L45 70 L40 75 Z" fill="#17121F"/>',
+        "murcielago": '<path d="M50 56 C40 40 24 38 4 46 C14 50 18 58 20 63 C28 56 35 58 40 65 C44 59 47 59 50 63 C53 59 56 59 60 65 C65 58 72 56 80 63 C82 58 86 50 96 46 C76 38 60 40 50 56 Z" fill="#6E5A8A"/>',
+        "luna": '<circle cx="50" cy="50" r="46" fill="#F5E6B8"/><circle cx="34" cy="38" r="7" fill="#E4D29E"/><circle cx="62" cy="62" r="10" fill="#E4D29E"/>',
+        "fuego": f'<g fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round"><path d="M62 50L90 50M60.4 56L84.6 70M56 60.4L70 84.6M50 62L50 90M44 60.4L30 84.6M39.6 56L15.4 70M38 50L10 50M39.6 44L15.4 30M44 39.6L30 15.4M50 38L50 10M56 39.6L70 15.4M60.4 44L84.6 30"/></g><circle cx="50" cy="50" r="4" fill="{c}"/>',
+        "ciudad": '<rect x="0" y="40" width="22" height="60" fill="#1E2A55"/><rect x="24" y="20" width="18" height="80" fill="#26346A"/><rect x="44" y="52" width="24" height="48" fill="#1E2A55"/><rect x="70" y="30" width="30" height="70" fill="#26346A"/><g fill="#F2C94C"><rect x="6" y="50" width="4" height="5"/><rect x="30" y="30" width="4" height="5"/><rect x="30" y="50" width="4" height="5"/><rect x="52" y="62" width="4" height="5"/><rect x="78" y="40" width="4" height="5"/><rect x="88" y="60" width="4" height="5"/></g>',
+        "corazon": f'<path d="M50 88 C20 66 6 48 18 30 C28 16 44 20 50 32 C56 20 72 16 82 30 C94 48 80 66 50 88 Z" fill="{c}"/>',
+        "flor": f'<rect x="48" y="46" width="4" height="54" fill="#5E9B5E"/><ellipse cx="62" cy="78" rx="11" ry="5" fill="#5E9B5E"/><g fill="{c}"><circle cx="50" cy="22" r="12"/><circle cx="64" cy="32" r="12"/><circle cx="59" cy="48" r="12"/><circle cx="41" cy="48" r="12"/><circle cx="36" cy="32" r="12"/></g><circle cx="50" cy="36" r="9" fill="#F2C94C"/>',
+        "globo": f'<path d="M50 76 Q44 88 52 100" fill="none" stroke="#8A7330" stroke-width="2"/><ellipse cx="50" cy="38" rx="26" ry="32" fill="{c}"/><polygon points="46,69 54,69 50,76" fill="{c}"/><ellipse cx="40" cy="26" rx="5" ry="9" fill="#FFFFFF" opacity=".45"/>',
+        "corbata": f'<path d="M42 8 H58 L62 20 L54 26 L66 82 L50 98 L34 82 L46 26 L38 20 Z" fill="{c}"/><path d="M38 20 L46 26 L54 26 L62 20" fill="none" stroke="{c2}" stroke-width="3"/><path d="M44 46 L58 40 M42 62 L60 54 M42 76 L58 70" stroke="{c2}" stroke-width="3" opacity=".7"/>',
+        "taza": f'<rect x="20" y="36" width="50" height="58" rx="8" fill="{c}"/><path d="M70 48 C88 48 88 76 70 76" fill="none" stroke="{c}" stroke-width="7"/><path d="M34 26 C30 18 40 14 36 6 M50 26 C46 18 56 14 52 6" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".6" stroke-linecap="round"/>',
+        "cometa": f'<polygon points="50,4 82,40 50,76 18,40" fill="{c}"/><polygon points="50,4 82,40 50,40" fill="{c2}"/><path d="M50 76 Q40 86 52 92 Q64 98 54 100" fill="none" stroke="#5E4C2A" stroke-width="2"/>',
+        "balon": '<circle cx="50" cy="52" r="44" fill="#FFFFFF" stroke="#2B2205" stroke-width="3"/><polygon points="50,34 66,46 60,64 40,64 34,46" fill="#2B2205"/><path d="M50 34 L50 10 M66 46 L88 38 M60 64 L74 84 M40 64 L26 84 M34 46 L12 38" stroke="#2B2205" stroke-width="3"/>',
+        "huevo": f'<ellipse cx="50" cy="56" rx="30" ry="40" fill="{c}"/><path d="M22 52 Q36 44 50 52 Q64 60 78 52" fill="none" stroke="{c2}" stroke-width="5"/><path d="M24 68 Q37 62 50 68 Q63 74 76 68" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".8"/>',
+        "tortitas": '<ellipse cx="50" cy="86" rx="44" ry="8" fill="#E9E4DA"/><ellipse cx="50" cy="78" rx="36" ry="9" fill="#E0A24A"/><ellipse cx="50" cy="68" rx="36" ry="9" fill="#ECB45E"/><ellipse cx="50" cy="58" rx="36" ry="9" fill="#E0A24A"/><ellipse cx="50" cy="48" rx="36" ry="9" fill="#F2C27A"/><path d="M38 44 Q50 36 62 44 L60 52 Q50 48 40 52 Z" fill="#7A3E12"/><rect x="44" y="30" width="12" height="10" rx="2" fill="#FFF3C4"/>',
+        "hoja": f'<path d="M50 6 L58 30 L82 22 L70 44 L94 50 L70 58 L80 80 L58 70 L50 96 L42 70 L20 80 L30 58 L6 50 L30 44 L18 22 L42 30 Z" fill="{c}"/><path d="M50 30 L50 100" stroke="#7A4B2A" stroke-width="3"/>',
+        "estrella": f'<polygon points="50,6 61,38 95,38 67,58 78,92 50,72 22,92 33,58 5,38 39,38" fill="{c}"/>',
+        "mascara": f'<path d="M8 40 Q50 22 92 40 Q92 70 70 74 Q58 76 50 62 Q42 76 30 74 Q8 70 8 40 Z" fill="{c}"/><ellipse cx="31" cy="50" rx="10" ry="7" fill="#1B0B33"/><ellipse cx="69" cy="50" rx="10" ry="7" fill="#1B0B33"/><path d="M76 34 Q86 12 94 4 Q90 22 82 38 Z" fill="{c2}"/><path d="M82 36 Q94 22 98 16 Q92 32 86 42 Z" fill="#F2C94C"/>',
+        "vela": '<rect x="38" y="42" width="24" height="58" rx="3" fill="#FFFFFF" stroke="#C9B6E4" stroke-width="2"/><rect x="49" y="34" width="2" height="9" fill="#5E4C75"/><path d="M50 10 C59 22 59 30 50 36 C41 30 41 22 50 10 Z" fill="#F2C94C"/>',
+    }[tipo]
+    return f'<svg viewBox="0 0 100 100" focusable="false">{f}</svg>'
+
+
+def escena_html(tema, semilla):
+    r = random.Random(semilla)
+    piezas = []
+    for item in tema["escena"]:
+        tipo, x, y, w = item[:4]
+        c = item[4] if len(item) > 4 and item[4] else "#FFFFFF"
+        c2 = item[5] if len(item) > 5 and item[5] else "#FFFFFF"
+        anim = item[6] if len(item) > 6 and item[6] else ""
+        mov = f";--a:{anim};--d:{3 + r.random() * 3:.1f}s;--del:-{r.random() * 3:.1f}s" if anim else ""
+        piezas.append(f'<div class="dec" style="left:{x}%;bottom:{16 + y}px;width:{w}px{mov}">{svg_figura(tipo, c, c2)}</div>')
+    return f'<div class="escena" aria-hidden="true">{"".join(piezas)}<div class="suelo"></div></div>'
+
+
+def particulas_html(tema, semilla, cuantas=20):
+    p = tema["particulas"]
+    r = random.Random(semilla)
+    spans = []
+    for k in range(cuantas):
+        s = p["min"] + r.random() * (p["max"] - p["min"])
+        dur = 9 + r.random() * 10
+        spans.append(f'<span class="pt" style="--x:{r.random() * 100:.1f}%;--s:{s:.1f}px;--c:{p["colores"][k % len(p["colores"])]};'
+                     f'--r:{FORMAS[p["forma"]]};--o:{p["opacidad"]};--a:{p["anim"]};--d:{dur:.1f}s;--del:-{r.random() * dur:.1f}s"></span>')
+    return f'<div class="cielo" aria-hidden="true">{"".join(spans)}</div>'
+
+
+def estilo_tema(t):
+    return (f'--fondo:{t["fondo"]};--texto:{t["texto"]};--suave:{t["suave"]};--acento:{t["acento"]};'
+            f'--suelo:{t["suelo"]};--linea:{rgba(t["suave"], .28)}')
+
+
+TEMA_NEUTRO = {"fondo": "#EEF3F8", "texto": "#14263A", "suave": "#4E6177", "acento": "#2E64B8", "suelo": "#D9E3EE", "fuente": "serif"}  # igual que plantillas/estilo.css
+
+
+# ---------- Piezas de página ----------
+def ics(nombre, f, fin, url):
+    fin = (fin or f) + timedelta(days=1)
+    uid = f"{f.isoformat()}-{hashlib.sha1(nombre.encode()).hexdigest()[:10]}@calendariohoy"
+    return ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Calendario Hoy//Cuenta regresiva//ES\r\nCALSCALE:GREGORIAN\r\n"
+            f"BEGIN:VEVENT\r\nUID:{uid}\r\nDTSTAMP:{f.strftime('%Y%m%d')}T000000Z\r\n"
+            f"DTSTART;VALUE=DATE:{f.strftime('%Y%m%d')}\r\nDTEND;VALUE=DATE:{fin.strftime('%Y%m%d')}\r\n"
+            f"SUMMARY:{nombre}\r\nURL:{url}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
+
+
+def jsonld(miga, faq, pagina_web=None):
+    miga = [m for i, m in enumerate(miga) if i == 0 or m[1] != miga[i - 1][1]]
+    datos = ([pagina_web] if pagina_web else []) + [{"@context": "https://schema.org", "@type": "BreadcrumbList",
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(miga)]}]
+    if faq:
+        datos.append({"@context": "https://schema.org", "@type": "FAQPage",
+                      "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    return "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>' for d in datos)
+
+
+SCRIPT = """<script>
+(function(){
+var b=document.body,f=b.getAttribute('data-fecha'),I=%I18N%;
+document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('quieto',document.hidden)});
+var Z=%ZONAS%,tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+var mio=null;for(var k in Z){if(Z[k].indexOf(tz)>=0)mio=k}
+var av=document.getElementById('aviso'),alt=%ALT%,pp=b.getAttribute('data-pais');
+if(av&&mio&&alt[mio]&&mio!==pp){var a=document.createElement('a');a.href=alt[mio][1];a.textContent=I.aviso.replace(/%P/g,alt[mio][0]);av.appendChild(a)}
+document.querySelectorAll('[data-pais-fila]').forEach(function(el){if(el.getAttribute('data-pais-fila')===mio)el.setAttribute('aria-current','true')});
+if(!f)return;
+var p=f.split('-'),obj=new Date(+p[0],+p[1]-1,+p[2]);
+function pinta(){
+ var ahora=new Date(),hoy=new Date(ahora.getFullYear(),ahora.getMonth(),ahora.getDate());
+ var n=Math.round((obj-hoy)/864e5),ms=Math.max(0,obj-ahora),h=Math.floor(ms/36e5);
+ var t=n<=0?I.hoy:n===1?I.uno:[I.varios[0],String(n),I.varios[2]];
+ var num=document.getElementById('num');if(num&&n>=0){num.innerHTML='';if(t[0])num.appendChild(document.createTextNode(t[0]+' '));var bb=document.createElement('b');bb.textContent=t[1];num.appendChild(bb);if(t[2])num.appendChild(document.createTextNode(' '+t[2]))}
+ var r=document.getElementById('reloj-txt');if(r)r.textContent=n<=0?I.eldia:Math.floor(h/24)+' d '+(h%24)+' h '+Math.floor(ms%36e5/6e4)+' min';
+}
+pinta();setInterval(pinta,30000);
+})();
+</script>"""
+
+
+def i18n_js():
+    return json.dumps({
+        "aviso": T("¿Estás en %P? Ver la fecha en %P", "In %P? See the date for %P"),
+        "hoy": list(frase_dias(0)), "uno": list(frase_dias(1)), "varios": list(frase_dias(2)),
+        "eldia": T("Hoy es el día", "It's today"),
+    }, ensure_ascii=False)
+
+
+def _gramatica(t):
+    """Contracciones obligatorias en español: 'de el Día' -> 'del Día', 'a el Día' -> 'al Día'."""
+    if LANG != "es":
+        return t
+    return t.replace(" de el ", " del ").replace(" a el ", " al ").replace("(de el ", "(del ")
+
+
+def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pais="", alternativas=None, extra_head="", pagina_web=None):
+    sitio, base = ctx["sitio"], ctx["base"]
+    fuente = "f-anton" if tema.get("fuente") == "anton" else "f-serif"
+    css = f"{ctx['assets']}/cuentas.css?v={ctx['css_v']}"
+    pre = f'<link rel="preload" href="{ctx["assets"]}/anton.woff2" as="font" type="font/woff2" crossorigin>' if fuente == "f-anton" else ""
+    script = SCRIPT.replace("%ZONAS%", json.dumps(ctx["zonas"])).replace("%ALT%", json.dumps(alternativas or {}, ensure_ascii=False)).replace("%I18N%", i18n_js())
+    u = ctx["rutas"]
+    if LANG == "es":
+        menu = [(f"{u['sitio']}/", "Calendario laboral"), (f"{u['es_base']}/", "Cuenta regresiva"), (f"{u['es_base']}/insertar/", "Ponla en tu web")]
+        confianza = [(f"{u['sitio']}/{s}/", n) for s, n in L["confianza"]]
+    else:
+        menu = [(f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"),
+                (f"{u['en_base']}/embed/", "Add to your site"), (f"{u['es_base']}/", "En español")]
+        confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("privacy", "Privacy"), ("contact", "Contact"))]
+    enlaces = []
+    for href, nombre in menu:
+        cur = ' aria-current="page"' if href == canonical else ""
+        enlaces.append(f'<a href="{href}"{cur}>{nombre}</a>')
+    nav = f'<nav aria-label="{T("Secciones", "Sections")}">{"".join(enlaces)}</nav>'
+    pie = "".join(f'<a href="{h}">{n}</a>' for h, n in confianza)
+    datos_fecha = f' data-fecha="{fecha.isoformat()}"' if fecha else ""
+    marca_url = f"{sitio}/" if LANG == "es" else f"{base}/"
+    marca_txt = "calendariohoy" if LANG == "es" else "calendar today"
+    return _gramatica(f"""<!DOCTYPE html>
+<html lang="{L['html_lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">
+<meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:url" content="{canonical}">
+{pre}<link rel="stylesheet" href="{css}">{extra_head}{jsonld(miga, faq, pagina_web)}</head>
+<body class="{fuente}" style="{estilo_tema(tema)}"{datos_fecha} data-pais="{pais}">
+{cuerpo['cielo']}
+<header class="w cab"><a class="marca" href="{marca_url}"><i aria-hidden="true"></i>{marca_txt}</a>{nav}</header>
+<main>
+{cuerpo['main']}
+</main>
+<footer class="w pie">{pie}<span>{L['pie']}</span></footer>
+{script}
+</body></html>
+""")
+
+
+def lista_html(filas):
+    return f'<ul class="lista">{"".join(filas)}</ul>'
+
+
+def fila(url, titulo, sub, derecha, pais_fila="", actual=False):
+    attr = (f' data-pais-fila="{pais_fila}"' if pais_fila else "") + (' aria-current="page"' if actual else "")
+    der = f"<strong>{esc(derecha)}</strong>" if derecha else ""
+    return f'<li><a href="{url}"{attr}><span>{esc(titulo)}<small>{esc(sub)}</small></span>{der}</a></li>'
+
+
+def lista_proximas(items, actual_url):
+    return lista_html([fila(it["url"], it["corto"], larga(it["fecha"]), dias_txt(it["dias"]), actual=it["url"] == actual_url) for it in items])
+
+
+def faq_html(faq):
+    return (f'<section class="faq"><h2>{T("Preguntas frecuentes", "Frequently asked questions")}</h2>'
+            + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq) + "</section>")
+
+
+def fuentes_html(ev, hoy):
+    items = "".join(f'<li><a href="{u}" rel="nofollow noopener">{esc(t)}</a></li>' for t, u in ev.get("fuentes", []))
+    rev = ev.get("revisado")
+    revisado = T(f"Regla verificada el {larga(date.fromisoformat(rev))}. ", f"Rule checked on {larga(date.fromisoformat(rev))}. ") if rev else ""
+    lista = f'<ul>{items}</ul>' if items else ""
+    return (f'<div class="fuentes"><h2>{T("Fuentes y actualización", "Sources and updates")}</h2>{lista}'
+            f'<p>{revisado}{T("Página actualizada el", "Page updated on")} <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>. '
+            f'{T("Las fechas se calculan con la regla de cada país y se recalculan cada día.", "Dates are calculated from each country’s rule and recalculated every day.")}</p></div>')
+
+
+def hitos_html(hitos, hoy):
+    """Fechas clave como fichas: etiqueta, día y mes, y cuánto falta."""
+    if not hitos:
+        return ""
+    D, M = L["dias"], L["meses"]
+    fichas = []
+    for h in sorted(hitos, key=lambda h: h[1]):
+        etiqueta, fh, url = h[0], h[1], (h[2] if len(h) > 2 else "")
+        nd = (fh - hoy).days
+        dia = T(f"{fh.day} de {M[fh.month - 1]}", f"{M[fh.month - 1]} {fh.day}" if _ESTILO_FECHA != "uk" else f"{fh.day} {M[fh.month - 1]}")
+        cuando = T("hoy", "today") if nd == 0 else T("mañana", "tomorrow") if nd == 1 else (T("en ", "in ") + dias_txt(nd)) if nd > 0 else ""
+        sub = f"{D[fh.weekday()]} {fh.year}" + (f"<i>{esc(cuando)}</i>" if cuando else "")
+        cuerpo = f'<span>{esc(etiqueta)}</span><strong>{esc(dia)}</strong><small>{sub}</small>'
+        fichas.append(f'<li><a href="{url}">{cuerpo}</a></li>' if url else f'<li>{cuerpo}</li>')
+    return f'<ul class="hitos">{"".join(fichas)}</ul>'
+
+
+def heroe(h1, dias, respuesta, extras, ics_url):
+    a, n, d = frase_dias(dias)
+    reloj = T("Hoy es el día", "It's today") if dias <= 0 else f"{dias} d"
+    num = (f"{a} " if a else "") + f"<b>{n}</b>" + (f" {d}" if d else "")
+    return (f'<section class="w heroe"><h1>{esc(h1)}</h1>'
+            f'<p class="num" id="num">{num}</p>'
+            f'<p class="detalle respuesta">{esc(respuesta)}</p>' + extras +
+            f'<p class="reloj"><span>{T("Exacto", "Exactly")}: <span id="reloj-txt">{reloj}</span></span><a class="ics" href="{ics_url}" download>{T("Añadir a mi calendario", "Add to my calendar")}</a></p>'
+            f'<p class="aviso" id="aviso"></p></section>')
+
+
+# ---------- Contador para insertar ----------
+CONTADOR_JS = r"""(function(){
+var nodos=document.querySelectorAll('.calendariohoy-contador:not([data-listo])'),cache={};
+function cargar(u){if(!cache[u])cache[u]=fetch(u).then(function(r){return r.json()});return cache[u]}
+nodos.forEach(function(el){
+ el.setAttribute('data-listo','1');
+ cargar(el.getAttribute('data-datos')).then(function(D){
+  var e=D.eventos[el.getAttribute('data-id')];if(!e)return;
+  var p=e.fecha.split('-'),obj=new Date(+p[0],+p[1]-1,+p[2]),a=new Date(),hoy=new Date(a.getFullYear(),a.getMonth(),a.getDate());
+  var n=Math.round((obj-hoy)/864e5),t=n<=0?D.i18n.hoy:n===1?D.i18n.uno:[D.i18n.varios[0],String(n),D.i18n.varios[2]];
+  var link=el.querySelector('a');var caja=document.createElement('div');
+  caja.setAttribute('style','font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:'+e.fondo+';color:'+e.texto+';border-radius:14px;padding:16px 18px;max-width:420px;line-height:1.3');
+  var num=document.createElement('div');num.setAttribute('style','font-size:40px;font-weight:800;letter-spacing:-.01em');
+  if(t[0])num.appendChild(document.createTextNode(t[0]+' '));var b=document.createElement('span');b.style.color=e.acento;b.textContent=t[1];num.appendChild(b);if(t[2])num.appendChild(document.createTextNode(' '+t[2]));
+  var txt=document.createElement('div');txt.setAttribute('style','font-size:16px;margin-top:4px');txt.textContent=e.frase;
+  caja.appendChild(num);caja.appendChild(txt);
+  if(link){link.setAttribute('style','display:inline-block;margin-top:8px;font-size:13px;color:'+e.texto);caja.appendChild(link)}
+  el.innerHTML='';el.appendChild(caja);
+ }).catch(function(){});
+});
+})();
+"""
+
+
+def snippet(ctx, ev_id, url, enlace_txt):
+    return (f'<div class="calendariohoy-contador" data-datos="{ctx["base"]}/datos.json" data-id="{ev_id}">'
+            f'<a href="{url}">{esc(enlace_txt)}</a></div>\n'
+            f'<script src="{ctx["assets"]}/contador.js" async></script>')
+
+
+# ---------- Generación de una sección ----------
+def generar(lang, cfg, args, salida_raiz):
+    global _ESTILO_FECHA
+    set_idioma(lang)
+    u = rutas(cfg, args)
+    sitio = u["sitio"]
+    base = u["es_base"] if lang == "es" else u["en_base"]
+    base_es = u["es_base"]
+    separado = lang == "en" and u["separado"]
+    salida = salida_raiz if separado else salida_raiz / L["seccion"]
+    paises = json.loads((L["datos"] / "paises.json").read_text(encoding="utf-8"))
+    eventos = json.loads((L["datos"] / "eventos.json").read_text(encoding="utf-8"))["eventos"]
+    hoy_de = lambda zona: date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo(zona)).date()
+    hoy_general = hoy_de(L["zona"])
+    ctx = {"sitio": sitio, "base": base, "base_es": base_es, "rutas": u, "assets": u["es_base"] if lang == "es" else u["en_assets"],
+           "css_v": cfg["_css_v"], "zonas": {k: v["zonas_js"] for k, v in paises.items()}}
+    nombre_p = lambda p: paises[p].get("etiqueta", paises[p]["nombre"])
+
+    def local(ev, p):
+        """Nombre propio del evento en un país (p. ej. "Carnaval de Barranquilla" en Colombia)."""
+        o = ev.get("por_pais", {}).get(p) if p else None
+        return {**ev, **o} if o else ev
+
+    def etiqueta(ev, q):
+        o = ev.get("por_pais", {}).get(q)
+        return f"{nombre_p(q)}: {o['corto']}" if o else nombre_p(q)
+
+    for ev in eventos:
+        for p, lim in ev.get("revisar", {}).items():
+            if hoy_general >= date.fromisoformat(lim):
+                print(f"::warning::Revisar la regla de {ev['corto']} ({p}) antes de {lim} en {L['datos']}/eventos.json")
+
+    if separado:
+        limpiar_raiz_en(salida)
+    elif salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True, exist_ok=True)
+
+    pags = []
+    for ev in eventos:
+        if "todos" in ev["reglas"]:
+            pags.append({"ev": ev, "pais": None, "url": f"{base}/{ev['slug']}/", "ruta": ev["slug"]})
+        elif len(ev["reglas"]) == 1:
+            (p,) = ev["reglas"].keys()
+            pags.append({"ev": ev, "pais": p, "url": f"{base}/{ev['slug']}/", "ruta": ev["slug"], "unico": True})
+        else:
+            pags.append({"ev": ev, "pais": None, "url": f"{base}/{ev['slug']}/", "ruta": ev["slug"], "resumen": True})
+            for p in ev["reglas"]:
+                pags.append({"ev": ev, "pais": p, "url": f"{base}/{ev['slug']}/{paises[p]['slug']}/", "ruta": f"{ev['slug']}/{paises[p]['slug']}"})
+    for pg in pags:
+        ev, p = pg["ev"], pg["pais"]
+        hoy = hoy_de(paises[p]["zona"]) if p else hoy_general
+        if pg.get("resumen"):
+            pg["fechas"] = {q: proxima(r, hoy_de(paises[q]["zona"])) for q, r in ev["reglas"].items()}
+            pg["fecha"] = min(pg["fechas"].values())
+        else:
+            pg["fecha"] = proxima(regla_para(ev, p), hoy, ev.get("fin"))
+            fin_pg = fin_para(ev, pg["fecha"]) or pg["fecha"]
+            pg["estado"] = "pasado" if fin_pg < hoy else ("curso" if pg["fecha"] < hoy else "")
+        pg["dias"] = (pg["fecha"] - hoy).days
+        pg["hoy"] = hoy
+        pg["corto"] = local(ev, p)["corto"] + (f" ({nombre_p(p)})" if p and not pg.get("unico") else "")
+    proximas = sorted([pg for pg in pags if not pg.get("resumen") and not pg.get("estado")], key=lambda x: (x["dias"], x["corto"]))
+
+    urls, datos_widget = [], {}
+    for i, pg in enumerate(pags):
+        ev_base, p, f, n, hoy = pg["ev"], pg["pais"], pg["fecha"], pg["dias"], pg["hoy"]
+        ev = local(ev_base, p)
+        _ESTILO_FECHA = paises[p].get("estilo_fecha") if p else None
+        tema = ev["tema"]
+        anio = f.year
+        pais_n = paises[p]["nombre"] if p else ""
+        en_pais = (f" en {pais_n}" if LANG == "es" else f" in {pais_n}") if p else ""
+        nombre_cap = ev["nombre"][0].upper() + ev["nombre"][1:]
+        cuando = ev.get("enfoque") == "cuando"
+        destino = salida / pg["ruta"]
+        destino.mkdir(parents=True, exist_ok=True)
+        miga = [(L["marca_inicio"], f"{sitio}/" if LANG == "es" else f"{base}/"), (L["marca_seccion"], f"{base}/"), (ev_base["corto"], f"{base}/{ev['slug']}/")]
+        if p and not pg.get("unico"):
+            miga.append((nombre_p(p), pg["url"]))
+
+        if pg.get("resumen"):
+            orden = sorted(pg["fechas"].items(), key=lambda kv: kv[1])
+            h1 = T(f"¿Cuándo es {ev['nombre']} {anio}? Fecha en cada país", f"When is {ev['nombre']} {anio}? Date by country")
+            titulo = T(f"¿Cuándo es {ev['nombre']} {anio}? Fecha por país y cuánto falta", f"When is {ev['nombre']} {anio}? Dates by country and countdown")
+            q1, f1 = orden[0]
+            respuesta = T(f"{nombre_cap} {anio} cambia según el país. La fecha más cercana es la de {etiqueta(ev, q1)}, {larga(f1)}.",
+                          f"{nombre_cap} {anio} depends on the country. The nearest date is in {nombre_p(q1)}: {larga(f1)}.")
+            filas = [fila(f"{base}/{ev['slug']}/{paises[q]['slug']}/", etiqueta(ev, q), larga(fq),
+                          dias_txt((fq - hoy_de(paises[q]["zona"])).days), q) for q, fq in orden]
+            extra_sec = hitos_html([(etiqueta(ev, q), fq, f"{base}/{ev['slug']}/{paises[q]['slug']}/") for q, fq in orden] +
+                                   [(s_.get("corto", s_["nombre"]), proxima(s_["regla"], hoy)) for s_ in secundarias_para(ev, None)], hoy)
+            desc = T(f"{nombre_cap} cambia según el país. ", f"{nombre_cap} depends on the country. ") + "; ".join(f"{nombre_p(q)}: {larga(fq)}" for q, fq in orden[:3]) + "."
+            faq = [(T(f"¿{nombre_cap} es el mismo día en todos los países?", f"Is {ev['nombre']} on the same day everywhere?"), ev["texto"]),
+                   (T(f"¿Qué país celebra primero {ev['nombre']}?", f"Which country celebrates {ev['nombre']} first?"),
+                    T(f"De los países de esta página, el primero es {nombre_p(orden[0][0])}: {larga(orden[0][1])}.",
+                      f"Of the countries on this page, {nombre_p(orden[0][0])} is first: {larga(orden[0][1])}."))] + \
+                  [tuple(x) for x in ev.get("faq_extra", [])]
+            main_html = (f'<section class="w heroe"><h1>{esc(h1)}</h1>'
+                         f'<p class="num" id="num">{esc(ev["corto"])}</p>'
+                         f'<p class="detalle respuesta">{esc(respuesta)}</p>{extra_sec}<p class="aviso" id="aviso"></p></section>'
+                         + escena_html(tema, i) +
+                         f'<div class="w cuerpo"><div><section><h2>{T("Fecha en cada país", "Date in each country")}</h2>{lista_html(filas)}</section></div>'
+                         f'<div>{faq_html(faq)}{fuentes_html(ev, hoy)}</div></div>')
+            fecha_js = None
+        else:
+            regla = regla_para(ev, p)
+            fin = fin_para(ev, f)
+            estado = pg.get("estado", "")
+            ser = "son" if ev.get("plural") else "es"
+            if LANG == "es":
+                ini = larga(f).rsplit(" de ", 1)[0] if fin and fin.year == f.year else larga(f)
+                cuando_txt = f"del {ini} al {larga(fin)}" if fin else f"el {larga(f)}"
+            else:
+                cuando_txt = f"from {larga(f)} to {larga(fin)}" if fin else f"on {larga(f)}"
+            regla_txt = describe(regla)
+            if LANG == "es":
+                lugar = f"En {pais_n}, " if p else ""
+                sujeto = ev["nombre"] if p else nombre_cap
+                anio_txt = ev.get("anio_txt", "{anio}").format(anio=anio, ciclo=f"{anio}-{anio + 1}" if f.month >= 8 else f"{anio - 1}-{anio}")
+                regla_frase = ev.get("frase_regla") or (f"se celebra {regla_txt}." if not regla_txt.startswith("desde") else f"va {regla_txt}.")
+                if estado == "pasado":
+                    respuesta = f"{lugar}{sujeto} {anio_txt} {'fueron' if ev.get('plural') else 'fue'} {cuando_txt}. {ev.get('texto_pasado', '')}".strip()
+                elif estado == "curso":
+                    respuesta = f"{lugar}{sujeto} {anio_txt} {'van' if ev.get('plural') else 'va'} {cuando_txt}: ya {'empezaron' if ev.get('plural') else 'empezó'}. {regla_frase[0].upper() + regla_frase[1:]}"
+                else:
+                    respuesta = (f"{lugar}{sujeto} {anio_txt} {ser + ' hoy' if n <= 0 else ser} {cuando_txt}: " + regla_frase +
+                                 ("" if n <= 0 else f" Faltan {dias_txt(n)}."))
+            else:
+                lugar = f"In {pais_n}, " if p else ""
+                respuesta = (f"{lugar}{ev['nombre']} {anio} is {'today' if n <= 0 else cuando_txt}. " +
+                             f"It is held {regla_txt}." + ("" if n <= 0 else f" {dias_txt(n)} to go."))
+            respuesta = respuesta[0].upper() + respuesta[1:]
+            if ev.get("h1"):
+                h1 = ev["h1"].format(anio=anio, en_pais=en_pais, ciclo=f"{anio}-{anio + 1}" if f.month >= 8 else f"{anio - 1}-{anio}")
+                titulo = h1 + T(" Fechas y cuánto falta", " Dates and countdown")
+            elif cuando:
+                h1 = T(f"¿Cuándo es {ev['nombre']} {anio}{en_pais}?", f"When is {ev['nombre']} {anio}{en_pais}?")
+                titulo = T(f"¿Cuándo es {ev['nombre']} {anio}{en_pais}? Fecha y cuánto falta", f"When is {ev['nombre']} {anio}{en_pais}? Date and countdown")
+            else:
+                h1 = T(f"¿Cuántos días faltan para {ev['nombre']} {anio}{en_pais}?", f"How many days until {ev['nombre']} {anio}{en_pais}?")
+                titulo = T(f"¿Cuántos días faltan para {ev['nombre']} {anio}{en_pais}? Cuenta regresiva", f"How many days until {ev['nombre']} {anio}{en_pais}? Countdown")
+            desc = respuesta + T(" Cuenta regresiva en días, horas y minutos.", " Live countdown in days, hours and minutes.")
+            sec_items = []
+            for s_ in secundarias_para(ev, p):
+                fs = proxima(s_["regla"], hoy)
+                if fs != f and fs >= hoy:
+                    sec_items.append((s_["nombre"], fs, (fs - hoy).days, s_.get("corto", s_["nombre"])))
+            hitos = []
+            if (sec_items or fin) and estado != "pasado":
+                if fin:
+                    hitos += [(T("Empiezan" if ev.get("plural") else "Empieza", "Starts"), f), (T("Terminan" if ev.get("plural") else "Termina", "Ends"), fin)]
+                else:
+                    hitos.append((ev["corto"], f))
+                hitos += [(cor, fs) for _, fs, _, cor in sec_items]
+            nota_traslado = ""
+            if p and p in ev.get("traslado_emiliani", {}):
+                lunes = traslado_lunes(f)
+                nombre_fest = ev["traslado_emiliani"][p]
+                nota_traslado = (f"{nombre_fest} cae el {larga(lunes)}: por la Ley 51 de 1983 el festivo se pasa al lunes. "
+                                 f"La celebración se mantiene el {larga(f)}." if lunes != f else
+                                 f"{nombre_fest} cae el mismo día, {larga(f)}, porque es lunes.")
+                if lunes != f:
+                    hitos.append((T("Festivo (lunes)", "Public holiday"), lunes))
+                    if len(hitos) == 1:
+                        hitos.insert(0, (ev["corto"], f))
+                    nota_corta = "El festivo se pasa al lunes por la Ley 51 de 1983."
+                else:
+                    nota_corta = nota_traslado
+            extras = hitos_html(hitos, hoy) + (f'<p class="nota">{esc(nota_corta)}</p>' if nota_traslado else "")
+            nota = ev.get("notas", {}).get(p or "", "")
+            texto = ev["texto"] + (f" {nota}" if nota else "")
+            anios, y = [], f.year
+            while len(anios) < 5 and y <= f.year + 6:
+                fy = fecha_de(regla, y)
+                if fy and fy >= f:
+                    anios.append(fy)
+                y += 1
+
+            def rango(fy):
+                fz = fin_para(ev, fy)
+                if not fz:
+                    return larga(fy)
+                return T(f"del {larga(fy)} al {larga(fz)}", f"{larga(fy)} to {larga(fz)}")
+            filas_anios = "".join(f"<li><span>{fy.year}</span>{esc(rango(fy))}</li>" for fy in anios)
+            fija = regla["tipo"] == "fija"
+            faq = [(T(f"¿Qué día cae {ev['nombre']} {anio}{en_pais}?", f"What day is {ev['nombre']} {anio}{en_pais}?"),
+                    T(f"Cae el {larga(f)}.", f"It falls on {larga(f)}.") + ((T(f" Termina el {larga(fin)}.", f" It ends on {larga(fin)}.")) if fin else "")),
+                   (T(f"¿Cuántos días faltan para {ev['nombre']}{en_pais}?", f"How many days until {ev['nombre']}{en_pais}?"),
+                    T("Es hoy.", "It's today.") if n <= 0 else T(f"Faltan {dias_txt(n)}, es decir {semanas_txt(n)}, contando desde el {larga(hoy)}.",
+                                                                   f"{dias_txt(n)}, or {semanas_txt(n)}, counting from {larga(hoy)}.")),
+                   (T(f"¿Cómo se calcula la fecha de {ev['nombre']}{en_pais}?", f"How is the date of {ev['nombre']}{en_pais} worked out?"),
+                    T(f"Se celebra {regla_txt}. Por eso " + ("no cambia de día del mes." if fija else "cambia de día cada año."),
+                      f"It is held {regla_txt}. That is why it " + ("is always on the same date." if fija else "moves every year.")))]
+            if ev.get("plural"):
+                faq = faq[1:2] if not estado else []
+            if nota_traslado:
+                faq.append((f"¿{nombre_cap} es festivo{en_pais}?", nota_traslado))
+            faq += [tuple(x) for x in ev.get("faq_extra", [])]
+            otras = ""
+            if p and not pg.get("unico"):
+                ff = {q: proxima(r, hoy_de(paises[q]["zona"])) for q, r in ev["reglas"].items() if q != p}
+                otras = (f'<section><h2>{esc(ev_base["corto"])} {T("en otros países", "in other countries")}</h2>' + lista_html(
+                    [fila(f"{base}/{ev['slug']}/{paises[q]['slug']}/", etiqueta(ev_base, q), larga(fq),
+                          dias_txt((fq - hoy_de(paises[q]["zona"])).days), q) for q, fq in sorted(ff.items(), key=lambda kv: kv[1])]) + "</section>")
+            datos = [(T("Fecha", "Date"), larga(f))] + ([(T("Termina", "Ends"), larga(fin))] if fin else []) + \
+                    [(T("Regla", "Rule"), regla_txt), ((T("Estado", "Status"), T("terminaron" if ev.get("plural") else "ya pasó", "over") if estado == "pasado" else T("en curso", "under way"))
+                     if estado else (T("Faltan", "Days left"), T("hoy es el día", "it's today") if n <= 0 else f"{dias_txt(n)} ({semanas_txt(n)})"))] + \
+                    [(nm, larga(fs)) for nm, fs, _, _ in sec_items]
+            ics_nombre = f"{ev['corto']}{en_pais if p and not pg.get('unico') else ''}"
+            (destino / "evento.ics").write_text(ics(ics_nombre, f, fin, pg["url"]), encoding="utf-8")
+            hero = heroe(h1, n, respuesta, extras, f"{pg['url']}evento.ics")
+            if estado:
+                hero = hero.replace(hero[hero.index('<p class="num"'):hero.index('</p>', hero.index('<p class="num"')) + 4],
+                                    f'<p class="num" id="num">{"Terminaron" if estado == "pasado" and ev.get("plural") else "Ya pasó" if estado == "pasado" else "En curso"}</p>')
+            main_html = (hero + escena_html(tema, i) +
+                         f'<div class="w cuerpo"><div><section><h2>{T("Datos", "Key facts")}</h2><ul class="datos">'
+                         + "".join(f"<li><span>{esc(k)}</span>{esc(v)}</li>" for k, v in datos)
+                         + f'</ul><p style="margin-top:16px">{esc(texto)}</p></section>'
+                         + (f'<section><h2>{esc(ev["corto"])}{esc(en_pais)} {T("en los próximos años", "in the coming years")}</h2><ul class="datos">{filas_anios}</ul></section>' if len(anios) > 1 else "")
+                         + otras + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) +
+                         f'<section><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{lista_proximas(proximas[:8], pg["url"])}</section></div></div>')
+            fecha_js = None if estado else f
+            wid = ev["slug"] + (f"-{paises[p]['slug']}" if p and not pg.get("unico") else "")
+            if not estado:
+                datos_widget[wid] = {"nombre": pg["corto"], "fecha": f.isoformat(), "url": pg["url"], "fondo": tema["fondo"], "texto": tema["texto"],
+                                     "acento": tema["acento"], "frase": T(f"para {ev['nombre']}{en_pais}: {larga(f)}", f"until {ev['nombre']}{en_pais}: {larga(f)}")}
+        alternativas = {}
+        if not pg.get("unico") and len(ev["reglas"]) > 1:
+            alternativas = {q: [nombre_p(q), f"{base}/{ev['slug']}/{paises[q]['slug']}/"] for q in ev["reglas"]}
+        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": pg["url"],
+                      "inLanguage": L["html_lang"], "dateModified": hoy.isoformat(), "description": desc}
+        cuerpo = {"cielo": particulas_html(tema, i), "main": main_html}
+        (destino / "index.html").write_text(
+            pagina(ctx, tema, titulo, desc, pg["url"], cuerpo, miga, faq, fecha_js, p or "", alternativas, pagina_web=pagina_web), encoding="utf-8")
+        urls.append([pg["url"], hoy_general.isoformat()])
+    _ESTILO_FECHA = None
+
+    # Portada de la sección
+    tema = dict(TEMA_NEUTRO)
+    primero = proximas[0]
+    alterno = (f'<link rel="alternate" hreflang="es" href="{base_es}/"><link rel="alternate" hreflang="en" href="{u["en_base"]}/">'
+               f'<link rel="alternate" hreflang="x-default" href="{base_es}/">')
+    h1 = T("Cuenta regresiva: cuándo son y cuántos días faltan para las fechas que esperas",
+           "Countdowns: when is it and how many days until the dates you’re waiting for")
+    num = T(f'{esc(primero["corto"])} en <b>{dias_txt(primero["dias"])}</b>', f'{esc(primero["corto"])} in <b>{dias_txt(primero["dias"])}</b>')
+    intro = T("Cada fecha se calcula con su regla: día fijo, domingo concreto del mes o Pascua. Cuando cambia según el país, tiene una página para cada uno.",
+              "Every date is calculated from its rule: a fixed day, a set weekday of the month or Easter. When it differs by country, each country has its own page.")
+    main_html = (f'<section class="w heroe"><h1>{h1}</h1><p class="num">{num}</p><p class="detalle respuesta">{intro}</p><p class="aviso" id="aviso"></p></section>'
+                 f'<div class="w cuerpo"><div><section><h2>{T("Próximas fechas", "Coming up")}</h2>{lista_proximas(proximas, "")}</section></div>'
+                 f'<div><section><h2>{T("Fechas que cambian por país", "Dates that differ by country")}</h2>'
+                 + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
+                 + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
+                 + T(f'Copia el código y muestra cualquiera de estas cuentas regresivas en tu página. <a href="{base}/insertar/">Ver el código</a>.',
+                     f'Copy the code and show any of these countdowns on your own page. <a href="{base}/embed/">Get the code</a>.')
+                 + '</p></section></div></div>')
+    miga = [(L["marca_inicio"], f"{sitio}/" if LANG == "es" else f"{base}/")] + ([(L["marca_seccion"], f"{base}/")] if f"{base}/" != (f"{sitio}/" if LANG == "es" else f"{base}/") else [])
+    titulo = T("Cuenta regresiva: cuándo es y cuántos días faltan para Navidad, el Día del Padre y más",
+               "Countdown: how many days until Christmas, Thanksgiving, Mother’s Day and more")
+    desc = T(f"Días que faltan para {primero['corto']} y las próximas fechas, calculados cada día.",
+             f"Days until {primero['corto']} and the next dates, recalculated every day.")
+    (salida / "index.html").write_text(pagina(ctx, tema, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, None, extra_head=alterno), encoding="utf-8")
+    urls.insert(0, [f"{base}/", hoy_general.isoformat()])
+
+    # Contador para insertar: datos + página con el código
+    (salida / "datos.json").write_text(json.dumps({"i18n": json.loads(i18n_js()), "eventos": datos_widget}, ensure_ascii=False), encoding="utf-8")
+    ins = "insertar" if LANG == "es" else "embed"
+    (salida / ins).mkdir(exist_ok=True)
+    bloques = []
+    for wid, d in sorted(datos_widget.items(), key=lambda kv: kv[1]["fecha"]):
+        cod = snippet(ctx, wid, d["url"], T(f"Cuenta regresiva: {d['nombre']}", f"Countdown: {d['nombre']}"))
+        bloques.append(f'<li class="ins"><h3>{esc(d["nombre"])}</h3><div class="ins-prev">{cod.split(chr(10))[0]}</div>'
+                       f'<label>{T("Código para copiar", "Code to copy")}<textarea readonly rows="4" onclick="this.select()">{esc(cod)}</textarea></label></li>')
+    css_ins = '<style>.ins-lista{list-style:none;margin:0;padding:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}.ins h3{margin:0 0 8px;font-size:17px}.ins textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--linea);border-radius:10px;padding:10px;margin-top:6px;background:#fff;color:#14263A}.ins label{display:block;margin-top:10px;font-size:14px;color:var(--suave)}</style>'
+    h1 = T("Pon una cuenta regresiva en tu web", "Add a countdown to your website")
+    intro = T("Gratis y sin registro. Copia el código de la fecha que quieras y pégalo en tu página: el número de días se actualiza solo cada día.",
+              "Free, no sign-up. Copy the code for the date you want and paste it into your page: the number of days updates by itself every day.")
+    main_html = (f'<section class="w heroe"><h1>{h1}</h1><p class="detalle respuesta">{intro}</p></section>'
+                 f'<div class="w" style="padding-bottom:56px;position:relative;z-index:1"><ul class="ins-lista">{"".join(bloques)}</ul></div>'
+                 f'<script src="{ctx["assets"]}/contador.js" async></script>')
+    miga_i = miga + [(h1, f"{base}/{ins}/")]
+    (salida / ins / "index.html").write_text(pagina(ctx, tema, h1, intro, f"{base}/{ins}/", {"cielo": "", "main": main_html}, miga_i, None, extra_head=css_ins), encoding="utf-8")
+    urls.append([f"{base}/{ins}/", hoy_general.isoformat()])
+    (salida / "urls.json").write_text(json.dumps(urls, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"{lang}: {len(urls)} páginas en {salida}")
+    return urls
+
+
+PAGINAS_EN = {
+    "about": ("About Calendar Today", "Calendar Today is the English edition of Calendario Hoy. It shows when holidays and special days fall and how many days are left, calculated from each country’s public rules (fixed dates, a set weekday of the month, or Easter). Pages are rebuilt every day so the count is always current. Each page lists the sources used to check its rule."),
+    "privacy": ("Privacy policy", "This site does not ask you to create an account and does not collect personal data through forms. The countdown is calculated in your browser using your device’s clock and time zone; that information is not sent to us. The site is hosted on GitHub Pages, which may keep standard server logs. If advertising is added in the future, this page will be updated to explain how ads and cookies are used and how to opt out."),
+    "contact": ("Contact", "Spotted a date that does not match the official rule? Open an issue in the public repository of the project, github.com/Davarooo/calendarios, with the page address and the source you are using. Every report is checked against the rule and its sources."),
+}
+
+
+def paginas_en(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    base = u["en_base"]
+    ctx = {"sitio": u["sitio"], "base": base, "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    urls = []
+    for slug, (titulo, texto) in PAGINAS_EN.items():
+        d = (salida_raiz if u["separado"] else salida_raiz / "en") / slug
+        d.mkdir(parents=True, exist_ok=True)
+        url = f"{u['en_root']}/{slug}/"
+        main_html = f'<section class="w heroe"><h1>{esc(titulo)}</h1><p class="detalle">{esc(texto)}</p></section>'
+        miga = [(L["marca_inicio"], f"{base}/"), (titulo, url)]
+        (d / "index.html").write_text(pagina(ctx, dict(TEMA_NEUTRO), f"{titulo} | Calendar Today", texto[:150], url,
+                                             {"cielo": "", "main": main_html}, miga, None), encoding="utf-8")
+        urls.append([url, date.today().isoformat() if not args.hoy else args.hoy])
+    return urls
+
+
+# ---------- Festivos oficiales de Canadá por provincia ----------
+TEMA_CA = {"fondo": "#FBF3F1", "texto": "#2B1715", "suave": "#6E4B47", "acento": "#C1272D", "suelo": "#F1D9D4", "fuente": "serif"}
+CSS_CA = ('<style>.ca-anio{margin:0 0 28px}.ca-anio h2{margin-bottom:10px}.ca-t{width:100%;border-collapse:collapse;font-size:15px}'
+          '.ca-t th,.ca-t td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--linea);vertical-align:top}'
+          '.ca-t th{font-size:13px;color:var(--suave);font-weight:600}.ca-t td small{display:block;color:var(--suave);font-size:13px;margin-top:2px}'
+          '.ca-t tr.pasado td{color:var(--suave)}.ca-t tr.prox td:first-child{box-shadow:inset 3px 0 0 var(--acento);padding-left:12px}'
+          '.ca-m{overflow-x:auto}.ca-m table{border-collapse:collapse;font-size:13px;min-width:640px}.ca-m th,.ca-m td{padding:6px 7px;border-bottom:1px solid var(--linea);text-align:center}'
+          '.ca-m th:first-child,.ca-m td:first-child{text-align:left;white-space:nowrap}.ca-m td.si{color:var(--acento);font-weight:700}'
+          '.ca-sig{font-size:clamp(19px,2.6vw,26px);margin:0 0 2px;line-height:1.3}.ca-sig b{color:var(--acento)}.ca-no{list-style:none;margin:0;padding:0}.ca-no li{padding:10px 0;border-bottom:1px solid var(--linea)}.ca-no b{display:block}</style>')
+
+
+def _ca_ics(nombre_cal, filas, url):
+    ev = []
+    for nombre, f in filas:
+        uid = f"{f.isoformat()}-{hashlib.sha1((nombre_cal + nombre).encode()).hexdigest()[:10]}@calendartoday"
+        ev.append(f"BEGIN:VEVENT\r\nUID:{uid}\r\nDTSTAMP:{f.strftime('%Y%m%d')}T000000Z\r\nDTSTART;VALUE=DATE:{f.strftime('%Y%m%d')}\r\n"
+                  f"DTEND;VALUE=DATE:{(f + timedelta(days=1)).strftime('%Y%m%d')}\r\nSUMMARY:{nombre}\r\nURL:{url}\r\nEND:VEVENT\r\n")
+    return ("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Calendar Today//Statutory holidays//EN\r\nCALSCALE:GREGORIAN\r\n"
+            f"X-WR-CALNAME:{nombre_cal}\r\n" + "".join(ev) + "END:VCALENDAR\r\n")
+
+
+def _ca_ley(j):
+    """'the Employment Standards Act' / 'The Saskatchewan Employment Act' (sin doble artículo)."""
+    return j["ley"] if j["ley"].startswith("The ") else f"the {j['ley']}"
+
+
+def _ca_puentes(festivos_fechas, desde, hasta):
+    """Fines de semana largos: el bloque libre natural de cada festivo entre semana y, si conviene,
+    el puente pidiendo 1 o 2 días hábiles. Devuelve [(nombre, inicio, fin, dias_libres, [dias_a_pedir])]."""
+    libres = {f for _, f in festivos_fechas}
+    libre = lambda d: d.weekday() >= 5 or d in libres
+
+    def bloque(a, b):
+        while libre(a - timedelta(days=1)):
+            a -= timedelta(days=1)
+        while libre(b + timedelta(days=1)):
+            b += timedelta(days=1)
+        return a, b
+    vistos, out = set(), []
+    for nombre, f in sorted(festivos_fechas, key=lambda x: x[1]):
+        if not (desde <= f <= hasta) or f.weekday() >= 5:
+            continue
+        a, b = bloque(f, f)
+        mejor = (b - a).days + 1, [], a, b
+        for lado in (1, -1):
+            for k in (1, 2):
+                borde = b if lado == 1 else a
+                pedir = [borde + timedelta(days=lado * i) for i in range(1, k + 1)]
+                if any(libre(d) for d in pedir) or not libre(pedir[-1] + timedelta(days=lado)):
+                    continue
+                na, nb = bloque(min(pedir[0], pedir[-1], a), max(pedir[0], pedir[-1], b))
+                total = (nb - na).days + 1
+                if (b - a).days + 1 >= 3 or total < 4:
+                    continue  # ya es fin de semana largo sin pedir días, o no compensa
+                actual = (mejor[0] - len(mejor[1]), -len(mejor[1])) if mejor[1] else (-1, 0)
+                if (total - k, -k) > actual:
+                    mejor = total, sorted(pedir), na, nb
+        total, pedir, a, b = mejor
+        if total < 3 or (a, b) in vistos:
+            continue
+        vistos.add((a, b))
+        en_bloque = [n_ for n_, f_ in sorted(festivos_fechas, key=lambda x: x[1]) if a <= f_ <= b]
+        out.append((" and ".join(dict.fromkeys(en_bloque)), a, b, total, pedir))
+    return out
+
+
+def _ca_lista(j, festivos):
+    """Festivos de una jurisdicción como (id, nombre local, regla, id_alterno)."""
+    out = []
+    for x in j["festivos"]:
+        fid, nombre, alt = (x, None, None) if isinstance(x, str) else (x[0], x[1], x[2] if len(x) > 2 else None)
+        out.append((fid, nombre or festivos[fid]["nombre"], festivos[fid]["regla"], alt))
+    return out
+
+
+def generar_canada(cfg, args, salida_raiz):
+    """Páginas 'statutory holidays' por provincia y territorio (sitio en inglés)."""
+    set_idioma("en")
+    u = rutas(cfg, args)
+    datos = json.loads((L["datos"] / "canada.json").read_text(encoding="utf-8"))
+    festivos, jurs = datos["festivos"], datos["jurisdicciones"]
+    revisado = date.fromisoformat(datos["revisado"])
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/statutory-holidays"
+    salida = raiz_en / "statutory-holidays"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy_de = lambda zona: date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo(zona)).date()
+    hoy_general = hoy_de("America/Toronto")
+    anios = [hoy_general.year, hoy_general.year + 1] if hoy_general.month >= 9 else [hoy_general.year]
+    anios_txt = " and ".join(str(a) for a in anios)
+    inicio = (L["marca_inicio"], f"{u['en_base']}/")
+    urls = []
+
+    def nombre_j(j):
+        return j.get("titulo", j["nombre"])
+
+    def url_j(j):
+        return f"{base}/{j['slug']}/"
+
+    def fechas_j(j, y):
+        """[(nombre, fecha, fecha_alterna, id)] del año y, ordenadas."""
+        filas = []
+        for fid, nombre, regla, alt in _ca_lista(j, festivos):
+            f = fecha_de(regla, y)
+            fa = fecha_de(festivos[alt]["regla"], y) if alt else None
+            filas.append((nombre, f, fa, fid))
+        return sorted(filas, key=lambda r: r[1])
+
+    def proximo_j(j, hoy):
+        for y in (hoy.year, hoy.year + 1):
+            for r in fechas_j(j, y):
+                if r[1] >= hoy:
+                    return r
+        return None
+
+    def fecha_txt(f, fa):
+        return f"{larga(f)} or {larga(fa)}" if fa else larga(f)
+
+    resumen = []
+    for j in jurs:
+        hoy = hoy_de(j["zona"])
+        n = len(j["festivos"])
+        nom = nombre_j(j)
+        es_fed = j["slug"] == "federal"
+        lugar = "for federally regulated workplaces" if es_fed else f"in {j['nombre']}"
+        prox = proximo_j(j, hoy)
+        dias = (prox[1] - hoy).days
+        resumen.append((j, n, prox, dias))
+        titulo = (f"Federal Statutory Holidays in Canada {anios_txt}: Canada Labour Code List" if es_fed
+                  else f"{j['nombre']} Statutory Holidays {anios_txt}: Dates and Full List")
+        h1 = (f"Federal statutory holidays in Canada {anios_txt}" if es_fed else f"{j['nombre']} statutory holidays {anios_txt}")
+        sig = f"Next: {prox[0]}, {fecha_txt(prox[1], prox[2])}"
+        respuesta = f"{'Federally regulated employers give' if es_fed else j['nombre'] + ' has'} {n} {j['termino']} under {_ca_ley(j)}."
+        siguientes = []
+        for y in (hoy.year, hoy.year + 1):
+            siguientes += [(r[0], r[1]) for r in fechas_j(j, y) if r[1] >= hoy]
+        extras = hitos_html(siguientes[:3], hoy)
+        destino = salida / j["slug"]
+        destino.mkdir(parents=True)
+        todas = [(r[0], r[1]) for y in anios for r in fechas_j(j, y)]
+        (destino / "holidays.ics").write_text(_ca_ics(f"{nom} statutory holidays", todas, url_j(j)), encoding="utf-8")
+        hero = heroe(h1, dias, respuesta, extras, f"{url_j(j)}holidays.ics").replace("Add to my calendar", "Add all to my calendar")
+        hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next: <b>{esc(prox[0])}</b>, {esc(fecha_txt(prox[1], prox[2]))}</p><p class="num"', 1)
+        if j.get("intro"):
+            hero = hero.replace('</p><ul class="hitos">', f' {esc(j["intro"])}</p><ul class="hitos">', 1)
+
+        tablas = ""
+        for y in anios:
+            filas = []
+            for nombre, f, fa, fid in fechas_j(j, y):
+                nota = j.get("notas", {}).get(fid, "")
+                if fid == "canada-day" and f.day == 2:
+                    nota = (nota + " " if nota else "") + "July 1 falls on a Sunday, so the holiday is Monday, July 2."
+                clase = ' class="pasado"' if (fa or f) < hoy else (' class="prox"' if f == prox[1] else "")
+                filas.append(f'<tr{clase}><td>{esc(nombre)}' + (f"<small>{esc(nota)}</small>" if nota else "") +
+                             f'</td><td>{esc(fecha_txt(f, fa))}</td></tr>')
+            tablas += (f'<section class="ca-anio"><h2>{esc("Federal" if es_fed else j["nombre"])} statutory holidays {y}</h2>'
+                       f'<table class="ca-t"><thead><tr><th>Holiday</th><th>Date</th></tr></thead><tbody>{"".join(filas)}</tbody></table></section>')
+        hasta = hoy + timedelta(days=365)
+        fest_f = [(r[0], r[1]) for y in (hoy.year, hoy.year + 1) for r in fechas_j(j, y)]
+        puentes = _ca_puentes(fest_f, hoy, hasta)
+        corta = lambda d: f"{L['dias'][d.weekday()]}, {L['meses'][d.month - 1]} {d.day}"
+        filas_p = "".join(
+            f'<tr><td>{esc(nm)}<small>{esc(corta(a))} to {esc(corta(b))}</small></td><td>{tot} days</td>'
+            f'<td>{esc(" and ".join(corta(d) for d in pd)) if pd else "None"}</td></tr>' for nm, a, b, tot, pd in puentes)
+        puentes_html = (f'<section class="ca-anio"><h2>Long weekends {esc(lugar)} in the next 12 months</h2>'
+                        f'<table class="ca-t"><thead><tr><th>Long weekend</th><th>Days off</th><th>Vacation days to take</th></tr></thead>'
+                        f'<tbody>{filas_p}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">Vacation days are a suggestion '
+                        f'to link the holiday with the weekend; they depend on your employer. When a holiday falls on a Saturday or Sunday, a substitute day off '
+                        f'may apply under {esc(_ca_ley(j))}; it is not counted here.</p></section>') if puentes else ""
+        no_html = ""
+        if j["no"]:
+            no_html = (f'<section><h2>Not statutory holidays {esc(lugar)}</h2><ul class="ca-no">' +
+                       "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in j["no"]) + "</ul></section>")
+        nombres = [r[0] for r in fechas_j(j, anios[0])]
+        faq = [(f"How many statutory holidays are there {lugar}?",
+                f"There are {n} {j['termino']} {lugar} under {_ca_ley(j)}: " + ", ".join(nombres) + "."),
+               (f"What is the next statutory holiday {lugar}?",
+                f"{prox[0]}, on {fecha_txt(prox[1], prox[2])}" + ("." if dias <= 0 else f", {dias_txt(dias)} from {larga(hoy)}."))]
+        ids = {x if isinstance(x, str) else x[0] for x in j["festivos"]}
+        for fid, pregunta in (("boxing-day", "Boxing Day"), ("remembrance", "Remembrance Day"), ("ndtr", "the National Day for Truth and Reconciliation")):
+            if fid in ids:
+                fr = next(r for r in fechas_j(j, anios[0]) if r[3] == fid)
+                faq.append((f"Is {pregunta} a statutory holiday {lugar}?", f"Yes. In {anios[0]} it falls on {larga(fr[1])}."))
+            else:
+                exp = next((b for a, b in j["no"] if festivos[fid]["nombre"].split(" (")[0] in a), None)
+                if exp:
+                    faq.append((f"Is {pregunta} a statutory holiday {lugar}?", f"No. {exp}"))
+        naturales = [p_ for p_ in puentes if not p_[4]]
+        if puentes:
+            faq.append((f"What are the long weekends {lugar} in the next 12 months?",
+                        (f"There are {len(naturales)} long weekends with no vacation days needed: " +
+                         "; ".join(f"{nm} ({corta(a)} to {corta(b)})" for nm, a, b, _, _ in naturales) + "." if naturales else "") +
+                        (f" Taking one or two vacation days turns {len(puentes) - len(naturales)} more holidays into a 4 or 5 day break."
+                         if len(puentes) > len(naturales) else "")))
+        faq.append(("What happens when a statutory holiday falls on a weekend?",
+                    f"Canada Day moves to July 2 when July 1 is a Sunday. For other holidays, {_ca_ley(j)} sets whether an eligible employee "
+                    "gets another day off with pay; the official source below explains the rules."))
+        otras = lista_html([fila(url_j(k), nombre_j(k), f"{len(k['festivos'])} holidays", "") for k in jurs if k is not j])
+        fuentes = "".join(f'<li><a href="{x}" rel="nofollow noopener">{esc(t)}</a></li>' for t, x in j["fuentes"])
+        main_html = (hero + f'<div class="w cuerpo"><div>{tablas}{puentes_html}{no_html}</div><div>{faq_html(faq)}'
+                     f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>List checked against the official source on {larga(revisado)}. '
+                     f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>. Dates are calculated from each holiday’s legal rule.</p></div>'
+                     f'<section><h2>Other provinces and territories</h2>{otras}</section></div></div>')
+        miga = [inicio, ("Canada statutory holidays", f"{base}/"), (nom if not es_fed else "Federal", url_j(j))]
+        desc = f"{sig}. {respuesta} Full list with dates, long weekends, what is not a stat holiday, and a calendar file."
+        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url_j(j), "inLanguage": "en",
+                      "dateModified": hoy.isoformat(), "description": desc}
+        (destino / "index.html").write_text(pagina(ctx, TEMA_CA, titulo, desc, url_j(j), {"cielo": "", "main": main_html}, miga, faq,
+                                                   prox[1], extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+        urls.append([url_j(j), hoy_general.isoformat()])
+
+    # Portada: Canadá entero
+    provs = [r for r in resumen if r[0]["slug"] != "federal"]
+    fed = next(r for r in resumen if r[0]["slug"] == "federal")
+    comunes = [fid for fid in festivos if all(fid in {x if isinstance(x, str) else x[0] for x in r[0]["festivos"]} for r in provs)]
+    nombres_comunes = [festivos[f]["nombre"] for f in comunes]
+    minimo, maximo = min(r[1] for r in provs), max(r[1] for r in provs)
+    con_min = [r[0]["nombre"] for r in provs if r[1] == minimo]
+    con_max = [r[0]["nombre"] for r in provs if r[1] == maximo]
+    prox_nac = min(((fecha_de(festivos[f]["regla"], y), festivos[f]["nombre"]) for f in comunes for y in (hoy_general.year, hoy_general.year + 1)
+                    if fecha_de(festivos[f]["regla"], y) >= hoy_general))
+    dias = (prox_nac[0] - hoy_general).days
+
+    def y_lista(xs):
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    respuesta = (f"Each province and territory sets its own list: from {minimo} holidays in {y_lista(con_min)} to {maximo} in {y_lista(con_max)}. "
+                 f"Federally regulated employers give {fed[1]}. The next holiday everywhere in Canada is {prox_nac[1]}, {larga(prox_nac[0])}.")
+    h1 = f"Statutory holidays in Canada {anios_txt} by province and territory"
+    titulo = f"Statutory Holidays in Canada {anios_txt}: Every Province and Territory"
+    filas_p = lista_html([fila(url_j(j), nombre_j(j), f"{j['termino'][0].upper() + j['termino'][1:]} under {_ca_ley(j)}", f"{n} holidays") for j, n, p, d in resumen])
+    orden_ids = sorted({x if isinstance(x, str) else x[0] for r in resumen for x in r[0]["festivos"]},
+                       key=lambda f: fecha_de(festivos[f]["regla"], anios[0]))
+    cab = "".join(f'<th scope="col"><a href="{url_j(j)}">{esc(j["corto"])}</a></th>' for j, *_ in resumen)
+    cuerpo_m = ""
+    for fid in orden_ids:
+        celdas = ""
+        for j, *_ in resumen:
+            si = fid in {x if isinstance(x, str) else x[0] for x in j["festivos"]}
+            celdas += f'<td class="si">✓</td>' if si else "<td>·</td>"
+        cuerpo_m += f'<tr><th scope="row">{esc(festivos[fid]["nombre"])}</th>{celdas}</tr>'
+    matriz = (f'<section><h2>Which holidays apply where</h2><div class="ca-m"><table><thead><tr><th>Holiday</th>{cab}</tr></thead>'
+              f'<tbody>{cuerpo_m}</tbody></table></div><p style="margin-top:10px;font-size:14px;color:var(--suave)">Quebec gives Good Friday or Easter Monday, '
+              f'at the employer’s choice, and calls Victoria Day National Patriots’ Day. Names change by province: Family Day is Louis Riel Day in Manitoba, '
+              f'Heritage Day in Nova Scotia and Islander Day in Prince Edward Island.</p></section>')
+    boxing = [r[0] for r in resumen if "boxing-day" in {x if isinstance(x, str) else x[0] for x in r[0]["festivos"]}]
+    faq = [("How many statutory holidays are there in Canada?",
+            f"It depends on where you work. Provinces and territories have between {minimo} and {maximo}, and federally regulated employers give {fed[1]}."),
+           ("Which statutory holidays apply in every province?",
+            f"{y_lista(nombres_comunes)}. In Quebec, Good Friday can be replaced by Easter Monday at the employer’s choice."),
+           ("Is Boxing Day a statutory holiday in Canada?",
+            "Only for " + y_lista(["federally regulated employers" if j["slug"] == "federal" else j["nombre"] for j in boxing]) + "."),
+           ("Do federal statutory holidays apply to everyone?",
+            "No. The Canada Labour Code list covers federally regulated workplaces such as banks, airlines and the federal public service. "
+            "Most other employees follow the list of their province or territory.")]
+    main_html = (f'<section class="w heroe"><h1>{esc(h1)}</h1><p class="num" id="num">{prox_nac[1]} in <b>{dias_txt(dias)}</b></p>'
+                 f'<p class="detalle respuesta">{esc(respuesta)}</p><p class="aviso" id="aviso"></p></section>'
+                 f'<div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section></div>'
+                 f'<div>{faq_html(faq)}<div class="fuentes"><h2>Sources and updates</h2><p>Each page links to the official employment standards source of its province or '
+                 f'territory. Lists checked on {larga(revisado)}; dates recalculated every day.</p></div></div></div>'
+                 f'<div class="w" style="padding-bottom:56px;position:relative;z-index:1">{matriz}</div>')
+    miga = [inicio, ("Canada statutory holidays", f"{base}/")]
+    desc = respuesta
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en",
+                  "dateModified": hoy_general.isoformat(), "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_CA, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+    urls.insert(0, [f"{base}/", hoy_general.isoformat()])
+    print(f"Canada: {len(urls)} páginas en {salida}")
+    return urls
+
+
+MARCA_EN = ".sitio-en-generado"
+
+
+def limpiar_raiz_en(raiz):
+    """La raíz del sitio en inglés se regenera entera. Por seguridad solo se vacía si la creó este script."""
+    if raiz.exists() and any(raiz.iterdir()):
+        if not (raiz / MARCA_EN).exists():
+            raise SystemExit(f"{raiz} no está vacía y no la generó cuentas.py: no se borra nada. Usa una carpeta propia para el inglés.")
+        for x in raiz.iterdir():
+            if x.name in (".git", ".nojekyll"):
+                continue
+            shutil.rmtree(x) if x.is_dir() else x.unlink()
+    raiz.mkdir(parents=True, exist_ok=True)
+    (raiz / MARCA_EN).write_text("Carpeta generada por scripts/cuentas.py --idioma en. Se vacía en cada ejecución.\n", encoding="utf-8")
+
+
+def sitio_propio_en(raiz, u, urls, cfg):
+    """Archivos de un sitio independiente: CNAME, robots.txt, sitemap.xml, ads.txt, 404 y urls.json."""
+    dominio = u["sitio_en"].split("://", 1)[-1]
+    if not dominio.startswith(("localhost", "127.0.0.1")):
+        (raiz / "CNAME").write_text(dominio + "\n", encoding="utf-8")
+    (raiz / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {u['sitio_en']}/sitemap.xml\n", encoding="utf-8")
+    filas = "".join(f"<url><loc>{esc(x)}</loc><lastmod>{m}</lastmod></url>" for x, m in urls)
+    (raiz / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{filas}</urlset>\n', encoding="utf-8")
+    if cfg.get("adsense_pub"):
+        (raiz / "ads.txt").write_text(f"google.com, {cfg['adsense_pub']}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    (raiz / ".nojekyll").write_text("", encoding="utf-8")
+    pag404 = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', (raiz / "index.html").read_text(encoding="utf-8"), count=1)
+    (raiz / "404.html").write_text(pag404.replace("<title>", "<title>Page not found | ", 1), encoding="utf-8")
+    (raiz / "urls.json").write_text(json.dumps(urls, ensure_ascii=False, indent=0), encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--forzar", action="store_true", help="generar aunque config.json tenga cuentas_activas=false")
+    ap.add_argument("--sitio", help="URL base (vista previa local)")
+    ap.add_argument("--hoy", help="AAAA-MM-DD (pruebas)")
+    ap.add_argument("--salida", default=str(RAIZ / "docs"), help="carpeta raíz del sitio (por defecto docs/)")
+    ap.add_argument("--sitio-en", dest="sitio_en", help="dominio propio del inglés (vista previa); por defecto config.json sitio_en")
+    ap.add_argument("--idioma", choices=["es", "en"], help="generar solo un idioma (el repositorio del sitio en inglés usa --idioma en)")
+    args = ap.parse_args()
+    cfg = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
+    raiz = Path(args.salida)
+    u = rutas(cfg, args)
+    idiomas = [args.idioma] if args.idioma else cfg.get("cuentas_idiomas", ["es", "en"])
+    if u["separado"] and not args.idioma:
+        idiomas = [l for l in idiomas if l != "en"]  # el inglés lo publica su propio repositorio
+    if not cfg.get("cuentas_activas") and not args.forzar:
+        if args.idioma != "en":
+            for d in (raiz / "cuenta-regresiva", raiz / "en"):
+                if d.exists():
+                    shutil.rmtree(d)
+        print("Cuentas regresivas desactivadas en config.json (cuentas_activas=false). No se genera nada.")
+        return
+    hoja = (PLANT / "cuentas.css").read_text(encoding="utf-8")
+    cfg["_css_v"] = hashlib.sha1(hoja.encode()).hexdigest()[:8]
+
+    def recursos(carpeta):
+        (carpeta / "cuentas.css").write_text(hoja, encoding="utf-8")
+        shutil.copy(PLANT / "anton.woff2", carpeta / "anton.woff2")
+        (carpeta / "contador.js").write_text(CONTADOR_JS, encoding="utf-8")
+
+    todas = []
+    if "es" in idiomas:
+        todas += generar("es", cfg, args, raiz)
+        recursos(raiz / "cuenta-regresiva")
+    if "en" in idiomas:
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz)
+        if u["separado"]:
+            sitio_propio_en(raiz, u, urls_en, cfg)
+            recursos(raiz)
+            print(f"Inglés en su propio dominio ({u['sitio_en']}): {len(urls_en)} páginas en {raiz}")
+        else:
+            todas += urls_en
+        set_idioma("es")
+    if "es" in idiomas:
+        (raiz / "cuenta-regresiva" / "urls.json").write_text(json.dumps(todas, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"Total: {len(todas)} páginas en el sitio en español")
+
+
+if __name__ == "__main__":
+    main()

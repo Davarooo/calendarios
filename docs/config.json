@@ -1,9 +1,16 @@
 {
  "version": 1,
  "anio_activo": 2027,
- "actualizado": "2026-11-19",
+ "actualizado": "2026-12-01",
  "aviso": "",
  "festivos_extra": {},
- "sitio": "https://davarooo.github.io/calendarios",
- "assets": "https://davarooo.github.io/calendarios"
+ "sitio": "https://calendariohoy.com",
+ "assets": "https://calendariohoy.com",
+ "cuentas_activas": true,
+ "adsense_pub": "pub-1997024368338369",
+ "cuentas_idiomas": [
+  "es",
+  "en"
+ ],
+ "sitio_en": "https://thecalendartoday.com"
 }

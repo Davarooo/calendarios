@@ -1,0 +1,129 @@
+{
+  "_nota": "Statutory (general / public) holidays by province and territory. Each list follows the official employment standards source of that jurisdiction, checked on 'revisado'. Rules use the same types as eventos.json plus 'lunes_antes' (the Monday before a date, e.g. Victoria Day = Monday before May 25) and 'domingo': 'lunes' (moved to Monday when it falls on a Sunday, Holidays Act for Canada Day).",
+  "revisado": "2026-11-25",
+  "festivos": {
+    "new-year": {"nombre": "New Year's Day", "regla": {"tipo": "fija", "mes": 1, "dia": 1}},
+    "family-day": {"nombre": "Family Day", "regla": {"tipo": "enesimo", "mes": 2, "dia_semana": 0, "n": 3}},
+    "good-friday": {"nombre": "Good Friday", "regla": {"tipo": "pascua", "desplazamiento": -2}},
+    "easter-monday": {"nombre": "Easter Monday", "regla": {"tipo": "pascua", "desplazamiento": 1}},
+    "victoria-day": {"nombre": "Victoria Day", "regla": {"tipo": "lunes_antes", "mes": 5, "dia": 25}},
+    "nipd": {"nombre": "National Indigenous Peoples Day", "regla": {"tipo": "fija", "mes": 6, "dia": 21}},
+    "fete-nationale": {"nombre": "Fête nationale (Saint-Jean-Baptiste Day)", "regla": {"tipo": "fija", "mes": 6, "dia": 24}},
+    "canada-day": {"nombre": "Canada Day", "regla": {"tipo": "fija", "mes": 7, "dia": 1, "domingo": "lunes"}},
+    "nunavut-day": {"nombre": "Nunavut Day", "regla": {"tipo": "fija", "mes": 7, "dia": 9}},
+    "august-civic": {"nombre": "Civic Holiday", "regla": {"tipo": "enesimo", "mes": 8, "dia_semana": 0, "n": 1}},
+    "discovery-day": {"nombre": "Discovery Day", "regla": {"tipo": "enesimo", "mes": 8, "dia_semana": 0, "n": 3}},
+    "labour-day": {"nombre": "Labour Day", "regla": {"tipo": "enesimo", "mes": 9, "dia_semana": 0, "n": 1}},
+    "ndtr": {"nombre": "National Day for Truth and Reconciliation", "regla": {"tipo": "fija", "mes": 9, "dia": 30}},
+    "thanksgiving": {"nombre": "Thanksgiving Day", "regla": {"tipo": "enesimo", "mes": 10, "dia_semana": 0, "n": 2}},
+    "remembrance": {"nombre": "Remembrance Day", "regla": {"tipo": "fija", "mes": 11, "dia": 11}},
+    "christmas": {"nombre": "Christmas Day", "regla": {"tipo": "fija", "mes": 12, "dia": 25}},
+    "boxing-day": {"nombre": "Boxing Day", "regla": {"tipo": "fija", "mes": 12, "dia": 26}}
+  },
+  "jurisdicciones": [
+    {
+      "slug": "ontario", "nombre": "Ontario", "corto": "ON", "zona": "America/Toronto", "ley": "Employment Standards Act, 2000", "termino": "public holidays",
+      "festivos": ["new-year", "family-day", "good-friday", "victoria-day", "canada-day", "labour-day", "thanksgiving", "christmas", "boxing-day"],
+      "no": [["Easter Monday", "Not a public holiday under the Employment Standards Act; some employers give it anyway."],
+             ["Civic Holiday (first Monday in August)", "Widely observed, often called Simcoe Day in Toronto, but employers are not required to give it."],
+             ["Remembrance Day", "Not a public holiday in Ontario for provincially regulated employers."],
+             ["National Day for Truth and Reconciliation", "Not on Ontario's list of public holidays; it is a general holiday only for federally regulated employers."]],
+      "fuentes": [["Ontario: Your guide to the Employment Standards Act, public holidays", "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays"]]
+    },
+    {
+      "slug": "british-columbia", "nombre": "British Columbia", "corto": "BC", "zona": "America/Vancouver", "ley": "Employment Standards Act", "termino": "statutory holidays",
+      "festivos": ["new-year", "family-day", "good-friday", "victoria-day", "canada-day", ["august-civic", "B.C. Day"], "labour-day", "ndtr", "thanksgiving", "remembrance", "christmas"],
+      "no": [["Easter Monday", "Not a statutory holiday in B.C."], ["Boxing Day", "Not a statutory holiday in B.C., although many employers close."]],
+      "fuentes": [["Government of B.C.: Statutory holidays", "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays"]]
+    },
+    {
+      "slug": "alberta", "nombre": "Alberta", "corto": "AB", "zona": "America/Edmonton", "ley": "Employment Standards Code", "termino": "general holidays",
+      "festivos": ["new-year", ["family-day", "Alberta Family Day"], "good-friday", "victoria-day", "canada-day", "labour-day", "thanksgiving", "remembrance", "christmas"],
+      "no": [["Easter Monday", "Optional: an employer may recognize it as a holiday."], ["Heritage Day (first Monday in August)", "Optional general holiday."],
+             ["National Day for Truth and Reconciliation", "Optional for provincially regulated employers."], ["Boxing Day", "Optional general holiday."]],
+      "fuentes": [["Government of Alberta: General holidays and general holiday pay", "https://www.alberta.ca/general-holidays-pay"]]
+    },
+    {
+      "slug": "quebec", "nombre": "Quebec", "corto": "QC", "zona": "America/Toronto", "ley": "Act respecting labour standards and the National Holiday Act", "termino": "statutory holidays",
+      "festivos": ["new-year", ["good-friday", "Good Friday or Easter Monday", "easter-monday"], ["victoria-day", "National Patriots' Day"], "fete-nationale", "canada-day", "labour-day", "thanksgiving", "christmas"],
+      "notas": {"good-friday": "The employer chooses Good Friday or Easter Monday.", "fete-nationale": "If June 24 is a Sunday, employees who do not usually work on Sunday get June 25 off."},
+      "no": [["Remembrance Day", "Not a statutory holiday in Quebec."], ["National Day for Truth and Reconciliation", "Not a statutory holiday in Quebec; it applies only to federally regulated employees."]],
+      "fuentes": [["CNESST: Statutory holidays", "https://cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays/statutory-holidays"]]
+    },
+    {
+      "slug": "saskatchewan", "nombre": "Saskatchewan", "corto": "SK", "zona": "America/Regina", "ley": "The Saskatchewan Employment Act", "termino": "public holidays",
+      "festivos": ["new-year", "family-day", "good-friday", "victoria-day", "canada-day", ["august-civic", "Saskatchewan Day"], "labour-day", "thanksgiving", "remembrance", "christmas"],
+      "no": [["Easter Monday", "Not a public holiday in Saskatchewan."], ["Boxing Day", "Not a public holiday in Saskatchewan."],
+             ["National Day for Truth and Reconciliation", "Not a public holiday under The Saskatchewan Employment Act."]],
+      "fuentes": [["Government of Saskatchewan: Public holidays", "https://saskatchewan.ca/business/employment-standards/public-statutory-holidays/paying-employees-for-public-holidays"]]
+    },
+    {
+      "slug": "manitoba", "nombre": "Manitoba", "corto": "MB", "zona": "America/Winnipeg", "ley": "The Employment Standards Code", "termino": "general holidays",
+      "festivos": ["new-year", ["family-day", "Louis Riel Day"], "good-friday", "victoria-day", "canada-day", "labour-day", ["ndtr", "Orange Shirt Day (National Day for Truth and Reconciliation)"], "thanksgiving", "christmas"],
+      "no": [["Terry Fox Day (first Monday in August)", "Not a general holiday in Manitoba."], ["Boxing Day", "Not a general holiday in Manitoba."],
+             ["Remembrance Day", "Not a general holiday, but special rules apply to businesses that open and to employees who work that day."]],
+      "fuentes": [["Government of Manitoba: General holidays", "https://www.gov.mb.ca/labour/standards/doc,gen-holidays-after-april-30-07,factsheet.html"]]
+    },
+    {
+      "slug": "nova-scotia", "nombre": "Nova Scotia", "corto": "NS", "zona": "America/Halifax", "ley": "Labour Standards Code", "termino": "paid holidays",
+      "festivos": ["new-year", ["family-day", "Nova Scotia Heritage Day"], "good-friday", "canada-day", "labour-day", "christmas"],
+      "no": [["Remembrance Day", "Covered by a separate law, the Remembrance Day Act, with different rules from the six paid holidays."],
+             ["Easter Monday, Victoria Day and Natal Day", "Commonly observed but not paid holidays under the Labour Standards Code."],
+             ["Thanksgiving and Boxing Day", "Retail closing days, but not paid holidays."],
+             ["National Day for Truth and Reconciliation", "Not one of Nova Scotia's paid holidays."]],
+      "fuentes": [["Nova Scotia Labour Standards: Holiday pay", "https://novascotia.ca/lwd/employmentrights/holidaypay.asp"],
+                  ["Nova Scotia: Truth and Reconciliation Day", "https://novascotia.ca/lae/employmentrights/truth-and-reconciliation-day.asp"]]
+    },
+    {
+      "slug": "new-brunswick", "nombre": "New Brunswick", "corto": "NB", "zona": "America/Moncton", "ley": "Employment Standards Act", "termino": "paid public holidays",
+      "festivos": ["new-year", "family-day", "good-friday", "canada-day", ["august-civic", "New Brunswick Day"], "labour-day", "remembrance", "christmas"],
+      "no": [["Victoria Day and Thanksgiving", "Not paid public holidays under the Employment Standards Act."], ["Easter Monday and Boxing Day", "Not paid public holidays."],
+             ["National Day for Truth and Reconciliation", "Not on New Brunswick's list of public holidays."]],
+      "fuentes": [["New Brunswick: Employment Standards Act, definition of public holiday", "https://laws.gnb.ca/en/document/cs/E-7.2/20190614"]]
+    },
+    {
+      "slug": "prince-edward-island", "nombre": "Prince Edward Island", "corto": "PE", "zona": "America/Halifax", "ley": "Employment Standards Act", "termino": "paid holidays",
+      "festivos": ["new-year", ["family-day", "Islander Day"], "good-friday", "canada-day", "labour-day", "ndtr", "remembrance", "christmas"],
+      "no": [["Victoria Day and Thanksgiving", "Not paid holidays under PEI's Employment Standards Act."], ["Easter Monday and Boxing Day", "Not paid holidays, although employers may give them."],
+             ["First Monday in August", "Not a legislated paid holiday."]],
+      "fuentes": [["Government of PEI: Paid holidays", "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/paid-holidays"]]
+    },
+    {
+      "slug": "newfoundland-and-labrador", "nombre": "Newfoundland and Labrador", "corto": "NL", "zona": "America/St_Johns", "ley": "Labour Standards Act", "termino": "paid public holidays",
+      "festivos": ["new-year", "good-friday", ["canada-day", "Memorial Day (Canada Day)"], "labour-day", ["remembrance", "Remembrance Day (Armistice Day)"], "christmas"],
+      "no": [["Victoria Day and Thanksgiving", "Not public holidays under the Labour Standards Act."], ["Boxing Day", "Not a public holiday under the Labour Standards Act."],
+             ["National Day for Truth and Reconciliation", "Not one of the six paid public holidays."],
+             ["St. Patrick's Day, St. George's Day and other provincial days", "Given to provincial government employees, not to all workers."]],
+      "fuentes": [["Newfoundland and Labrador: Labour Standards Regulations", "https://assembly.nl.ca/Legislation/sr/Regulations/rc960781.htm"],
+                  ["Government of Newfoundland and Labrador: Issues addressed by the Labour Standards Act", "https://www.gov.nl.ca/gs/labour/nonunion/lsaissues/"]]
+    },
+    {
+      "slug": "yukon", "nombre": "Yukon", "corto": "YT", "zona": "America/Whitehorse", "ley": "Employment Standards Act", "termino": "general holidays",
+      "festivos": ["new-year", "good-friday", "victoria-day", "nipd", "canada-day", "discovery-day", "labour-day", "ndtr", "thanksgiving", "remembrance", "christmas"],
+      "no": [["Easter Monday", "Not a general holiday in Yukon."], ["Boxing Day", "Not a general holiday in Yukon."], ["Heritage Day", "Not a general holiday in Yukon."]],
+      "fuentes": [["Government of Yukon: General holiday pay under the Employment Standards Act", "https://yukon.ca/en/find-out-about-general-holiday-pay-under-employment-standards-act"]]
+    },
+    {
+      "slug": "northwest-territories", "nombre": "Northwest Territories", "corto": "NT", "zona": "America/Yellowknife", "ley": "Employment Standards Act", "termino": "statutory holidays",
+      "festivos": ["new-year", "good-friday", "victoria-day", "nipd", "canada-day", ["august-civic", "Civic Holiday (first Monday in August)"], "labour-day", "ndtr", "thanksgiving", "remembrance", "christmas"],
+      "no": [["Easter Monday", "Not a statutory holiday in the Employment Standards Act."], ["Boxing Day", "Not a statutory holiday in the Employment Standards Act."]],
+      "fuentes": [["GNWT Employment Standards: Frequently asked questions", "https://www.ece.gov.nt.ca/en/services/employment-standards/frequently-asked-questions"]]
+    },
+    {
+      "slug": "nunavut", "nombre": "Nunavut", "corto": "NU", "zona": "America/Iqaluit", "ley": "Labour Standards Act", "termino": "general holidays",
+      "festivos": ["new-year", "good-friday", "victoria-day", "canada-day", "nunavut-day", ["august-civic", "Civic Holiday (first Monday in August)"], "labour-day", "ndtr", "thanksgiving", "remembrance", "christmas"],
+      "no": [],
+      "fuentes": [["Nunavut Labour Standards Act (consolidation)", "https://nunavutlegislation.ca/en/file-download/download/public/957"],
+                  ["Nunavut: Act adding Nunavut Day (2019)", "https://nunavutlegislation.ca/in/file-download/download/public/2758"],
+                  ["Nunavut: Act adding the National Day for Truth and Reconciliation (2022)", "https://nunavutlegislation.ca/en/file-download/download/public/7172"]]
+    },
+    {
+      "slug": "federal", "nombre": "federally regulated workplaces", "titulo": "Federal", "corto": "Federal", "zona": "America/Toronto", "ley": "Canada Labour Code", "termino": "general holidays",
+      "festivos": ["new-year", "good-friday", "victoria-day", "canada-day", "labour-day", "ndtr", "thanksgiving", "remembrance", "christmas", "boxing-day"],
+      "intro": "These holidays apply to employees of federally regulated employers, such as banks, airlines, railways, telecommunications and the federal public service, wherever they work in Canada.",
+      "no": [["Family Day", "Not a general holiday under the Canada Labour Code, even in provinces that have it."], ["Easter Monday", "Not a general holiday under the Canada Labour Code."],
+             ["Civic Holiday (first Monday in August)", "Not a general holiday under the Canada Labour Code."]],
+      "fuentes": [["Government of Canada: Annual vacations and general holidays (federally regulated)", "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/vacations-holidays.html"]]
+    }
+  ]
+}

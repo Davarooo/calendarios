@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-08-15-2223883bf0@calendariohoy
+DTSTAMP:20270815T000000Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:Día del Niño en Argentina
+URL:https://calendariohoy.com/cuenta-regresiva/dia-del-nino/argentina/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-03-22-acc1c706b2@calendariohoy
+DTSTAMP:20270322T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270403
+SUMMARY:Vacaciones de Semana Santa SEP
+URL:https://calendariohoy.com/cuenta-regresiva/vacaciones-de-semana-santa-sep/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,1844 @@
+{
+ "_nota": "Reglas de fecha: fija (mes, dia), enesimo (mes, dia_semana 0=lunes..6=domingo, n; n=-1 es el último) y pascua (desplazamiento en días desde el Domingo de Resurrección). 'reglas' es la fecha principal: 'todos' aplica a todos los países; si no está, solo existen los países listados. 'secundarias' son otras fechas que se muestran como nota (por país o 'todos'). 'enfoque': 'cuando' (título ¿Cuándo es...?) o 'faltan' (¿Cuántos días faltan...?). 'traslado_emiliani': países donde el festivo ligado a la fecha se mueve al lunes (Ley 51 de 1983 en Colombia). 'revisar': país -> fecha límite para volver a verificar la regla. Toda regla por país lleva sus 'fuentes'.",
+ "eventos": [
+  {
+   "id": "navidad",
+   "slug": "navidad",
+   "corto": "Navidad",
+   "nombre": "Navidad",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 12,
+     "dia": 25
+    }
+   },
+   "texto": "Navidad se celebra el 25 de diciembre en todos los países de habla hispana. En muchos hogares la fiesta grande es la Nochebuena, la noche del 24.",
+   "tema": {
+    "fondo": "#0F3B2E",
+    "texto": "#F4F1E8",
+    "suave": "#C9D8CF",
+    "acento": "#FF8A8A",
+    "suelo": "#EEF3EF",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 10,
+     "opacidad": 0.85
+    },
+    "escena": [
+     [
+      "arbol",
+      1,
+      0,
+      150
+     ],
+     [
+      "arbol",
+      11,
+      0,
+      100
+     ],
+     [
+      "regalo",
+      20,
+      0,
+      64,
+      "#FF7A7A",
+      "#E5484D"
+     ],
+     [
+      "arbol",
+      58,
+      0,
+      110
+     ],
+     [
+      "regalo",
+      68,
+      0,
+      56,
+      "#4CC38A",
+      "#2B9159"
+     ],
+     [
+      "arbol",
+      75,
+      0,
+      170
+     ],
+     [
+      "arbol",
+      89,
+      0,
+      120
+     ]
+    ]
+   },
+   "enfoque": "faltan",
+   "fuentes": [
+    [
+     "BOE: fiestas laborales 2027 (España)",
+     "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "anio-nuevo",
+   "slug": "ano-nuevo",
+   "corto": "Año Nuevo",
+   "nombre": "Año Nuevo",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 1,
+     "dia": 1
+    }
+   },
+   "texto": "El año nuevo empieza el 1 de enero a medianoche, hora local de cada país. La cuenta de esta página usa la hora de tu dispositivo.",
+   "tema": {
+    "fondo": "#0E1530",
+    "texto": "#F5F3EA",
+    "suave": "#C3C8DA",
+    "acento": "#F2C94C",
+    "suelo": "#151F45",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F2C94C",
+      "#FF8FA3",
+      "#7DD3FC",
+      "#FFFFFF"
+     ],
+     "forma": "confeti",
+     "min": 5,
+     "max": 10,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "ciudad",
+      0,
+      0,
+      180
+     ],
+     [
+      "ciudad",
+      16,
+      0,
+      150
+     ],
+     [
+      "fuego",
+      30,
+      92,
+      90,
+      "#F2C94C",
+      "",
+      "brillo"
+     ],
+     [
+      "ciudad",
+      42,
+      0,
+      190
+     ],
+     [
+      "fuego",
+      60,
+      112,
+      70,
+      "#FF8FA3",
+      "",
+      "brillo"
+     ],
+     [
+      "ciudad",
+      70,
+      0,
+      160
+     ],
+     [
+      "fuego",
+      86,
+      82,
+      100,
+      "#7DD3FC",
+      "",
+      "brillo"
+     ]
+    ]
+   },
+   "enfoque": "faltan",
+   "fuentes": [
+    [
+     "BOE: fiestas laborales 2027 (España)",
+     "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "san-valentin",
+   "slug": "san-valentin",
+   "corto": "San Valentín",
+   "nombre": "San Valentín",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 2,
+     "dia": 14
+    }
+   },
+   "texto": "San Valentín, o Día de los Enamorados, es el 14 de febrero. En Colombia el Día del Amor y la Amistad se celebra en septiembre.",
+   "tema": {
+    "fondo": "#FFF0F3",
+    "texto": "#3A1020",
+    "suave": "#7A3A4F",
+    "acento": "#C2255C",
+    "suelo": "#F7C6D3",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#F06595",
+      "#FFA8C5"
+     ],
+     "forma": "petalo",
+     "min": 8,
+     "max": 16,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "corazon",
+      3,
+      12,
+      110,
+      "#E64980",
+      "",
+      "flotar"
+     ],
+     [
+      "corazon",
+      16,
+      72,
+      60,
+      "#FFA8C5",
+      "",
+      "flotar"
+     ],
+     [
+      "globo",
+      26,
+      2,
+      90,
+      "#F06595",
+      "",
+      "mecer"
+     ],
+     [
+      "corazon",
+      62,
+      52,
+      70,
+      "#FFA8C5",
+      "",
+      "flotar"
+     ],
+     [
+      "globo",
+      74,
+      2,
+      100,
+      "#C2255C",
+      "",
+      "mecer"
+     ],
+     [
+      "corazon",
+      86,
+      12,
+      130,
+      "#E64980",
+      "",
+      "flotar"
+     ]
+    ]
+   },
+   "enfoque": "faltan",
+   "fuentes": [
+    [
+     "Britannica: San Valentín (en inglés)",
+     "https://www.britannica.com/topic/Valentines-Day"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "semana-santa",
+   "slug": "semana-santa",
+   "corto": "Semana Santa",
+   "nombre": "Semana Santa",
+   "reglas": {
+    "todos": {
+     "tipo": "pascua",
+     "desplazamiento": -7
+    }
+   },
+   "fin": {
+    "tipo": "pascua",
+    "desplazamiento": 0
+   },
+   "texto": "La Semana Santa va del Domingo de Ramos al Domingo de Resurrección. Cambia de fecha cada año porque depende de la Pascua: el primer domingo después de la primera luna llena de primavera, según el cálculo de la Iglesia.",
+   "tema": {
+    "fondo": "#F3EEF8",
+    "texto": "#2A1B3D",
+    "suave": "#5E4C75",
+    "acento": "#6B3FA0",
+    "suelo": "#DCCFEC",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#C9B6E4",
+      "#E9DFF5"
+     ],
+     "forma": "circulo",
+     "min": 6,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "vela",
+      4,
+      0,
+      90
+     ],
+     [
+      "flor",
+      13,
+      0,
+      90,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ],
+     [
+      "vela",
+      21,
+      0,
+      70
+     ],
+     [
+      "flor",
+      64,
+      0,
+      80,
+      "#C9B6E4",
+      "",
+      "mecer"
+     ],
+     [
+      "vela",
+      74,
+      0,
+      110
+     ],
+     [
+      "flor",
+      86,
+      0,
+      100,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ]
+    ]
+   },
+   "enfoque": "cuando",
+   "fuentes": [
+    [
+     "BOE: fiestas laborales 2027 (España)",
+     "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"
+    ],
+    [
+     "Observatorio Naval de EE. UU.: cálculo de la Pascua (en inglés)",
+     "https://aa.usno.navy.mil/faq/easter"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "dia-madre",
+   "slug": "dia-de-la-madre",
+   "corto": "Día de la Madre",
+   "nombre": "el Día de la Madre",
+   "reglas": {
+    "co": {
+     "tipo": "enesimo",
+     "mes": 5,
+     "dia_semana": 6,
+     "n": 2
+    },
+    "mx": {
+     "tipo": "fija",
+     "mes": 5,
+     "dia": 10
+    },
+    "es": {
+     "tipo": "enesimo",
+     "mes": 5,
+     "dia_semana": 6,
+     "n": 1
+    },
+    "ar": {
+     "tipo": "enesimo",
+     "mes": 10,
+     "dia_semana": 6,
+     "n": 3
+    },
+    "pe": {
+     "tipo": "enesimo",
+     "mes": 5,
+     "dia_semana": 6,
+     "n": 2
+    }
+   },
+   "texto": "El Día de la Madre no cae el mismo día en todos los países: unos lo fijan en una fecha del calendario y otros en un domingo concreto del mes.",
+   "tema": {
+    "fondo": "#FFF4EE",
+    "texto": "#3A1A22",
+    "suave": "#7A4652",
+    "acento": "#B8325A",
+    "suelo": "#F4D3C4",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F7A8B8",
+      "#FFD1DC"
+     ],
+     "forma": "hoja",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "flor",
+      2,
+      0,
+      120,
+      "#F06595",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      12,
+      0,
+      90,
+      "#FFA94D",
+      "",
+      "mecer"
+     ],
+     [
+      "regalo",
+      21,
+      0,
+      70,
+      "#F7A8B8",
+      "#E64980"
+     ],
+     [
+      "flor",
+      64,
+      0,
+      100,
+      "#C93B63",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      75,
+      0,
+      130,
+      "#F7A8B8",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      88,
+      0,
+      90,
+      "#FFA94D",
+      "",
+      "mecer"
+     ]
+    ]
+   },
+   "notas": {
+    "co": "En Norte de Santander se celebra el último domingo de mayo."
+   },
+   "fuentes": [
+    [
+     "Bloomberg Línea: Día de la Madre en Latinoamérica",
+     "https://www.bloomberglinea.com/2024/05/06/cuando-es-el-dia-de-la-madre-en-los-paises-de-latinoamerica/"
+    ],
+    [
+     "CNN en Español: cuándo es el Día de la Madre por país",
+     "https://cnnespanol.cnn.com/2021/05/02/cuando-dia-de-la-madre-pais/"
+    ],
+    [
+     "INEI (gob.pe): Día de la Madre en el Perú",
+     "https://www.gob.pe/en/institucion/inei/noticias/952773-este-domingo-cerca-de-9-millones-de-madres-conmemoran-su-dia-en-el-peru"
+    ]
+   ],
+   "enfoque": "cuando",
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "amor-amistad",
+   "slug": "amor-y-amistad",
+   "corto": "Amor y Amistad",
+   "nombre": "Amor y Amistad",
+   "reglas": {
+    "co": {
+     "tipo": "enesimo",
+     "mes": 9,
+     "dia_semana": 5,
+     "n": 3
+    }
+   },
+   "texto": "En Colombia el Día del Amor y la Amistad se celebra el tercer sábado de septiembre desde 1969. En la mayoría de países de habla hispana la fecha equivalente es San Valentín, el 14 de febrero.",
+   "tema": {
+    "fondo": "#FFF7E0",
+    "texto": "#3A2A05",
+    "suave": "#6E5717",
+    "acento": "#C2410C",
+    "suelo": "#F5E1A4",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#FF922B",
+      "#FFD43B"
+     ],
+     "forma": "petalo",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.75
+    },
+    "escena": [
+     [
+      "globo",
+      3,
+      2,
+      100,
+      "#FF922B",
+      "",
+      "mecer"
+     ],
+     [
+      "globo",
+      12,
+      32,
+      80,
+      "#E64980",
+      "",
+      "mecer"
+     ],
+     [
+      "regalo",
+      21,
+      0,
+      70,
+      "#FFD43B",
+      "#FF922B"
+     ],
+     [
+      "corazon",
+      64,
+      42,
+      70,
+      "#D9480F",
+      "",
+      "flotar"
+     ],
+     [
+      "globo",
+      76,
+      12,
+      110,
+      "#4DABF7",
+      "",
+      "mecer"
+     ],
+     [
+      "globo",
+      88,
+      2,
+      90,
+      "#FF922B",
+      "",
+      "mecer"
+     ]
+    ]
+   },
+   "enfoque": "cuando",
+   "fuentes": [
+    [
+     "Alcaldía de Bogotá: planes de Amor y Amistad 2026",
+     "https://bogota.gov.co/mi-ciudad/desarrollo-economico/planes-para-celebrar-el-amor-y-amistad-en-bogota-septiembre-2026"
+    ],
+    [
+     "El Tiempo: por qué se celebra en septiembre",
+     "https://www.eltiempo.com/cultura/gente/dia-de-amor-y-amistad-en-colombia-por-que-se-celebra-en-septiembre-3378485"
+    ]
+   ],
+   "revisado": "2026-11-24"
+  },
+  {
+   "id": "halloween",
+   "slug": "halloween",
+   "corto": "Halloween",
+   "nombre": "Halloween",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 10,
+     "dia": 31
+    }
+   },
+   "texto": "Halloween es el 31 de octubre, la víspera del Día de Todos los Santos. En México llega justo antes del Día de Muertos, que se celebra el 1 y el 2 de noviembre.",
+   "tema": {
+    "fondo": "#17121F",
+    "texto": "#EDE6F5",
+    "suave": "#B9AECB",
+    "acento": "#FF8A2A",
+    "suelo": "#2A2135",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#FF8A2A",
+      "#9D4EDD"
+     ],
+     "forma": "circulo",
+     "min": 3,
+     "max": 7,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "calabaza",
+      2,
+      0,
+      120
+     ],
+     [
+      "murcielago",
+      14,
+      112,
+      70,
+      "",
+      "",
+      "flotar"
+     ],
+     [
+      "calabaza",
+      18,
+      0,
+      80
+     ],
+     [
+      "murcielago",
+      58,
+      132,
+      50,
+      "",
+      "",
+      "flotar"
+     ],
+     [
+      "luna",
+      66,
+      52,
+      120
+     ],
+     [
+      "calabaza",
+      80,
+      0,
+      140
+     ],
+     [
+      "murcielago",
+      92,
+      102,
+      60,
+      "",
+      "",
+      "flotar"
+     ]
+    ]
+   },
+   "enfoque": "faltan",
+   "fuentes": [
+    [
+     "Britannica: Halloween (en inglés)",
+     "https://www.britannica.com/topic/Halloween"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "dia-padre",
+   "slug": "dia-del-padre",
+   "corto": "Día del Padre",
+   "nombre": "el Día del Padre",
+   "enfoque": "cuando",
+   "revisado": "2026-11-25",
+   "reglas": {
+    "mx": {
+     "tipo": "enesimo",
+     "mes": 6,
+     "dia_semana": 6,
+     "n": 3
+    },
+    "co": {
+     "tipo": "enesimo",
+     "mes": 6,
+     "dia_semana": 6,
+     "n": 3
+    },
+    "ar": {
+     "tipo": "enesimo",
+     "mes": 6,
+     "dia_semana": 6,
+     "n": 3
+    },
+    "es": {
+     "tipo": "fija",
+     "mes": 3,
+     "dia": 19
+    },
+    "pe": {
+     "tipo": "enesimo",
+     "mes": 6,
+     "dia_semana": 6,
+     "n": 3
+    }
+   },
+   "texto": "La mayoría de países de América Latina celebra el Día del Padre el tercer domingo de junio, la misma fecha que Estados Unidos. España, Italia y Portugal lo celebran el 19 de marzo, día de San José.",
+   "notas": {
+    "ar": "En las provincias de Jujuy y Mendoza hay fechas propias de celebración local."
+   },
+   "faq_extra": [
+    [
+     "¿Por qué en España el Día del Padre es en marzo?",
+     "Porque coincide con San José, el 19 de marzo, que en la tradición católica es el padre de Jesús. En América Latina se adoptó el tercer domingo de junio, la fecha de Estados Unidos."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Bloomberg Línea: Día del Padre en Latinoamérica",
+     "https://www.bloomberglinea.com/latinoamerica/colombia/cuando-es-el-dia-del-padre-2025-en-los-paises-de-latam-mexico-colombia-y-mas/"
+    ],
+    [
+     "La Nación: cuándo es el Día del Padre en la Argentina",
+     "https://www.lanacion.com.ar/lifestyle/cuando-es-el-dia-del-padre-en-la-argentina-nid16052025/"
+    ],
+    [
+     "El Universo: fecha del Día del Padre por país",
+     "https://eluniverso.com/noticias/ecuador/esta-es-la-fecha-oficial-del-dia-del-padre-en-este-2026-nota/"
+    ],
+    [
+     "Calendarr: Día del Padre en Perú",
+     "https://www.calendarr.com/peru/dia-del-padre/"
+    ]
+   ],
+   "tema": {
+    "fondo": "#EAF1F7",
+    "texto": "#12263A",
+    "suave": "#43607C",
+    "acento": "#1F5FA8",
+    "suelo": "#C9D9E8",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#9CC2E5",
+      "#F2C94C"
+     ],
+     "forma": "confeti",
+     "min": 5,
+     "max": 9,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "corbata",
+      3,
+      0,
+      90,
+      "#1F5FA8",
+      "#F2C94C"
+     ],
+     [
+      "taza",
+      13,
+      0,
+      80,
+      "#E76F51"
+     ],
+     [
+      "regalo",
+      22,
+      0,
+      70,
+      "#2A9D8F",
+      "#1F7A70"
+     ],
+     [
+      "corbata",
+      64,
+      0,
+      70,
+      "#E76F51",
+      "#FFFFFF"
+     ],
+     [
+      "taza",
+      74,
+      0,
+      90,
+      "#1F5FA8"
+     ],
+     [
+      "regalo",
+      86,
+      0,
+      80,
+      "#F4A261",
+      "#E76F51"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dia-nino",
+   "slug": "dia-del-nino",
+   "corto": "Día del Niño",
+   "nombre": "el Día del Niño",
+   "enfoque": "cuando",
+   "revisado": "2026-11-25",
+   "reglas": {
+    "mx": {
+     "tipo": "fija",
+     "mes": 4,
+     "dia": 30
+    },
+    "co": {
+     "tipo": "enesimo",
+     "mes": 4,
+     "dia_semana": 5,
+     "n": -1
+    },
+    "ar": {
+     "tipo": "enesimo",
+     "mes": 8,
+     "dia_semana": 6,
+     "n": 3
+    },
+    "es": {
+     "tipo": "fija",
+     "mes": 11,
+     "dia": 20
+    },
+    "pe": {
+     "tipo": "enesimo",
+     "mes": 4,
+     "dia_semana": 6,
+     "n": 2
+    }
+   },
+   "secundarias": {
+    "es": [
+     {
+      "nombre": "Fecha que citan algunos medios para España",
+      "regla": {
+       "tipo": "fija",
+       "mes": 4,
+       "dia": 15
+      }
+     }
+    ],
+    "todos": [
+     {
+      "nombre": "Día Universal del Niño (ONU)",
+      "regla": {
+       "tipo": "fija",
+       "mes": 11,
+       "dia": 20
+      },
+      "corto": "Día Universal (ONU)"
+     }
+    ],
+    "pe": [
+     {
+      "nombre": "Día del Niño (fecha popular en Perú, tercer domingo de agosto)",
+      "corto": "Fecha popular (agosto)",
+      "regla": {
+       "tipo": "enesimo",
+       "mes": 8,
+       "dia_semana": 6,
+       "n": 3
+      }
+     },
+     {
+      "nombre": "Día Universal del Niño (ONU)",
+      "regla": {
+       "tipo": "fija",
+       "mes": 11,
+       "dia": 20
+      },
+      "corto": "Día Universal (ONU)"
+     }
+    ]
+   },
+   "revisar": {
+    "ar": "2027-07-01"
+   },
+   "texto": "Cada país eligió su propia fecha para el Día del Niño. La ONU fijó el 20 de noviembre como Día Universal del Niño, la fecha en que se aprobó la Declaración de los Derechos del Niño en 1959.",
+   "notas": {
+    "ar": "En Argentina la fecha la fija cada año la Cámara Argentina de la Industria del Juguete. Desde 2025 es el tercer domingo de agosto; antes era el segundo.",
+    "mx": "En México se celebra el 30 de abril desde 1924.",
+    "es": "En España la fecha de referencia es el 20 de noviembre, Día Universal del Niño. Algunos medios citan también el 15 de abril.",
+    "pe": "La fecha oficial es la de la Ley 27666 (segundo domingo de abril). Muchas familias y comercios lo celebran también el tercer domingo de agosto."
+   },
+   "faq_extra": [
+    [
+     "¿El Día del Niño es el mismo día en todos los países?",
+     "No. México lo celebra el 30 de abril, Colombia el último sábado de abril y Argentina el tercer domingo de agosto. La fecha internacional de la ONU es el 20 de noviembre."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Infobae: cuándo es el Día del Niño en Argentina en 2026",
+     "https://www.infobae.com/sociedad/2026/07/29/cuando-es-el-dia-del-nino-en-argentina-en-2026/"
+    ],
+    [
+     "Perfil: Día del Niño 2026 y el cambio al tercer domingo de agosto",
+     "https://www.perfil.com/noticias/sociedad/dia-del-nino-2026-cuando-se-celebra-en-argentina-y-como-queda-el-fin-de-semana-largo-a50.phtml"
+    ],
+    [
+     "Milenio: cuándo celebran el Día del Niño en otros países",
+     "https://www.milenio.com/estilo/cuando-se-celebra-el-dia-del-nino-en-otros-paises"
+    ],
+    [
+     "Cambio: el Día del Niño en Colombia",
+     "https://cambiocolombia.com/pais/articulo/2023/4/el-dia-del-nino-en-colombia-asi-puede-celebrarlo"
+    ],
+    [
+     "Ley 27666 (Perú): Día del Niño Peruano",
+     "https://peru.justia.com/federales/leyes/27666-feb-14-2002/gdoc"
+    ],
+    [
+     "El Comercio: las dos fechas del Día del Niño en Perú",
+     "https://elcomercio.pe/respuestas/cuando/que-dia-de-agosto-se-celebra-el-dia-del-nino-en-el-peru-tdpe-noticia/"
+    ]
+   ],
+   "tema": {
+    "fondo": "#FFF6D6",
+    "texto": "#2B2205",
+    "suave": "#62531C",
+    "acento": "#C2410C",
+    "suelo": "#A8D98B",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FF6B6B",
+      "#4DABF7",
+      "#FFD43B",
+      "#51CF66"
+     ],
+     "forma": "confeti",
+     "min": 5,
+     "max": 10,
+     "opacidad": 0.85
+    },
+    "escena": [
+     [
+      "cometa",
+      4,
+      92,
+      80,
+      "#FF6B6B",
+      "#4DABF7",
+      "flotar"
+     ],
+     [
+      "balon",
+      14,
+      0,
+      60
+     ],
+     [
+      "globo",
+      22,
+      10,
+      80,
+      "#4DABF7",
+      "",
+      "mecer"
+     ],
+     [
+      "cometa",
+      62,
+      112,
+      70,
+      "#51CF66",
+      "#FFD43B",
+      "flotar"
+     ],
+     [
+      "balon",
+      74,
+      0,
+      70
+     ],
+     [
+      "globo",
+      86,
+      10,
+      90,
+      "#FF6B6B",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dia-hombre",
+   "slug": "dia-del-hombre",
+   "corto": "Día del Hombre",
+   "nombre": "el Día del Hombre",
+   "enfoque": "cuando",
+   "revisado": "2026-11-25",
+   "reglas": {
+    "co": {
+     "tipo": "fija",
+     "mes": 3,
+     "dia": 19
+    },
+    "mx": {
+     "tipo": "fija",
+     "mes": 11,
+     "dia": 19
+    },
+    "es": {
+     "tipo": "fija",
+     "mes": 11,
+     "dia": 19
+    },
+    "ar": {
+     "tipo": "fija",
+     "mes": 11,
+     "dia": 19
+    },
+    "pe": {
+     "tipo": "fija",
+     "mes": 11,
+     "dia": 19
+    }
+   },
+   "secundarias": {
+    "co": [
+     {
+      "nombre": "Día Internacional del Hombre",
+      "regla": {
+       "tipo": "fija",
+       "mes": 11,
+       "dia": 19
+      },
+      "corto": "Día Internacional"
+     }
+    ],
+    "todos": [
+     {
+      "nombre": "Día del Hombre en Colombia, Bolivia y Honduras (San José)",
+      "regla": {
+       "tipo": "fija",
+       "mes": 3,
+       "dia": 19
+      },
+      "corto": "San José (Colombia, Bolivia, Honduras)"
+     }
+    ]
+   },
+   "traslado_emiliani": {
+    "co": "El festivo de San José"
+   },
+   "texto": "El Día del Hombre tiene dos fechas: el 19 de noviembre es el Día Internacional del Hombre, propuesto en 1999, y el 19 de marzo es la fecha que se celebra en Colombia, Bolivia y Honduras por coincidir con San José.",
+   "faq_extra": [
+    [
+     "¿Por qué hay dos fechas del Día del Hombre?",
+     "El 19 de noviembre es el Día Internacional del Hombre, propuesto en 1999 en Trinidad y Tobago. En Colombia, Bolivia y Honduras se celebra además el 19 de marzo, día de San José, por tradición católica."
+    ]
+   ],
+   "fuentes": [
+    [
+     "El Espectador: cuándo es el Día del Hombre en Colombia",
+     "https://www.elespectador.com/actualidad/cuando-es-el-dia-del-hombre-en-colombia-y-por-que-se-celebra/"
+    ],
+    [
+     "Los Andes: dónde se celebra el 19 de marzo",
+     "https://www.losandes.com.ar/por-las-redes/hoy-19-de-marzo-es-el-dia-del-hombre-donde-se-celebra-y-por-que/"
+    ],
+    [
+     "Récord: el Día del Hombre en México es el 19 de noviembre",
+     "https://www.record.com.mx/contra/hoy-19-de-marzo-se-celebra-el-dia-del-hombre-en-mexico-aqui-te-contamos"
+    ],
+    [
+     "Caretas: Día del Hombre el 19 de noviembre",
+     "https://caretas.pe/?p=845579"
+    ]
+   ],
+   "tema": {
+    "fondo": "#1E2A2F",
+    "texto": "#EEF2F3",
+    "suave": "#B7C4C8",
+    "acento": "#7FD1B9",
+    "suelo": "#2C3B41",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#7FD1B9",
+      "#F2C94C"
+     ],
+     "forma": "circulo",
+     "min": 3,
+     "max": 7,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "corbata",
+      4,
+      0,
+      80,
+      "#7FD1B9",
+      "#1E2A2F"
+     ],
+     [
+      "taza",
+      14,
+      0,
+      70,
+      "#F2C94C"
+     ],
+     [
+      "corbata",
+      66,
+      0,
+      70,
+      "#F2C94C",
+      "#1E2A2F"
+     ],
+     [
+      "taza",
+      78,
+      0,
+      90,
+      "#7FD1B9"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "reyes",
+   "slug": "dia-de-reyes",
+   "corto": "Día de Reyes",
+   "nombre": "el Día de Reyes",
+   "enfoque": "faltan",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 1,
+     "dia": 6
+    }
+   },
+   "secundarias": {
+    "todos": [
+     {
+      "nombre": "Festivo de Reyes en Colombia (se pasa al lunes)",
+      "corto": "Festivo en Colombia",
+      "regla": {
+       "tipo": "fija",
+       "mes": 1,
+       "dia": 6,
+       "traslado": "lunes"
+      }
+     }
+    ]
+   },
+   "texto": "El Día de Reyes, o Epifanía, es cada 6 de enero. En España es fiesta nacional. En Colombia el festivo se pasa al lunes siguiente por la Ley 51 de 1983, salvo que el 6 de enero caiga en lunes. En México no es día feriado oficial, aunque el calendario de la SEP 2026-2027 suspende las clases ese día. En Argentina tampoco es feriado.",
+   "faq_extra": [
+    [
+     "¿El Día de Reyes es festivo en Colombia en 2027?",
+     "Sí, pero no el 6 de enero: por la Ley 51 de 1983 el festivo pasa al lunes 11 de enero de 2027, y el puente va del sábado 9 al lunes 11."
+    ],
+    [
+     "¿Hay clases el 6 de enero de 2027 en México?",
+     "No en educación básica: el calendario escolar SEP 2026-2027 marca el 6 de enero como suspensión de clases y el regreso el jueves 7 de enero."
+    ]
+   ],
+   "fuentes": [
+    [
+     "BOE: fiestas laborales 2027 (España)",
+     "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254"
+    ],
+    [
+     "Semana: festivo de Reyes y Ley Emiliani (Colombia)",
+     "https://www.semana.com/nacion/articulo/ya-no-habra-puente-de-reyes-la-ley-emiliani-define-un-cambio-en-el-calendario-2026/202510/"
+    ],
+    [
+     "UnoTV: calendario SEP 2026-2027",
+     "https://www.unotv.com/nacional/sep-calendario-escolar-2026-2027-primeras-vacaciones-fechas/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#14183A",
+    "texto": "#F6F1E4",
+    "suave": "#C8C6DA",
+    "acento": "#F2C94C",
+    "suelo": "#1E2350",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F2C94C",
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 2,
+     "max": 5,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "estrella",
+      8,
+      150,
+      90,
+      "#F2C94C",
+      "",
+      "brillo"
+     ],
+     [
+      "regalo",
+      4,
+      0,
+      70,
+      "#F2C94C",
+      "#C98A12"
+     ],
+     [
+      "regalo",
+      14,
+      0,
+      56,
+      "#E5484D",
+      "#A8323A"
+     ],
+     [
+      "luna",
+      62,
+      90,
+      80
+     ],
+     [
+      "regalo",
+      74,
+      0,
+      64,
+      "#4C8FD9",
+      "#2F6BB0"
+     ],
+     [
+      "vela",
+      86,
+      0,
+      70
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vacaciones-invierno-sep",
+   "slug": "vacaciones-de-invierno-sep",
+   "corto": "Vacaciones de invierno SEP",
+   "nombre": "las vacaciones de invierno de la SEP",
+   "enfoque": "cuando",
+   "plural": true,
+   "anio_txt": "{ciclo}",
+   "h1": "¿Cuándo salen de vacaciones de invierno? SEP {ciclo}",
+   "reglas": {
+    "mx": {
+     "tipo": "fechas",
+     "fechas": [
+      "2026-12-21"
+     ],
+     "texto": "según el calendario escolar SEP de cada ciclo"
+    }
+   },
+   "fin": {
+    "tipo": "fechas",
+    "fechas": [
+     "2027-01-05"
+    ]
+   },
+   "secundarias": {
+    "mx": [
+     {
+      "nombre": "Último día de clases",
+      "regla": {
+       "tipo": "fechas",
+       "fechas": [
+        "2026-12-18"
+       ]
+      }
+     },
+     {
+      "nombre": "Regreso a clases",
+      "regla": {
+       "tipo": "fechas",
+       "fechas": [
+        "2027-01-07"
+       ]
+      }
+     }
+    ]
+   },
+   "frase_regla": "así lo fija el calendario escolar oficial para preescolar, primaria y secundaria.",
+   "texto_pasado": "El regreso a clases fue el jueves 7 de enero de 2027. La SEP publica el calendario del ciclo siguiente a mediados de año; la fecha nueva aparece aquí en cuanto sale en el Diario Oficial.",
+   "texto": "Las fechas valen para escuelas públicas y particulares incorporadas al Sistema Educativo Nacional en preescolar, primaria y secundaria. El 6 de enero de 2027 (Día de Reyes) también hay suspensión de clases, así que el descanso real llega hasta el miércoles 6. Algunos estados publican su propio calendario con pequeñas diferencias.",
+   "faq_extra": [
+    [
+     "¿Qué día es el último día de clases antes de las vacaciones de invierno?",
+     "El viernes 18 de diciembre de 2026."
+    ],
+    [
+     "¿Cuándo regresan a clases en enero de 2027?",
+     "El jueves 7 de enero de 2027. El 6 de enero, Día de Reyes, hay suspensión de clases."
+    ],
+    [
+     "¿Cuántos días duran las vacaciones de invierno de la SEP?",
+     "Del lunes 21 de diciembre de 2026 al martes 5 de enero de 2027, más la suspensión del 6 de enero: 19 días seguidos sin clases contando fines de semana, del sábado 19 de diciembre al miércoles 6 de enero."
+    ]
+   ],
+   "fuentes": [
+    [
+     "DOF: Acuerdo 07/07/26, calendario escolar 2026-2027",
+     "https://dof.gob.mx/nota_detalle.php?codigo=5793645&fecha=15/07/2026"
+    ],
+    [
+     "UnoTV: primer periodo vacacional SEP 2026-2027",
+     "https://www.unotv.com/nacional/sep-calendario-escolar-2026-2027-primeras-vacaciones-fechas/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "revisar": {
+    "mx": "2027-01-06"
+   },
+   "tema": {
+    "fondo": "#EAF3FA",
+    "texto": "#11283E",
+    "suave": "#46627D",
+    "acento": "#2E64B8",
+    "suelo": "#D3E3F1",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FFFFFF",
+      "#BFD7EE"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 9,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "arbol",
+      3,
+      0,
+      110
+     ],
+     [
+      "regalo",
+      13,
+      0,
+      60,
+      "#2E64B8",
+      "#1F4C93"
+     ],
+     [
+      "estrella",
+      22,
+      110,
+      40,
+      "#F2C94C"
+     ],
+     [
+      "arbol",
+      66,
+      0,
+      90
+     ],
+     [
+      "taza",
+      76,
+      0,
+      70,
+      "#E5484D"
+     ],
+     [
+      "arbol",
+      88,
+      0,
+      130
+     ]
+    ]
+   }
+  },
+  {
+   "id": "carnaval",
+   "slug": "carnaval",
+   "corto": "Carnaval",
+   "nombre": "el Carnaval",
+   "enfoque": "cuando",
+   "reglas": {
+    "co": {
+     "tipo": "pascua",
+     "desplazamiento": -50,
+     "texto": "del sábado al martes antes del Miércoles de Ceniza"
+    },
+    "ar": {
+     "tipo": "pascua",
+     "desplazamiento": -48,
+     "texto": "el lunes y el martes antes del Miércoles de Ceniza"
+    },
+    "es": {
+     "tipo": "pascua",
+     "desplazamiento": -47,
+     "texto": "el martes antes del Miércoles de Ceniza, 47 días antes del Domingo de Resurrección"
+    },
+    "mx": {
+     "tipo": "pascua",
+     "desplazamiento": -47,
+     "texto": "el martes antes del Miércoles de Ceniza, 47 días antes del Domingo de Resurrección"
+    }
+   },
+   "fin": {
+    "tipo": "pascua",
+    "desplazamiento": -47
+   },
+   "texto": "Cada país vive el Carnaval de forma distinta: en Colombia la fecha de referencia es el Carnaval de Barranquilla, en Argentina son los dos feriados nacionales de lunes y martes, y en España y México la fecha común es el Martes de Carnaval. Todas se mueven con la Semana Santa: terminan el martes anterior al Miércoles de Ceniza.",
+   "notas": {
+    "co": "La fecha es la del Carnaval de Barranquilla, el más grande del país. En Colombia no es festivo.",
+    "ar": "El lunes y el martes de Carnaval son feriados nacionales inamovibles en Argentina.",
+    "es": "No es festivo nacional. Carnavales como el de Cádiz o el de Santa Cruz de Tenerife publican su propio programa, que puede alargarse varios días.",
+    "mx": "No es feriado oficial. Los carnavales de Veracruz y Mazatlán duran varios días antes del martes y cada ciudad publica su programa."
+   },
+   "fuentes": [
+    [
+     "El Tiempo: Carnaval de Barranquilla 2027",
+     "https://www.eltiempo.com/colombia/barranquilla/seis-barranquilleras-entran-en-la-carrera-por-la-corona-del-carnaval-2027-comenzo-la-busqueda-de-la-proxima-soberana-3576123"
+    ],
+    [
+     "Calendarr: Carnaval 2027 en Argentina",
+     "https://www.calendarr.com/argentina/carnaval/"
+    ],
+    [
+     "Ámbito: feriados inamovibles de Carnaval",
+     "https://www.ambito.com/informacion-general/falta-un-mes-exacto-el-proximo-feriado-2026-argentina-n6235074"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#2A0F4F",
+    "texto": "#FBF5FF",
+    "suave": "#D6C7EA",
+    "acento": "#FFC83D",
+    "suelo": "#3A1A66",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FFC83D",
+      "#FF5D8F",
+      "#3DD6C4",
+      "#7CC4FF"
+     ],
+     "forma": "confeti",
+     "min": 5,
+     "max": 10,
+     "opacidad": 0.95
+    },
+    "escena": [
+     [
+      "mascara",
+      3,
+      10,
+      120,
+      "#FF5D8F",
+      "#3DD6C4",
+      "mecer"
+     ],
+     [
+      "globo",
+      16,
+      20,
+      80,
+      "#FFC83D",
+      "",
+      "mecer"
+     ],
+     [
+      "estrella",
+      24,
+      120,
+      40,
+      "#7CC4FF",
+      "",
+      "brillo"
+     ],
+     [
+      "mascara",
+      64,
+      40,
+      90,
+      "#3DD6C4",
+      "#FF5D8F",
+      "mecer"
+     ],
+     [
+      "globo",
+      78,
+      10,
+      100,
+      "#FF5D8F",
+      "",
+      "mecer"
+     ],
+     [
+      "mascara",
+      88,
+      0,
+      110,
+      "#FFC83D",
+      "#7CC4FF",
+      "mecer"
+     ]
+    ]
+   },
+   "por_pais": {
+    "co": {
+     "nombre": "el Carnaval de Barranquilla",
+     "corto": "Carnaval de Barranquilla",
+     "h1": "¿Cuándo es el Carnaval de Barranquilla {anio}?"
+    },
+    "ar": {
+     "nombre": "el feriado de Carnaval",
+     "corto": "Feriado de Carnaval",
+     "h1": "¿Cuándo es el feriado de Carnaval {anio} en Argentina?"
+    },
+    "es": {
+     "nombre": "el Martes de Carnaval",
+     "corto": "Martes de Carnaval",
+     "h1": "¿Cuándo es Carnaval {anio} en España?"
+    },
+    "mx": {
+     "nombre": "el Martes de Carnaval",
+     "corto": "Martes de Carnaval",
+     "h1": "¿Cuándo es Carnaval {anio} en México?"
+    }
+   }
+  },
+  {
+   "id": "dia-mujer",
+   "slug": "dia-de-la-mujer",
+   "corto": "Día de la Mujer",
+   "nombre": "el Día de la Mujer",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 3,
+     "dia": 8
+    }
+   },
+   "texto": "El Día Internacional de la Mujer es cada 8 de marzo en todo el mundo. La ONU lo celebra desde 1975, Año Internacional de la Mujer. No es día festivo en España, México, Colombia ni Argentina.",
+   "faq_extra": [
+    [
+     "¿El 8 de marzo es festivo?",
+     "No en España, México, Colombia ni Argentina: es un día de conmemoración, no un feriado laboral."
+    ],
+    [
+     "¿Desde cuándo se celebra el Día de la Mujer el 8 de marzo?",
+     "La ONU lo celebra desde 1975. La propuesta de un día internacional de la mujer trabajadora se hizo en Copenhague en 1910."
+    ]
+   ],
+   "fuentes": [
+    [
+     "ONU Mujeres: Día Internacional de la Mujer",
+     "https://www.unwomen.org/es/noticias/anuncio/2024/12/dia-internacional-de-la-mujer-2025-para-las-mujeres-y-ninas-en-toda-su-diversidad-derechos-igualdad-y-empoderamiento"
+    ],
+    [
+     "CNDH México: 8 de marzo",
+     "https://www.cndh.org.mx/sites/default/files/documentos/2026-03/FRI_MAR_8-1.pdf"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#F4EEFA",
+    "texto": "#2B1640",
+    "suave": "#5E4A75",
+    "acento": "#7A3FB0",
+    "suelo": "#E2D5F0",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#B58AD9",
+      "#E3C9F5"
+     ],
+     "forma": "petalo",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "flor",
+      3,
+      0,
+      110,
+      "#9B5DE5",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      13,
+      0,
+      80,
+      "#F2C94C",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      22,
+      0,
+      95,
+      "#C77DFF",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      66,
+      0,
+      90,
+      "#7A3FB0",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      77,
+      0,
+      120,
+      "#C77DFF",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      89,
+      0,
+      85,
+      "#F2C94C",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vacaciones-semana-santa-sep",
+   "slug": "vacaciones-de-semana-santa-sep",
+   "corto": "Vacaciones de Semana Santa SEP",
+   "nombre": "las vacaciones de Semana Santa de la SEP",
+   "enfoque": "cuando",
+   "plural": true,
+   "anio_txt": "{ciclo}",
+   "h1": "¿Cuándo son las vacaciones de Semana Santa? SEP {ciclo}",
+   "reglas": {
+    "mx": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-03-22"
+     ],
+     "texto": "según el calendario escolar SEP de cada ciclo"
+    }
+   },
+   "fin": {
+    "tipo": "fechas",
+    "fechas": [
+     "2027-04-02"
+    ]
+   },
+   "secundarias": {
+    "mx": [
+     {
+      "nombre": "Último día de clases",
+      "regla": {
+       "tipo": "fechas",
+       "fechas": [
+        "2027-03-19"
+       ]
+      }
+     },
+     {
+      "nombre": "Regreso a clases",
+      "regla": {
+       "tipo": "fechas",
+       "fechas": [
+        "2027-04-05"
+       ]
+      }
+     }
+    ]
+   },
+   "frase_regla": "así lo fija el calendario escolar oficial para preescolar, primaria y secundaria.",
+   "texto_pasado": "El regreso a clases fue el lunes 5 de abril de 2027. La SEP publica el calendario del ciclo siguiente a mediados de año; la fecha nueva aparece aquí en cuanto sale en el Diario Oficial.",
+   "texto": "Las fechas valen para escuelas públicas y particulares incorporadas al Sistema Educativo Nacional en preescolar, primaria y secundaria. El receso cubre la Semana Santa (del 21 al 28 de marzo de 2027) y la semana siguiente. Algunos medios publicaron otras fechas tomadas de la propuesta previa; las de esta página son las del calendario oficial publicado en el Diario Oficial de la Federación.",
+   "faq_extra": [
+    [
+     "¿Cuál es el último día de clases antes de Semana Santa?",
+     "El viernes 19 de marzo de 2027."
+    ],
+    [
+     "¿Cuándo regresan a clases después de Semana Santa?",
+     "El lunes 5 de abril de 2027."
+    ],
+    [
+     "¿Cuántos días duran las vacaciones de Semana Santa de la SEP?",
+     "Del lunes 22 de marzo al viernes 2 de abril de 2027: dos semanas de clases. Contando fines de semana, son 16 días seguidos sin clases, del sábado 20 de marzo al domingo 4 de abril."
+    ]
+   ],
+   "fuentes": [
+    [
+     "DOF: Acuerdo 07/07/26, calendario escolar 2026-2027",
+     "https://dof.gob.mx/nota_detalle.php?codigo=5793645&fecha=15/07/2026"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "revisar": {
+    "mx": "2027-04-05"
+   },
+   "tema": {
+    "fondo": "#F3EEF8",
+    "texto": "#2A1B3D",
+    "suave": "#5E4C75",
+    "acento": "#6B3FA0",
+    "suelo": "#DCCFEC",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#C9B6E4",
+      "#E9DFF5"
+     ],
+     "forma": "circulo",
+     "min": 6,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "huevo",
+      4,
+      0,
+      60,
+      "#F7A8B8",
+      "#FFFFFF"
+     ],
+     [
+      "flor",
+      13,
+      0,
+      90,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ],
+     [
+      "huevo",
+      22,
+      0,
+      48,
+      "#9CC2E5",
+      "#FFFFFF"
+     ],
+     [
+      "flor",
+      65,
+      0,
+      80,
+      "#C9B6E4",
+      "",
+      "mecer"
+     ],
+     [
+      "huevo",
+      75,
+      0,
+      66,
+      "#F2C94C",
+      "#FFFFFF"
+     ],
+     [
+      "flor",
+      87,
+      0,
+      100,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  }
+ ]
+}

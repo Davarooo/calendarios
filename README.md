@@ -11,7 +11,7 @@ Sitio: https://davarooo.github.io/calendarios/
 | Fuente oficial 2027 | Ubicada y transcrita: **BOE-A-2026-21254** (BOE n.º 254, 13-10-2026). 35 fiestas, 19 territorios. Coherencia comprobada: 12 por comunidad, Canarias 11 + 1 insular. |
 | Prueba de fuente desde GitHub | Lista (`prueba-fuente.yml`). Vuelve a leer el XML del BOE y falla si no coincide con lo publicado. Falta ejecutarla en tu repo. |
 | Validación SERP | 7 búsquedas en tu Chrome (escritorio, gl=es). Resultados abajo. |
-| Diseño | Concepto azulejo: festivos nacionales en cobalto, autonómicos en ocre, fiestas locales en verde. Calendario anual interactivo (consulta por defecto, planificador de vacaciones aparte), columna lateral con descarga y calculadora, mosaico de comunidades. |
+| Diseño | (Nov 2026) Paleta suave, igual que la sección de cuentas regresivas: fondo azul muy claro, cabecera sin barra, festivos nacionales en azul suave, autonómicos en ámbar suave y locales en verde suave, siempre con texto oscuro (contraste 6,9:1 o más). Las imágenes para imprimir usan la misma paleta (IMG_VERSION 2: el robot las redibuja todas en su próxima ejecución). Antes: concepto azulejo en cobalto. Calendario anual interactivo (consulta por defecto, planificador de vacaciones aparte), columna lateral con descarga y calculadora, mosaico de comunidades. |
 | Municipios de Murcia | 44 páginas municipales + listado de los 45 municipios con buscador. Fuente: BORM n.º 171 (27-07-2026, NPE A-270726-3718), anexo b). Día de la semana de las 90 fechas comprobado (0 discrepancias); los 12 festivos regionales del BORM coinciden con el BOE. Ulea no tiene página propia porque tiene las mismas fechas que Cieza (sería un duplicado): su fila del listado enlaza a Cieza. |
 | Search Console | Propiedad `https://davarooo.github.io/calendarios/` verificada con archivo HTML (`docs/google983d5cd5e361f55e.html`, no borrar). Sitemap enviado el 19-11-2026. |
 | Piloto | 20 URLs publicadas en GitHub Pages (España como portada + 19 territorios) y 5 páginas de confianza. 20/20 responden 200, 0 enlaces rotos. PageSpeed móvil (Madrid): rendimiento 100, LCP 1,4 s, CLS 0. |
@@ -115,3 +115,33 @@ Los umbrales de Imágenes, CTR y RPM son iniciales, sin datos propios todavía: 
 ## Nota sobre Blogger
 
 Se probó Blogger (calendario-hoy.blogspot.com). Publicar desde la nube exigía credenciales OAuth, así que el sitio pasó a GitHub Pages. La carpeta `blogger/` guarda el tema y las páginas de confianza por si se vuelve a usar. El blog redirige al sitio nuevo: la portada a la portada y cada `/p/<pagina>.html` a `/<pagina>/`.
+
+## Lanzamiento en dominio propio
+
+`python scripts/lanzar.py calendariohoy.com --en thecalendartoday.com` deja todo listo (el inglés va en su propio dominio y repositorio; plantilla en `plantillas/sitio-en/`) (config, `docs/CNAME`, `docs/ads.txt`, sitio armado y revisado). Pasos del día en `LANZAMIENTO.md`.
+
+## Sección: cuenta regresiva en español e inglés (preparada el 24/25-11-2026, apagada)
+
+Páginas de "¿cuántos días faltan para…?" con un tema ilustrado por fecha. Se encienden con `"cuentas_activas": true` en `config.json` (plan: 1-12-2026, después del cambio a calendariohoy.com).
+
+| Archivo | Qué hace |
+|---|---|
+| `data/cuentas/eventos.json` | Eventos, reglas de fecha por país (fija, n-ésimo día de la semana, Pascua), texto, fuentes y tema (colores, letra, partículas, escena) |
+| `data/cuentas/paises.json` | Países: nombre, slug, zona horaria para el cálculo y zonas para detectar al visitante |
+| `data/cuentas/en/` | Lo mismo en inglés para EE. UU. y Reino Unido (`estilo_fecha: uk` da "Sunday 7 March 2027"). Una regla puede llevar `texto` para describirla a mano |
+| `scripts/cuentas.py` | Genera `docs/cuenta-regresiva/` y `docs/en/countdown/` (más `docs/en/about`, `privacy`, `contact`): portada, página por evento, resumen y página por país cuando la fecha cambia, `.ics` para añadir al calendario y `urls.json` para el sitemap |
+| `plantillas/cuentas/` | `cuentas.css` y la letra Anton recortada (OFL) |
+| `tests/test_cuentas.py` | Pascua, Día de la Madre por país, último domingo, salto de año, generación completa en los dos idiomas y contador |
+
+- El número de días va escrito en el HTML (lo lee Google) y el JavaScript lo corrige con el reloj del visitante.
+- El workflow "Publicar sitio" ejecuta `cuentas.py` cada día antes de `sitio.py`, así el número nunca queda viejo. `sitio.py` no borra la carpeta, la suma al sitemap y pone "Cuenta regresiva" en el menú solo si existe.
+- País del visitante: se deduce de la zona horaria del navegador y solo se sugiere ("¿Estás en México?"). Nunca redirige: Google rastrea desde EE. UU.
+- Agregar un país: una línea en `paises.json` y su regla en el evento, con la fuente en `fuentes`. Agregar un evento: un bloque en `eventos.json` (las figuras de escena disponibles están en `svg_figura`).
+- Páginas pensadas para Google y su IA: título "¿Cuándo es...?" o "¿Cuántos días faltan...?" según `enfoque`, una frase de respuesta citable arriba, otras fechas del evento (`secundarias`), traslado del festivo en Colombia (Ley 51 de 1983), próximos 5 años, otros países, preguntas frecuentes con FAQPage, fuentes y fecha de verificación, y `dateModified`.
+- Tipos de regla: `fija`, `enesimo`, `pascua` y `fechas` (lista explícita para calendarios escolares, con `fin` para periodos). `"traslado": "lunes"` aplica la Ley 51 de 1983. Un periodo en curso muestra "En curso" y uno vencido "Terminaron", sin romper la URL; `plural`, `h1`, `anio_txt`, `frase_regla` y `texto_pasado` ajustan la redacción.
+- Reglas con fecha límite de revisión (`revisar`): el workflow muestra un aviso cuando hay que volver a verificarlas (por ejemplo, el Día del Niño en Argentina, que lo fija la industria del juguete).
+- Volumen medido el 24-11-2026 (Ahrefs, 4 búsquedas × 4 países): `data/cuentas/volumen-ahrefs-2026-11-24.csv`.
+- Idiomas: `"cuentas_idiomas": ["es", "en"]` en `config.json` (si falta, salen los dos). Las portadas de sección se enlazan con `hreflang`.
+- Contador para insertar en otras webs (sirve para conseguir enlaces sin pagar): `contador.js` (uno solo, en `docs/cuenta-regresiva/`) lee `datos.json` de cada idioma. El código lleva un enlace visible a la página del evento. Páginas con el código: `/cuenta-regresiva/insertar/` y `/en/countdown/embed/`.
+- `urls.json` de `docs/cuenta-regresiva/` trae las URL de los dos idiomas; `sitio.py` lo suma al sitemap y no borra `docs/en/`.
+- Vista previa local: `python scripts/cuentas.py --forzar --sitio http://localhost:8765 --salida /tmp/prev` y `python -m http.server 8765` en `/tmp/prev` (ahora `--salida` es la raíz del sitio).

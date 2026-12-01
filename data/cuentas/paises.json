@@ -1,0 +1,64 @@
+{
+ "co": {
+  "nombre": "Colombia",
+  "slug": "colombia",
+  "zona": "America/Bogota",
+  "zonas_js": [
+   "America/Bogota"
+  ]
+ },
+ "mx": {
+  "nombre": "México",
+  "slug": "mexico",
+  "zona": "America/Mexico_City",
+  "zonas_js": [
+   "America/Mexico_City",
+   "America/Monterrey",
+   "America/Merida",
+   "America/Cancun",
+   "America/Chihuahua",
+   "America/Hermosillo",
+   "America/Mazatlan",
+   "America/Tijuana",
+   "America/Matamoros",
+   "America/Bahia_Banderas"
+  ]
+ },
+ "es": {
+  "nombre": "España",
+  "slug": "espana",
+  "zona": "Europe/Madrid",
+  "zonas_js": [
+   "Europe/Madrid",
+   "Atlantic/Canary",
+   "Africa/Ceuta"
+  ]
+ },
+ "ar": {
+  "nombre": "Argentina",
+  "slug": "argentina",
+  "zona": "America/Argentina/Buenos_Aires",
+  "zonas_js": [
+   "America/Argentina/Buenos_Aires",
+   "America/Argentina/Cordoba",
+   "America/Argentina/Salta",
+   "America/Argentina/Jujuy",
+   "America/Argentina/Tucuman",
+   "America/Argentina/Catamarca",
+   "America/Argentina/La_Rioja",
+   "America/Argentina/San_Juan",
+   "America/Argentina/Mendoza",
+   "America/Argentina/San_Luis",
+   "America/Argentina/Rio_Gallegos",
+   "America/Argentina/Ushuaia"
+  ]
+ },
+ "pe": {
+  "nombre": "Perú",
+  "slug": "peru",
+  "zona": "America/Lima",
+  "zonas_js": [
+   "America/Lima"
+  ]
+ }
+}

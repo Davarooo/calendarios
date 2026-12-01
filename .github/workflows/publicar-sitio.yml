@@ -33,6 +33,7 @@ jobs:
           python scripts/chequeos.py
       - name: Armar el sitio y publicar las siguientes URLs
         run: |
+          python scripts/cuentas.py
           python scripts/sitio.py --publicar "${{ github.event.inputs.cantidad || '24' }}"
           python scripts/chequeos.py --docs
       - name: Guardar (GitHub Pages despliega solo)

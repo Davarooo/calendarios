@@ -50,6 +50,11 @@ def resolver(cuerpo, urls):
     return re.sub(r"@@URL:([a-z0-9-]+)@@", lambda m: urls.get(m.group(1), ""), cuerpo)
 
 
+def enlace_cuentas(sitio):
+    """Enlace del menu a la seccion de cuentas regresivas, solo si scripts/cuentas.py la genero."""
+    return f'<a href="{sitio}/cuenta-regresiva/">Cuenta regresiva</a>' if (DOCS / "cuenta-regresiva" / "index.html").exists() else ""
+
+
 def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, miga="", texto=False):
     og = f'<meta property="og:image" content="{imagen}">' if imagen else ""
     if texto:
@@ -57,10 +62,10 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1D3FA5">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#EEF3F8">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
 <link rel="stylesheet" href="{css}"></head><body>
-<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>Calendario Hoy</a><nav><a href="{sitio}/">Festivos 2027</a></nav></div>
+<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav><a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
 <div class="w cab">{miga}<h1>{html.escape(h1 or titulo)}</h1></div></header>
 <main class="w">
 {cuerpo}
@@ -114,13 +119,16 @@ def main():
     # Paginas que ya no estan en la cola: se retiran
     validas = {ruta_de(f["slug"]).parent for f in publicadas} | {DOCS / s for s in CONFIANZA}
     for d in DOCS.iterdir():
-        if d.is_dir() and d.name not in ("img",) and d not in validas:
+        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "en") and d not in validas:
             shutil.rmtree(d)
     # 404, sitemap y robots
     (DOCS / "404.html").write_text(pagina(css, sitio, "Página no encontrada | Calendario Hoy", "La página no existe.", f"{sitio}/404.html",
                                           f'<p>Esta página no existe. <a href="{sitio}/">Ver el calendario laboral</a>.</p>', h1="Página no encontrada", texto=True), encoding="utf-8")
     hoy = ahora[:10]
     entradas = [(urls[f["slug"]], (f["fecha_publicacion"] or ahora)[:10]) for f in publicadas] + [(urls[s], hoy) for s in CONFIANZA]
+    cuentas = DOCS / "cuenta-regresiva" / "urls.json"  # lo escribe scripts/cuentas.py
+    if cuentas.exists():
+        entradas += [tuple(e) for e in json.loads(cuentas.read_text(encoding="utf-8"))]
     (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in entradas) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {sitio}/sitemap.xml\n", encoding="utf-8")

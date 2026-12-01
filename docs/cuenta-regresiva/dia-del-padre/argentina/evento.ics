@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-06-20-9ae537e4fa@calendariohoy
+DTSTAMP:20270620T000000Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
+SUMMARY:Día del Padre en Argentina
+URL:https://calendariohoy.com/cuenta-regresiva/dia-del-padre/argentina/
+END:VEVENT
+END:VCALENDAR

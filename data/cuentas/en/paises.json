@@ -1,0 +1,4 @@
+{
+  "us": {"nombre": "the US", "etiqueta": "US", "slug": "us", "zona": "America/New_York", "zonas_js": ["America/New_York", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu", "America/Detroit", "America/Boise", "America/Indiana/Indianapolis", "America/Kentucky/Louisville"]},
+  "uk": {"nombre": "the UK", "etiqueta": "UK", "slug": "uk", "zona": "Europe/London", "zonas_js": ["Europe/London", "Europe/Belfast"], "estilo_fecha": "uk"}
+}

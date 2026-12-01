@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-05-02-f5a717c03f@calendariohoy
+DTSTAMP:20270502T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Día de la Madre en España
+URL:https://calendariohoy.com/cuenta-regresiva/dia-de-la-madre/espana/
+END:VEVENT
+END:VCALENDAR

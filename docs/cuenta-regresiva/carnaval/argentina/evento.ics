@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-02-08-c38da3af0a@calendariohoy
+DTSTAMP:20270208T000000Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270210
+SUMMARY:Feriado de Carnaval en Argentina
+URL:https://calendariohoy.com/cuenta-regresiva/carnaval/argentina/
+END:VEVENT
+END:VCALENDAR

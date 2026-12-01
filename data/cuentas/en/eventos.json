@@ -1,0 +1,1220 @@
+{
+ "_nota": "Same format as data/cuentas/eventos.json (Spanish). Rules may carry 'texto' to override the automatic description.",
+ "eventos": [
+  {
+   "id": "christmas",
+   "slug": "christmas",
+   "corto": "Christmas",
+   "nombre": "Christmas",
+   "enfoque": "faltan",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 12,
+     "dia": 25
+    }
+   },
+   "texto": "Christmas Day is always on December 25. In the US it is a federal holiday and in the UK a bank holiday; when it falls on a weekend, the day off moves to a nearby weekday.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#0F3B2E",
+    "texto": "#F4F1E8",
+    "suave": "#C9D8CF",
+    "acento": "#FF8A8A",
+    "suelo": "#EEF3EF",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 10,
+     "opacidad": 0.85
+    },
+    "escena": [
+     [
+      "arbol",
+      1,
+      0,
+      150
+     ],
+     [
+      "arbol",
+      11,
+      0,
+      100
+     ],
+     [
+      "regalo",
+      20,
+      0,
+      64,
+      "#FF7A7A",
+      "#E5484D"
+     ],
+     [
+      "arbol",
+      58,
+      0,
+      110
+     ],
+     [
+      "regalo",
+      68,
+      0,
+      56,
+      "#4CC38A",
+      "#2B9159"
+     ],
+     [
+      "arbol",
+      75,
+      0,
+      170
+     ],
+     [
+      "arbol",
+      89,
+      0,
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "id": "new-year",
+   "slug": "new-year",
+   "corto": "New Year",
+   "nombre": "New Year's Day",
+   "enfoque": "faltan",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 1,
+     "dia": 1
+    }
+   },
+   "texto": "New Year's Day is January 1. The countdown on this page runs to midnight on December 31 in your own time zone.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#0E1530",
+    "texto": "#F5F3EA",
+    "suave": "#C3C8DA",
+    "acento": "#F2C94C",
+    "suelo": "#151F45",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F2C94C",
+      "#FF8FA3",
+      "#7DD3FC",
+      "#FFFFFF"
+     ],
+     "forma": "confeti",
+     "min": 5,
+     "max": 10,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "ciudad",
+      0,
+      0,
+      180
+     ],
+     [
+      "ciudad",
+      16,
+      0,
+      150
+     ],
+     [
+      "fuego",
+      30,
+      92,
+      90,
+      "#F2C94C",
+      "",
+      "brillo"
+     ],
+     [
+      "ciudad",
+      42,
+      0,
+      190
+     ],
+     [
+      "fuego",
+      60,
+      112,
+      70,
+      "#FF8FA3",
+      "",
+      "brillo"
+     ],
+     [
+      "ciudad",
+      70,
+      0,
+      160
+     ],
+     [
+      "fuego",
+      86,
+      82,
+      100,
+      "#7DD3FC",
+      "",
+      "brillo"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "valentines",
+   "slug": "valentines-day",
+   "corto": "Valentine's Day",
+   "nombre": "Valentine's Day",
+   "enfoque": "faltan",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 2,
+     "dia": 14
+    }
+   },
+   "texto": "Valentine's Day is February 14 in both the US and the UK. It is not a public holiday.",
+   "tema": {
+    "fondo": "#FFF0F3",
+    "texto": "#3A1020",
+    "suave": "#7A3A4F",
+    "acento": "#C2255C",
+    "suelo": "#F7C6D3",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#F06595",
+      "#FFA8C5"
+     ],
+     "forma": "petalo",
+     "min": 8,
+     "max": 16,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "corazon",
+      3,
+      12,
+      110,
+      "#E64980",
+      "",
+      "flotar"
+     ],
+     [
+      "corazon",
+      16,
+      72,
+      60,
+      "#FFA8C5",
+      "",
+      "flotar"
+     ],
+     [
+      "globo",
+      26,
+      2,
+      90,
+      "#F06595",
+      "",
+      "mecer"
+     ],
+     [
+      "corazon",
+      62,
+      52,
+      70,
+      "#FFA8C5",
+      "",
+      "flotar"
+     ],
+     [
+      "globo",
+      74,
+      2,
+      100,
+      "#C2255C",
+      "",
+      "mecer"
+     ],
+     [
+      "corazon",
+      86,
+      12,
+      130,
+      "#E64980",
+      "",
+      "flotar"
+     ]
+    ]
+   },
+   "fuentes": [
+    [
+     "Britannica: Valentine's Day",
+     "https://www.britannica.com/topic/Valentines-Day"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "pancake-day",
+   "slug": "pancake-day",
+   "corto": "Pancake Day",
+   "nombre": "Pancake Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "uk": {
+     "tipo": "pascua",
+     "desplazamiento": -47,
+     "texto": "on Shrove Tuesday, 47 days before Easter Sunday"
+    }
+   },
+   "texto": "Pancake Day is the British name for Shrove Tuesday, the day before Ash Wednesday and the start of Lent. It moves with Easter, so it can fall anywhere from early February to early March. It is not a bank holiday.",
+   "fuentes": [
+    [
+     "Britannica: Shrove Tuesday",
+     "https://kids.britannica.com/students/article/Shrove-Tuesday/637676"
+    ],
+    [
+     "US Naval Observatory: the date of Easter",
+     "https://aa.usno.navy.mil/faq/easter"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "faq_extra": [
+    [
+     "Is Pancake Day the same as Mardi Gras?",
+     "Yes. Shrove Tuesday, Pancake Day and Mardi Gras (Fat Tuesday) are the same day: the Tuesday before Ash Wednesday."
+    ]
+   ],
+   "tema": {
+    "fondo": "#FFF4DC",
+    "texto": "#3A2606",
+    "suave": "#6E5420",
+    "acento": "#B4530A",
+    "suelo": "#F2D79B",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F2C94C",
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 9,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "tortitas",
+      3,
+      0,
+      130
+     ],
+     [
+      "huevo",
+      16,
+      0,
+      50,
+      "#FFF8EC",
+      "#F2C94C"
+     ],
+     [
+      "taza",
+      24,
+      0,
+      70,
+      "#B4530A"
+     ],
+     [
+      "tortitas",
+      64,
+      0,
+      100
+     ],
+     [
+      "huevo",
+      76,
+      0,
+      46,
+      "#FFF8EC",
+      "#F2C94C"
+     ],
+     [
+      "tortitas",
+      86,
+      0,
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mothers-day",
+   "slug": "mothers-day",
+   "corto": "Mother's Day",
+   "nombre": "Mother's Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "uk": {
+     "tipo": "pascua",
+     "desplazamiento": -21,
+     "texto": "on Mothering Sunday, the fourth Sunday of Lent, three weeks before Easter Sunday"
+    },
+    "us": {
+     "tipo": "enesimo",
+     "mes": 5,
+     "dia_semana": 6,
+     "n": 2
+    }
+   },
+   "texto": "The UK and the US celebrate Mother's Day on different days. In the UK it is Mothering Sunday, which moves with Easter and lands in March or early April. In the US it is the second Sunday in May, set by federal law.",
+   "notas": {
+    "uk": "Ireland also keeps Mothering Sunday on this date."
+   },
+   "fuentes": [
+    [
+     "36 U.S.C. § 117: Mother's Day (US)",
+     "https://www.govinfo.gov/content/pkg/USCODE-2022-title36/html/USCODE-2022-title36-subtitleI-partA-chap1-sec117.htm"
+    ],
+    [
+     "Church of England: Mothering Sunday",
+     "https://www.churchofengland.org/node/50106"
+    ],
+    [
+     "US Naval Observatory: the date of Easter",
+     "https://aa.usno.navy.mil/faq/easter"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#FFF4EE",
+    "texto": "#3A1A22",
+    "suave": "#7A4652",
+    "acento": "#B8325A",
+    "suelo": "#F4D3C4",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F7A8B8",
+      "#FFD1DC"
+     ],
+     "forma": "hoja",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "flor",
+      2,
+      0,
+      120,
+      "#F06595",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      12,
+      0,
+      90,
+      "#FFA94D",
+      "",
+      "mecer"
+     ],
+     [
+      "regalo",
+      21,
+      0,
+      70,
+      "#F7A8B8",
+      "#E64980"
+     ],
+     [
+      "flor",
+      64,
+      0,
+      100,
+      "#C93B63",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      75,
+      0,
+      130,
+      "#F7A8B8",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      88,
+      0,
+      90,
+      "#FFA94D",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "easter",
+   "slug": "easter",
+   "corto": "Easter",
+   "nombre": "Easter",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "pascua",
+     "desplazamiento": 0,
+     "texto": "on the first Sunday after the ecclesiastical full moon that falls on or after March 21"
+    }
+   },
+   "texto": "Easter Sunday moves every year and can fall between March 22 and April 25. In the UK, Good Friday and Easter Monday are bank holidays in England and Wales; in the US neither is a federal holiday.",
+   "fuentes": [
+    [
+     "US Naval Observatory: the date of Easter",
+     "https://aa.usno.navy.mil/faq/easter"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#F3EEF8",
+    "texto": "#2A1B3D",
+    "suave": "#5E4C75",
+    "acento": "#6B3FA0",
+    "suelo": "#DCCFEC",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#C9B6E4",
+      "#E9DFF5"
+     ],
+     "forma": "circulo",
+     "min": 6,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "huevo",
+      4,
+      0,
+      60,
+      "#F7A8B8",
+      "#FFFFFF"
+     ],
+     [
+      "flor",
+      12,
+      0,
+      90,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ],
+     [
+      "huevo",
+      21,
+      0,
+      48,
+      "#9CC2E5",
+      "#FFFFFF"
+     ],
+     [
+      "flor",
+      64,
+      0,
+      80,
+      "#C9B6E4",
+      "",
+      "mecer"
+     ],
+     [
+      "huevo",
+      74,
+      0,
+      66,
+      "#F2C94C",
+      "#FFFFFF"
+     ],
+     [
+      "flor",
+      86,
+      0,
+      100,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "memorial-day",
+   "slug": "memorial-day",
+   "corto": "Memorial Day",
+   "nombre": "Memorial Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "enesimo",
+     "mes": 5,
+     "dia_semana": 0,
+     "n": -1
+    }
+   },
+   "texto": "Memorial Day is a US federal holiday on the last Monday in May. It honors those who died serving in the US armed forces and marks the unofficial start of summer.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#EAF0F8",
+    "texto": "#13233B",
+    "suave": "#45597A",
+    "acento": "#B22234",
+    "suelo": "#C9D6E8",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#B22234",
+      "#3C3B6E",
+      "#FFFFFF"
+     ],
+     "forma": "confeti",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "estrella",
+      4,
+      40,
+      70,
+      "#3C3B6E"
+     ],
+     [
+      "flor",
+      14,
+      0,
+      90,
+      "#B22234",
+      "",
+      "mecer"
+     ],
+     [
+      "estrella",
+      66,
+      70,
+      50,
+      "#B22234"
+     ],
+     [
+      "flor",
+      78,
+      0,
+      100,
+      "#B22234",
+      "",
+      "mecer"
+     ],
+     [
+      "estrella",
+      90,
+      30,
+      60,
+      "#3C3B6E"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fathers-day",
+   "slug": "fathers-day",
+   "corto": "Father's Day",
+   "nombre": "Father's Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "enesimo",
+     "mes": 6,
+     "dia_semana": 6,
+     "n": 3
+    },
+    "uk": {
+     "tipo": "enesimo",
+     "mes": 6,
+     "dia_semana": 6,
+     "n": 3
+    }
+   },
+   "texto": "The US and the UK both celebrate Father's Day on the third Sunday in June, so the date is the same in both countries. In the US it is set by federal law.",
+   "fuentes": [
+    [
+     "36 U.S.C. § 109: Father's Day (US)",
+     "https://law.justia.com/codes/us/2022/title-36/subtitle-i/part-a/chapter-1/sec-109"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#EAF1F7",
+    "texto": "#12263A",
+    "suave": "#43607C",
+    "acento": "#1F5FA8",
+    "suelo": "#C9D9E8",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#9CC2E5",
+      "#F2C94C"
+     ],
+     "forma": "confeti",
+     "min": 5,
+     "max": 9,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "corbata",
+      3,
+      0,
+      90,
+      "#1F5FA8",
+      "#F2C94C"
+     ],
+     [
+      "taza",
+      13,
+      0,
+      80,
+      "#E76F51"
+     ],
+     [
+      "regalo",
+      22,
+      0,
+      70,
+      "#2A9D8F",
+      "#1F7A70"
+     ],
+     [
+      "corbata",
+      64,
+      0,
+      70,
+      "#E76F51",
+      "#FFFFFF"
+     ],
+     [
+      "taza",
+      74,
+      0,
+      90,
+      "#1F5FA8"
+     ],
+     [
+      "regalo",
+      86,
+      0,
+      80,
+      "#F4A261",
+      "#E76F51"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fourth-of-july",
+   "slug": "fourth-of-july",
+   "corto": "Fourth of July",
+   "nombre": "Fourth of July",
+   "enfoque": "faltan",
+   "reglas": {
+    "us": {
+     "tipo": "fija",
+     "mes": 7,
+     "dia": 4
+    }
+   },
+   "texto": "Independence Day is July 4, a US federal holiday. When it falls on a Saturday or Sunday, federal workers get the Friday before or the Monday after off.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#0F1C3A",
+    "texto": "#F4F3EE",
+    "suave": "#C2C9DA",
+    "acento": "#FF6B6B",
+    "suelo": "#18284F",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FF6B6B",
+      "#FFFFFF",
+      "#7DD3FC"
+     ],
+     "forma": "confeti",
+     "min": 5,
+     "max": 10,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "ciudad",
+      0,
+      0,
+      170
+     ],
+     [
+      "fuego",
+      20,
+      92,
+      90,
+      "#FF6B6B",
+      "",
+      "brillo"
+     ],
+     [
+      "ciudad",
+      34,
+      0,
+      150
+     ],
+     [
+      "estrella",
+      50,
+      120,
+      40,
+      "#FFFFFF",
+      "",
+      "brillo"
+     ],
+     [
+      "fuego",
+      62,
+      112,
+      80,
+      "#7DD3FC",
+      "",
+      "brillo"
+     ],
+     [
+      "ciudad",
+      72,
+      0,
+      180
+     ],
+     [
+      "fuego",
+      88,
+      82,
+      90,
+      "#FFFFFF",
+      "",
+      "brillo"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "labor-day",
+   "slug": "labor-day",
+   "corto": "Labor Day",
+   "nombre": "Labor Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "enesimo",
+     "mes": 9,
+     "dia_semana": 0,
+     "n": 1
+    }
+   },
+   "texto": "Labor Day is a US federal holiday on the first Monday in September, often treated as the unofficial end of summer.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#F2F5EC",
+    "texto": "#1F2A14",
+    "suave": "#4F5E3C",
+    "acento": "#3D7A2A",
+    "suelo": "#D6E2C3",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#E8A33D",
+      "#C1652F"
+     ],
+     "forma": "hoja",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.75
+    },
+    "escena": [
+     [
+      "hoja",
+      4,
+      30,
+      60,
+      "#E8A33D",
+      "",
+      "flotar"
+     ],
+     [
+      "taza",
+      14,
+      0,
+      70,
+      "#3D7A2A"
+     ],
+     [
+      "hoja",
+      64,
+      60,
+      50,
+      "#C1652F",
+      "",
+      "flotar"
+     ],
+     [
+      "taza",
+      78,
+      0,
+      80,
+      "#E8A33D"
+     ],
+     [
+      "hoja",
+      90,
+      20,
+      70,
+      "#3D7A2A",
+      "",
+      "flotar"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "halloween",
+   "slug": "halloween",
+   "corto": "Halloween",
+   "nombre": "Halloween",
+   "enfoque": "faltan",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 10,
+     "dia": 31
+    }
+   },
+   "texto": "Halloween is October 31 every year in both the US and the UK. It is not a public holiday.",
+   "tema": {
+    "fondo": "#17121F",
+    "texto": "#EDE6F5",
+    "suave": "#B9AECB",
+    "acento": "#FF8A2A",
+    "suelo": "#2A2135",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#FF8A2A",
+      "#9D4EDD"
+     ],
+     "forma": "circulo",
+     "min": 3,
+     "max": 7,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "calabaza",
+      2,
+      0,
+      120
+     ],
+     [
+      "murcielago",
+      14,
+      112,
+      70,
+      "",
+      "",
+      "flotar"
+     ],
+     [
+      "calabaza",
+      18,
+      0,
+      80
+     ],
+     [
+      "murcielago",
+      58,
+      132,
+      50,
+      "",
+      "",
+      "flotar"
+     ],
+     [
+      "luna",
+      66,
+      52,
+      120
+     ],
+     [
+      "calabaza",
+      80,
+      0,
+      140
+     ],
+     [
+      "murcielago",
+      92,
+      102,
+      60,
+      "",
+      "",
+      "flotar"
+     ]
+    ]
+   },
+   "fuentes": [
+    [
+     "Britannica: Halloween",
+     "https://www.britannica.com/topic/Halloween"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "bonfire-night",
+   "slug": "bonfire-night",
+   "corto": "Bonfire Night",
+   "nombre": "Bonfire Night",
+   "enfoque": "faltan",
+   "reglas": {
+    "uk": {
+     "tipo": "fija",
+     "mes": 11,
+     "dia": 5
+    }
+   },
+   "texto": "Bonfire Night, or Guy Fawkes Night, is November 5 and marks the failed Gunpowder Plot of 1605. Many public displays are held on the nearest weekend. It is not a bank holiday.",
+   "tema": {
+    "fondo": "#1A1424",
+    "texto": "#F3EEE6",
+    "suave": "#C6BCCF",
+    "acento": "#FFB347",
+    "suelo": "#2B2236",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#FFB347",
+      "#FF6B3D"
+     ],
+     "forma": "circulo",
+     "min": 2,
+     "max": 5,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "fuego",
+      14,
+      92,
+      100,
+      "#FFB347",
+      "",
+      "brillo"
+     ],
+     [
+      "vela",
+      30,
+      0,
+      70
+     ],
+     [
+      "fuego",
+      48,
+      120,
+      70,
+      "#FF6B3D",
+      "",
+      "brillo"
+     ],
+     [
+      "luna",
+      66,
+      62,
+      90
+     ],
+     [
+      "fuego",
+      84,
+      82,
+      110,
+      "#F2C94C",
+      "",
+      "brillo"
+     ]
+    ]
+   },
+   "fuentes": [
+    [
+     "Britannica: Guy Fawkes Day",
+     "https://www.britannica.com/topic/Guy-Fawkes-Day"
+    ],
+    [
+     "UK Parliament: the Gunpowder Plot",
+     "https://webtest.parliament.uk/about/faqs/house-of-commons-faqs/gunpowder-plot"
+    ]
+   ],
+   "revisado": "2026-11-25"
+  },
+  {
+   "id": "thanksgiving",
+   "slug": "thanksgiving",
+   "corto": "Thanksgiving",
+   "nombre": "Thanksgiving",
+   "enfoque": "faltan",
+   "reglas": {
+    "us": {
+     "tipo": "enesimo",
+     "mes": 11,
+     "dia_semana": 3,
+     "n": 4
+    }
+   },
+   "texto": "Thanksgiving Day is a US federal holiday on the fourth Thursday in November. The next day, Black Friday, is not a federal holiday.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-11-25",
+   "tema": {
+    "fondo": "#FBF1E3",
+    "texto": "#3A220E",
+    "suave": "#6E4A2A",
+    "acento": "#B4530A",
+    "suelo": "#EBCB9E",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#E8731A",
+      "#C1652F",
+      "#E8A33D"
+     ],
+     "forma": "hoja",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "calabaza",
+      3,
+      0,
+      100
+     ],
+     [
+      "hoja",
+      14,
+      50,
+      60,
+      "#C1652F",
+      "",
+      "flotar"
+     ],
+     [
+      "tortitas",
+      22,
+      0,
+      80
+     ],
+     [
+      "hoja",
+      62,
+      80,
+      50,
+      "#E8A33D",
+      "",
+      "flotar"
+     ],
+     [
+      "calabaza",
+      74,
+      0,
+      120
+     ],
+     [
+      "hoja",
+      88,
+      30,
+      70,
+      "#E8731A",
+      "",
+      "flotar"
+     ]
+    ]
+   }
+  }
+ ]
+}

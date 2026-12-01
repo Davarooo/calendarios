@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-11-20-1026c4371d@calendariohoy
+DTSTAMP:20271120T000000Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:Día del Niño en España
+URL:https://calendariohoy.com/cuenta-regresiva/dia-del-nino/espana/
+END:VEVENT
+END:VCALENDAR

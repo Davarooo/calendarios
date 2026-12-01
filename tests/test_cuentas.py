@@ -1,0 +1,210 @@
+import json, subprocess, sys, tempfile, unittest
+from datetime import date
+from pathlib import Path
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "scripts"))
+import cuentas as c
+
+
+class TestReglas(unittest.TestCase):
+    def test_pascua_conocida(self):
+        # Domingos de Resurrección publicados: 2026-04-05, 2027-03-28, 2028-04-16, 2030-04-21
+        for y, esperado in [(2026, date(2026, 4, 5)), (2027, date(2027, 3, 28)), (2028, date(2028, 4, 16)), (2030, date(2030, 4, 21))]:
+            self.assertEqual(c.pascua(y), esperado)
+
+    def test_dia_madre_por_pais_2027(self):
+        ev = next(e for e in json.loads((RAIZ / "data/cuentas/eventos.json").read_text(encoding="utf-8"))["eventos"] if e["id"] == "dia-madre")
+        f = lambda p: c.fecha_de(ev["reglas"][p], 2027)
+        self.assertEqual(f("co"), date(2027, 5, 9))    # 2.º domingo de mayo
+        self.assertEqual(f("es"), date(2027, 5, 2))    # 1.er domingo de mayo
+        self.assertEqual(f("mx"), date(2027, 5, 10))   # fijo
+        self.assertEqual(f("ar"), date(2027, 10, 17))  # 3.er domingo de octubre
+
+    def test_ultimo_domingo(self):
+        self.assertEqual(c.fecha_de({"tipo": "enesimo", "mes": 5, "dia_semana": 6, "n": -1}, 2027), date(2027, 5, 30))
+        self.assertEqual(c.fecha_de({"tipo": "enesimo", "mes": 12, "dia_semana": 6, "n": -1}, 2027), date(2027, 12, 26))
+
+    def test_proxima_salta_de_anio(self):
+        navidad = {"tipo": "fija", "mes": 12, "dia": 25}
+        self.assertEqual(c.proxima(navidad, date(2026, 12, 25)), date(2026, 12, 25))
+        self.assertEqual(c.proxima(navidad, date(2026, 12, 26)), date(2027, 12, 25))
+
+    def test_describe_y_traslado(self):
+        self.assertEqual(c.describe({"tipo": "enesimo", "mes": 6, "dia_semana": 6, "n": 3}), "el tercer domingo de junio")
+        self.assertEqual(c.describe({"tipo": "enesimo", "mes": 4, "dia_semana": 5, "n": -1}), "el último sábado de abril")
+        self.assertEqual(c.describe({"tipo": "fija", "mes": 5, "dia": 10}), "cada 10 de mayo")
+        self.assertEqual(c.traslado_lunes(date(2027, 3, 19)), date(2027, 3, 22))
+        self.assertEqual(c.traslado_lunes(date(2029, 3, 19)), date(2029, 3, 19))
+
+    def test_reglas_con_fuentes(self):
+        """Toda fecha que cambia por país debe citar fuentes y fecha de verificación."""
+        for e in json.loads((RAIZ / "data/cuentas/eventos.json").read_text(encoding="utf-8"))["eventos"]:
+            if "todos" not in e["reglas"]:
+                self.assertTrue(e.get("fuentes"), e["id"])
+                self.assertTrue(e.get("revisado"), e["id"])
+
+    def test_dia_del_nino_y_padre_2027(self):
+        ev = {e["id"]: e for e in json.loads((RAIZ / "data/cuentas/eventos.json").read_text(encoding="utf-8"))["eventos"]}
+        f = lambda i, p: c.fecha_de(ev[i]["reglas"][p], 2027)
+        self.assertEqual(f("dia-nino", "co"), date(2027, 4, 24))
+        self.assertEqual(f("dia-nino", "ar"), date(2027, 8, 15))
+        self.assertEqual(f("dia-padre", "mx"), date(2027, 6, 20))
+        self.assertEqual(f("dia-padre", "es"), date(2027, 3, 19))
+
+    def test_frases(self):
+        self.assertEqual(c.frase_dias(1), ("Falta", "1", "día"))
+        self.assertEqual(c.frase_dias(0)[0], "Es hoy")
+        self.assertEqual(c.semanas_txt(166), "23 semanas y 5 días")
+        self.assertEqual(c.semanas_txt(7), "1 semana")
+
+
+class TestGenerador(unittest.TestCase):
+    def test_genera_paginas_y_urls(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-11-24",
+                            "--sitio", "https://ejemplo.test", "--salida", raiz], check=True, capture_output=True)
+            tmp = Path(raiz) / "cuenta-regresiva"
+            urls = json.loads((tmp / "urls.json").read_text(encoding="utf-8"))
+            self.assertIn(["https://ejemplo.test/cuenta-regresiva/dia-de-la-madre/mexico/", "2026-11-24"], urls)
+            nav = (tmp / "navidad/index.html").read_text(encoding="utf-8")
+            self.assertIn("Faltan <b>31</b> días", nav)
+            self.assertIn('data-fecha="2026-12-25"', nav)
+            hombre = (tmp / "dia-del-hombre/colombia/index.html").read_text(encoding="utf-8")
+            self.assertIn("¿Cuándo es el Día del Hombre 2027 en Colombia?", hombre)
+            self.assertIn("<span>Día Internacional</span><strong>19 de noviembre</strong>", hombre)
+            self.assertIn("lunes 22 de marzo de 2027", hombre)  # festivo de San José trasladado (Ley 51 de 1983)
+            self.assertNotIn(" de el ", hombre)
+            padre = (tmp / "dia-del-padre/mexico/index.html").read_text(encoding="utf-8")
+            self.assertIn("En México, el Día del Padre 2027 es el domingo 20 de junio de 2027: se celebra el tercer domingo de junio.", padre)
+            for u, _ in urls:
+                ruta = Path(raiz) / u.split("https://ejemplo.test/")[1] / "index.html"
+                self.assertTrue(ruta.exists(), u)
+            # contador para insertar
+            datos = json.loads((tmp / "datos.json").read_text(encoding="utf-8"))
+            self.assertEqual(datos["eventos"]["navidad"]["fecha"], "2026-12-25")
+            self.assertTrue((tmp / "contador.js").exists())
+            self.assertIn('class="calendariohoy-contador"', (tmp / "insertar/index.html").read_text(encoding="utf-8"))
+
+    def test_ingles(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-11-24",
+                            "--sitio", "https://ejemplo.test", "--salida", raiz], check=True, capture_output=True)
+            en = Path(raiz) / "en/countdown"
+            uk = (en / "mothers-day/uk/index.html").read_text(encoding="utf-8")
+            self.assertIn("When is Mother&#x27;s Day 2027 in the UK?", uk)
+            self.assertIn("Sunday 7 March 2027", uk)  # Mothering Sunday 2027, formato británico
+            us = (en / "mothers-day/us/index.html").read_text(encoding="utf-8")
+            self.assertIn("Sunday, May 9, 2027", us)
+            pancake = (en / "pancake-day/index.html").read_text(encoding="utf-8")
+            self.assertIn("Tuesday 9 February 2027", pancake)
+            thanks = (en / "thanksgiving/index.html").read_text(encoding="utf-8")
+            self.assertIn("Thursday, November 26, 2026", thanks)
+            self.assertIn("<b>2</b> days to go", thanks)
+            self.assertIn('lang="en"', thanks)
+            memorial = (en / "memorial-day/index.html").read_text(encoding="utf-8")
+            self.assertIn("Monday, May 31, 2027", memorial)
+            for slug in ("about", "privacy", "contact"):
+                self.assertTrue((Path(raiz) / "en" / slug / "index.html").exists())
+            portada = (Path(raiz) / "cuenta-regresiva/index.html").read_text(encoding="utf-8")
+            self.assertIn('hreflang="en" href="https://ejemplo.test/en/countdown/"', portada)
+
+
+class TestFechasNuevas(unittest.TestCase):
+    def test_traslado_y_lista(self):
+        from cuentas import fecha_de, proxima
+        self.assertEqual(fecha_de({"tipo": "fija", "mes": 1, "dia": 6, "traslado": "lunes"}, 2027), date(2027, 1, 11))
+        self.assertEqual(fecha_de({"tipo": "fija", "mes": 1, "dia": 6, "traslado": "lunes"}, 2031), date(2031, 1, 6))  # ya es lunes
+        lista = {"tipo": "fechas", "fechas": ["2026-12-21"]}
+        fin = {"tipo": "fechas", "fechas": ["2027-01-05"]}
+        self.assertEqual(proxima(lista, date(2026, 12, 30), fin), date(2026, 12, 21))  # en curso
+        self.assertIsNone(fecha_de(lista, 2028))
+
+    def test_vacaciones_sep_estados(self):
+        for hoy, esperado in (("2026-11-25", "Faltan <b>26</b> días"), ("2026-12-28", ">En curso<"), ("2027-01-20", ">Terminaron<")):
+            with tempfile.TemporaryDirectory() as raiz:
+                subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", hoy,
+                                "--sitio", "https://ejemplo.test", "--salida", raiz], check=True, capture_output=True)
+                pag = (Path(raiz) / "cuenta-regresiva/vacaciones-de-invierno-sep/index.html").read_text(encoding="utf-8")
+                self.assertIn(esperado, pag, hoy)
+                self.assertNotIn("(-", pag)
+                reyes = (Path(raiz) / "cuenta-regresiva/dia-de-reyes/index.html").read_text(encoding="utf-8")
+                self.assertIn("lunes 11 de enero de 2027" if hoy < "2027-01-06" else "2028", reyes)
+
+
+class TestInglesDominioPropio(unittest.TestCase):
+    def test_sitio_independiente(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            en = Path(raiz) / "en"
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--idioma", "en", "--hoy", "2026-11-24",
+                            "--sitio", "https://calendariohoy.test", "--sitio-en", "https://thecalendartoday.test", "--salida", str(en)],
+                           check=True, capture_output=True)
+            self.assertEqual((en / "CNAME").read_text().strip(), "thecalendartoday.test")
+            for f in ("index.html", "christmas/index.html", "about/index.html", "embed/index.html", "sitemap.xml", "robots.txt", "cuentas.css", "contador.js", "404.html"):
+                self.assertTrue((en / f).exists(), f)
+            pag = (en / "pancake-day/index.html").read_text(encoding="utf-8")
+            self.assertIn('rel="canonical" href="https://thecalendartoday.test/pancake-day/"', pag)
+            self.assertIn('href="https://calendariohoy.test/cuenta-regresiva/">En español', pag)
+            self.assertNotIn("calendariohoy.test/en/", pag)
+            # segunda ejecución sobre la misma carpeta: se regenera sin error
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--idioma", "en", "--hoy", "2026-11-25",
+                            "--sitio", "https://calendariohoy.test", "--sitio-en", "https://thecalendartoday.test", "--salida", str(en)],
+                           check=True, capture_output=True)
+
+    def test_no_borra_carpeta_ajena(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            (Path(raiz) / "importante.txt").write_text("no borrar")
+            r = subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--idioma", "en", "--sitio-en", "https://x.test", "--salida", raiz],
+                               capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertTrue((Path(raiz) / "importante.txt").exists())
+
+    def test_espanol_sin_ingles_cuando_es_aparte(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-11-24",
+                            "--sitio", "https://calendariohoy.test", "--sitio-en", "https://thecalendartoday.test", "--salida", raiz],
+                           check=True, capture_output=True)
+            self.assertFalse((Path(raiz) / "en").exists())
+            portada = (Path(raiz) / "cuenta-regresiva/index.html").read_text(encoding="utf-8")
+            self.assertIn('hreflang="en" href="https://thecalendartoday.test/"', portada)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+# ---------- Festivos de Canadá ----------
+def test_victoria_day_lunes_antes_del_25():
+    from datetime import date
+    r = {"tipo": "lunes_antes", "mes": 5, "dia": 25}
+    assert c.fecha_de(r, 2026) == date(2026, 5, 18)  # el 25 es lunes: cuenta el lunes anterior
+    assert c.fecha_de(r, 2027) == date(2027, 5, 24)
+    assert c.fecha_de(r, 2025) == date(2025, 5, 19)
+
+
+def test_canada_day_domingo_pasa_al_lunes():
+    from datetime import date
+    r = {"tipo": "fija", "mes": 7, "dia": 1, "domingo": "lunes"}
+    assert c.fecha_de(r, 2029) == date(2029, 7, 2)
+    assert c.fecha_de(r, 2027) == date(2027, 7, 1)
+
+
+def test_canada_cuentas_oficiales():
+    import json
+    d = json.loads((c.RAIZ / "data/cuentas/en/canada.json").read_text(encoding="utf-8"))
+    n = {j["corto"]: len(j["festivos"]) for j in d["jurisdicciones"]}
+    assert n == {"ON": 9, "BC": 11, "AB": 9, "QC": 8, "SK": 10, "MB": 9, "NS": 6, "NB": 8, "PE": 8, "NL": 6,
+                 "YT": 11, "NT": 11, "NU": 11, "Federal": 10}
+    for j in d["jurisdicciones"]:
+        assert j["fuentes"], j["slug"]
+        for x in j["festivos"]:
+            assert (x if isinstance(x, str) else x[0]) in d["festivos"]
+
+
+def test_puentes_canada():
+    from datetime import date
+    c.set_idioma("en")
+    p = c._ca_puentes([("Canada Day", date(2027, 7, 1))], date(2027, 1, 1), date(2027, 12, 31))
+    assert p == [("Canada Day", date(2027, 7, 1), date(2027, 7, 4), 4, [date(2027, 7, 2)])]
+    p = c._ca_puentes([("Christmas Day", date(2029, 12, 25)), ("Boxing Day", date(2029, 12, 26))], date(2029, 1, 1), date(2029, 12, 31))
+    assert p == [("Christmas Day and Boxing Day", date(2029, 12, 22), date(2029, 12, 26), 5, [date(2029, 12, 24)])]
+    assert c._ca_puentes([("Victoria Day", date(2027, 5, 24))], date(2027, 1, 1), date(2027, 12, 31))[0][4] == []

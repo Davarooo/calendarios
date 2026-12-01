@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Calendario Hoy//Cuenta regresiva//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2027-05-09-a1a83f542c@calendariohoy
+DTSTAMP:20270509T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Día de la Madre en Perú
+URL:https://calendariohoy.com/cuenta-regresiva/dia-de-la-madre/peru/
+END:VEVENT
+END:VCALENDAR
