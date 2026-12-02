@@ -126,3 +126,100 @@ background:#FFFFFF;border:1px solid var(--junta)}
 .ch-munis span{font-size:.9rem;color:var(--gris)}
 .ch-difs li>strong{display:block;color:var(--tinta);margin-bottom:4px}
 .ch-munis em{font-style:normal;font-size:.8rem;color:var(--gris);margin-top:2px}
+/* ===== Capa azulejo v2 (dic 2026): azulejo pintado, papel con grano, taco de calendario ===== */
+@font-face{font-family:"Young Serif";src:url(fuentes/youngserif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fuentes/firasans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fuentes/firasans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--cob:#1B3A9E;--cob2:#132B78;--tinta:#13203A;--ocre:#E2A23A;--rojo:#C8372D;--verde:#2F7D5B;--gris:#566277;--junta:#D3DBE8;--fondo:#EFF2F7;
+--n-bg:#1B3A9E;--n-tx:#fff;--a-bg:#F1C16A;--a-tx:#4A2A00;--l-bg:#9ED3B4;--l-tx:#0F3E27;--finde:#E8EDF5;
+--serif:"Young Serif",Georgia,serif;--sans:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--azulejo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23F8F9FC'/%3E%3Cg fill='%231B3A9E'%3E%3Cpath d='M0 0h11a11 11 0 0 1-11 11z'/%3E%3Cpath d='M48 0v11a11 11 0 0 1-11-11z'/%3E%3Cpath d='M0 48v-11a11 11 0 0 1 11 11z'/%3E%3Cpath d='M48 48h-11a11 11 0 0 1 11-11z'/%3E%3Cellipse cx='24' cy='13.5' rx='4.2' ry='7.5'/%3E%3Cellipse cx='24' cy='34.5' rx='4.2' ry='7.5'/%3E%3Cellipse cx='13.5' cy='24' rx='7.5' ry='4.2'/%3E%3Cellipse cx='34.5' cy='24' rx='7.5' ry='4.2'/%3E%3C/g%3E%3Cg fill='none' stroke='%231B3A9E' stroke-width='1.2'%3E%3Cpath d='M24 2v4M24 42v4M2 24h4M42 24h4'/%3E%3Ccircle cx='24' cy='24' r='16.5' stroke-dasharray='2 3'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4.6' fill='%23E2A23A'/%3E%3Ccircle cx='24' cy='24' r='1.8' fill='%23F8F9FC'/%3E%3Cg fill='%23E2A23A'%3E%3Ccircle cx='14' cy='14' r='1.6'/%3E%3Ccircle cx='34' cy='14' r='1.6'/%3E%3Ccircle cx='14' cy='34' r='1.6'/%3E%3Ccircle cx='34' cy='34' r='1.6'/%3E%3C/g%3E%3Crect x='.5' y='.5' width='47' height='47' fill='none' stroke='%23C9D3E6'/%3E%3C/svg%3E");--grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .12 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E")}
+body{font-family:var(--sans);background:#F7F8FB var(--grano);color:var(--tinta)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+button,input,.ch-btn,.ch-planbtn,.ch-modo,.ch-form input,.ch-dias button{font-family:var(--sans)}
+/* cabecera: friso de azulejos y banda cobalto */
+.top{background:var(--cob) var(--grano);color:#fff}
+.top::before{content:"";display:block;height:48px;background:var(--azulejo) 0 0/48px 48px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.marca,.barra nav a{color:#fff}.barra nav a{opacity:.86}.barra nav a:hover{opacity:1}
+.marca{font:400 1.35rem var(--serif)}
+.marca i{width:22px;height:22px;border-radius:2px;background:var(--azulejo) center/22px 22px;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+.miga,.miga a{color:#C8D3F2}
+.cab{padding-top:26px;padding-bottom:26px}
+.cab h1{font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.08;max-width:24ch;color:#fff}
+/* resumen sobre la banda, con el taco del proximo festivo */
+.ch-hero{background:var(--cob) var(--grano);color:#fff;border:0;border-radius:0;padding:4px 0 40px;box-shadow:0 0 0 100vmax var(--cob);clip-path:inset(0 -100vmax);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:0 56px;align-items:start;margin-top:-2px}
+.ch-hero>*{grid-column:1}
+.ch-hero p{color:#E2E8F8}
+.ch-resumen,.ch-resp{font-size:1.1rem;max-width:58ch;margin:0 0 18px}
+.ch-fichas{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(255,255,255,.25);padding-top:16px;margin:0}
+.ch-fichas li{background:none;border-radius:0;padding:0 24px 0 0;margin-right:24px;border-right:1px solid rgba(255,255,255,.25);display:flex;align-items:center;gap:12px;max-width:250px}
+.ch-fichas li:last-child{border-right:0}
+.ch-fichas b{font:400 2.7rem/1 var(--serif);color:#fff}
+.ch-fichas span{color:#D6DEF5;font-size:.9rem;line-height:1.35}
+.ch-prox{color:#C8D3F2;margin:16px 0 0}
+.ch-taco{grid-column:2;grid-row:1/-1;width:200px;position:relative;margin-top:14px;transform:rotate(2.2deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.ch-taco:empty{display:none}
+.ch-taco::before{content:"";position:absolute;top:-9px;left:28px;right:28px;height:18px;z-index:2;
+background:radial-gradient(circle at 9px 9px,#2a2f3a 4px,#9aa3b5 4.6px,#9aa3b5 6px,transparent 6.6px) 0 0/40px 18px repeat-x}
+.ch-taco p{margin:0;color:var(--tinta)}.ch-taco div{background:#fff;color:var(--tinta);text-align:center;overflow:hidden;border-radius:3px}
+.ch-taco .m{background:var(--rojo);color:#fff;font:600 .95rem var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:16px 8px 8px}
+.ch-taco .d{font:400 6.2rem/1 var(--serif);color:var(--tinta);padding:14px 0 2px}
+.ch-taco .s{font:600 1rem var(--sans);color:var(--rojo);text-transform:capitalize}
+.ch-taco .f{font:400 1.05rem/1.25 var(--serif);padding:8px 14px 14px;border-bottom:1px dashed #C9D0DD}
+.ch-taco .q{font-size:.82rem;color:var(--gris)!important;padding:8px 10px 12px;background:repeating-linear-gradient(#fff 0 22px,#EEF1F6 22px 23px)}
+/* cuerpo: secciones sin tarjetas, separadas por juntas */
+.ch-lay{margin-top:0;gap:0 48px}
+.ch-bloque,.ch-tarjeta,.texto{background:none;border:0;border-radius:0}
+.ch-bloque{padding:36px 0;border-bottom:1px solid var(--junta)}
+.ch-bloque h2{font-size:2rem;line-height:1.1;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.ch-bloque h2::before,.ch-tarjeta h2::before{content:"";flex:0 0 26px;height:26px;background:var(--azulejo) center/26px 26px;box-shadow:0 2px 0 rgba(19,32,58,.15)}
+.ch-lat{padding-top:36px}
+.ch-lat .ch-tarjeta{background:#fff;border:1px solid var(--junta);box-shadow:0 1px 0 #fff inset,0 10px 24px -18px rgba(19,32,58,.45);padding:22px;margin-bottom:22px}
+.ch-tarjeta h2{font-size:1.45rem;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.ch-tarjeta h2::before{flex-basis:22px;height:22px;background-size:22px 22px}
+.texto{padding:36px 0}
+/* calendario: dias como azulejos esmaltados */
+.ch-info{background:#fff;border-radius:0;border:1px solid var(--junta);border-left:4px solid var(--ocre)}
+.ch-mes h3{font-size:1.4rem;color:var(--cob);margin-bottom:8px}
+.ch-dias{gap:3px}
+.ch-dias b{font-family:var(--sans)}
+.ch-dias button{border-radius:3px;font-weight:600;font-size:.86rem;transition:transform .12s}
+.ch-dias button:hover{transform:translateY(-1px);filter:none;box-shadow:0 0 0 1px var(--cob)}
+.ch-dias button.f{background:var(--finde)}
+.ch-dias button.n,.ch-dias button.a,.ch-dias button.l{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18)}
+.ch-dias button.n{background:linear-gradient(160deg,#2A4FBF,#1B3A9E 60%);color:#fff}
+.ch-dias button.a{background:linear-gradient(160deg,#F6CF84,#EAB14E 60%);color:var(--a-tx)}
+.ch-dias button.l{background:linear-gradient(160deg,#B6E0C6,#8CC9A5 60%);color:var(--l-tx)}
+.ch-dias button.hoy{outline:2px solid var(--rojo);outline-offset:1px}
+i.n,i.a,i.l,i.v,i.fs{border-radius:2px}
+i.n{background:var(--cob);box-shadow:none}i.a{background:var(--a-bg);box-shadow:none}i.l{background:var(--l-bg);box-shadow:none}
+.ch-planbtn,.ch-modo{border-radius:3px;font-weight:600}
+.ch-plan{border-radius:0}
+/* botones con relieve de imprenta */
+.ch-btn{border-radius:3px;font-weight:600;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22);transition:transform .12s}
+.ch-btn:not(.ch-sec):hover{background:var(--cob2);border-color:var(--cob2)}
+.ch-btn:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.22)}
+.ch-btn.ch-sec{box-shadow:none}
+.ch-form input{border-radius:3px;font-weight:600}
+.ch-res{font:400 1.25rem/1.3 var(--serif);color:var(--cob)}
+.ch-fig img{border-radius:2px;box-shadow:0 12px 26px -14px rgba(19,32,58,.55)}
+/* listas */
+.ch-festivos li,.ch-difs li{border-radius:3px;background:#fff}
+.ch-baldosa,.ch-num{border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18)}
+.ch-baldosa b,.ch-num{font-family:var(--serif);font-weight:400}
+.ch-baldosa.n{background:linear-gradient(160deg,#2A4FBF,#1B3A9E 60%);color:#fff}
+.ch-meses li{border-radius:3px;background:#fff;border:1px solid var(--junta);border-top:4px solid var(--cob)}
+.ch-meses b{font:400 1.9rem/1.1 var(--serif)}
+.ch-islas li,.ch-chip,#ch-cuenta span{border-radius:3px}
+.ch-mosaico{gap:3px}
+.ch-mosaico a{border-radius:3px;background:#fff;border:1px solid var(--junta);box-shadow:inset 0 -3px 0 var(--junta)}
+.ch-mosaico span{font:400 1.25rem/1.15 var(--serif);color:var(--cob)}
+.ch-mosaico a:hover{background:var(--cob);border-color:var(--cob)}.ch-mosaico a:hover span,.ch-mosaico a:hover small,.ch-mosaico a:hover b{color:#fff}
+.ch-difs a{font:400 1.2rem var(--serif)}
+/* pie con friso */
+.pie{border-top:0;margin-top:44px;background:var(--tinta);color:#B9C3D6}.pie a{color:#DCE3F0}
+.pie::before{content:"";display:block;height:48px;background:var(--azulejo) 0 0/48px 48px}
+@media (max-width:899px){.ch-hero{grid-template-columns:1fr}.ch-taco{grid-column:1;grid-row:auto;width:170px;margin:22px 0 0 6px}.ch-taco .d{font-size:5rem}}
+@media (max-width:719px){.top::before,.pie::before{height:36px;background-size:36px 36px}.cab h1{font-size:2rem}.ch-fichas li{border-right:0;margin:0 0 12px;padding:0;max-width:none;width:100%}.ch-fichas b{font-size:2.2rem;min-width:64px}.ch-bloque{padding:28px 0}.ch-bloque h2{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){.ch-dias button,.ch-btn{transition:none}}
+@media print{.top,.ch-hero{background:#fff;color:var(--tinta);box-shadow:none}.cab h1{color:var(--tinta)}.ch-taco,.pie::before,.top::before{display:none}}

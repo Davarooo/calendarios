@@ -62,7 +62,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#EEF3F8">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
 <link rel="stylesheet" href="{css}"></head><body>
 <header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav><a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
@@ -84,6 +84,7 @@ def main():
     import hashlib
     hoja = minificar((RAIZ / "plantillas/estilo.css").read_text(encoding="utf-8"))
     (DOCS / "estilo.css").write_text(hoja, encoding="utf-8")
+    shutil.copytree(RAIZ / "plantillas/fuentes", DOCS / "fuentes", dirs_exist_ok=True)
     css = f"{sitio}/estilo.css?v={hashlib.sha1(hoja.encode()).hexdigest()[:8]}"
     with COLA.open(encoding="utf-8") as fh:
         filas = list(csv.DictReader(fh))
@@ -119,7 +120,7 @@ def main():
     # Paginas que ya no estan en la cola: se retiran
     validas = {ruta_de(f["slug"]).parent for f in publicadas} | {DOCS / s for s in CONFIANZA}
     for d in DOCS.iterdir():
-        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "en") and d not in validas:
+        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "en", "fuentes") and d not in validas:
             shutil.rmtree(d)
     # 404, sitemap y robots
     (DOCS / "404.html").write_text(pagina(css, sitio, "Página no encontrada | Calendario Hoy", "La página no existe.", f"{sitio}/404.html",

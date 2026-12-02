@@ -291,7 +291,7 @@ def estilo_tema(t):
             f'--suelo:{t["suelo"]};--linea:{rgba(t["suave"], .28)}')
 
 
-TEMA_NEUTRO = {"fondo": "#EEF3F8", "texto": "#14263A", "suave": "#4E6177", "acento": "#2E64B8", "suelo": "#D9E3EE", "fuente": "serif"}  # igual que plantillas/estilo.css
+TEMA_NEUTRO = {"fondo": "#1B3A9E", "texto": "#FFFFFF", "suave": "#C8D3F2", "acento": "#F2C36B", "suelo": "#142C7A", "fuente": "serif"}  # banda cobalto de plantillas/estilo.css
 
 
 # ---------- Piezas de página ----------
@@ -1129,6 +1129,7 @@ def main():
     def recursos(carpeta):
         (carpeta / "cuentas.css").write_text(hoja, encoding="utf-8")
         shutil.copy(PLANT / "anton.woff2", carpeta / "anton.woff2")
+        shutil.copytree(RAIZ / "plantillas/fuentes", carpeta / "fuentes", dirs_exist_ok=True)
         (carpeta / "contador.js").write_text(CONTADOR_JS, encoding="utf-8")
 
     todas = []

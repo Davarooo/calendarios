@@ -70,3 +70,23 @@ a{color:inherit}
 @media (max-width:560px){.cab{row-gap:10px}.cab nav{width:100%;gap:12px;font-size:13.5px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:none}.cab nav::-webkit-scrollbar{display:none}.hitos{grid-template-columns:1fr 1fr}.hitos li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:380px){.cab nav{gap:9px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.pt{display:none}.dec{animation:none}}
+/* Capa azulejo v2 (dic 2026): misma marca que el calendario laboral. Cada fecha conserva sus colores. */
+@font-face{font-family:"Young Serif";src:url("fuentes/youngserif.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("fuentes/firasans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url("fuentes/firasans-600.woff2") format("woff2");font-weight:600 700;font-display:swap}
+body{font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";display:block;height:18px;position:relative;z-index:3;
+background:radial-gradient(circle at 0 0,transparent 7px,var(--acento) 7.5px,var(--acento) 9px,transparent 9.5px) 0 0/18px 18px,
+radial-gradient(circle at 100% 100%,transparent 7px,var(--acento) 7.5px,var(--acento) 9px,transparent 9.5px) 0 0/18px 18px,
+radial-gradient(circle,var(--acento) 1.6px,transparent 2.2px) 9px 9px/18px 18px}
+.marca{font:400 1.3rem "Young Serif",Georgia,serif}
+.marca i{border-radius:2px;width:20px;height:20px}
+.f-serif .num{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em}
+.ics{border-radius:3px;box-shadow:inset 0 -2px 0 var(--linea)}
+.hitos{gap:4px}
+.hitos li{border:1px solid var(--linea);border-top:4px solid var(--acento);border-radius:3px}
+.hitos a{border-radius:0}
+.hitos strong{font:400 20px/1.2 "Young Serif",Georgia,serif}
+.cuerpo h2{font:400 24px/1.15 "Young Serif",Georgia,serif;display:flex;align-items:center;gap:10px}
+.cuerpo h2::before{content:"";flex:0 0 14px;height:14px;border-radius:2px;background:conic-gradient(var(--acento) 0 25%,var(--texto) 0 50%,var(--acento) 0 75%,var(--texto) 0)}
+.lista a{border-radius:3px}

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calendario laboral 2027 Mos: fiestas locales y festivos</title><meta name="description" content="Mos tiene 14 festivos en 2027: los 12 de Galicia y sus fiestas locales del 14 de junio y el 9 de agosto. Calendario para imprimir y puentes.">
-<link rel="canonical" href="https://calendariohoy.com/calendario-laboral-2027-mos/"><meta name="theme-color" content="#EEF3F8">
+<link rel="canonical" href="https://calendariohoy.com/calendario-laboral-2027-mos/"><meta name="theme-color" content="#1B3A9E">
 <meta property="og:type" content="website"><meta property="og:title" content="Calendario laboral 2027 Mos: fiestas locales y festivos"><meta property="og:url" content="https://calendariohoy.com/calendario-laboral-2027-mos/"><meta property="og:image" content="https://calendariohoy.com/img/calendario-laboral-2027-mos.png">
-<link rel="stylesheet" href="https://calendariohoy.com/estilo.css?v=26b33811"></head><body>
+<link rel="stylesheet" href="https://calendariohoy.com/estilo.css?v=b1e8df40"></head><body>
 <header class="top"><div class="w barra"><a class="marca" href="https://calendariohoy.com/"><i aria-hidden="true"></i>calendariohoy</a><nav><a href="https://calendariohoy.com/">Festivos 2027</a><a href="https://calendariohoy.com/cuenta-regresiva/">Cuenta regresiva</a></nav></div>
 <div class="w cab"><p class="miga"><a href="https://calendariohoy.com/">España</a> / <a href="https://calendariohoy.com/calendario-laboral-2027-galicia/">Galicia</a> / Mos</p><h1>Calendario laboral 2027 Mos: fiestas locales y festivos</h1></div></header>
 <main class="w">
@@ -17,6 +17,7 @@
 <li><b>12</b><span>caen de lunes a viernes</span></li>
 </ul>
 <p class="ch-prox" id="ch-prox"></p>
+<div class="ch-taco" id="ch-taco" aria-hidden="true"></div>
 </section>
 
 <div class="ch-lay">
@@ -145,7 +146,8 @@ $("ch-d1").addEventListener("change",calc);$("ch-d2").addEventListener("change",
 $("ch-copiar").addEventListener("click",function(){var t=D.f.map(function(x,i){return fecha(x)+" "+D.n[i]}).join("\n");
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("ch-copiar").textContent="Fechas copiadas"})});
 function prox(){var h=iso(new Date()),p=D.f.filter(function(x){return x>=h})[0];if(!p)return;var n=Math.round((new Date(p+"T12:00:00Z")-new Date(h+"T12:00:00Z"))/864e5);
- $("ch-prox").textContent="Próximo festivo: "+D.n[D.f.indexOf(p)]+", el "+largo(p)+(n?" (faltan "+n+" días).":" (es hoy).")}
+ $("ch-prox").textContent="Próximo festivo: "+D.n[D.f.indexOf(p)]+", el "+largo(p)+(n?" (faltan "+n+" días).":" (es hoy).");
+ var dt=new Date(p+"T12:00:00Z"),tc=$("ch-taco");if(tc)tc.innerHTML='<div><p class="m">'+MN[dt.getUTCMonth()]+" "+dt.getUTCFullYear()+'</p><p class="d">'+dt.getUTCDate()+'</p><p class="s">'+DS[dt.getUTCDay()]+'</p><p class="f">'+D.n[D.f.indexOf(p)]+'</p><p class="q">'+(n?(n==1?"Mañana":"Faltan "+n+" días"):"Es hoy")+"</p></div>"}
 var m0=new Date().getFullYear()==D.anio?new Date().getMonth():0,mes=document.querySelector('.ch-mes[data-m="'+m0+'"]');
 if(mes&&window.matchMedia("(max-width:719px)").matches)$("ch-anio").scrollLeft=mes.offsetLeft-$("ch-anio").offsetLeft;
 if(E.l.length||E.v.length)$("ch-planbtn").click();
