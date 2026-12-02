@@ -17,9 +17,11 @@ import argparse
 import hashlib
 import html
 import json
+import os
 import random
 import re
 import shutil
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -1154,6 +1156,13 @@ def sitio_propio_en(raiz, u, urls, cfg):
     pag404 = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', (raiz / "index.html").read_text(encoding="utf-8"), count=1)
     (raiz / "404.html").write_text(pag404.replace("<title>", "<title>Page not found | ", 1), encoding="utf-8")
     (raiz / "urls.json").write_text(json.dumps(urls, ensure_ascii=False, indent=0), encoding="utf-8")
+    if cfg.get("indexnow_key"):  # clave de IndexNow en la raíz; el aviso solo sale desde GitHub Actions
+        k = cfg["indexnow_key"]
+        (raiz / f"{k}.txt").write_text(k, encoding="utf-8")
+        if os.environ.get("GITHUB_ACTIONS") == "true" and not dominio.startswith(("localhost", "127.0.0.1")):
+            sys.path.insert(0, str(RAIZ / "scripts"))
+            from indexnow import avisar
+            avisar(u["sitio_en"].rstrip("/"), k, [x for x, _ in urls])
 
 
 def main():
