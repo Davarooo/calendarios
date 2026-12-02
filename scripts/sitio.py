@@ -71,8 +71,8 @@ def franja_cuentas(sitio, n=6):
         return ""
     MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
     items = "".join(
-        f'<li><a href="{html.escape(e["url"])}" style="--f:{e["fondo"]};--t:{e["texto"]};--a:{e["acento"]}">'
-        f'<b>{int(e["fecha"][8:])} {MES[int(e["fecha"][5:7]) - 1]}</b><span>{html.escape(e["nombre"])}</span>'
+        f'<li><a href="{html.escape(e["url"])}">'
+        f'<i>{MES[int(e["fecha"][5:7]) - 1]}</i><b>{int(e["fecha"][8:])}</b><span>{html.escape(e["nombre"])}</span>'
         f'<em data-f="{e["fecha"]}"></em></a></li>' for e in prox[:n])
     js = ('<script>document.querySelectorAll(".ch-cr em[data-f]").forEach(function(x){var d=Math.round((new Date(x.dataset.f+"T12:00:00Z")'
           '-new Date(new Date().toISOString().slice(0,10)+"T12:00:00Z"))/864e5);x.textContent=d>1?"Faltan "+d+" días":d==1?"Mañana":"Es hoy"})</script>')
@@ -91,7 +91,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E"><link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
 <link rel="stylesheet" href="{css}"></head><body>
 <header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav><a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
@@ -115,6 +115,8 @@ def main():
     hoja = minificar((RAIZ / "plantillas/estilo.css").read_text(encoding="utf-8"))
     (DOCS / "estilo.css").write_text(hoja, encoding="utf-8")
     shutil.copytree(RAIZ / "plantillas/fuentes", DOCS / "fuentes", dirs_exist_ok=True)
+    for f in (RAIZ / "plantillas/favicon").iterdir():
+        shutil.copy(f, DOCS / f.name)
     css = f"{sitio}/estilo.css?v={hashlib.sha1(hoja.encode()).hexdigest()[:8]}"
     with COLA.open(encoding="utf-8") as fh:
         filas = list(csv.DictReader(fh))

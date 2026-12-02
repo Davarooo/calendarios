@@ -378,7 +378,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     return _gramatica(f"""<!DOCTYPE html>
 <html lang="{L['html_lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}"><link rel="icon" href="{ctx['assets']}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{ctx['assets']}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{ctx['assets']}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:url" content="{canonical}">
 {pre}<link rel="stylesheet" href="{css}">{extra_head}{jsonld(miga, faq, pagina_web)}</head>
 <body class="{fuente}" style="{estilo_tema(tema)}"{datos_fecha} data-pais="{pais}">
@@ -1130,6 +1130,8 @@ def main():
         (carpeta / "cuentas.css").write_text(hoja, encoding="utf-8")
         shutil.copy(PLANT / "anton.woff2", carpeta / "anton.woff2")
         shutil.copytree(RAIZ / "plantillas/fuentes", carpeta / "fuentes", dirs_exist_ok=True)
+        for f in (RAIZ / "plantillas/favicon").iterdir():
+            shutil.copy(f, carpeta / f.name)
         (carpeta / "contador.js").write_text(CONTADOR_JS, encoding="utf-8")
 
     todas = []
