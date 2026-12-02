@@ -27,6 +27,7 @@ from zoneinfo import ZoneInfo
 RAIZ = Path(__file__).resolve().parent.parent
 _PUB = json.loads((RAIZ / "config.json").read_text(encoding="utf-8")).get("adsense_pub", "")
 ADSENSE_META = f'<meta name="google-adsense-account" content="ca-{_PUB}">' if _PUB else ""
+ADSENSE_JS = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{_PUB}" crossorigin="anonymous"></script>' if _PUB else ""  # tambien muestra el mensaje de consentimiento de Google
 PLANT = RAIZ / "plantillas/cuentas"
 FORMAS = {"circulo": "50%", "confeti": "1px", "petalo": "50% 50% 0 50%", "hoja": "60% 0 60% 0"}
 esc = html.escape
@@ -380,7 +381,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     return _gramatica(f"""<!DOCTYPE html>
 <html lang="{L['html_lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">{ADSENSE_META}<link rel="icon" href="{ctx['assets']}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{ctx['assets']}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{ctx['assets']}/apple-touch-icon.png">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">{ADSENSE_META}{ADSENSE_JS if L['html_lang'].startswith('es') else ''}<link rel="icon" href="{ctx['assets']}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{ctx['assets']}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{ctx['assets']}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:url" content="{canonical}">
 {pre}<link rel="stylesheet" href="{css}">{extra_head}{jsonld(miga, faq, pagina_web)}</head>
 <body class="{fuente}" style="{estilo_tema(tema)}"{datos_fecha} data-pais="{pais}">

@@ -19,6 +19,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 _PUB = json.loads((RAIZ / "config.json").read_text(encoding="utf-8")).get("adsense_pub", "")
 ADSENSE_META = f'<meta name="google-adsense-account" content="ca-{_PUB}">' if _PUB else ""
+ADSENSE_JS = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{_PUB}" crossorigin="anonymous"></script>' if _PUB else ""  # tambien muestra el mensaje de consentimiento de Google
 DOCS = RAIZ / "docs"
 COLA = RAIZ / "queue.csv"
 INDICE = "calendario-laboral-2027-espana"  # la pagina indice es la portada
@@ -93,7 +94,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">{ADSENSE_META}<link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">{ADSENSE_META}{ADSENSE_JS}<link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
 <link rel="stylesheet" href="{css}"></head><body>
 <header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav><a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
