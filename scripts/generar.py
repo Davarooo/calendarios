@@ -537,10 +537,10 @@ def enlaces_vecinos(d, regiones):
     return "".join(items)
 
 
-COBALTO, TINTA, OCRE, VERDE, GRIS, CAL, LOZA, JUNTA = (46, 100, 184), (20, 38, 58), (224, 160, 42), (30, 122, 80), (78, 97, 119), (241, 242, 245), (255, 255, 255), (217, 227, 238)
-# Paleta suave (igual que plantillas/estilo.css): fondo de cada tipo de festivo y su texto
-N_BG, N_TX, A_BG, A_TX, L_BG, L_TX = (180, 206, 247), (18, 56, 119), (247, 212, 155), (104, 56, 5), (184, 226, 200), (20, 74, 49)
-BANDA, BANDA_TRAZO = (220, 232, 248), (196, 214, 240)
+COBALTO, TINTA, OCRE, VERDE, GRIS, CAL, LOZA, JUNTA = (27, 58, 158), (19, 32, 58), (226, 162, 58), (47, 125, 91), (86, 98, 119), (232, 237, 245), (255, 255, 255), (211, 219, 232)
+# Paleta azulejo v2 (igual que plantillas/estilo.css): fondo de cada tipo de festivo y su texto
+N_BG, N_TX, A_BG, A_TX, L_BG, L_TX = COBALTO, (255, 255, 255), (241, 193, 106), (74, 42, 0), (158, 211, 180), (15, 62, 39)
+VIDRIO = (248, 249, 252)
 FUENTES = RAIZ / "fonts"
 
 
@@ -556,19 +556,26 @@ def hex_rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def azulejo(g, x, y, t, fondo, trazo, w):
-    """Motivo de azulejo: cuartos de circulo en las esquinas y rombo central."""
-    g.rectangle((x, y, x + t, y + t), fill=fondo)
-    r = t * 0.42
-    for cx, cy, a0 in ((x, y, 0), (x + t, y, 90), (x + t, y + t, 180), (x, y + t, 270)):
-        g.arc((cx - r, cy - r, cx + r, cy + r), a0, a0 + 90, fill=trazo, width=w)
+def azulejo(g, x, y, t, *_):
+    """Azulejo pintado: cuartos de circulo en las esquinas, flor de cuatro petalos y botones ocre (mismo dibujo que la web)."""
+    k = t / 48
+    g.rectangle((x, y, x + t, y + t), fill=VIDRIO)
+    r = 11 * k
+    for cx, cy in ((x, y), (x + t, y), (x, y + t), (x + t, y + t)):
+        g.ellipse((cx - r, cy - r, cx + r, cy + r), fill=COBALTO)
     m = t / 2
-    d = t * 0.2
-    g.polygon([(x + m, y + m - d), (x + m + d, y + m), (x + m, y + m + d), (x + m - d, y + m)], outline=trazo, width=w)
-    g.ellipse((x + m - w, y + m - w, x + m + w, y + m + w), fill=trazo)
+    for dx, dy, rx, ry in ((0, -10.5, 4.2, 7.5), (0, 10.5, 4.2, 7.5), (-10.5, 0, 7.5, 4.2), (10.5, 0, 7.5, 4.2)):
+        cx, cy = x + m + dx * k, y + m + dy * k
+        g.ellipse((cx - rx * k, cy - ry * k, cx + rx * k, cy + ry * k), fill=COBALTO)
+    for dx, dy in ((-10, -10), (10, -10), (-10, 10), (10, 10)):
+        cx, cy = x + m + dx * k, y + m + dy * k
+        g.ellipse((cx - 1.6 * k, cy - 1.6 * k, cx + 1.6 * k, cy + 1.6 * k), fill=OCRE)
+    g.ellipse((x + m - 4.6 * k, y + m - 4.6 * k, x + m + 4.6 * k, y + m + 4.6 * k), fill=OCRE)
+    g.ellipse((x + m - 1.8 * k, y + m - 1.8 * k, x + m + 1.8 * k, y + m + 1.8 * k), fill=VIDRIO)
+    g.rectangle((x, y, x + t, y + t), outline=(201, 211, 230), width=max(1, int(k)))
 
 
-IMG_VERSION = "2"  # 2: paleta suave (nov 2026)
+IMG_VERSION = "3"  # 3: azulejo v2 (dic 2026); 2: paleta suave (nov 2026)
 # IMG_VERSION anterior = "1"  # subir si cambia el diseno de la imagen
 _HUELLAS = None
 
@@ -596,27 +603,29 @@ def _dibujar(d, ruta_png, ruta_pdf, colores=None):
     im = Image.new("RGB", (W, H), LOZA)
     g = ImageDraw.Draw(im)
     serif = lambda px: fuente("YoungSerif-Regular.ttf", px * S)
-    sans = lambda px, p="Regular": fuente("Figtree[wght].ttf", px * S, p)
-    # Banda de cobalto con cenefa de azulejos
-    banda = 380 * S
-    g.rectangle((0, 0, W, banda), fill=BANDA)
-    t = 62 * S
+    _sans = {"Regular": "FiraSans-Regular.ttf", "Medium": "FiraSans-Medium.ttf", "SemiBold": "FiraSans-SemiBold.ttf", "Bold": "FiraSans-SemiBold.ttf"}
+    sans = lambda px, p="Regular": fuente(_sans[p], px * S)
+    # Friso de azulejos y banda de cobalto
+    t = 64 * S
     for i in range(W // t + 1):
-        azulejo(g, i * t, 0, t, BANDA, BANDA_TRAZO, 2 * S)
-    g.line((0, t, W, t), fill=BANDA_TRAZO, width=2 * S)
-    g.text((70 * S, 84 * S), str(d["anio"]), font=serif(150), fill=TINTA)
-    g.text((74 * S, 268 * S), "Calendario laboral" + (f", {d['comunidad']}" if d.get("comunidad") else ""), font=sans(28, "Medium"), fill=GRIS)
-    g.text((74 * S, 330 * S), d["region"], font=sans(40, "Bold"), fill=TINTA, anchor="lm")
-    # Ficha con el total
-    fx, fy, fw, fh = 930 * S, 112 * S, 240 * S, 220 * S
-    g.rounded_rectangle((fx, fy, fx + fw, fy + fh), 18 * S, fill=LOZA, outline=BANDA_TRAZO, width=2 * S)
-    g.text((fx + fw / 2, fy + 100 * S), str(d["total"]), font=serif(120), fill=COBALTO, anchor="mm")
-    g.text((fx + fw / 2, fy + 172 * S), "festivos", font=sans(28, "SemiBold"), fill=TINTA, anchor="mm")
-    g.text((fx + fw / 2, fy + 200 * S), "con los locales" if d.get("comunidad") else "sin contar locales", font=sans(18), fill=GRIS, anchor="mm")
+        azulejo(g, i * t, 0, t)
+    banda = 360 * S
+    g.rectangle((0, t, W, banda), fill=COBALTO)
+    g.rectangle((0, t, W, t + 4 * S), fill=(19, 43, 120))
+    g.text((70 * S, 92 * S), str(d["anio"]), font=serif(140), fill=LOZA)
+    g.text((74 * S, 262 * S), "Calendario laboral" + (f", {d['comunidad']}" if d.get("comunidad") else ""), font=sans(28, "Medium"), fill=(200, 211, 242))
+    g.text((74 * S, 318 * S), d["region"], font=sans(40, "SemiBold"), fill=LOZA, anchor="lm")
+    # Ficha con el total: baldosa blanca con sombra ocre
+    fx, fy, fw, fh = 940 * S, 104 * S, 230 * S, 210 * S
+    g.rectangle((fx + 12 * S, fy + 12 * S, fx + fw + 12 * S, fy + fh + 12 * S), fill=OCRE)
+    g.rectangle((fx, fy, fx + fw, fy + fh), fill=LOZA)
+    g.text((fx + fw / 2, fy + 92 * S), str(d["total"]), font=serif(116), fill=COBALTO, anchor="mm")
+    g.text((fx + fw / 2, fy + 162 * S), "festivos", font=sans(28, "SemiBold"), fill=TINTA, anchor="mm")
+    g.text((fx + fw / 2, fy + 190 * S), "con los locales" if d.get("comunidad") else "sin contar locales", font=sans(18), fill=GRIS, anchor="mm")
     # Meses
     tipos = {f["fecha"]: f["tipo"] for f in d["fiestas"]}
     cw, ch, gx, gy = 350 * S, 280 * S, 45 * S, 18 * S
-    x_ini, y_ini = 70 * S, 420 * S
+    x_ini, y_ini = 70 * S, 410 * S
     paso, alto = 48 * S, 34 * S
     for m in range(12):
         x0, y0 = x_ini + (m % 3) * (cw + gx), y_ini + (m // 3) * (ch + gy)
@@ -630,40 +639,41 @@ def _dibujar(d, ruta_png, ruta_pdf, colores=None):
             iso = date(d["anio"], m + 1, dia).isoformat()
             tp = tipos.get(iso)
             caja = (cx + 3 * S, cy + 2 * S, cx + paso - 3 * S, cy + alto - 2 * S)
-            if tp == "nacional":
-                g.rounded_rectangle(caja, 6 * S, fill=N_BG)
-                color, fnt = N_TX, sans(19, "Bold")
-            elif tp in ("autonómica", "insular"):
-                g.rounded_rectangle(caja, 6 * S, fill=A_BG)
-                color, fnt = A_TX, sans(19, "Bold")
-            elif tp == "local":
-                g.rounded_rectangle(caja, 6 * S, fill=L_BG)
-                color, fnt = L_TX, sans(19, "Bold")
+            fondo = {"nacional": N_BG, "autonómica": A_BG, "insular": A_BG, "local": L_BG}.get(tp)
+            if fondo:
+                g.rounded_rectangle(caja, 3 * S, fill=fondo)
+                sombra = tuple(max(0, int(c * .78)) for c in fondo)
+                g.rectangle((caja[0] + 2 * S, caja[3] - 3 * S, caja[2] - 2 * S, caja[3]), fill=sombra)
+                color = {"nacional": N_TX, "local": L_TX}.get(tp, A_TX)
+                fnt = sans(19, "SemiBold")
             elif pos % 7 > 4:
-                g.rounded_rectangle(caja, 6 * S, fill=CAL)
+                g.rounded_rectangle(caja, 3 * S, fill=CAL)
                 color, fnt = GRIS, sans(19)
             else:
                 color, fnt = TINTA, sans(19, "Medium")
-            g.text((cx + paso / 2, cy + alto / 2), str(dia), font=fnt, fill=color, anchor="mm")
+            g.text((cx + paso / 2, cy + alto / 2 - 1 * S), str(dia), font=fnt, fill=color, anchor="mm")
     # Pie: leyenda, casillas para las fiestas locales y fuente
-    yl = H - 150 * S
+    yl = H - 168 * S
     g.line((70 * S, yl - 24 * S, W - 70 * S, yl - 24 * S), fill=JUNTA, width=2 * S)
     items = (("Festivo nacional", N_BG), ("Festivo autonómico", A_BG)) + ((("Fiesta local", L_BG),) if d.get("comunidad") else ())
     x = 70 * S
     for txt, col in items:
-        g.rounded_rectangle((x, yl, x + 34 * S, yl + 26 * S), 6 * S, fill=col)
+        g.rounded_rectangle((x, yl, x + 34 * S, yl + 26 * S), 3 * S, fill=col)
         g.text((x + 46 * S, yl + 13 * S), txt, font=sans(20, "Medium"), fill=TINTA, anchor="lm")
         x += 300 * S
     if not d.get("comunidad"):
         g.text((x, yl + 13 * S), "Mis fiestas locales", font=sans(20, "Medium"), fill=TINTA, anchor="lm")
         for k in range(2):
             bx = x + 200 * S + k * 70 * S
-            g.rounded_rectangle((bx, yl - 4 * S, bx + 52 * S, yl + 30 * S), 6 * S, outline=L_TX, width=3 * S)
+            g.rounded_rectangle((bx, yl - 4 * S, bx + 52 * S, yl + 30 * S), 3 * S, outline=L_TX, width=3 * S)
     fte = f"Fuente: {d['fuente']['boe']} ({d['fuente']['id']})"
     if d.get("fuente_local"):
         fte = f"Fuentes: {d['fuente']['boe']} y {d['fuente_local']['boletin']}"
-    g.text((70 * S, H - 70 * S), fte, font=sans(18), fill=GRIS, anchor="lm")
-    g.text((W - 70 * S, H - 70 * S), "calendariohoy", font=serif(26), fill=TINTA, anchor="rm")
+    g.text((70 * S, H - 92 * S), fte, font=sans(18), fill=GRIS, anchor="lm")
+    g.text((W - 70 * S, H - 92 * S), "calendariohoy.com", font=serif(26), fill=TINTA, anchor="rm")
+    tp_ = 32 * S
+    for i in range(W // tp_ + 1):
+        azulejo(g, i * tp_, H - tp_, tp_)
     final = im.resize((W // S, H // S), Image.LANCZOS)
     final.quantize(colors=128, method=Image.Quantize.MEDIANCUT).save(ruta_png, optimize=True)
     final.save(ruta_pdf, "PDF", resolution=150)

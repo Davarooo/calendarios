@@ -55,8 +55,37 @@ def enlace_cuentas(sitio):
     return f'<a href="{sitio}/cuenta-regresiva/">Cuenta regresiva</a>' if (DOCS / "cuenta-regresiva" / "index.html").exists() else ""
 
 
+def franja_cuentas(sitio, n=6):
+    """Proximas cuentas regresivas, cada una con sus colores: enlaza el calendario laboral con las fechas especiales."""
+    ruta = DOCS / "cuenta-regresiva" / "datos.json"
+    if not ruta.exists():
+        return ""
+    ev = json.loads(ruta.read_text(encoding="utf-8")).get("eventos", {})
+    hoy = datetime.now(timezone.utc).date().isoformat()
+    vistos, prox = set(), []
+    for e in sorted(ev.values(), key=lambda e: e["fecha"]):
+        if e["fecha"] >= hoy and e["url"] not in vistos and "/cuenta-regresiva/" in e["url"]:
+            vistos.add(e["url"])
+            prox.append(e)
+    if not prox:
+        return ""
+    MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    items = "".join(
+        f'<li><a href="{html.escape(e["url"])}" style="--f:{e["fondo"]};--t:{e["texto"]};--a:{e["acento"]}">'
+        f'<b>{int(e["fecha"][8:])} {MES[int(e["fecha"][5:7]) - 1]}</b><span>{html.escape(e["nombre"])}</span>'
+        f'<em data-f="{e["fecha"]}"></em></a></li>' for e in prox[:n])
+    js = ('<script>document.querySelectorAll(".ch-cr em[data-f]").forEach(function(x){var d=Math.round((new Date(x.dataset.f+"T12:00:00Z")'
+          '-new Date(new Date().toISOString().slice(0,10)+"T12:00:00Z"))/864e5);x.textContent=d>1?"Faltan "+d+" días":d==1?"Mañana":"Es hoy"})</script>')
+    return (f'<section class="ch-cr" aria-labelledby="ch-cr-t"><h2 id="ch-cr-t">Cuentas regresivas</h2>'
+            f'<p>Cuántos días faltan para las próximas fechas. <a href="{sitio}/cuenta-regresiva/">Ver todas</a>.</p><ul>{items}</ul></section>{js}')
+
+
 def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, miga="", texto=False):
     og = f'<meta property="og:image" content="{imagen}">' if imagen else ""
+    es_portada = canonical.rstrip("/") == sitio.rstrip("/")
+    if es_portada and "</section>" in cuerpo:  # en la portada, las fechas especiales van justo despues del resumen
+        i = cuerpo.index("</section>") + len("</section>")
+        cuerpo = cuerpo[:i] + franja_cuentas(sitio) + cuerpo[i:]
     if texto:
         cuerpo = f'<div class="texto">{cuerpo}</div>'
     return f"""<!DOCTYPE html>
@@ -69,6 +98,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
 <div class="w cab">{miga}<h1>{html.escape(h1 or titulo)}</h1></div></header>
 <main class="w">
 {cuerpo}
+{"" if texto or es_portada else franja_cuentas(sitio)}
 </main>
 <footer class="pie"><div class="w"><a href="{sitio}/acerca/">Acerca de</a><a href="{sitio}/metodologia/">Metodología</a><a href="{sitio}/privacidad/">Privacidad</a><a href="{sitio}/contacto/">Contacto</a><a href="{sitio}/aviso-legal/">Aviso legal</a><span>Datos oficiales del BOE y de los boletines autonómicos.</span></div></footer>
 </body></html>
