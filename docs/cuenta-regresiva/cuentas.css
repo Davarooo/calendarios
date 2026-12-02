@@ -138,3 +138,13 @@ main:has(.papel)+.pie,main:has(.papel)+.pie a{color:#C9D2E3}
 @media (max-width:599px){.heroe .taco{display:none}}
 @media (max-width:719px){body::before{height:36px;background-size:36px 36px}.pie::before{height:36px;top:-36px;background-size:36px 36px}.tacos{grid-template-columns:repeat(2,1fr);gap:16px 14px}}
 @media (prefers-reduced-motion:reduce){.tacos a{transition:none}}
+/* páginas de cada fecha: cuerpo sobre papel y próximas fechas como hojas de taco */
+.papel .cuerpo+.proximas{padding-top:0;padding-bottom:72px}
+.papel .datos li,.papel .faq details{border-color:var(--junta)}
+.papel .datos span{color:var(--gris)}
+.papel .faq summary{color:var(--tinta)}
+.papel .fuentes,.papel .fuentes a{color:var(--gris)}
+.f-serif .num{font-size:clamp(52px,9.6vw,148px);line-height:1}
+.papel{z-index:3}
+.papel .fuentes h2{color:var(--tinta)}
+.proximas h2+ul{margin-top:24px}

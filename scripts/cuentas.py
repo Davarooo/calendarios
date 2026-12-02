@@ -407,7 +407,7 @@ def _gramatica(t):
 
 def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pais="", alternativas=None, extra_head="", pagina_web=None):
     sitio, base = ctx["sitio"], ctx["base"]
-    fuente = "f-anton" if tema.get("fuente") == "anton" else "f-serif"
+    fuente = "f-serif"  # dic 2026: todas las fechas con Young Serif (Anton se veía a plantilla)
     css = f"{ctx['assets']}/cuentas.css?v={ctx['css_v']}"
     pre = (f'<link rel="preload" href="{ctx["assets"]}/anton.woff2" as="font" type="font/woff2" crossorigin>' if fuente == "f-anton"
            else f'<link rel="preload" href="{ctx["assets"]}/fuentes/youngserif.woff2" as="font" type="font/woff2" crossorigin>')
@@ -637,8 +637,9 @@ def generar(lang, cfg, args, salida_raiz):
                          f'<p class="num" id="num">{esc(ev["corto"])}</p>'
                          f'<p class="detalle respuesta">{esc(respuesta)}</p>{extra_sec}<p class="aviso" id="aviso"></p></section>'
                          + escena_html(tema, i) +
-                         f'<div class="w cuerpo"><div><section><h2>{T("Fecha en cada país", "Date in each country")}</h2>{lista_html(filas)}</section></div>'
-                         f'<div>{faq_html(faq)}{fuentes_html(ev, hoy)}</div></div>')
+                         f'<div class="papel"><div class="w cuerpo"><div><section><h2>{T("Fecha en cada país", "Date in each country")}</h2>{lista_html(filas)}</section></div>'
+                         f'<div>{faq_html(faq)}{fuentes_html(ev, hoy)}</div></div>'
+                         + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None
         else:
             regla = regla_para(ev, p)
@@ -751,12 +752,12 @@ def generar(lang, cfg, args, salida_raiz):
                 hero = hero.replace(hero[hero.index('<p class="num"'):hero.index('</p>', hero.index('<p class="num"')) + 4],
                                     f'<p class="num" id="num">{"Terminaron" if estado == "pasado" and ev.get("plural") else "Ya pasó" if estado == "pasado" else "En curso"}</p>')
             main_html = (hero + escena_html(tema, i) +
-                         f'<div class="w cuerpo"><div><section><h2>{T("Datos", "Key facts")}</h2><ul class="datos">'
+                         f'<div class="papel"><div class="w cuerpo"><div><section><h2>{T("Datos", "Key facts")}</h2><ul class="datos">'
                          + "".join(f"<li><span>{esc(k)}</span>{esc(v)}</li>" for k, v in datos)
                          + f'</ul><p style="margin-top:16px">{esc(texto)}</p></section>'
                          + (f'<section><h2>{esc(ev["corto"])}{esc(en_pais)} {T("en los próximos años", "in the coming years")}</h2><ul class="datos">{filas_anios}</ul></section>' if len(anios) > 1 else "")
-                         + otras + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) +
-                         f'<section><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{lista_proximas(proximas[:8], pg["url"])}</section></div></div>')
+                         + otras + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
+                         + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None if estado else f
             wid = ev["slug"] + (f"-{paises[p]['slug']}" if p and not pg.get("unico") else "")
             if not estado:
