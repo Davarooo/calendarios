@@ -75,10 +75,6 @@ a{color:inherit}
 @font-face{font-family:"Fira Sans";src:url("fuentes/firasans-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url("fuentes/firasans-600.woff2") format("woff2");font-weight:600 700;font-display:swap}
 body{font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-body::before{content:"";display:block;height:18px;position:relative;z-index:3;
-background:radial-gradient(circle at 0 0,transparent 7px,var(--acento) 7.5px,var(--acento) 9px,transparent 9.5px) 0 0/18px 18px,
-radial-gradient(circle at 100% 100%,transparent 7px,var(--acento) 7.5px,var(--acento) 9px,transparent 9.5px) 0 0/18px 18px,
-radial-gradient(circle,var(--acento) 1.6px,transparent 2.2px) 9px 9px/18px 18px}
 .marca{font:400 1.3rem "Young Serif",Georgia,serif}
 .marca i{border-radius:2px;width:20px;height:20px}
 .f-serif .num{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em}
@@ -90,3 +86,55 @@ radial-gradient(circle,var(--acento) 1.6px,transparent 2.2px) 9px 9px/18px 18px}
 .cuerpo h2{font:400 24px/1.15 "Young Serif",Georgia,serif;display:flex;align-items:center;gap:10px}
 .cuerpo h2::before{content:"";flex:0 0 14px;height:14px;border-radius:2px;background:conic-gradient(var(--acento) 0 25%,var(--texto) 0 50%,var(--acento) 0 75%,var(--texto) 0)}
 .lista a{border-radius:3px}
+
+/* Capa azulejo v3 (dic 2026): friso de azulejo pintado con los colores de cada fecha, papel con grano, hojas de taco */
+:root{--grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .12 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29'/%3E%3C/svg%3E");--tinta:#13203A;--rojo:#C8372D;--gris:#566277;--junta:#D3DBE8;--serif:"Young Serif",Georgia,serif}
+body{background:var(--fondo) var(--grano)}
+body::before{content:"";display:block;height:48px;position:relative;z-index:3;background:var(--azulejo) 0 0/48px 48px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.marca i{width:22px;height:22px;border-radius:2px;background:var(--azulejo) center/22px 22px;box-shadow:0 0 0 1px var(--linea)}
+.cuerpo h2::before{flex-basis:22px;height:22px;border-radius:0;background:var(--azulejo) center/22px 22px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+/* héroe con la hoja de taco de la fecha */
+.heroe-t{display:flex;flex-direction:column;gap:16px;min-width:0}
+.heroe.con-taco{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:56px}
+.taco{flex:0 0 210px;position:relative;margin-top:18px;transform:rotate(2.2deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.32))}
+.taco::before{content:"";position:absolute;top:-9px;left:28px;right:28px;height:18px;z-index:2;
+background:radial-gradient(circle at 9px 9px,#2a2f3a 4px,#9aa3b5 4.6px,#9aa3b5 6px,transparent 6.6px) 0 0/40px 18px repeat-x}
+.taco>div{background:#fff;color:var(--tinta);text-align:center;overflow:hidden;border-radius:3px}
+.taco p{margin:0}
+.taco .m{background:var(--rojo);color:#fff;font:600 .95rem "Fira Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:16px 8px 8px}
+.taco .d{font:400 6.4rem/1 var(--serif);padding:14px 0 2px}
+.taco .s{font:600 1rem "Fira Sans",sans-serif;color:var(--rojo);text-transform:capitalize}
+.taco .f{font:400 1.1rem/1.25 var(--serif);padding:8px 14px 12px}
+.taco>div::after{content:"";display:block;height:46px;border-top:1px dashed #C9D0DD;background:repeating-linear-gradient(#fff 0 22px,#EEF1F6 22px 23px)}
+/* portada: el cuerpo va sobre papel, como el calendario laboral */
+.papel{--texto:var(--tinta);--suave:var(--gris);--linea:var(--junta);--acento:#1B3A9E;background:#F7F8FB var(--grano);color:var(--tinta);position:relative;z-index:1}
+.proximas{padding-top:44px}
+.proximas h2{margin:0 0 6px;font:400 clamp(28px,3.4vw,36px)/1.1 var(--serif);display:flex;align-items:center;gap:14px}
+.proximas h2::before{content:"";flex:0 0 28px;height:28px;background:var(--azulejo) center/28px 28px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.proximas>p{margin:0 0 24px;color:var(--gris);max-width:62ch}
+.tacos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.tacos li{display:flex}
+.tacos a{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;color:var(--tinta);text-decoration:none;border-radius:3px;overflow:hidden;
+box-shadow:0 1px 0 var(--junta),0 10px 18px -12px rgba(19,32,58,.5);transition:transform .15s}
+.tacos li:nth-child(odd) a{transform:rotate(-1deg)}.tacos li:nth-child(even) a{transform:rotate(1deg)}
+.tacos a:hover,.tacos a:focus-visible{transform:rotate(0) translateY(-3px)}
+.tacos i{align-self:stretch;background:var(--rojo);color:#fff;font:600 .8rem "Fira Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;padding:9px 0 7px}
+.tacos b{font:400 3.4rem/1 var(--serif);padding:12px 0 4px}
+.tacos span{font-weight:600;font-size:.92rem;line-height:1.25;padding:0 12px;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tacos em{font-style:normal;font-size:.8rem;color:var(--gris);align-self:stretch;padding:8px 0;border-top:1px dashed #C9D0DD;margin-top:10px}
+.papel .cuerpo{padding-top:48px;padding-bottom:64px}
+.papel .lista a{background:#fff;border:1px solid var(--junta);margin-bottom:4px;box-shadow:inset 0 -2px 0 var(--junta)}
+.papel .lista a:hover{background:#1B3A9E;color:#fff;border-color:#1B3A9E}.papel .lista a:hover small,.papel .lista a:hover strong{color:#fff}
+.papel .lista strong{color:#1B3A9E}
+.papel .cuerpo a{color:#1B3A9E}.papel .lista a{color:var(--tinta)}
+/* pie con friso a todo el ancho */
+.pie{border-top:0;position:relative;padding-top:24px}
+.pie::before{content:"";position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);top:-48px;height:48px;background:var(--azulejo) 0 0/48px 48px}
+.papel+.pie,main:has(.papel)+.pie{margin-top:48px}
+main:has(.papel)+.pie::after{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:0;bottom:0;background:var(--tinta)}
+main:has(.papel)+.pie,main:has(.papel)+.pie a{color:#C9D2E3}
+.cuerpo{padding-bottom:104px}
+@media (max-width:899px){.heroe.con-taco{flex-direction:column;gap:8px}.taco{flex-basis:auto;width:170px;margin:18px 0 0 6px}.taco .d{font-size:5rem}.taco-ev{display:none}}
+@media (max-width:599px){.heroe .taco{display:none}}
+@media (max-width:719px){body::before{height:36px;background-size:36px 36px}.pie::before{height:36px;top:-36px;background-size:36px 36px}.tacos{grid-template-columns:repeat(2,1fr);gap:16px 14px}}
+@media (prefers-reduced-motion:reduce){.tacos a{transition:none}}

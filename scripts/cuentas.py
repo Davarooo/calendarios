@@ -289,9 +289,57 @@ def particulas_html(tema, semilla, cuantas=20):
     return f'<div class="cielo" aria-hidden="true">{"".join(spans)}</div>'
 
 
+def _lum(hexa):
+    h = hexa.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def azulejo_svg(fondo, dibujo, punto):
+    """Azulejo pintado de la marca (el mismo de plantillas/estilo.css) con los colores de cada fecha."""
+    from urllib.parse import quote
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' fill='{fondo}'/>"
+           f"<g fill='{dibujo}'><path d='M0 0h11a11 11 0 0 1-11 11z'/><path d='M48 0v11a11 11 0 0 1-11-11z'/>"
+           "<path d='M0 48v-11a11 11 0 0 1 11 11z'/><path d='M48 48h-11a11 11 0 0 1 11-11z'/>"
+           "<ellipse cx='24' cy='13.5' rx='4.2' ry='7.5'/><ellipse cx='24' cy='34.5' rx='4.2' ry='7.5'/>"
+           "<ellipse cx='13.5' cy='24' rx='7.5' ry='4.2'/><ellipse cx='34.5' cy='24' rx='7.5' ry='4.2'/></g>"
+           f"<g fill='none' stroke='{dibujo}' stroke-width='1.2'><path d='M24 2v4M24 42v4M2 24h4M42 24h4'/>"
+           "<circle cx='24' cy='24' r='16.5' stroke-dasharray='2 3'/></g>"
+           f"<circle cx='24' cy='24' r='4.6' fill='{punto}'/><circle cx='24' cy='24' r='1.8' fill='{fondo}'/>"
+           f"<g fill='{punto}'><circle cx='14' cy='14' r='1.6'/><circle cx='34' cy='14' r='1.6'/>"
+           "<circle cx='14' cy='34' r='1.6'/><circle cx='34' cy='34' r='1.6'/></g>"
+           "<rect x='.5' y='.5' width='47' height='47' fill='none' stroke='rgba(0,0,0,.14)'/></svg>")
+    return "url(data:image/svg+xml," + quote(svg, safe="/:=,.-") + ")"  # sin comillas: va dentro de style="..."
+
+
 def estilo_tema(t):
+    if _lum(t["fondo"]) < .35:   # fondo oscuro: azulejo claro pintado con el color de la fecha
+        az = azulejo_svg(t["texto"] if _lum(t["texto"]) > .75 else "#F8F9FC", t["fondo"], t["acento"])
+    else:                        # fondo claro: azulejo blanco pintado con el acento
+        az = azulejo_svg("#FFFFFF", t["acento"], t["texto"])
     return (f'--fondo:{t["fondo"]};--texto:{t["texto"]};--suave:{t["suave"]};--acento:{t["acento"]};'
-            f'--suelo:{t["suelo"]};--linea:{rgba(t["suave"], .28)}')
+            f'--suelo:{t["suelo"]};--linea:{rgba(t["suave"], .28)};--azulejo:{az}')
+
+
+def taco_html(f, nombre, clase=""):
+    """Hoja de taco de calendario (la misma pieza de la portada del calendario laboral)."""
+    M, D = L["meses"], L["dias"]
+    return (f'<div class="taco {clase}" aria-hidden="true"><div><p class="m">{M[f.month - 1]} {f.year}</p><p class="d">{f.day}</p>'
+            f'<p class="s">{D[f.weekday()]}</p><p class="f">{esc(nombre)}</p></div></div>')
+
+
+def tacos_html(items, n=8):
+    """Próximas fechas como hojas de taco; 'faltan N días' se recalcula en el navegador."""
+    M = L["meses"]
+    hojas = "".join(f'<li><a href="{it["url"]}"><i>{M[it["fecha"].month - 1][:3]}</i><b>{it["fecha"].day}</b>'
+                    f'<span>{esc(it["corto"])}</span><em data-f="{it["fecha"].isoformat()}">{dias_txt(it["dias"])}</em></a></li>'
+                    for it in items[:n])
+    hoy_t, man_t = T("Es hoy", "Today"), T("Mañana", "Tomorrow")
+    js = ("<script>(function(){var a=new Date(),h=new Date(a.getFullYear(),a.getMonth(),a.getDate());"
+          "document.querySelectorAll('.tacos em[data-f]').forEach(function(e){var p=e.getAttribute('data-f').split('-'),"
+          "n=Math.round((new Date(+p[0],+p[1]-1,+p[2])-h)/864e5);"
+          f"e.textContent=n<=0?'{hoy_t}':n===1?'{man_t}':" + T("'Faltan '+n+' días'", "'In '+n+' days'") + "})})()</script>")
+    return f'<ul class="tacos">{hojas}</ul>{js}'
 
 
 TEMA_NEUTRO = {"fondo": "#1B3A9E", "texto": "#FFFFFF", "suave": "#C8D3F2", "acento": "#F2C36B", "suelo": "#142C7A", "fuente": "serif"}  # banda cobalto de plantillas/estilo.css
@@ -442,15 +490,15 @@ def hitos_html(hitos, hoy):
     return f'<ul class="hitos">{"".join(fichas)}</ul>'
 
 
-def heroe(h1, dias, respuesta, extras, ics_url):
+def heroe(h1, dias, respuesta, extras, ics_url, taco=""):
     a, n, d = frase_dias(dias)
     reloj = T("Hoy es el día", "It's today") if dias <= 0 else f"{dias} d"
     num = (f"{a} " if a else "") + f"<b>{n}</b>" + (f" {d}" if d else "")
-    return (f'<section class="w heroe"><h1>{esc(h1)}</h1>'
+    return (f'<section class="w heroe{" con-taco" if taco else ""}"><div class="heroe-t"><h1>{esc(h1)}</h1>'
             f'<p class="num" id="num">{num}</p>'
             f'<p class="detalle respuesta">{esc(respuesta)}</p>' + extras +
             f'<p class="reloj"><span>{T("Exacto", "Exactly")}: <span id="reloj-txt">{reloj}</span></span><a class="ics" href="{ics_url}" download>{T("Añadir a mi calendario", "Add to my calendar")}</a></p>'
-            f'<p class="aviso" id="aviso"></p></section>')
+            f'<p class="aviso" id="aviso"></p></div>{taco}</section>')
 
 
 # ---------- Contador para insertar ----------
@@ -694,7 +742,7 @@ def generar(lang, cfg, args, salida_raiz):
                     [(nm, larga(fs)) for nm, fs, _, _ in sec_items]
             ics_nombre = f"{ev['corto']}{en_pais if p and not pg.get('unico') else ''}"
             (destino / "evento.ics").write_text(ics(ics_nombre, f, fin, pg["url"]), encoding="utf-8")
-            hero = heroe(h1, n, respuesta, extras, f"{pg['url']}evento.ics")
+            hero = heroe(h1, n, respuesta, extras, f"{pg['url']}evento.ics", taco_html(f, ev["corto"], "taco-ev"))
             if estado:
                 hero = hero.replace(hero[hero.index('<p class="num"'):hero.index('</p>', hero.index('<p class="num"')) + 4],
                                     f'<p class="num" id="num">{"Terminaron" if estado == "pasado" and ev.get("plural") else "Ya pasó" if estado == "pasado" else "En curso"}</p>')
@@ -731,14 +779,18 @@ def generar(lang, cfg, args, salida_raiz):
     num = T(f'{esc(primero["corto"])} en <b>{dias_txt(primero["dias"])}</b>', f'{esc(primero["corto"])} in <b>{dias_txt(primero["dias"])}</b>')
     intro = T("Cada fecha se calcula con su regla: día fijo, domingo concreto del mes o Pascua. Cuando cambia según el país, tiene una página para cada uno.",
               "Every date is calculated from its rule: a fixed day, a set weekday of the month or Easter. When it differs by country, each country has its own page.")
-    main_html = (f'<section class="w heroe"><h1>{h1}</h1><p class="num">{num}</p><p class="detalle respuesta">{intro}</p><p class="aviso" id="aviso"></p></section>'
-                 f'<div class="w cuerpo"><div><section><h2>{T("Próximas fechas", "Coming up")}</h2>{lista_proximas(proximas, "")}</section></div>'
+    main_html = (f'<section class="w heroe con-taco"><div class="heroe-t"><h1>{h1}</h1><p class="num">{num}</p><p class="detalle respuesta">{intro}</p><p class="aviso" id="aviso"></p></div>'
+                 f'{taco_html(primero["fecha"], primero["corto"])}</section>'
+                 f'<div class="papel"><section class="w proximas"><h2>{T("Próximas fechas", "Coming up")}</h2>'
+                 f'<p>{T("Toca una fecha para ver la cuenta exacta, la regla que la fija y los próximos años.", "Tap a date for the exact count, the rule behind it and the next few years.")}</p>'
+                 f'{tacos_html(proximas, 12)}</section>'
+                 f'<div class="w cuerpo"><div><section><h2>{T("Todas las fechas", "Every date")}</h2>{lista_proximas(proximas, "")}</section></div>'
                  f'<div><section><h2>{T("Fechas que cambian por país", "Dates that differ by country")}</h2>'
                  + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
                  + T(f'Copia el código y muestra cualquiera de estas cuentas regresivas en tu página. <a href="{base}/insertar/">Ver el código</a>.',
                      f'Copy the code and show any of these countdowns on your own page. <a href="{base}/embed/">Get the code</a>.')
-                 + '</p></section></div></div>')
+                 + '</p></section></div></div></div>')
     miga = [(L["marca_inicio"], f"{sitio}/" if LANG == "es" else f"{base}/")] + ([(L["marca_seccion"], f"{base}/")] if f"{base}/" != (f"{sitio}/" if LANG == "es" else f"{base}/") else [])
     titulo = T("Cuenta regresiva: cuándo es y cuántos días faltan para Navidad, el Día del Padre y más",
                "Countdown: how many days until Christmas, Thanksgiving, Mother’s Day and more")
