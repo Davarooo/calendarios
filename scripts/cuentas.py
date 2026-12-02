@@ -409,7 +409,8 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     sitio, base = ctx["sitio"], ctx["base"]
     fuente = "f-anton" if tema.get("fuente") == "anton" else "f-serif"
     css = f"{ctx['assets']}/cuentas.css?v={ctx['css_v']}"
-    pre = f'<link rel="preload" href="{ctx["assets"]}/anton.woff2" as="font" type="font/woff2" crossorigin>' if fuente == "f-anton" else ""
+    pre = (f'<link rel="preload" href="{ctx["assets"]}/anton.woff2" as="font" type="font/woff2" crossorigin>' if fuente == "f-anton"
+           else f'<link rel="preload" href="{ctx["assets"]}/fuentes/youngserif.woff2" as="font" type="font/woff2" crossorigin>')
     script = SCRIPT.replace("%ZONAS%", json.dumps(ctx["zonas"])).replace("%ALT%", json.dumps(alternativas or {}, ensure_ascii=False)).replace("%I18N%", i18n_js())
     u = ctx["rutas"]
     if LANG == "es":
@@ -431,7 +432,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     return _gramatica(f"""<!DOCTYPE html>
 <html lang="{L['html_lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">{ADSENSE_META}{ADSENSE_JS if L['html_lang'].startswith('es') else ''}<link rel="icon" href="{ctx['assets']}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{ctx['assets']}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{ctx['assets']}/apple-touch-icon.png">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">{ADSENSE_META}<link rel="preload" href="{ctx['assets']}/fuentes/firasans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="{ctx['assets']}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{ctx['assets']}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{ctx['assets']}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:url" content="{canonical}">
 {pre}<link rel="stylesheet" href="{css}">{extra_head}{jsonld(miga, faq, pagina_web)}</head>
 <body class="{fuente}" style="{estilo_tema(tema)}"{datos_fecha} data-pais="{pais}">
@@ -442,6 +443,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
 </main>
 <footer class="w pie">{pie}<span>{L['pie']}</span></footer>
 {script}
+{ADSENSE_JS if L['html_lang'].startswith('es') else ''}
 </body></html>
 """)
 

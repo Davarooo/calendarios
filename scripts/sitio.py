@@ -94,7 +94,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)}</title><meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">{ADSENSE_META}{ADSENSE_JS}<link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">{ADSENSE_META}<link rel="preload" href="{sitio}/fuentes/youngserif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{sitio}/fuentes/firasans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
 <link rel="stylesheet" href="{css}"></head><body>
 <header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav><a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
@@ -104,6 +104,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
 {"" if texto or es_portada else franja_cuentas(sitio)}
 </main>
 <footer class="pie"><div class="w"><a href="{sitio}/acerca/">Acerca de</a><a href="{sitio}/metodologia/">Metodología</a><a href="{sitio}/privacidad/">Privacidad</a><a href="{sitio}/contacto/">Contacto</a><a href="{sitio}/aviso-legal/">Aviso legal</a><span>Datos oficiales del BOE y de los boletines autonómicos.</span></div></footer>
+{ADSENSE_JS}
 </body></html>
 """
 
