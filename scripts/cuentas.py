@@ -997,7 +997,7 @@ def generar_canada(cfg, args, salida_raiz):
         destino.mkdir(parents=True)
         todas = [(r[0], r[1]) for y in anios for r in fechas_j(j, y)]
         (destino / "holidays.ics").write_text(_ca_ics(f"{nom} statutory holidays", todas, url_j(j)), encoding="utf-8")
-        hero = heroe(h1, dias, respuesta, extras, f"{url_j(j)}holidays.ics").replace("Add to my calendar", "Add all to my calendar")
+        hero = heroe(h1, dias, respuesta, extras, f"{url_j(j)}holidays.ics", taco_html(prox[1], prox[0])).replace("Add to my calendar", "Add all to my calendar")
         hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next: <b>{esc(prox[0])}</b>, {esc(fecha_txt(prox[1], prox[2]))}</p><p class="num"', 1)
         if j.get("intro"):
             hero = hero.replace('</p><ul class="hitos">', f' {esc(j["intro"])}</p><ul class="hitos">', 1)
@@ -1056,10 +1056,10 @@ def generar_canada(cfg, args, salida_raiz):
                     "gets another day off with pay; the official source below explains the rules."))
         otras = lista_html([fila(url_j(k), nombre_j(k), f"{len(k['festivos'])} holidays", "") for k in jurs if k is not j])
         fuentes = "".join(f'<li><a href="{x}" rel="nofollow noopener">{esc(t)}</a></li>' for t, x in j["fuentes"])
-        main_html = (hero + f'<div class="w cuerpo"><div>{tablas}{puentes_html}{no_html}</div><div>{faq_html(faq)}'
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}{puentes_html}{no_html}</div><div>{faq_html(faq)}'
                      f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>List checked against the official source on {larga(revisado)}. '
                      f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>. Dates are calculated from each holiday’s legal rule.</p></div>'
-                     f'<section><h2>Other provinces and territories</h2>{otras}</section></div></div>')
+                     f'<section><h2>Other provinces and territories</h2>{otras}</section></div></div></div>')
         miga = [inicio, ("Canada statutory holidays", f"{base}/"), (nom if not es_fed else "Federal", url_j(j))]
         desc = f"{sig}. {respuesta} Full list with dates, long weekends, what is not a stat holiday, and a calendar file."
         pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url_j(j), "inLanguage": "en",
@@ -1111,12 +1111,12 @@ def generar_canada(cfg, args, salida_raiz):
            ("Do federal statutory holidays apply to everyone?",
             "No. The Canada Labour Code list covers federally regulated workplaces such as banks, airlines and the federal public service. "
             "Most other employees follow the list of their province or territory.")]
-    main_html = (f'<section class="w heroe"><h1>{esc(h1)}</h1><p class="num" id="num">{prox_nac[1]} in <b>{dias_txt(dias)}</b></p>'
-                 f'<p class="detalle respuesta">{esc(respuesta)}</p><p class="aviso" id="aviso"></p></section>'
-                 f'<div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section></div>'
+    main_html = (f'<section class="w heroe con-taco"><div class="heroe-t"><h1>{esc(h1)}</h1><p class="num" id="num">{prox_nac[1]} in <b>{dias_txt(dias)}</b></p>'
+                 f'<p class="detalle respuesta">{esc(respuesta)}</p><p class="aviso" id="aviso"></p></div>{taco_html(prox_nac[0], prox_nac[1])}</section>'
+                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section></div>'
                  f'<div>{faq_html(faq)}<div class="fuentes"><h2>Sources and updates</h2><p>Each page links to the official employment standards source of its province or '
                  f'territory. Lists checked on {larga(revisado)}; dates recalculated every day.</p></div></div></div>'
-                 f'<div class="w" style="padding-bottom:56px;position:relative;z-index:1">{matriz}</div>')
+                 f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{matriz}</div></div>')
     miga = [inicio, ("Canada statutory holidays", f"{base}/")]
     desc = respuesta
     pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en",
