@@ -113,9 +113,13 @@ def main():
             fallos.append(f"{slug}: placeholders sin reemplazar {sorted(set(sueltos))}")
         # 2. JSON-LD valido y con los tipos esperados
         try:
-            tipos = {b["@type"] for b in json.loads(ld[0])}
+            bloques = json.loads(ld[0])
+            tipos = {b["@type"] for b in bloques}
             if not {"FAQPage", "Dataset"} <= tipos:
                 fallos.append(f"{slug}: JSON-LD sin FAQPage/Dataset")
+            # Google Search Console pide "license" en cada Dataset (aviso del 2 dic 2026)
+            if any(b["@type"] == "Dataset" and not b.get("license") for b in bloques):
+                fallos.append(f"{slug}: Dataset sin license")
         except Exception as exc:
             fallos.append(f"{slug}: JSON-LD invalido ({exc})")
         # 3. Peso del codigo propio

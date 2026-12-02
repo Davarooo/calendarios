@@ -502,7 +502,7 @@ def jsonld(d, qs, url):
          "url": url, "isBasedOn": [d["fuente"]["url"], d["fuente_local"]["url"]] if d.get("fuente_local") else d["fuente"]["url"],
          "temporalCoverage": f"{d['anio']}-01-01/{d['anio']}-12-31",
          "spatialCoverage": {"@type": "Place", "name": d["region"] + (f", {d['comunidad']}" if d.get("comunidad") else "")},
-         "isAccessibleForFree": True,
+         "isAccessibleForFree": True, "license": f"{d['sitio']}/aviso-legal/",
          "creator": {"@type": "Organization", "name": "Calendario Hoy", "url": d["sitio"]},
          "distribution": [{"@type": "DataDownload", "encodingFormat": "image/png", "contentUrl": f"{d['assets']}/img/{slug_url(d)}.png"},
                           {"@type": "DataDownload", "encodingFormat": "application/pdf", "contentUrl": f"{d['assets']}/img/{slug_url(d)}.pdf"}]},
@@ -776,6 +776,7 @@ def valores_hub(d, cfg):
         {"@context": "https://schema.org", "@type": "Dataset", "name": d["titulo"], "description": d["meta_descripcion"],
          "url": f"@@URL:{d['slug']}@@", "isBasedOn": [d["fuente_local"]["url"], d["fuente"]["url"]],
          "temporalCoverage": f"{a}-01-01/{a}-12-31", "spatialCoverage": {"@type": "Place", "name": nom}, "isAccessibleForFree": True,
+         "license": f"{d['sitio']}/aviso-legal/",
          "creator": {"@type": "Organization", "name": "Calendario Hoy", "url": d["sitio"]}},
     ], ensure_ascii=False).replace("</", "<\\/")
     por_slug = {m["slug"]: m for m in d["municipios"]}
