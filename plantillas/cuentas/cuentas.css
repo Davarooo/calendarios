@@ -152,3 +152,7 @@ main:has(.papel)+.pie,main:has(.papel)+.pie a{color:#C9D2E3}
 .papel>.w>section>h2{margin:0 0 14px;font:400 24px/1.15 "Young Serif",Georgia,serif;display:flex;align-items:center;gap:10px}
 .papel>.w>section>h2::before{content:"";flex:0 0 22px;height:22px;background:var(--azulejo) center/22px 22px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .con-taco .num{font-size:clamp(48px,7.6vw,124px)}
+/* páginas de texto (About, Privacy, Contact) e insertar: título grande y cuerpo sobre papel */
+.heroe h1.num{color:var(--texto);font-size:clamp(44px,7vw,96px);max-width:none}
+.texto-p{padding-top:44px;padding-bottom:72px}
+.texto-p>p{margin:0;max-width:66ch;font-size:18px;line-height:1.7}

@@ -813,12 +813,12 @@ def generar(lang, cfg, args, salida_raiz):
         cod = snippet(ctx, wid, d["url"], T(f"Cuenta regresiva: {d['nombre']}", f"Countdown: {d['nombre']}"))
         bloques.append(f'<li class="ins"><h3>{esc(d["nombre"])}</h3><div class="ins-prev">{cod.split(chr(10))[0]}</div>'
                        f'<label>{T("Código para copiar", "Code to copy")}<textarea readonly rows="4" onclick="this.select()">{esc(cod)}</textarea></label></li>')
-    css_ins = '<style>.ins-lista{list-style:none;margin:0;padding:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}.ins h3{margin:0 0 8px;font-size:17px}.ins textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--linea);border-radius:10px;padding:10px;margin-top:6px;background:#fff;color:#14263A}.ins label{display:block;margin-top:10px;font-size:14px;color:var(--suave)}</style>'
+    css_ins = '<style>.ins-lista{list-style:none;margin:0;padding:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}.ins{background:#fff;border:1px solid var(--junta);border-top:4px solid var(--rojo);border-radius:3px;padding:18px 18px 20px;box-shadow:0 10px 18px -14px rgba(19,32,58,.45)}.ins h3{margin:0 0 10px;font:400 22px/1.2 "Young Serif",Georgia,serif}.ins textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--linea);border-radius:3px;padding:10px;margin-top:6px;background:#F7F8FB;color:#14263A}.ins label{display:block;margin-top:10px;font-size:14px;color:var(--suave)}</style>'
     h1 = T("Pon una cuenta regresiva en tu web", "Add a countdown to your website")
     intro = T("Gratis y sin registro. Copia el código de la fecha que quieras y pégalo en tu página: el número de días se actualiza solo cada día.",
               "Free, no sign-up. Copy the code for the date you want and paste it into your page: the number of days updates by itself every day.")
-    main_html = (f'<section class="w heroe"><h1>{h1}</h1><p class="detalle respuesta">{intro}</p></section>'
-                 f'<div class="w" style="padding-bottom:56px;position:relative;z-index:1"><ul class="ins-lista">{"".join(bloques)}</ul></div>'
+    main_html = (f'<section class="w heroe"><h1 class="num">{h1}</h1><p class="detalle respuesta">{intro}</p></section>'
+                 f'<div class="papel"><div class="w texto-p"><ul class="ins-lista">{"".join(bloques)}</ul></div></div>'
                  f'<script src="{ctx["assets"]}/contador.js" async></script>')
     miga_i = miga + [(h1, f"{base}/{ins}/")]
     (salida / ins / "index.html").write_text(pagina(ctx, tema, h1, intro, f"{base}/{ins}/", {"cielo": "", "main": main_html}, miga_i, None, extra_head=css_ins), encoding="utf-8")
@@ -845,7 +845,8 @@ def paginas_en(cfg, args, salida_raiz):
         d = (salida_raiz if u["separado"] else salida_raiz / "en") / slug
         d.mkdir(parents=True, exist_ok=True)
         url = f"{u['en_root']}/{slug}/"
-        main_html = f'<section class="w heroe"><h1>{esc(titulo)}</h1><p class="detalle">{esc(texto)}</p></section>'
+        main_html = (f'<section class="w heroe"><h1 class="num">{esc(titulo)}</h1></section>'
+                     f'<div class="papel"><div class="w texto-p"><p>{esc(texto)}</p></div></div>')
         miga = [(L["marca_inicio"], f"{base}/"), (titulo, url)]
         (d / "index.html").write_text(pagina(ctx, dict(TEMA_NEUTRO), f"{titulo} | Calendar Today", texto[:150], url,
                                              {"cielo": "", "main": main_html}, miga, None), encoding="utf-8")
