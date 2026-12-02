@@ -2,7 +2,9 @@
 
 Sitio estático en GitHub Pages construido por GitHub Actions. Los datos salen de boletines oficiales, las páginas se generan con plantillas en Python y el robot publica hasta 24 URLs nuevas al día. No hay credenciales ni servidores: todo corre en la nube con el permiso del propio repositorio.
 
-Sitio: https://davarooo.github.io/calendarios/
+Sitio: [calendariohoy.com](https://calendariohoy.com/) · Cuentas regresivas: [calendariohoy.com/cuenta-regresiva](https://calendariohoy.com/cuenta-regresiva/) · Edición en inglés: [thecalendartoday.com](https://thecalendartoday.com/) (festivos de Canadá en [thecalendartoday.com/statutory-holidays](https://thecalendartoday.com/statutory-holidays/))
+
+Antes en `davarooo.github.io/calendarios/`, que ahora redirige al dominio.
 
 ## Estado (19 nov 2026)
 
@@ -13,7 +15,7 @@ Sitio: https://davarooo.github.io/calendarios/
 | Validación SERP | 7 búsquedas en tu Chrome (escritorio, gl=es). Resultados abajo. |
 | Diseño | (Nov 2026) Paleta suave, igual que la sección de cuentas regresivas: fondo azul muy claro, cabecera sin barra, festivos nacionales en azul suave, autonómicos en ámbar suave y locales en verde suave, siempre con texto oscuro (contraste 6,9:1 o más). Las imágenes para imprimir usan la misma paleta (IMG_VERSION 2: el robot las redibuja todas en su próxima ejecución). Antes: concepto azulejo en cobalto. Calendario anual interactivo (consulta por defecto, planificador de vacaciones aparte), columna lateral con descarga y calculadora, mosaico de comunidades. |
 | Municipios de Murcia | 44 páginas municipales + listado de los 45 municipios con buscador. Fuente: BORM n.º 171 (27-07-2026, NPE A-270726-3718), anexo b). Día de la semana de las 90 fechas comprobado (0 discrepancias); los 12 festivos regionales del BORM coinciden con el BOE. Ulea no tiene página propia porque tiene las mismas fechas que Cieza (sería un duplicado): su fila del listado enlaza a Cieza. |
-| Search Console | Propiedad `https://davarooo.github.io/calendarios/` verificada con archivo HTML (`docs/google983d5cd5e361f55e.html`, no borrar). Sitemap enviado el 19-11-2026. |
+| Search Console | Propiedades de dominio `sc-domain:calendariohoy.com` y `sc-domain:thecalendartoday.com` (dic 2026), también en Bing Webmaster Tools con IndexNow. Antes: propiedad `https://davarooo.github.io/calendarios/` verificada con archivo HTML (`docs/google983d5cd5e361f55e.html`, no borrar). Sitemap enviado el 19-11-2026. |
 | Piloto | 20 URLs publicadas en GitHub Pages (España como portada + 19 territorios) y 5 páginas de confianza. 20/20 responden 200, 0 enlaces rotos. PageSpeed móvil (Madrid): rendimiento 100, LCP 1,4 s, CLS 0. |
 
 ## Validación SERP (19-11-2026, Chrome de escritorio, no incógnito móvil)
