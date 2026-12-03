@@ -417,7 +417,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
         menu = [(f"{u['sitio']}/", "Calendario laboral"), (f"{u['es_base']}/", "Cuenta regresiva"), (f"{u['es_base']}/insertar/", "Ponla en tu web")]
         confianza = [(f"{u['sitio']}/{s}/", n) for s, n in L["confianza"]]
     else:
-        menu = [(f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"),
+        menu = [(f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
                 (f"{u['en_base']}/embed/", "Add to your site"), (f"{u['es_base']}/", "En español")]
         confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("privacy", "Privacy"), ("contact", "Contact"))]
     enlaces = []
@@ -792,6 +792,9 @@ def generar(lang, cfg, args, salida_raiz):
                  f'<div class="w cuerpo"><div><section><h2>{T("Todas las fechas", "Every date")}</h2>{lista_proximas(proximas, "")}</section></div>'
                  f'<div><section><h2>{T("Fechas que cambian por país", "Dates that differ by country")}</h2>'
                  + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
+                 + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
+                     fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
+                     fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
                  + T(f'Copia el código y muestra cualquiera de estas cuentas regresivas en tu página. <a href="{base}/insertar/">Ver el código</a>.',
                      f'Copy the code and show any of these countdowns on your own page. <a href="{base}/embed/">Get the code</a>.')
@@ -1129,6 +1132,178 @@ def generar_canada(cfg, args, salida_raiz):
     return urls
 
 
+# ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
+TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
+UK_NACIONES = [
+    {"slug": "england-and-wales", "clave": "england-and-wales", "nombre": "England and Wales", "corto": "E&W", "en": "in England and Wales"},
+    {"slug": "scotland", "clave": "scotland", "nombre": "Scotland", "corto": "Scot", "en": "in Scotland"},
+    {"slug": "northern-ireland", "clave": "northern-ireland", "nombre": "Northern Ireland", "corto": "NI", "en": "in Northern Ireland"},
+]
+UK_FUENTE = "https://www.gov.uk/bank-holidays.json"
+
+
+def _uk_datos():
+    """JSON oficial de GOV.UK. En GitHub Actions se lee en vivo y se guarda; si falla, queda la copia del repositorio."""
+    archivo = L["datos"] / "uk.json"
+    datos = json.loads(archivo.read_text(encoding="utf-8"))
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        try:
+            import urllib.request
+            with urllib.request.urlopen(urllib.request.Request(UK_FUENTE, headers={"User-Agent": "calendartoday-bot"}), timeout=20) as r:
+                vivo = json.loads(r.read().decode("utf-8"))
+            if all(n["clave"] in vivo and vivo[n["clave"]].get("events") for n in UK_NACIONES):
+                for n in UK_NACIONES:
+                    datos[n["clave"]] = vivo[n["clave"]]
+                datos["revisado"] = date.today().isoformat()
+                print("UK: datos leídos en vivo de GOV.UK")
+        except Exception as e:
+            print(f"UK: GOV.UK no respondió ({e}); uso la copia guardada")
+    return datos
+
+
+def _uk_larga(f):
+    return f"{L['dias'][f.weekday()]} {f.day} {L['meses'][f.month - 1]} {f.year}"
+
+
+def _uk_nombre(e):
+    return e["title"] + (" (substitute day)" if "substitute" in (e.get("notes") or "").lower() else "")
+
+
+def generar_uk(cfg, args, salida_raiz):
+    """Páginas 'UK bank holidays': portada y una por nación (sitio en inglés)."""
+    global _ESTILO_FECHA
+    set_idioma("en")
+    _ESTILO_FECHA = "uk"
+    u = rutas(cfg, args)
+    datos = _uk_datos()
+    revisado = date.fromisoformat(datos["revisado"])
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/uk-bank-holidays"
+    salida = raiz_en / "uk-bank-holidays"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/London")).date()
+    inicio = (L["marca_inicio"], f"{u['en_base']}/")
+    url_n = lambda n: f"{base}/{n['slug']}/"
+    eventos = {n["clave"]: sorted(((_uk_nombre(e), date.fromisoformat(e["date"]), e["title"]) for e in datos[n["clave"]]["events"]), key=lambda r: r[1])
+               for n in UK_NACIONES}
+    anios = sorted({f.year for evs in eventos.values() for _, f, _ in evs if f.year >= hoy.year})[:2]
+    anios_txt = " and ".join(str(a) for a in anios)
+    corta = lambda d: f"{L['dias'][d.weekday()]} {d.day} {L['meses'][d.month - 1]}"
+    urls, resumen = [], []
+    for n in UK_NACIONES:
+        evs = eventos[n["clave"]]
+        prox = next(((nm, f) for nm, f, _ in evs if f >= hoy), None)
+        if not prox:
+            continue
+        dias = (prox[1] - hoy).days
+        por_anio = {y: [(nm, f) for nm, f, _ in evs if f.year == y] for y in anios}
+        resumen.append((n, prox, por_anio))
+        cuenta = "; ".join(f"{len(por_anio[y])} in {y}" for y in anios)
+        titulo = f"Bank Holidays {n['nombre']} {anios_txt}: Dates and Full List"
+        h1 = f"Bank holidays {n['en']} {anios_txt}"
+        respuesta = (f"{n['nombre']} {'have' if ' and ' in n['nombre'] else 'has'} " + " and ".join(f"{len(por_anio[y])} bank holidays in {y}" for y in anios)
+                     + ", as listed by GOV.UK. When one falls on a weekend, a substitute weekday is given.")
+        siguientes = [(nm, f) for nm, f, _ in evs if f >= hoy]
+        extras = hitos_html(siguientes[:3], hoy)
+        destino = salida / n["slug"]
+        destino.mkdir(parents=True)
+        todas = [(nm, f) for y in anios for nm, f in por_anio[y]]
+        (destino / "bank-holidays.ics").write_text(_ca_ics(f"Bank holidays {n['en']}", todas, url_n(n)), encoding="utf-8")
+        hero = heroe(h1, dias, respuesta, extras, f"{url_n(n)}bank-holidays.ics", taco_html(prox[1], prox[0])).replace("Add to my calendar", "Add all to my calendar")
+        hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next: <b>{esc(prox[0])}</b>, {esc(_uk_larga(prox[1]))}</p><p class="num"', 1)
+        tablas = ""
+        for y in anios:
+            filas = "".join(f'<tr{" class=\"pasado\"" if f < hoy else (" class=\"prox\"" if f == prox[1] else "")}><td>{esc(nm)}</td><td>{esc(_uk_larga(f))}</td></tr>'
+                            for nm, f in por_anio[y])
+            tablas += (f'<section class="ca-anio"><h2>Bank holidays {esc(n["en"])} {y}</h2><table class="ca-t"><thead><tr><th>Bank holiday</th><th>Date</th></tr></thead>'
+                       f'<tbody>{filas}</tbody></table></section>')
+        hasta = hoy + timedelta(days=365)
+        puentes = _ca_puentes([(nm, f) for nm, f, _ in evs], hoy, hasta)
+        filas_p = "".join(f'<tr><td>{esc(nm)}<small>{esc(corta(a))} to {esc(corta(b))}</small></td><td>{tot} days</td>'
+                          f'<td>{esc(" and ".join(corta(d) for d in pd)) if pd else "None"}</td></tr>' for nm, a, b, tot, pd in puentes)
+        puentes_html = (f'<section class="ca-anio"><h2>Long weekends {esc(n["en"])} in the next 12 months</h2><table class="ca-t"><thead><tr><th>Long weekend</th>'
+                        f'<th>Days off</th><th>Annual leave to book</th></tr></thead><tbody>{filas_p}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">'
+                        f'Annual leave days are a suggestion to join the bank holiday to the weekend; whether you get them depends on your employer.</p></section>') if puentes else ""
+        subs = [(nm, f) for y in anios for nm, f in por_anio[y] if "substitute" in nm]
+        ultimo = anios[-1]
+        faq = [(f"How many bank holidays are there {n['en']} in {ultimo}?",
+                f"There are {len(por_anio[ultimo])}: " + "; ".join(f"{nm} ({corta(f)})" for nm, f in por_anio[ultimo]) + "."),
+               (f"When is the next bank holiday {n['en']}?",
+                f"{prox[0]}, on {_uk_larga(prox[1])}" + ("." if dias <= 0 else f", {dias_txt(dias)} from {_uk_larga(hoy)}.")),
+               ("What is a substitute day?",
+                "When a bank holiday falls on a Saturday or Sunday, a weekday, usually the following Monday, becomes the bank holiday instead."
+                + (" Substitute days in these dates: " + "; ".join(f"{nm.replace(' (substitute day)', '')} on {corta(f)} {f.year}" for nm, f in subs) + "." if subs else "")),
+               ("Do I get paid for bank holidays?",
+                "There is no legal right to paid leave on bank holidays. Employers can count them as part of the 5.6 weeks of statutory annual leave; "
+                "your contract says whether you get them off.")]
+        if n["slug"] == "scotland":
+            faq.insert(2, ("Is Easter Monday a bank holiday in Scotland?",
+                           "No. Scotland has Good Friday but not Easter Monday, and its summer bank holiday is the first Monday in August, not the last."))
+        if n["slug"] == "northern-ireland":
+            faq.insert(2, ("Which bank holidays are only in Northern Ireland?",
+                           "St Patrick’s Day (17 March) and the Battle of the Boyne, also called Orangemen’s Day (12 July, or the next weekday when it falls on a weekend)."))
+        otras = lista_html([fila(url_n(k), k["nombre"], "Bank holidays", "") for k in UK_NACIONES if k is not n])
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}{puentes_html}</div><div>{faq_html(faq)}'
+                     f'<div class="fuentes"><h2>Sources and updates</h2><ul><li><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK: UK bank holidays</a></li>'
+                     f'<li><a href="https://www.gov.uk/holiday-entitlement-rights/bank-holidays" rel="nofollow noopener">GOV.UK: Holiday entitlement, bank holidays</a></li></ul>'
+                     f'<p>Dates from the official GOV.UK bank holidays data (Open Government Licence), checked on {_uk_larga(revisado)}. '
+                     f'Page updated on <time datetime="{hoy.isoformat()}">{_uk_larga(hoy)}</time>.</p></div>'
+                     f'<section><h2>Other UK nations</h2>{otras}</section></div></div></div>')
+        miga = [inicio, ("UK bank holidays", f"{base}/"), (n["nombre"], url_n(n))]
+        desc = f"Next: {prox[0]}, {_uk_larga(prox[1])}. {respuesta} Full list, substitute days, long weekends and a calendar file."
+        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url_n(n), "inLanguage": "en-GB",
+                      "dateModified": hoy.isoformat(), "description": desc}
+        (destino / "index.html").write_text(pagina(ctx, TEMA_UK, titulo, desc, url_n(n), {"cielo": "", "main": main_html}, miga, faq,
+                                                   prox[1], extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+        urls.append([url_n(n), hoy.isoformat()])
+
+    # Portada: Reino Unido entero
+    prox_uk = min((p for _, p, _ in resumen), key=lambda p: p[1])
+    comunes = [(nm, f) for nm, f, _ in eventos["england-and-wales"] if f >= hoy and all(f in {g for _, g, _ in eventos[k["clave"]]} for k in UK_NACIONES)]
+    prox_todos = comunes[0] if comunes else prox_uk
+    dias = (prox_todos[1] - hoy).days
+    ultimo = anios[-1]
+    cuentas = {r[0]["slug"]: len(r[2][ultimo]) for r in resumen}
+    respuesta = (f"Each UK nation has its own list. In {ultimo} England and Wales have {cuentas['england-and-wales']} bank holidays, "
+                 f"Scotland {cuentas['scotland']} and Northern Ireland {cuentas['northern-ireland']}. "
+                 f"The next bank holiday in all of the UK is {prox_todos[0]}, {_uk_larga(prox_todos[1])}.")
+    h1 = f"UK bank holidays {anios_txt}"
+    titulo = f"UK Bank Holidays {anios_txt}: England and Wales, Scotland and Northern Ireland"
+    filas_n = lista_html([fila(url_n(r[0]), r[0]["nombre"], f"Next: {r[1][0]}, {corta(r[1][1])}", f"{len(r[2][ultimo])} in {ultimo}") for r in resumen])
+    fechas_ult = sorted({(f, nm.replace(" (substitute day)", "")) for r in resumen for nm, f in r[2][ultimo]})
+    cab = "".join(f'<th scope="col"><a href="{url_n(r[0])}">{esc(r[0]["corto"])}</a></th>' for r in resumen)
+    cuerpo_m = ""
+    for f, nm in fechas_ult:
+        celdas = "".join('<td class="si">✓</td>' if f in {g for _, g in r[2][ultimo]} else "<td>·</td>" for r in resumen)
+        cuerpo_m += f'<tr><th scope="row">{esc(nm)}<small style="display:block;font-weight:400;color:var(--suave)">{esc(corta(f))}</small></th>{celdas}</tr>'
+    matriz = (f'<section><h2>Which bank holidays apply where in {ultimo}</h2><div class="ca-m"><table><thead><tr><th>Bank holiday</th>{cab}</tr></thead>'
+              f'<tbody>{cuerpo_m}</tbody></table></div></section>')
+    faq = [("How many bank holidays are there in the UK?",
+            f"It depends on the nation. In {ultimo}: England and Wales {cuentas['england-and-wales']}, Scotland {cuentas['scotland']} and Northern Ireland {cuentas['northern-ireland']}."),
+           ("Which bank holidays are the same in all of the UK?",
+            "New Year’s Day, Good Friday, the Early May and Spring bank holidays, Christmas Day and Boxing Day, or their substitute days."),
+           ("Is Easter Monday a bank holiday in Scotland?", "No. Scotland has Good Friday, 2 January and St Andrew’s Day instead, and its summer bank holiday is in early August."),
+           ("Where does this data come from?", "From the official GOV.UK bank holidays data, published under the Open Government Licence and read again every day.")]
+    main_html = (f'<section class="w heroe con-taco"><div class="heroe-t"><h1>{esc(h1)}</h1><p class="num" id="num">{esc(prox_todos[0])} in <b>{dias_txt(dias)}</b></p>'
+                 f'<p class="detalle respuesta">{esc(respuesta)}</p><p class="aviso" id="aviso"></p></div>{taco_html(prox_todos[1], prox_todos[0])}</section>'
+                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your nation</h2>{filas_n}</section></div>'
+                 f'<div>{faq_html(faq)}<div class="fuentes"><h2>Sources and updates</h2><p><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK bank holidays</a>, '
+                 f'checked on {_uk_larga(revisado)}.</p></div></div></div>'
+                 f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{matriz}</div></div>')
+    miga = [inicio, ("UK bank holidays", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-GB",
+                  "dateModified": hoy.isoformat(), "description": respuesta}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_UK, titulo, respuesta, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+    urls.insert(0, [f"{base}/", hoy.isoformat()])
+    _ESTILO_FECHA = None
+    print(f"UK: {len(urls)} páginas en {salida}")
+    return urls
+
+
 MARCA_EN = ".sitio-en-generado"
 
 
@@ -1207,7 +1382,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
