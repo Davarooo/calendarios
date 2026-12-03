@@ -834,8 +834,12 @@ def generar(lang, cfg, args, salida_raiz):
 PAGINAS_EN = {
     "about": ("About Calendar Today", "Calendar Today is the English edition of Calendario Hoy. It shows when holidays and special days fall and how many days are left, calculated from each country’s public rules (fixed dates, a set weekday of the month, or Easter). Pages are rebuilt every day so the count is always current. Each page lists the sources used to check its rule."),
     "privacy": ("Privacy policy", "This site does not ask you to create an account and does not collect personal data through forms. The countdown is calculated in your browser using your device’s clock and time zone; that information is not sent to us. The site is hosted on GitHub Pages, which may keep standard server logs. The site shows ads from Google AdSense. Google, as a third-party vendor, and its partners use cookies to serve ads based on your previous visits to this and other websites. You can turn off personalized advertising in Google Ads Settings (adssettings.google.com) and read how Google uses data at policies.google.com/technologies/partner-sites. Visitors from the European Economic Area, the United Kingdom and Switzerland are asked for consent before non-essential cookies are used, through Google’s certified consent message, and can change their choice at any time."),
-    "contact": ("Contact", "Spotted a date that does not match the official rule? Open an issue in the public repository of the project, github.com/Davarooo/calendarios, with the page address and the source you are using. Every report is checked against the rule and its sources."),
+    "contact": ("Contact", "Spotted a date that does not match the official rule? Email calendars261@gmail.com with the page address and the source you are using. Every report is checked against the rule and its sources."),
 }
+
+
+CORREO = "calendars261@gmail.com"
+ENLACE_CORREO = f'<a href="mailto:{CORREO}">{CORREO}</a>'
 
 
 def paginas_en(cfg, args, salida_raiz):
@@ -849,7 +853,7 @@ def paginas_en(cfg, args, salida_raiz):
         d.mkdir(parents=True, exist_ok=True)
         url = f"{u['en_root']}/{slug}/"
         main_html = (f'<section class="w heroe"><h1 class="num">{esc(titulo)}</h1></section>'
-                     f'<div class="papel"><div class="w texto-p"><p>{esc(texto)}</p></div></div>')
+                     f'<div class="papel"><div class="w texto-p"><p>{esc(texto).replace(CORREO, ENLACE_CORREO)}</p></div></div>')
         miga = [(L["marca_inicio"], f"{base}/"), (titulo, url)]
         (d / "index.html").write_text(pagina(ctx, dict(TEMA_NEUTRO), f"{titulo} | Calendar Today", texto[:150], url,
                                              {"cielo": "", "main": main_html}, miga, None), encoding="utf-8")

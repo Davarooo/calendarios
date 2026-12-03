@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-UA = "CalendariosBot/0.1 (+https://github.com/Davarooo)"  # se identifica, no se disfraza
+UA = "CalendariosBot/0.1 (+https://calendariohoy.com/acerca/)"  # se identifica, no se disfraza
 # Resolucion de 8 de octubre de 2026 (BOE 13-10-2026), fiestas laborales 2027
 DOCS = {2027: "BOE-A-2026-21254"}
 MESES = {m: i for i, m in enumerate(
