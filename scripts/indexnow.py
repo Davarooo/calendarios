@@ -44,7 +44,8 @@ def avisar(sitio, k, urls):
     host = sitio.split("://", 1)[1].rstrip("/")
     for i in range(0, len(urls), 9000):
         cuerpo = json.dumps({"host": host, "key": k, "keyLocation": f"{sitio}/{k}.txt", "urlList": urls[i:i + 9000]}).encode()
-        req = urllib.request.Request(FIN, data=cuerpo, headers={"Content-Type": "application/json; charset=utf-8"})
+        req = urllib.request.Request(FIN, data=cuerpo, headers={"Content-Type": "application/json; charset=utf-8",
+                                                                       "User-Agent": "calendartoday-bot/1.0 (+https://thecalendartoday.com/about/)"})
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 print(f"IndexNow {host}: {len(urls[i:i + 9000])} URLs, respuesta {resp.status}")
