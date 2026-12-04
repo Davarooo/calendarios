@@ -869,6 +869,12 @@ CSS_CA = ('<style>.ca-anio{margin:0 0 28px}.ca-anio h2{margin-bottom:10px}.ca-t{
           '.ca-t tr.pasado td{color:var(--suave)}.ca-t tr.prox td:first-child{box-shadow:inset 3px 0 0 var(--acento);padding-left:12px}'
           '.ca-m{overflow-x:auto}.ca-m table{border-collapse:collapse;font-size:13px;min-width:640px}.ca-m th,.ca-m td{padding:6px 7px;border-bottom:1px solid var(--linea);text-align:center}'
           '.ca-m th:first-child,.ca-m td:first-child{text-align:left;white-space:nowrap}.ca-m td.si{color:var(--acento);font-weight:700}'
+          '.ca-pronto{display:grid;grid-template-columns:1.4fr 1fr;border:2px solid var(--tinta,#1d1d1b);background:#fff;margin:0 0 32px;border-radius:3px}'
+          '.ca-pronto>div{padding:16px 18px}.ca-pronto>div+div{border-left:2px dashed var(--linea)}'
+          '.papel .ca-pronto h2{font:600 14px/1.35 "Fira Sans",system-ui,sans-serif;margin:0 0 8px;color:var(--suave);padding:0;border:0}.papel .ca-pronto h2::before,.papel .ca-pronto h2::after{content:none;display:none}'
+          '.ca-pronto p{margin:0;font-family:"Young Serif",Georgia,serif;font-size:clamp(19px,2.2vw,23px);line-height:1.3}'
+          '.ca-pronto p small{display:block;font-family:inherit;font-size:14px;color:var(--suave);margin-top:4px;font-family:system-ui,sans-serif}'
+          '.ca-pronto .si{color:var(--acento)}@media (max-width:640px){.ca-pronto{grid-template-columns:1fr}.ca-pronto>div+div{border-left:0;border-top:2px dashed var(--linea)}}'
           '.ca-sig{font-size:clamp(19px,2.6vw,26px);margin:0 0 2px;line-height:1.3}.ca-sig b{color:var(--acento)}.ca-no{list-style:none;margin:0;padding:0}.ca-no li{padding:10px 0;border-bottom:1px solid var(--linea)}.ca-no b{display:block}</style>')
 
 
@@ -934,6 +940,31 @@ def _ca_lista(j, festivos):
         fid, nombre, alt = (x, None, None) if isinstance(x, str) else (x[0], x[1], x[2] if len(x) > 2 else None)
         out.append((fid, nombre or festivos[fid]["nombre"], festivos[fid]["regla"], alt))
     return out
+
+
+def _ca_pronto(puentes, fest_f, hoy, lugar, corta):
+    """Próximo fin de semana largo sin pedir días y si el próximo lunes es festivo. Devuelve (html, faq_largo, nat)."""
+    nat = next((p_ for p_ in puentes if not p_[4] and p_[2] >= hoy), None)
+    lunes = hoy + timedelta(days=(0 - hoy.weekday()) % 7)
+    fest_lunes = next((nm for nm, f in fest_f if f == lunes), None)
+    larga_c = lambda d: f"{L['dias'][d.weekday()]}, {L['meses'][d.month - 1]} {d.day}"
+    if nat:
+        nm, a, b, tot, _ = nat
+        faltan = (a - hoy).days
+        cuando = "starts today" if faltan <= 0 else ("starts tomorrow" if faltan == 1 else f"starts in {faltan} days")
+        finde = [(n_, f_) for n_, f_ in fest_f if a <= f_ <= b and f_.weekday() >= 5]
+        aviso = "".join(f" {n_} falls on a {L['dias'][f_.weekday()]}; a substitute day off may apply." for n_, f_ in finde)
+        bloque1 = (f'<div><h2>Next long weekend {esc(lugar)}</h2><p>{esc(nm)}<small>{esc(larga_c(a))} to {esc(larga_c(b))}: '
+                   f'{tot} days off, {cuando}.{esc(aviso)}</small></p></div>')
+        faq = (f"When is the next long weekend {lugar}?",
+               f"{nm}: {larga_c(a)} to {larga_c(b)}, {tot} days off in a row with no vacation days needed.")
+    else:
+        bloque1, faq = "", None
+    hoy_txt = "today" if lunes == hoy else larga_c(lunes)
+    resp = (f'<span class="si">Yes</span>: {esc(fest_lunes)}' if fest_lunes else "No")
+    bloque2 = (f'<div><h2>Is {esc(hoy_txt)} a stat holiday?</h2><p>{resp}<small>'
+               + ("Statutory holiday " + esc(lugar) + "." if fest_lunes else "Regular working day " + esc(lugar) + ".") + "</small></p></div>")
+    return f'<section class="ca-pronto">{bloque1}{bloque2}</section>', faq, nat
 
 
 def generar_canada(cfg, args, salida_raiz):
@@ -1034,6 +1065,8 @@ def generar_canada(cfg, args, salida_raiz):
                         f'<tbody>{filas_p}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">Vacation days are a suggestion '
                         f'to link the holiday with the weekend; they depend on your employer. When a holiday falls on a Saturday or Sunday, a substitute day off '
                         f'may apply under {esc(_ca_ley(j))}; it is not counted here.</p></section>') if puentes else ""
+        pronto_html, faq_largo, nat_prox = _ca_pronto(puentes, fest_f, hoy, lugar, corta)
+        resumen[-1] = resumen[-1] + (nat_prox,)
         no_html = ""
         if j["no"]:
             no_html = (f'<section><h2>Not statutory holidays {esc(lugar)}</h2><ul class="ca-no">' +
@@ -1043,6 +1076,8 @@ def generar_canada(cfg, args, salida_raiz):
                 f"There are {n} {j['termino']} {lugar} under {_ca_ley(j)}: " + ", ".join(nombres) + "."),
                (f"What is the next statutory holiday {lugar}?",
                 f"{prox[0]}, on {fecha_txt(prox[1], prox[2])}" + ("." if dias <= 0 else f", {dias_txt(dias)} from {larga(hoy)}."))]
+        if faq_largo:
+            faq.append(faq_largo)
         ids = {x if isinstance(x, str) else x[0] for x in j["festivos"]}
         for fid, pregunta in (("boxing-day", "Boxing Day"), ("remembrance", "Remembrance Day"), ("ndtr", "the National Day for Truth and Reconciliation")):
             if fid in ids:
@@ -1064,7 +1099,7 @@ def generar_canada(cfg, args, salida_raiz):
                     "gets another day off with pay; the official source below explains the rules."))
         otras = lista_html([fila(url_j(k), nombre_j(k), f"{len(k['festivos'])} holidays", "") for k in jurs if k is not j])
         fuentes = "".join(f'<li><a href="{x}" rel="nofollow noopener">{esc(t)}</a></li>' for t, x in j["fuentes"])
-        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}{puentes_html}{no_html}</div><div>{faq_html(faq)}'
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{pronto_html}{tablas}{puentes_html}{no_html}</div><div>{faq_html(faq)}'
                      f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>List checked against the official source on {larga(revisado)}. '
                      f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>. Dates are calculated from each holiday’s legal rule.</p></div>'
                      f'<section><h2>Other provinces and territories</h2>{otras}</section></div></div></div>')
@@ -1094,7 +1129,7 @@ def generar_canada(cfg, args, salida_raiz):
                  f"Federally regulated employers give {fed[1]}. The next holiday everywhere in Canada is {prox_nac[1]}, {larga(prox_nac[0])}.")
     h1 = f"Statutory holidays in Canada {anios_txt} by province and territory"
     titulo = f"Statutory Holidays in Canada {anios_txt}: Every Province and Territory"
-    filas_p = lista_html([fila(url_j(j), nombre_j(j), f"{j['termino'][0].upper() + j['termino'][1:]} under {_ca_ley(j)}", f"{n} holidays") for j, n, p, d in resumen])
+    filas_p = lista_html([fila(url_j(j), nombre_j(j), f"{j['termino'][0].upper() + j['termino'][1:]} under {_ca_ley(j)}", f"{n} holidays") for j, n, p, d, *_ in resumen])
     orden_ids = sorted({x if isinstance(x, str) else x[0] for r in resumen for x in r[0]["festivos"]},
                        key=lambda f: fecha_de(festivos[f]["regla"], anios[0]))
     cab = "".join(f'<th scope="col"><a href="{url_j(j)}">{esc(j["corto"])}</a></th>' for j, *_ in resumen)
@@ -1119,9 +1154,24 @@ def generar_canada(cfg, args, salida_raiz):
            ("Do federal statutory holidays apply to everyone?",
             "No. The Canada Labour Code list covers federally regulated workplaces such as banks, airlines and the federal public service. "
             "Most other employees follow the list of their province or territory.")]
+    corta_i = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
+    filas_lw = "".join(
+        f'<tr><td><a href="{url_j(j)}">{esc(nombre_j(j) if j["slug"] != "federal" else "Federal")}</a></td>'
+        f'<td>{esc(r[0])}<small>{esc(corta_i(r[1]))} to {esc(corta_i(r[2]))}</small></td><td>{r[3]} days</td></tr>'
+        for j, n, p, d, r in sorted(resumen, key=lambda x: (x[4][1] if x[4] else date.max, x[0]["nombre"])) if r)
+    largo_html = (f'<section class="ca-anio"><h2>Next long weekend in each province and territory</h2><table class="ca-t"><thead><tr><th>Where</th>'
+                  f'<th>Long weekend</th><th>Days off</th></tr></thead><tbody>{filas_lw}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">'
+                  f'Only breaks of three or more days in a row with no vacation days. Recalculated every day.</p></section>') if filas_lw else ""
+    cercano = min((r for *_, r in resumen if r), key=lambda r: r[1], default=None)
+    if cercano:
+        donde = [nombre_j(j) if j["slug"] != "federal" else "federally regulated workplaces" for j, n, p, d, r in resumen if r and r[1] == cercano[1]]
+        quien = "every province and territory" if len(donde) >= len(provs) else y_lista(donde)
+        faq.insert(0, ("When is the next long weekend in Canada?",
+                       f"The next one is the {cercano[0].split(' and ')[0]} weekend, {corta_i(cercano[1])} to {corta_i(cercano[2])}, in {quien}. "
+                       "After that, each province has its own list, so check the table for yours."))
     main_html = (f'<section class="w heroe con-taco"><div class="heroe-t"><h1>{esc(h1)}</h1><p class="num" id="num">{prox_nac[1]} in <b>{dias_txt(dias)}</b></p>'
                  f'<p class="detalle respuesta">{esc(respuesta)}</p><p class="aviso" id="aviso"></p></div>{taco_html(prox_nac[0], prox_nac[1])}</section>'
-                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section></div>'
+                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section>{largo_html}</div>'
                  f'<div>{faq_html(faq)}<div class="fuentes"><h2>Sources and updates</h2><p>Each page links to the official employment standards source of its province or '
                  f'territory. Lists checked on {larga(revisado)}; dates recalculated every day.</p></div></div></div>'
                  f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{matriz}</div></div>')
