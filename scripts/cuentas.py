@@ -677,7 +677,8 @@ def generar(lang, cfg, args, salida_raiz):
                 titulo = T(f"¿Cuándo es {ev['nombre']} {anio}{en_pais}? Fecha y cuánto falta", f"When is {ev['nombre']} {anio}{en_pais}? Date and countdown")
             else:
                 h1 = T(f"¿Cuántos días faltan para {ev['nombre']} {anio}{en_pais}?", f"How many days until {ev['nombre']} {anio}{en_pais}?")
-                titulo = T(f"¿Cuántos días faltan para {ev['nombre']} {anio}{en_pais}? Cuenta regresiva", f"How many days until {ev['nombre']} {anio}{en_pais}? Countdown")
+                dia_c = T(f"{L['dias'][f.weekday()]} {f.day} de {L['meses'][f.month - 1]}", f"{L['dias'][f.weekday()]}, {L['meses'][f.month - 1][:3]} {f.day}")
+                titulo = T(f"¿Cuántos días faltan para {ev['nombre']} {anio}{en_pais}? ({dia_c})", f"How Many Days Until {ev['nombre']} {anio}{en_pais}? ({dia_c})")
             desc = respuesta + T(" Cuenta regresiva en días, horas y minutos.", " Live countdown in days, hours and minutes.")
             sec_items = []
             for s_ in secundarias_para(ev, p):
@@ -734,6 +735,18 @@ def generar(lang, cfg, args, salida_raiz):
                 faq = faq[1:2] if not estado else []
             if nota_traslado:
                 faq.append((f"¿{nombre_cap} es festivo{en_pais}?", nota_traslado))
+            if not ev.get("h1") and not cuando and not ev.get("plural") and 1 < n <= 200:
+                # Preguntas que la gente hace en Google ("cuántos domingos faltan para navidad", "how many sleeps until christmas")
+                domingos = sum(1 for k in range(1, n) if (hoy + timedelta(days=k)).weekday() == 6)
+                findes = sum(1 for k in range(1, n) if (hoy + timedelta(days=k)).weekday() == 5)
+                faq.append((T(f"¿Cuántos domingos faltan para {ev['nombre']}{en_pais}?", f"How many Sundays until {ev['nombre']}{en_pais}?"),
+                            T(f"Quedan {domingos} {'domingo' if domingos == 1 else 'domingos'} y {findes} {'fin de semana' if findes == 1 else 'fines de semana'} "
+                              f"antes del {larga(f)}, sin contar hoy.",
+                              f"There {'is' if domingos == 1 else 'are'} {domingos} {'Sunday' if domingos == 1 else 'Sundays'} and {findes} "
+                              f"{'weekend' if findes == 1 else 'weekends'} before {larga(f)}, not counting today.")))
+                if ev["id"] == "christmas":
+                    faq.append(("How many sleeps until Christmas?",
+                                f"{n} sleeps, counting tonight, until Christmas morning on {larga(f)}." ))
             faq += [tuple(x) for x in ev.get("faq_extra", [])]
             otras = ""
             if p and not pg.get("unico"):
