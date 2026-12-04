@@ -83,6 +83,37 @@ def franja_cuentas(sitio, n=6):
             f'<p>Cuántos días faltan para las próximas fechas. <a href="{sitio}/cuenta-regresiva/">Ver todas</a>.</p><ul>{items}</ul></section>{js}')
 
 
+COMUNIDADES = {f"calendario-laboral-2027-{c}" for c in (
+    "andalucia aragon asturias baleares canarias cantabria castilla-la-mancha castilla-y-leon cataluna ceuta "
+    "comunitat-valenciana extremadura galicia la-rioja madrid melilla murcia navarra pais-vasco").split()}
+CIUDADES = [  # (comunidad, [(slug, nombre)]), solo las de mas busquedas; enlazarlas desde paginas ya indexadas acelera su rastreo
+    ("Galicia", [("a-coruna", "A Coruña"), ("santiago-de-compostela", "Santiago de Compostela"), ("vigo", "Vigo"), ("ourense", "Ourense"),
+                 ("lugo", "Lugo"), ("pontevedra", "Pontevedra"), ("ferrol", "Ferrol")]),
+    ("Canarias", [("las-palmas-de-gran-canaria", "Las Palmas de Gran Canaria"), ("santa-cruz-de-tenerife", "Santa Cruz de Tenerife"),
+                  ("san-cristobal-de-la-laguna", "San Cristóbal de La Laguna"), ("telde", "Telde"), ("arona", "Arona")]),
+    ("Región de Murcia", [("murcia-capital", "Murcia"), ("cartagena", "Cartagena"), ("lorca", "Lorca"), ("molina-de-segura", "Molina de Segura")]),
+]
+PROVINCIAS = [("fiestas-locales-2027-provincia-de-a-coruna", "Provincia de A Coruña"), ("fiestas-locales-2027-provincia-de-lugo", "Provincia de Lugo"),
+              ("fiestas-locales-2027-provincia-de-ourense", "Provincia de Ourense"), ("fiestas-locales-2027-provincia-de-pontevedra", "Provincia de Pontevedra"),
+              ("fiestas-locales-2027-canarias", "Canarias"), ("fiestas-locales-2027-region-de-murcia", "Región de Murcia")]
+
+
+def franja_ciudades(urls, actual):
+    """Ciudades con calendario propio y listas de fiestas locales, para la portada y las comunidades."""
+    grupos = []
+    for comunidad, lista in CIUDADES:
+        enl = [f'<a href="{urls[s]}">{html.escape(n)}</a>' for c, n in lista for s in [f"calendario-laboral-2027-{c}"] if s in urls and s != actual]
+        if enl:
+            grupos.append(f'<li><span>{html.escape(comunidad)}</span>{"".join(enl)}</li>')
+    prov = [f'<a href="{urls[s]}">{html.escape(n)}</a>' for s, n in PROVINCIAS if s in urls and s != actual]
+    if prov:
+        grupos.append(f'<li><span>Fiestas locales de todos los municipios</span>{"".join(prov)}</li>')
+    if not grupos:
+        return ""
+    return (f'<section class="ch-bloque ch-ciudades"><h2>Calendario laboral de tu ciudad</h2>'
+            f'<p>Con las dos fiestas locales de cada ayuntamiento, publicadas en el boletín de su comunidad.</p><ul>{"".join(grupos)}</ul></section>')
+
+
 def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, miga="", texto=False):
     og = f'<meta property="og:image" content="{imagen}">' if imagen else ""
     es_portada = canonical.rstrip("/") == sitio.rstrip("/")
@@ -137,6 +168,8 @@ def main():
     # Entradas
     for f in publicadas:
         cuerpo = resolver((RAIZ / "out/html" / f"{f['slug']}.html").read_text(encoding="utf-8"), urls)
+        if f["slug"] == INDICE or f["slug"] in COMUNIDADES:
+            cuerpo += franja_ciudades(urls, f["slug"])
         destino = ruta_de(f["slug"])
         destino.parent.mkdir(parents=True, exist_ok=True)
         imagen = f"{sitio}/img/{f['slug']}.png"
