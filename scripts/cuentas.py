@@ -679,7 +679,8 @@ def generar(lang, cfg, args, salida_raiz):
                 h1 = T(f"¿Cuántos días faltan para {ev['nombre']} {anio}{en_pais}?", f"How many days until {ev['nombre']} {anio}{en_pais}?")
                 dia_c = T(f"{L['dias'][f.weekday()]} {f.day} de {L['meses'][f.month - 1]}", f"{L['dias'][f.weekday()]}, {L['meses'][f.month - 1][:3]} {f.day}")
                 titulo = T(f"¿Cuántos días faltan para {ev['nombre']} {anio}{en_pais}? ({dia_c})", f"How Many Days Until {ev['nombre']} {anio}{en_pais}? ({dia_c})")
-            desc = respuesta + T(" Cuenta regresiva en días, horas y minutos.", " Live countdown in days, hours and minutes.")
+            # sin "Faltan N días" en la descripción: Google la muestra días después y la cifra quedaría vieja
+            desc = re.sub(r" (Faltan [^.]*|[\d,]+ days? to go|1 day to go|Tomorrow)\.", "", respuesta) + T(" Cuenta regresiva en días, horas y minutos.", " Live countdown in days, hours and minutes.")
             sec_items = []
             for s_ in secundarias_para(ev, p):
                 fs = proxima(s_["regla"], hoy)
