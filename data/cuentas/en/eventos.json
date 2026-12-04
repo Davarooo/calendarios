@@ -1215,6 +1215,402 @@
      ]
     ]
    }
+  },
+  {
+   "id": "mlk-day",
+   "slug": "mlk-day",
+   "corto": "MLK Day",
+   "nombre": "Martin Luther King Jr. Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "enesimo",
+     "mes": 1,
+     "dia_semana": 0,
+     "n": 3
+    }
+   },
+   "texto": "Martin Luther King Jr. Day is a US federal holiday on the third Monday in January. It honors the civil rights leader, born on January 15, 1929, and many people mark it as a national day of service.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-12-04",
+   "tema": {
+    "fondo": "#F1EEE6",
+    "texto": "#1E1B16",
+    "suave": "#5C5446",
+    "acento": "#8C5A12",
+    "suelo": "#E2DACA",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#C79A3B",
+      "#8C5A12"
+     ],
+     "forma": "circulo",
+     "min": 3,
+     "max": 6,
+     "opacidad": 0.5
+    },
+    "escena": [
+     [
+      "vela",
+      6,
+      0,
+      90,
+      "#C79A3B"
+     ],
+     [
+      "estrella",
+      22,
+      60,
+      46,
+      "#8C5A12"
+     ],
+     [
+      "vela",
+      70,
+      0,
+      110,
+      "#C79A3B"
+     ],
+     [
+      "estrella",
+      86,
+      40,
+      58,
+      "#8C5A12"
+     ]
+    ]
+   },
+   "faq_extra": [
+    [
+     "Is Martin Luther King Jr. Day a federal holiday?",
+     "Yes. It is one of the 11 US federal holidays set by 5 U.S.C. 6103, and it always falls on a Monday."
+    ]
+   ]
+  },
+  {
+   "id": "presidents-day",
+   "slug": "presidents-day",
+   "corto": "Presidents' Day",
+   "nombre": "Presidents' Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "enesimo",
+     "mes": 2,
+     "dia_semana": 0,
+     "n": 3
+    }
+   },
+   "texto": "Presidents' Day is the common name of the federal holiday that the law calls Washington's Birthday. It falls on the third Monday in February, so it is never on February 22, Washington's actual birthday.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-12-04",
+   "tema": {
+    "fondo": "#EAEEF6",
+    "texto": "#14213D",
+    "suave": "#4A5A7A",
+    "acento": "#B22234",
+    "suelo": "#CDD6E6",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#B22234",
+      "#3C3B6E",
+      "#FFFFFF"
+     ],
+     "forma": "confeti",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "estrella",
+      5,
+      50,
+      60,
+      "#3C3B6E"
+     ],
+     [
+      "estrella",
+      18,
+      10,
+      40,
+      "#B22234"
+     ],
+     [
+      "estrella",
+      72,
+      60,
+      52,
+      "#B22234"
+     ],
+     [
+      "estrella",
+      88,
+      20,
+      66,
+      "#3C3B6E"
+     ]
+    ]
+   },
+   "faq_extra": [
+    [
+     "Is Presidents' Day a federal holiday?",
+     "Yes. Its legal name is Washington's Birthday, and it is one of the 11 US federal holidays."
+    ]
+   ]
+  },
+  {
+   "id": "juneteenth",
+   "slug": "juneteenth",
+   "corto": "Juneteenth",
+   "nombre": "Juneteenth",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "fija",
+     "mes": 6,
+     "dia": 19
+    }
+   },
+   "texto": "Juneteenth National Independence Day marks June 19, 1865, when the last enslaved people in Texas learned they were free. It became a US federal holiday in 2021. When it falls on a Saturday, federal employees get the Friday before off; when it falls on a Sunday, they get the Monday after.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-12-04",
+   "tema": {
+    "fondo": "#FBF1E4",
+    "texto": "#26160C",
+    "suave": "#6B4A33",
+    "acento": "#B4261E",
+    "suelo": "#F1DCC4",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#B4261E",
+      "#1F6B3A",
+      "#E8B530"
+     ],
+     "forma": "confeti",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "globo",
+      6,
+      20,
+      80,
+      "#B4261E"
+     ],
+     [
+      "estrella",
+      20,
+      60,
+      44,
+      "#E8B530"
+     ],
+     [
+      "globo",
+      74,
+      10,
+      90,
+      "#1F6B3A"
+     ],
+     [
+      "estrella",
+      88,
+      50,
+      56,
+      "#B4261E"
+     ]
+    ]
+   },
+   "faq_extra": [
+    [
+     "Is Juneteenth a federal holiday?",
+     "Yes, since 2021. When June 19 falls on a weekend, federal employees get the nearest weekday off: Friday if it is a Saturday, Monday if it is a Sunday."
+    ]
+   ]
+  },
+  {
+   "id": "columbus-day",
+   "slug": "columbus-day",
+   "corto": "Columbus Day",
+   "nombre": "Columbus Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "enesimo",
+     "mes": 10,
+     "dia_semana": 0,
+     "n": 2
+    }
+   },
+   "texto": "Columbus Day is a US federal holiday on the second Monday in October. Many states and cities observe it as Indigenous Peoples' Day instead or as well, and some businesses stay open.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-12-04",
+   "tema": {
+    "fondo": "#F6EEE4",
+    "texto": "#2A1A0F",
+    "suave": "#6E5240",
+    "acento": "#B4531E",
+    "suelo": "#EAD9C4",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#C8642A",
+      "#9E3D1B",
+      "#D9A13B"
+     ],
+     "forma": "hoja",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "hoja",
+      6,
+      30,
+      70,
+      "#C8642A"
+     ],
+     [
+      "hoja",
+      20,
+      70,
+      50,
+      "#9E3D1B"
+     ],
+     [
+      "hoja",
+      72,
+      40,
+      64,
+      "#D9A13B"
+     ],
+     [
+      "hoja",
+      88,
+      10,
+      56,
+      "#C8642A"
+     ]
+    ]
+   },
+   "faq_extra": [
+    [
+     "Is Columbus Day a federal holiday?",
+     "Yes. Federal offices close, but state and local rules vary, and many places call it Indigenous Peoples' Day."
+    ]
+   ]
+  },
+  {
+   "id": "veterans-day",
+   "slug": "veterans-day",
+   "corto": "Veterans Day",
+   "nombre": "Veterans Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "fija",
+     "mes": 11,
+     "dia": 11
+    }
+   },
+   "texto": "Veterans Day honors everyone who served in the US armed forces. It is always on November 11, the date of the 1918 armistice that ended the fighting of World War I. When it falls on a Saturday, federal employees get the Friday before off; when it falls on a Sunday, they get the Monday after.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ]
+   ],
+   "revisado": "2026-12-04",
+   "tema": {
+    "fondo": "#ECEFF4",
+    "texto": "#141C2B",
+    "suave": "#4B566B",
+    "acento": "#B22234",
+    "suelo": "#D2D9E4",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#B22234",
+      "#3C3B6E",
+      "#FFFFFF"
+     ],
+     "forma": "confeti",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "estrella",
+      6,
+      40,
+      64,
+      "#3C3B6E"
+     ],
+     [
+      "flor",
+      18,
+      0,
+      86,
+      "#B22234",
+      "",
+      "mecer"
+     ],
+     [
+      "estrella",
+      74,
+      60,
+      48,
+      "#B22234"
+     ],
+     [
+      "flor",
+      86,
+      0,
+      96,
+      "#B22234",
+      "",
+      "mecer"
+     ]
+    ]
+   },
+   "faq_extra": [
+    [
+     "Is Veterans Day a federal holiday?",
+     "Yes. It stays on November 11 every year; when that is a weekend day, federal employees get the nearest weekday off."
+    ]
+   ]
   }
  ]
 }

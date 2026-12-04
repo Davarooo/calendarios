@@ -418,6 +418,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
         confianza = [(f"{u['sitio']}/{s}/", n) for s, n in L["confianza"]]
     else:
         menu = [(f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
+                (f"{u['en_root']}/us-federal-holidays/", "US federal holidays"),
                 (f"{u['en_base']}/embed/", "Add to your site"), (f"{u['es_base']}/", "En español")]
         confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("privacy", "Privacy"), ("contact", "Contact"))]
     enlaces = []
@@ -807,6 +808,7 @@ def generar(lang, cfg, args, salida_raiz):
                  f'<div><section><h2>{T("Fechas que cambian por país", "Dates that differ by country")}</h2>'
                  + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
                  + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
+                     fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
@@ -1200,6 +1202,137 @@ def generar_canada(cfg, args, salida_raiz):
     return urls
 
 
+# ---------- Estados Unidos: festivos federales (5 U.S.C. 6103 y regla de OPM para fines de semana) ----------
+TEMA_US = {"fondo": "#EEF1F7", "texto": "#14213D", "suave": "#4A5A7A", "acento": "#B22234", "suelo": "#D3DAE8", "fuente": "serif"}
+US_FEDERALES = [  # (id, nombre legal, nombre común, regla, slug de su cuenta regresiva)
+    ("new-year", "New Year's Day", "New Year's Day", {"tipo": "fija", "mes": 1, "dia": 1}, "new-year"),
+    ("mlk", "Birthday of Martin Luther King, Jr.", "Martin Luther King Jr. Day", {"tipo": "enesimo", "mes": 1, "dia_semana": 0, "n": 3}, "mlk-day"),
+    ("washington", "Washington's Birthday", "Presidents' Day", {"tipo": "enesimo", "mes": 2, "dia_semana": 0, "n": 3}, "presidents-day"),
+    ("memorial", "Memorial Day", "Memorial Day", {"tipo": "enesimo", "mes": 5, "dia_semana": 0, "n": -1}, "memorial-day"),
+    ("juneteenth", "Juneteenth National Independence Day", "Juneteenth", {"tipo": "fija", "mes": 6, "dia": 19}, "juneteenth"),
+    ("independence", "Independence Day", "Independence Day", {"tipo": "fija", "mes": 7, "dia": 4}, "fourth-of-july"),
+    ("labor", "Labor Day", "Labor Day", {"tipo": "enesimo", "mes": 9, "dia_semana": 0, "n": 1}, "labor-day"),
+    ("columbus", "Columbus Day", "Columbus Day", {"tipo": "enesimo", "mes": 10, "dia_semana": 0, "n": 2}, "columbus-day"),
+    ("veterans", "Veterans Day", "Veterans Day", {"tipo": "fija", "mes": 11, "dia": 11}, "veterans-day"),
+    ("thanksgiving", "Thanksgiving Day", "Thanksgiving Day", {"tipo": "enesimo", "mes": 11, "dia_semana": 3, "n": 4}, "thanksgiving"),
+    ("christmas", "Christmas Day", "Christmas Day", {"tipo": "fija", "mes": 12, "dia": 25}, "christmas"),
+]
+
+
+def _us_observado(f):
+    """Sábado: viernes anterior (5 U.S.C. 6103(b)). Domingo: lunes siguiente (EO 11582)."""
+    return f - timedelta(days=1) if f.weekday() == 5 else (f + timedelta(days=1) if f.weekday() == 6 else f)
+
+
+def generar_us(cfg, args, salida_raiz):
+    """Página 'US federal holidays' (sitio en inglés)."""
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/us-federal-holidays"
+    salida = raiz_en / "us-federal-holidays"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    anios = [hoy.year, hoy.year + 1] if hoy.month >= 9 else [hoy.year]
+    anios_txt = " and ".join(str(a) for a in anios)
+    corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
+
+    def lista(y):
+        return [(comun, legal, fecha_de(r, y), _us_observado(fecha_de(r, y)), slug) for _, legal, comun, r, slug in US_FEDERALES]
+    todas = [x for y in (hoy.year - 1, hoy.year, hoy.year + 1, hoy.year + 2) for x in lista(y)]
+    futuras = sorted((x for x in todas if x[3] >= hoy), key=lambda x: x[3])
+    prox = futuras[0]
+    dias = (prox[3] - hoy).days
+    titulo = f"US Federal Holidays {anios_txt}: Dates and Days Off"
+    h1 = f"US federal holidays {anios_txt}"
+    sabados = sorted({x for y in anios for x in lista(y) + lista(y + 1)[:1] if x[2].weekday() == 5 and x[3].year in anios}, key=lambda x: x[3])
+    domingos = [x for y in anios for x in lista(y) if x[2].weekday() == 6]
+    respuesta = (f"There are 11 federal holidays every year, set by 5 U.S.C. 6103. When one falls on a weekend, federal employees get "
+                 f"the Friday before (for a Saturday) or the Monday after (for a Sunday) off.")
+    extras = hitos_html([(x[0], x[3]) for x in futuras[:3]], hoy)
+    ics = [(x[0] + (" (observed)" if x[3] != x[2] else ""), x[3]) for x in todas if x[3].year in anios]
+    (salida / "federal-holidays.ics").write_text(_ca_ics("US federal holidays", ics, f"{base}/"), encoding="utf-8")
+    hero = heroe(h1, dias, respuesta, extras, f"{base}/federal-holidays.ics", taco_html(prox[3], prox[0])).replace("Add to my calendar", "Add all to my calendar")
+    sig = prox[0] + (" (observed)" if prox[3] != prox[2] else "")
+    hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next: <b>{esc(sig)}</b>, {esc(larga(prox[3]))}</p><p class="num"', 1)
+    enlace = lambda x: f'<a href="{u["en_root"]}/{x[4]}/">{esc(x[0])}</a>'
+    tablas = ""
+    for y in anios:
+        filas = []
+        for x in lista(y):
+            comun, legal, f, fo, slug = x
+            nota = f"<small>Legal name: {esc(legal)}</small>" if legal != comun else ""
+            if fo != f:
+                nota += f"<small>{esc(L['dias'][f.weekday()])}, so the day off moves to {esc(L['dias'][fo.weekday()])}</small>"
+            clase = ' class="pasado"' if fo < hoy else (' class="prox"' if (fo, comun) == (prox[3], prox[0]) else "")
+            filas.append(f'<tr{clase}><td>{enlace(x)}{nota}</td><td>{esc(larga(f))}</td><td>{esc(larga(fo)) if fo != f else "Same day"}</td></tr>')
+        # Año Nuevo del año siguiente en sábado: el día libre cae el 31 de diciembre de este año
+        sig_ano = lista(y + 1)[0]
+        if sig_ano[3].year == y:
+            filas.append(f'<tr{" class=pasado" if sig_ano[3] < hoy else ""}><td>{enlace(sig_ano)} {y + 1}<small>January 1, {y + 1} is a Saturday, so the day off is in {y}</small></td>'
+                         f'<td>{esc(larga(sig_ano[2]))}</td><td>{esc(larga(sig_ano[3]))}</td></tr>')
+        tablas += (f'<section class="ca-anio"><h2>Federal holidays {y}</h2><table class="ca-t"><thead><tr><th>Holiday</th><th>Date</th>'
+                   f'<th>Day off for federal employees</th></tr></thead><tbody>{"".join(filas)}</tbody></table></section>')
+    sab_txt = "; ".join(f"{x[0]}{' ' + str(x[2].year) if x[2].year != x[3].year else ''} on {corta(x[3])} {x[3].year}" for x in sabados)
+    cierres = (f'<section class="ca-anio"><h2>Saturday holidays: who is open on the Friday</h2><p>When a federal holiday falls on a Saturday, federal offices close on the Friday before, '
+               f'but <b>Federal Reserve banks stay open</b> that Friday and the <b>Postal Service delivers mail as normal</b>. '
+               + (f"In these dates that happens with {esc(sab_txt)}. " if sabados else "")
+               + 'When a holiday falls on a Sunday, federal offices and Federal Reserve banks close on the Monday after.</p></section>')
+    hasta = hoy + timedelta(days=365)
+    puentes = _ca_puentes([(x[0], x[3]) for x in todas], hoy, hasta)
+    filas_p = "".join(f'<tr><td>{esc(nm)}<small>{esc(corta(a))} to {esc(corta(b))}</small></td><td>{tot} days</td>'
+                      f'<td>{esc(" and ".join(corta(d) for d in pd)) if pd else "None"}</td></tr>' for nm, a, b, tot, pd in puentes)
+    puentes_html = (f'<section class="ca-anio"><h2>Federal long weekends in the next 12 months</h2><table class="ca-t"><thead><tr><th>Long weekend</th>'
+                    f'<th>Days off</th><th>Vacation days to take</th></tr></thead><tbody>{filas_p}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">'
+                    f'Based on the federal employee days off. Private employers set their own holidays.</p></section>') if puentes else ""
+    nat = next((p_ for p_ in puentes if not p_[4]), None)
+    lunes = hoy + timedelta(days=(0 - hoy.weekday()) % 7)
+    fest_l = next((x[0] for x in todas if x[3] == lunes), None)
+    lunes_txt = "today" if lunes == hoy else larga(lunes).rsplit(",", 1)[0]
+    resp_l = f'<span class="si">Yes</span>: {esc(fest_l)}' if fest_l else "No"
+    nota_l = "Federal offices are closed." if fest_l else "Regular federal workday."
+    bloque_nat = (f'<div><h2>Next federal long weekend</h2><p>{esc(nat[0])}<small>{esc(corta(nat[1]))} to {esc(corta(nat[2]))}: '
+                  f'{nat[3]} days off.</small></p></div>') if nat else ""
+    pronto = (f'<section class="ca-pronto">{bloque_nat}<div><h2>Is {esc(lunes_txt)} a federal holiday?</h2>'
+              f'<p>{resp_l}<small>{nota_l}</small></p></div></section>')
+    ult = anios[-1]
+    faq = [(f"How many federal holidays are there in {ult}?",
+            "There are 11: " + ", ".join(x[0] for x in lista(ult)) + "."),
+           ("What is the next federal holiday?",
+            f"{sig}, on {larga(prox[3])}" + ("." if dias <= 0 else f", {dias_txt(dias)} from {larga(hoy)}.")),
+           ("What happens when a federal holiday falls on a weekend?",
+            "If it falls on a Saturday, most federal employees get the Friday before off (5 U.S.C. 6103(b)). If it falls on a Sunday, they get the Monday after "
+            "(Executive Order 11582)." + (f" In these years: {'; '.join(f'{x[0]} {x[2].year}, observed {corta(x[3])}' for x in sabados + domingos)}." if sabados or domingos else "")),
+           ("Are banks closed on federal holidays?",
+            "Federal Reserve banks close on the 11 federal holidays. When a holiday falls on a Saturday they stay open the Friday before; when it falls on a Sunday they close the Monday after. "
+            "Each bank decides its own branch hours, but most follow the Federal Reserve."),
+           ("Is mail delivered on federal holidays?",
+            "No. Post offices close and regular mail is not delivered on federal holidays. When a holiday falls on a Saturday, post offices are open on the Friday before."),
+           ("Is Good Friday a federal holiday?", "No. Good Friday is not on the federal list, although some states and employers give it off."),
+           ("Is Inauguration Day a federal holiday?",
+            "Only for federal employees in the Washington, DC area, on January 20 every four years after an election. The next one is January 20, 2029.")]
+    if nat:
+        faq.insert(2, ("When is the next federal long weekend?", f"{nat[0]}: {corta(nat[1])} to {corta(nat[2])}, {nat[3]} days off in a row."))
+    fuentes = ('<li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM: Federal holidays</a></li>'
+               '<li><a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve: Holidays observed</a></li>'
+               '<li><a href="https://about.usps.com/newsroom/events/" rel="nofollow noopener">USPS: Holidays</a></li>')
+    main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{pronto}{tablas}{cierres}{puentes_html}</div><div>{faq_html(faq)}'
+                 f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Dates calculated from the rules in 5 U.S.C. 6103 and checked against the OPM '
+                 f'schedule on {larga(date(2026, 12, 4))}. Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div></div></div></div>')
+    inicio = (L["marca_inicio"], f"{u['en_base']}/")
+    miga = [inicio, ("US federal holidays", f"{base}/")]
+    desc = f"Next: {sig}, {larga(prox[3])}. All 11 US federal holidays for {anios_txt} with the days off when they fall on a weekend, long weekends and a calendar file."
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
+                  "dateModified": hoy.isoformat(), "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              prox[3], extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+    print("US: 1 página en us-federal-holidays")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
 TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
 UK_NACIONES = [
@@ -1450,7 +1583,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
