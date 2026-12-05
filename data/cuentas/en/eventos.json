@@ -2025,6 +2025,118 @@
      ]
     ]
    }
+  },
+  {
+   "id": "super-bowl",
+   "slug": "super-bowl",
+   "corto": "Super Bowl",
+   "nombre": "Super Bowl",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-02-14",
+      "2028-02-13"
+     ],
+     "texto": "on the Sunday the NFL sets each season, in early or mid February"
+    }
+   },
+   "texto": "Super Bowl LXI is on Sunday, February 14, 2027, at SoFi Stadium in Inglewood, California, and will be shown on ABC and ESPN. It is the first Super Bowl played on Valentine's Day and the latest in the calendar so far. The two teams are decided in the conference championship games on January 31. Super Bowl LXII follows on February 13, 2028, in Atlanta.",
+   "fuentes": [
+    [
+     "NBC: When and where is Super Bowl 61",
+     "https://www.nbcnewyork.com/news/sports/nfl/super-bowl-61-location-2027-host-stadium-date-time-watch-tv-stream/"
+    ],
+    [
+     "FOX 11 Los Angeles: Where will Super Bowl 2027 be held?",
+     "https://www.foxla.com/news/2027-super-bowl-lxi-sofi-staduim-los-angeles"
+    ]
+   ],
+   "revisado": "2026-12-05",
+   "revisar": {
+    "todos": "2027-03-01"
+   },
+   "faq_extra": [
+    [
+     "Where is the Super Bowl in 2027?",
+     "At SoFi Stadium in Inglewood, California, home of the Los Angeles Rams and Chargers. It is the second Super Bowl there after February 2022."
+    ],
+    [
+     "Is the Super Bowl on Valentine's Day in 2027?",
+     "Yes. February 14, 2027 is a Sunday, so for the first time the game and Valentine's Day fall on the same day."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EEF3EA",
+    "texto": "#14241A",
+    "suave": "#46594B",
+    "acento": "#7A3B12",
+    "suelo": "#CFE0C6",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#C8102E",
+      "#1D3A8A",
+      "#FFFFFF"
+     ],
+     "forma": "confeti",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "ovalado",
+      3,
+      20,
+      110,
+      "#7A3B12"
+     ],
+     [
+      "estrella",
+      16,
+      100,
+      44,
+      "#C8102E"
+     ],
+     [
+      "globo",
+      24,
+      2,
+      86,
+      "#1D3A8A",
+      "",
+      "mecer"
+     ],
+     [
+      "estrella",
+      64,
+      90,
+      40,
+      "#1D3A8A"
+     ],
+     [
+      "ovalado",
+      74,
+      40,
+      96,
+      "#8B4513",
+      "",
+      "flotar"
+     ],
+     [
+      "globo",
+      88,
+      2,
+      96,
+      "#C8102E",
+      "",
+      "mecer"
+     ]
+    ]
+   }
   }
  ]
 }
