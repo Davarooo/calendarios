@@ -1611,6 +1611,420 @@
      "Yes. It stays on November 11 every year; when that is a weekend day, federal employees get the nearest weekday off."
     ]
    ]
+  },
+  {
+   "id": "st-patricks-day",
+   "slug": "st-patricks-day",
+   "corto": "St. Patrick's Day",
+   "nombre": "St. Patrick's Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 3,
+     "dia": 17
+    }
+   },
+   "texto": "St. Patrick's Day is March 17 every year. In Northern Ireland it is a bank holiday, and when it lands on a weekend the day off moves to the next Monday. In the rest of the UK and in the US it is a normal working day, with parades in cities such as New York, Chicago and Boston.",
+   "fuentes": [
+    [
+     "GOV.UK: UK bank holidays",
+     "https://www.gov.uk/bank-holidays"
+    ],
+    [
+     "Britannica: St. Patrick's Day",
+     "https://www.britannica.com/topic/Saint-Patricks-Day"
+    ]
+   ],
+   "revisado": "2026-12-05",
+   "faq_extra": [
+    [
+     "Is St. Patrick's Day a bank holiday?",
+     "Only in Northern Ireland (and in the Republic of Ireland). In England, Scotland, Wales and the US it is not a public holiday."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EEF6EE",
+    "texto": "#12281A",
+    "suave": "#46624F",
+    "acento": "#1F7A3A",
+    "suelo": "#CFE5D2",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#2F9E44",
+      "#8CE99A",
+      "#F2C94C"
+     ],
+     "forma": "hoja",
+     "min": 6,
+     "max": 12,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "hoja",
+      3,
+      20,
+      90,
+      "#2F9E44",
+      "",
+      "flotar"
+     ],
+     [
+      "taza",
+      14,
+      0,
+      80,
+      "#1F7A3A"
+     ],
+     [
+      "hoja",
+      24,
+      70,
+      56,
+      "#8CE99A",
+      "",
+      "flotar"
+     ],
+     [
+      "estrella",
+      64,
+      80,
+      40,
+      "#F2C94C"
+     ],
+     [
+      "hoja",
+      74,
+      10,
+      110,
+      "#2F9E44",
+      "",
+      "flotar"
+     ],
+     [
+      "hoja",
+      88,
+      60,
+      70,
+      "#69DB7C",
+      "",
+      "flotar"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mardi-gras",
+   "slug": "mardi-gras",
+   "corto": "Mardi Gras",
+   "nombre": "Mardi Gras",
+   "enfoque": "cuando",
+   "reglas": {
+    "us": {
+     "tipo": "pascua",
+     "desplazamiento": -47,
+     "texto": "on Fat Tuesday, 47 days before Easter Sunday"
+    }
+   },
+   "texto": "Mardi Gras (Fat Tuesday) is the day before Ash Wednesday, so it moves with Easter and can fall between early February and early March. New Orleans celebrates with two weeks of parades that end on the day itself. It is a holiday in parts of Louisiana but not a federal holiday.",
+   "fuentes": [
+    [
+     "US Naval Observatory: the date of Easter",
+     "https://aa.usno.navy.mil/faq/easter"
+    ],
+    [
+     "Britannica: Mardi Gras",
+     "https://www.britannica.com/topic/Mardi-Gras"
+    ]
+   ],
+   "revisado": "2026-12-05",
+   "faq_extra": [
+    [
+     "Is Mardi Gras the same as Pancake Day?",
+     "Yes. Fat Tuesday, Shrove Tuesday and Pancake Day are the same day: the Tuesday before Ash Wednesday."
+    ]
+   ],
+   "tema": {
+    "fondo": "#F4EEFA",
+    "texto": "#1B0B33",
+    "suave": "#55407A",
+    "acento": "#6A2C91",
+    "suelo": "#E0D2F0",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#6A2C91",
+      "#F2C94C",
+      "#2F9E44"
+     ],
+     "forma": "confeti",
+     "min": 4,
+     "max": 9,
+     "opacidad": 0.85
+    },
+    "escena": [
+     [
+      "mascara",
+      3,
+      40,
+      110,
+      "#6A2C91",
+      "#2F9E44",
+      "mecer"
+     ],
+     [
+      "estrella",
+      16,
+      90,
+      44,
+      "#F2C94C"
+     ],
+     [
+      "globo",
+      24,
+      2,
+      90,
+      "#2F9E44",
+      "",
+      "mecer"
+     ],
+     [
+      "globo",
+      64,
+      2,
+      80,
+      "#F2C94C",
+      "",
+      "mecer"
+     ],
+     [
+      "mascara",
+      76,
+      50,
+      120,
+      "#2F9E44",
+      "#6A2C91",
+      "mecer"
+     ],
+     [
+      "estrella",
+      90,
+      100,
+      40,
+      "#6A2C91"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "black-friday",
+   "slug": "black-friday",
+   "corto": "Black Friday",
+   "nombre": "Black Friday",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "enesimo",
+     "mes": 11,
+     "dia_semana": 3,
+     "n": 4,
+     "desplazamiento": 1,
+     "texto": "on the Friday after US Thanksgiving (the fourth Thursday in November)"
+    }
+   },
+   "texto": "Black Friday is the day after US Thanksgiving, so it always lands between November 23 and 29. UK retailers use the same date. It is not a federal holiday or a bank holiday, although many US employers give the day off, and most sales now start a week or more before.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ],
+    [
+     "Britannica: Cyber Monday and Black Friday",
+     "https://www.britannica.com/topic/Cyber-Monday"
+    ]
+   ],
+   "revisado": "2026-12-05",
+   "faq_extra": [
+    [
+     "Is Black Friday a holiday?",
+     "Not a federal one. Some states and many employers give the day after Thanksgiving off, but banks, the post office and federal offices are open."
+    ]
+   ],
+   "tema": {
+    "fondo": "#141414",
+    "texto": "#F2F0EC",
+    "suave": "#B8B3AA",
+    "acento": "#F2C94C",
+    "suelo": "#262626",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F2C94C",
+      "#FFFFFF"
+     ],
+     "forma": "confeti",
+     "min": 3,
+     "max": 7,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "regalo",
+      3,
+      0,
+      110,
+      "#2B2B2B",
+      "#F2C94C"
+     ],
+     [
+      "estrella",
+      16,
+      100,
+      44,
+      "#F2C94C"
+     ],
+     [
+      "regalo",
+      22,
+      0,
+      70,
+      "#F2C94C",
+      "#2B2B2B"
+     ],
+     [
+      "globo",
+      64,
+      2,
+      80,
+      "#F2C94C",
+      "",
+      "mecer"
+     ],
+     [
+      "regalo",
+      76,
+      0,
+      120,
+      "#3A3A3A",
+      "#F2C94C"
+     ],
+     [
+      "estrella",
+      90,
+      90,
+      40,
+      "#FFFFFF"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cyber-monday",
+   "slug": "cyber-monday",
+   "corto": "Cyber Monday",
+   "nombre": "Cyber Monday",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "enesimo",
+     "mes": 11,
+     "dia_semana": 3,
+     "n": 4,
+     "desplazamiento": 4,
+     "texto": "on the Monday after US Thanksgiving, three days after Black Friday"
+    }
+   },
+   "texto": "Cyber Monday is the Monday after Black Friday, so it falls between November 26 and December 2. The name was coined in 2005 by the National Retail Federation's online arm for the day online orders jumped after the Thanksgiving weekend. UK shops follow the same date.",
+   "fuentes": [
+    [
+     "OPM: US federal holidays",
+     "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/"
+    ],
+    [
+     "Britannica: Cyber Monday",
+     "https://www.britannica.com/topic/Cyber-Monday"
+    ]
+   ],
+   "revisado": "2026-12-05",
+   "faq_extra": [
+    [
+     "Is Cyber Monday better than Black Friday?",
+     "Prices are usually the same: most retailers run one sale from Black Friday through Cyber Monday and add a few online-only deals on the Monday."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EAF2FB",
+    "texto": "#0E1E33",
+    "suave": "#41556F",
+    "acento": "#1864AB",
+    "suelo": "#CFE0F3",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#4DABF7",
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 3,
+     "max": 7,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "regalo",
+      3,
+      0,
+      100,
+      "#1864AB",
+      "#4DABF7"
+     ],
+     [
+      "estrella",
+      16,
+      90,
+      40,
+      "#4DABF7"
+     ],
+     [
+      "regalo",
+      22,
+      0,
+      66,
+      "#4DABF7",
+      "#1864AB"
+     ],
+     [
+      "globo",
+      64,
+      2,
+      80,
+      "#1864AB",
+      "",
+      "mecer"
+     ],
+     [
+      "regalo",
+      76,
+      0,
+      116,
+      "#0E1E33",
+      "#4DABF7"
+     ],
+     [
+      "estrella",
+      90,
+      100,
+      36,
+      "#1864AB"
+     ]
+    ]
+   }
   }
  ]
 }

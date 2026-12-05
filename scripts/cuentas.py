@@ -115,6 +115,7 @@ def fecha_de(regla, y):
         else:
             u = (date(y + (mes == 12), mes % 12 + 1, 1) - timedelta(days=1))
             f = u - timedelta(days=(u.weekday() - dia_sem) % 7)
+        f += timedelta(days=regla.get("desplazamiento", 0))  # Black Friday / Cyber Monday: días después del 4.º jueves
     elif t == "lunes_antes":
         # Lunes anterior a una fecha (Victoria Day / Journée nationale des patriotes: lunes antes del 25 de mayo).
         ref = date(y, regla["mes"], regla["dia"])
@@ -423,7 +424,7 @@ def buscador_anio_html(regla, nombre, en_pais, anio, uk=False):
             "mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,da))}"
             "function fe(y){if(R.tipo=='fija')return new Date(Date.UTC(y,R.mes-1,R.dia));"
             "if(R.tipo=='pascua'){var p=pas(y);p.setUTCDate(p.getUTCDate()+(R.desplazamiento||0));return p}"
-            "var w=(R.dia_semana+1)%7;if(R.n>0){var p=new Date(Date.UTC(y,R.mes-1,1));var s=(w-p.getUTCDay()+7)%7+7*(R.n-1);p.setUTCDate(1+s);return p}"
+            "var w=(R.dia_semana+1)%7;if(R.n>0){var p=new Date(Date.UTC(y,R.mes-1,1));var s=(w-p.getUTCDay()+7)%7+7*(R.n-1);p.setUTCDate(1+s+(R.desplazamiento||0));return p}"
             "var u=new Date(Date.UTC(y,R.mes,0));u.setUTCDate(u.getUTCDate()-((u.getUTCDay()-w+7)%7));return u}"
             "var i=document.getElementById('anio-x'),o=document.getElementById('anio-r');"
             "function go(){var y=parseInt(i.value,10);if(!(y>=1583&&y<=9999)){o.textContent='';return}"
