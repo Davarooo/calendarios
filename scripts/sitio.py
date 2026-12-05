@@ -208,8 +208,12 @@ def main():
     cuentas = DOCS / "cuenta-regresiva" / "urls.json"  # lo escribe scripts/cuentas.py
     if cuentas.exists():
         entradas += [tuple(e) for e in json.loads(cuentas.read_text(encoding="utf-8"))]
-    (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in entradas) + "</urlset>\n", encoding="utf-8")
+    # Sitemap con imagenes: Google muestra imagenes de calendarios arriba en "calendario laboral 2027 <lugar>" (dic 2026)
+    imgs = {urls[f["slug"]]: f"{sitio}/img/{f['slug']}.png" for f in publicadas if (DOCS / "img" / f"{f['slug']}.png").exists()}
+    img_xml = lambda u: f"<image:image><image:loc>{imgs[u]}</image:loc></image:image>" if u in imgs else ""
+    (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                      'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+                                      + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod>{img_xml(u)}</url>\n" for u, d in entradas) + "</urlset>\n", encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {sitio}/sitemap.xml\n", encoding="utf-8")
     with COLA.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(filas[0]))
