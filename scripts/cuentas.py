@@ -500,6 +500,19 @@ def lista_proximas(items, actual_url):
     return lista_html([fila(it["url"], it["corto"], larga(it["fecha"]), dias_txt(it["dias"]), actual=it["url"] == actual_url) for it in items])
 
 
+def relacionadas_html(ev_id, pais, por_ev, base):
+    """'Fechas relacionadas': enlaza a la versión del mismo país si existe; si no, a la página general."""
+    filas = []
+    for rid in RELACIONADAS.get(ev_id, []):
+        pg = por_ev.get((rid, pais)) or por_ev.get((rid, None)) or por_ev.get((rid, "*"))
+        if not pg:
+            continue
+        sub = (larga(pg["fecha"]) if not pg.get("resumen") else T("Fecha según el país", "Date by country"))
+        der = "" if pg.get("estado") or pg.get("resumen") else dias_txt(pg["dias"])
+        filas.append(fila(pg["url"], pg["corto"], sub, der))
+    return f'<section><h2>{T("Fechas relacionadas", "Related dates")}</h2>{lista_html(filas)}</section>' if filas else ""
+
+
 def faq_html(faq):
     return (f'<section class="faq"><h2>{T("Preguntas frecuentes", "Frequently asked questions")}</h2>'
             + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq) + "</section>")
@@ -574,6 +587,29 @@ def snippet(ctx, ev_id, url, enlace_txt):
 
 
 # ---------- Generación de una sección ----------
+# Fechas relacionadas: quien entra a una ve las que suelen buscarse junto a ella (dic 2026, #36 de la lista)
+RELACIONADAS = {
+    "thanksgiving": ["black-friday", "cyber-monday", "christmas"], "black-friday": ["thanksgiving", "cyber-monday", "christmas"],
+    "cyber-monday": ["black-friday", "thanksgiving", "christmas"], "christmas": ["new-year", "thanksgiving", "black-friday"],
+    "new-year": ["christmas", "mlk-day", "valentines"], "mlk-day": ["presidents-day", "new-year"], "presidents-day": ["mlk-day", "valentines"],
+    "valentines": ["presidents-day", "mardi-gras", "st-patricks-day"], "mardi-gras": ["pancake-day", "easter", "st-patricks-day"],
+    "pancake-day": ["mardi-gras", "easter", "mothers-day"], "st-patricks-day": ["mardi-gras", "easter", "valentines"],
+    "easter": ["mardi-gras", "pancake-day", "mothers-day"], "mothers-day": ["fathers-day", "easter", "memorial-day"],
+    "memorial-day": ["fourth-of-july", "labor-day", "mothers-day"], "fathers-day": ["mothers-day", "juneteenth", "fourth-of-july"],
+    "juneteenth": ["fourth-of-july", "fathers-day"], "fourth-of-july": ["juneteenth", "memorial-day", "labor-day"],
+    "labor-day": ["memorial-day", "fourth-of-july", "columbus-day"], "columbus-day": ["veterans-day", "halloween"],
+    "halloween": ["bonfire-night", "thanksgiving", "christmas"], "bonfire-night": ["halloween", "christmas"],
+    "veterans-day": ["columbus-day", "thanksgiving"],
+    "navidad": ["anio-nuevo", "reyes", "vacaciones-invierno-sep"], "anio-nuevo": ["navidad", "reyes", "san-valentin"],
+    "reyes": ["navidad", "anio-nuevo", "carnaval"], "vacaciones-invierno-sep": ["navidad", "anio-nuevo", "reyes"],
+    "san-valentin": ["amor-amistad", "carnaval", "dia-mujer"], "carnaval": ["semana-santa", "dia-mujer", "san-valentin"],
+    "dia-mujer": ["dia-hombre", "dia-madre", "carnaval"], "semana-santa": ["vacaciones-semana-santa-sep", "carnaval", "dia-madre"],
+    "vacaciones-semana-santa-sep": ["semana-santa", "dia-madre"], "dia-madre": ["dia-padre", "dia-nino", "dia-mujer"],
+    "dia-padre": ["dia-madre", "dia-hombre", "dia-nino"], "dia-nino": ["dia-madre", "dia-padre", "halloween"],
+    "dia-hombre": ["dia-mujer", "dia-padre"], "amor-amistad": ["san-valentin", "halloween", "navidad"],
+}
+
+
 def generar(lang, cfg, args, salida_raiz):
     global _ESTILO_FECHA
     set_idioma(lang)
@@ -636,6 +672,8 @@ def generar(lang, cfg, args, salida_raiz):
         pg["hoy"] = hoy
         pg["corto"] = local(ev, p)["corto"] + (f" ({nombre_p(p)})" if p and not pg.get("unico") else "")
     proximas = sorted([pg for pg in pags if not pg.get("resumen") and not pg.get("estado")], key=lambda x: (x["dias"], x["corto"]))
+    por_ev = {(pg["ev"]["id"], pg["pais"]): pg for pg in pags}
+    por_ev.update({(pg["ev"]["id"], "*"): pg for pg in pags if pg["url"] == f"{base}/{pg['ev']['slug']}/"})  # página principal de cada fecha
 
     urls, datos_widget = [], {}
     for i, pg in enumerate(pags):
@@ -809,7 +847,7 @@ def generar(lang, cfg, args, salida_raiz):
                          + f'</ul><p style="margin-top:16px">{esc(texto)}</p></section>'
                          + (f'<section><h2>{esc(ev["corto"])}{esc(en_pais)} {T("en los próximos años", "in the coming years")}</h2><ul class="datos">{filas_anios}</ul></section>' if len(anios) > 1 else "")
                          + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
-                         + otras + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
+                         + otras + relacionadas_html(ev["id"], p, por_ev, base) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None if estado else f
             wid = ev["slug"] + (f"-{paises[p]['slug']}" if p and not pg.get("unico") else "")
