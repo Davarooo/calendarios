@@ -405,6 +405,33 @@ def _gramatica(t):
     return t.replace(" de el ", " del ").replace(" a el ", " al ").replace("(de el ", "(del ")
 
 
+def buscador_anio_html(regla, nombre, en_pais, anio, uk=False):
+    """Caja '¿Y en otro año?': calcula la fecha en el navegador para reglas fija, enésimo y Pascua."""
+    if regla.get("tipo") not in ("fija", "enesimo", "pascua") or regla.get("traslado") or regla.get("domingo"):
+        return ""
+    loc = "es-ES" if LANG == "es" else ("en-GB" if uk else "en-US")
+    r = json.dumps(regla, separators=(",", ":"))
+    cap = nombre[0].upper() + nombre[1:]
+    plantilla = T(f"{cap} {{y}}{en_pais} cae el {{f}}.", f"{cap} {{y}}{en_pais} is on {{f}}.")
+    return (f'<section class="anio-libre"><h2>{T("¿Y en otro año?", "Look up any year")}</h2>'
+            f'<form onsubmit="return false"><label for="anio-x">{T("Año", "Year")}</label>'
+            f'<input id="anio-x" type="number" inputmode="numeric" min="1583" max="9999" value="{anio + 2}">'
+            f'<button type="submit" id="anio-b">{T("Calcular", "Find the date")}</button></form><p id="anio-r" aria-live="polite"></p></section>'
+            "<script>(function(){var R=" + r + ",P=" + json.dumps(plantilla) + ",L=" + json.dumps(loc) + ";"
+            "function pas(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),"
+            "h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),"
+            "mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,da))}"
+            "function fe(y){if(R.tipo=='fija')return new Date(Date.UTC(y,R.mes-1,R.dia));"
+            "if(R.tipo=='pascua'){var p=pas(y);p.setUTCDate(p.getUTCDate()+(R.desplazamiento||0));return p}"
+            "var w=(R.dia_semana+1)%7;if(R.n>0){var p=new Date(Date.UTC(y,R.mes-1,1));var s=(w-p.getUTCDay()+7)%7+7*(R.n-1);p.setUTCDate(1+s);return p}"
+            "var u=new Date(Date.UTC(y,R.mes,0));u.setUTCDate(u.getUTCDate()-((u.getUTCDay()-w+7)%7));return u}"
+            "var i=document.getElementById('anio-x'),o=document.getElementById('anio-r');"
+            "function go(){var y=parseInt(i.value,10);if(!(y>=1583&&y<=9999)){o.textContent='';return}"
+            "var t=new Intl.DateTimeFormat(L,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(fe(y));"
+            "o.textContent=P.replace('{y}',y).replace('{f}',t)}"
+            "document.getElementById('anio-b').addEventListener('click',go);i.addEventListener('input',go);go()})();</script>")
+
+
 def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pais="", alternativas=None, extra_head="", pagina_web=None):
     sitio, base = ctx["sitio"], ctx["base"]
     fuente = "f-serif"  # dic 2026: todas las fechas con Young Serif (Anton se veía a plantilla)
@@ -771,6 +798,7 @@ def generar(lang, cfg, args, salida_raiz):
                          + "".join(f"<li><span>{esc(k)}</span>{esc(v)}</li>" for k, v in datos)
                          + f'</ul><p style="margin-top:16px">{esc(texto)}</p></section>'
                          + (f'<section><h2>{esc(ev["corto"])}{esc(en_pais)} {T("en los próximos años", "in the coming years")}</h2><ul class="datos">{filas_anios}</ul></section>' if len(anios) > 1 else "")
+                         + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
                          + otras + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None if estado else f
@@ -1175,6 +1203,37 @@ def generar_canada(cfg, args, salida_raiz):
         f'<tr><td><a href="{url_j(j)}">{esc(nombre_j(j) if j["slug"] != "federal" else "Federal")}</a></td>'
         f'<td>{esc(r[0])}<small>{esc(corta_i(r[1]))} to {esc(corta_i(r[2]))}</small></td><td>{r[3]} days</td></tr>'
         for j, n, p, d, r in sorted(resumen, key=lambda x: (x[4][1] if x[4] else date.max, x[0]["nombre"])) if r)
+    meses_html = ""
+    inicio_m = date(hoy_general.year, hoy_general.month, 1)
+    todos = [r_[0] for r_ in resumen if r_[0]["slug"] != "federal"]
+    por_fecha = {}
+    for j, *_ in resumen:
+        for y in (hoy_general.year, hoy_general.year + 1):
+            for nm, f, fa, fid in fechas_j(j, y):
+                if inicio_m <= f < date(inicio_m.year + 1, inicio_m.month, 1):
+                    por_fecha.setdefault((f, fid), {"nombres": set(), "donde": []})
+                    por_fecha[(f, fid)]["nombres"].add(nm)
+                    por_fecha[(f, fid)]["donde"].append(j)
+    filas_m = []
+    for (f, fid), v in sorted(por_fecha.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        provs_ = [j for j in v["donde"] if j["slug"] != "federal"]
+        fed_ = any(j["slug"] == "federal" for j in v["donde"])
+        if len(provs_) == len(todos):
+            donde = "Everywhere" if fed_ else "All provinces and territories"
+        else:
+            donde = ", ".join(j["corto"] for j in provs_) + (" and federal" if fed_ else "")
+        nombre_m = " / ".join(sorted(v["nombres"], key=len)[:3])
+        filas_m.append(f'<tr><td>{esc(L["meses"][f.month - 1])} {f.year}</td><td>{esc(corta_i(f))}</td><td>{esc(nombre_m)}</td><td>{esc(donde)}</td></tr>')
+    if filas_m:
+        meses_html = (f'<section class="ca-anio"><h2>Statutory holidays by month</h2><table class="ca-t"><thead><tr><th>Month</th><th>Date</th>'
+                      f'<th>Holiday</th><th>Where</th></tr></thead><tbody>{"".join(filas_m)}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">'
+                      f'The next 12 months. Federal means federally regulated workplaces such as banks and airlines.</p></section>')
+        enero = [x for x in sorted(por_fecha) if x[0].month == 1 and x[0] >= hoy_general][:3]
+        if enero:
+            faq.append((f"What are the statutory holidays in January in Canada?",
+                        "; ".join(f"{' / '.join(sorted(por_fecha[x]['nombres'], key=len)[:2])} on {corta_i(x[0])}, {x[0].year} "
+                                  f"({'everywhere' if len([j for j in por_fecha[x]['donde'] if j['slug'] != 'federal']) == len(todos) else ', '.join(j['corto'] for j in por_fecha[x]['donde'] if j['slug'] != 'federal')})"
+                                  for x in enero) + "."))
     largo_html = (f'<section class="ca-anio"><h2>Next long weekend in each province and territory</h2><table class="ca-t"><thead><tr><th>Where</th>'
                   f'<th>Long weekend</th><th>Days off</th></tr></thead><tbody>{filas_lw}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">'
                   f'Only breaks of three or more days in a row with no vacation days. Recalculated every day.</p></section>') if filas_lw else ""
@@ -1187,7 +1246,7 @@ def generar_canada(cfg, args, salida_raiz):
                        "After that, each province has its own list, so check the table for yours."))
     main_html = (f'<section class="w heroe con-taco"><div class="heroe-t"><h1>{esc(h1)}</h1><p class="num" id="num">{prox_nac[1]} in <b>{dias_txt(dias)}</b></p>'
                  f'<p class="detalle respuesta">{esc(respuesta)}</p><p class="aviso" id="aviso"></p></div>{taco_html(prox_nac[0], prox_nac[1])}</section>'
-                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section>{largo_html}</div>'
+                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section>{largo_html}{meses_html}</div>'
                  f'<div>{faq_html(faq)}<div class="fuentes"><h2>Sources and updates</h2><p>Each page links to the official employment standards source of its province or '
                  f'territory. Lists checked on {larga(revisado)}; dates recalculated every day.</p></div></div></div>'
                  f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{matriz}</div></div>')
