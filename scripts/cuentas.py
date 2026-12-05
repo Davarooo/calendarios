@@ -888,6 +888,7 @@ def generar(lang, cfg, args, salida_raiz):
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
                      fila(f"{u["en_root"]}/canada-benefit-payment-dates/", "Canada benefit payment dates", "CPP, OAS, child benefit and the GST credit (CGEB)", ""),
+                     fila(f"{u["en_root"]}/daylight-saving-time/", "Daylight saving time", "When the clocks change in the US and the UK", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
@@ -1648,6 +1649,83 @@ def generar_ca_pagos(cfg, args, salida_raiz):
     return [[f"{base}/", hoy.isoformat()]]
 
 
+# ---------- Cambio de hora: EE. UU. y Reino Unido (#30 de la lista) ----------
+TEMA_DST = {"fondo": "#EDEFF6", "texto": "#161B33", "suave": "#4B5275", "acento": "#C2541B", "suelo": "#D6DAEA", "fuente": "serif"}
+_DST_REGLAS = {  # 15 U.S.C. 260a y Summer Time Order 2002 (GOV.UK)
+    "us_ini": {"tipo": "enesimo", "mes": 3, "dia_semana": 6, "n": 2}, "us_fin": {"tipo": "enesimo", "mes": 11, "dia_semana": 6, "n": 1},
+    "uk_ini": {"tipo": "enesimo", "mes": 3, "dia_semana": 6, "n": -1}, "uk_fin": {"tipo": "enesimo", "mes": 10, "dia_semana": 6, "n": -1},
+}
+
+
+def generar_dst(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/daylight-saving-time"
+    salida = raiz_en / "daylight-saving-time"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    f_ = lambda k, y: fecha_de(_DST_REGLAS[k], y)
+    etiquetas = {"us_ini": "US: clocks go forward", "us_fin": "US: clocks go back", "uk_ini": "UK: clocks go forward", "uk_fin": "UK: clocks go back"}
+    cambios = sorted((f_(k, y), k) for y in (hoy.year, hoy.year + 1) for k in _DST_REGLAS if f_(k, y) >= hoy)
+    p0, k0 = cambios[0]
+    y_us = next(y for y in (hoy.year, hoy.year + 1) if f_("us_fin", y) >= hoy)
+    anio = p0.year
+    dias = (p0 - hoy).days
+    corta = lambda d: f"{L['meses'][d.month - 1][:3]} {d.day}"
+    us_i, us_f, uk_i, uk_f = f_("us_ini", anio), f_("us_fin", anio), f_("uk_ini", anio), f_("uk_fin", anio)
+    titulo = f"When Is Daylight Saving Time {anio}? Clock Change Dates (US and UK)"
+    h1 = f"When is daylight saving time {anio}?"
+    respuesta = (f"In the US, daylight saving time {anio} starts on Sunday, {L['meses'][us_i.month - 1]} {us_i.day}, at 2:00 a.m., when clocks go forward one hour, "
+                 f"and ends on Sunday, {L['meses'][us_f.month - 1]} {us_f.day}, when they go back. In the UK the clocks go forward on {corta(uk_i)} and back on {corta(uk_f)}.")
+    extras = hitos_html([(etiquetas[k], f_(k, anio)) for k in _DST_REGLAS if f_(k, anio) >= hoy], hoy)
+    hero = heroe(h1, dias, respuesta, extras, f"{base}/clock-changes.ics", taco_html(p0, etiquetas[k0].split(": ")[1].capitalize()))
+    hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next change: <b>{esc(etiquetas[k0])}</b>, {esc(larga(p0))}</p><p class="num"', 1)
+    ics_ev = [(etiquetas[k], f_(k, y)) for y in (anio, anio + 1) for k in _DST_REGLAS]
+    (salida / "clock-changes.ics").write_text(_ca_ics("Clock changes (US and UK)", ics_ev, f"{base}/"), encoding="utf-8")
+    filas = "".join(f'<tr><th scope="row">{y}</th>' + "".join(f'<td>{esc(corta(f_(k, y)))}</td>' for k in ("us_ini", "us_fin", "uk_ini", "uk_fin")) + "</tr>"
+                    for y in range(anio, anio + 5))
+    tabla = ('<section class="ca-anio"><h2>Clock change dates, ' + f"{anio}–{anio + 4}" + '</h2><div class="ca-m"><table class="ca-t"><thead><tr><th>Year</th>'
+             '<th>US starts</th><th>US ends</th><th>UK starts</th><th>UK ends</th></tr></thead><tbody>' + filas + '</tbody></table></div>'
+             '<p style="margin-top:8px;font-size:14px;color:var(--suave)">US: second Sunday in March to first Sunday in November, at 2:00 a.m. local time. '
+             'UK: last Sunday in March at 1:00 a.m. GMT to last Sunday in October at 2:00 a.m. BST.</p></section>')
+    reglas_html = ('<section><h2>How the change works</h2><table class="ca-t"><thead><tr><th></th><th>Spring</th><th>Fall</th></tr></thead><tbody>'
+                   f'<tr><td>United States</td><td>{esc(corta(us_i))}: 2:00 a.m. becomes 3:00 a.m.</td><td>{esc(corta(us_f))}: 2:00 a.m. becomes 1:00 a.m.</td></tr>'
+                   f'<tr><td>United Kingdom</td><td>{esc(corta(uk_i))}: 1:00 a.m. becomes 2:00 a.m.</td><td>{esc(corta(uk_f))}: 2:00 a.m. becomes 1:00 a.m.</td></tr>'
+                   '</tbody></table><p style="margin-top:12px">Hawaii and most of Arizona stay on standard time all year (the Navajo Nation in Arizona does change), '
+                   'and so do Puerto Rico, the US Virgin Islands, Guam, the Northern Mariana Islands and American Samoa.</p></section>')
+    faq = [(f"When does daylight saving time start in {anio}?",
+            f"In the US on Sunday, {L['meses'][us_i.month - 1]} {us_i.day}, {anio}, at 2:00 a.m. local time. In the UK on Sunday, {L['meses'][uk_i.month - 1]} {uk_i.day}, at 1:00 a.m."),
+           (f"When does daylight saving time end in {anio}?",
+            f"In the US on Sunday, {L['meses'][us_f.month - 1]} {us_f.day}, {anio}. In the UK the clocks go back on Sunday, {L['meses'][uk_f.month - 1]} {uk_f.day}."),
+           ("Do we lose or gain an hour?", "You lose an hour of sleep in March, when clocks go forward (spring forward), and get it back in the fall, when they go back (fall back)."),
+           ("Why do the US and UK change on different days?",
+            "The US moved its dates in 2007: second Sunday in March and first Sunday in November. The UK uses the last Sunday in March and October, like the rest of Europe, "
+            "so for two or three weeks each spring and one week each fall the time difference is one hour smaller."),
+           ("Does my phone change the time by itself?", "Yes, phones and computers set to update the time automatically change on their own. Ovens, car clocks and watches usually need to be changed by hand.")]
+    fuentes = ('<li><a href="https://www.transportation.gov/regulations/daylight-saving-time-time-zones" rel="nofollow noopener">US Department of Transportation: Daylight saving time</a></li>'
+               '<li><a href="https://www.law.cornell.edu/uscode/text/15/260a" rel="nofollow noopener">15 U.S.C. 260a: Advancement of time</a></li>'
+               '<li><a href="https://www.gov.uk/when-do-the-clocks-change" rel="nofollow noopener">GOV.UK: When do the clocks change?</a></li>')
+    main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}</div><div class="w cuerpo"><div>{reglas_html}</div><div>{faq_html(faq)}'
+                 f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Dates calculated from the rules in US law and the UK Summer Time Order. '
+                 f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
+                 f'<p style="margin-top:10px">Public holidays: <a href="{u["en_root"]}/us-federal-holidays/">US federal holidays</a> and '
+                 f'<a href="{u["en_root"]}/uk-bank-holidays/">UK bank holidays</a>.</p></div></div></div></div>')
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Daylight saving time", f"{base}/")]
+    desc = (f"Next clock change: {etiquetas[k0]} on {larga(p0)}. Daylight saving time {anio} starts {corta(us_i)} and ends {corta(us_f)} in the US; "
+            f"UK clocks change {corta(uk_i)} and {corta(uk_f)}.")
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
+                  "dateModified": hoy.isoformat(), "description": desc}
+    estilo = '<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td,.ssa-tabla th{white-space:nowrap}@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>'
+    (salida / "index.html").write_text(pagina(ctx, TEMA_DST, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              p0, extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
+    print("Cambio de hora: 1 página en daylight-saving-time")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
 TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
 UK_NACIONES = [
@@ -1898,7 +1976,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
