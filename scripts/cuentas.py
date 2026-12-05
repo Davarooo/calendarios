@@ -838,6 +838,7 @@ def generar(lang, cfg, args, salida_raiz):
                  + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
+                     fila(f"{u["en_root"]}/canada-benefit-payment-dates/", "Canada benefit payment dates", "CPP, OAS, child benefit and the GST credit (CGEB)", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
@@ -1247,7 +1248,7 @@ def generar_canada(cfg, args, salida_raiz):
                        "After that, each province has its own list, so check the table for yours."))
     main_html = (f'<section class="w heroe con-taco"><div class="heroe-t"><h1>{esc(h1)}</h1><p class="num" id="num">{prox_nac[1]} in <b>{dias_txt(dias)}</b></p>'
                  f'<p class="detalle respuesta">{esc(respuesta)}</p><p class="aviso" id="aviso"></p></div>{taco_html(prox_nac[0], prox_nac[1])}</section>'
-                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section>{largo_html}{meses_html}</div>'
+                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your province or territory</h2>{filas_p}</section>{largo_html}{meses_html}<p style="margin-top:24px">When CPP, OAS, the child benefit and the GST credit (now CGEB) are paid: <a href="{u["en_root"]}/canada-benefit-payment-dates/">Canada benefit payment dates</a>.</p></div>'
                  f'<div>{faq_html(faq)}<div class="fuentes"><h2>Sources and updates</h2><p>Each page links to the official employment standards source of its province or '
                  f'territory. Lists checked on {larga(revisado)}; dates recalculated every day.</p></div></div></div>'
                  f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{matriz}</div></div>')
@@ -1519,6 +1520,85 @@ def generar_ssa(cfg, args, salida_raiz):
     return [[f"{base}/", hoy.isoformat()]]
 
 
+# ---------- Canadá: fechas de pago de prestaciones (canada.ca) ----------
+def generar_ca_pagos(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/canada-benefit-payment-dates"
+    salida = raiz_en / "canada-benefit-payment-dates"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/Toronto")).date()
+    datos = json.loads((L["datos"] / "canada-pagos.json").read_text(encoding="utf-8"))
+    progs = [dict(p_, fechas=[date.fromisoformat(x) for x in p_["fechas"]]) for p_ in datos["programas"]]
+    ult = max(f.year for p_ in progs for f in p_["fechas"])
+    corta = lambda d: f"{L['meses'][d.month - 1][:3]} {d.day}"
+    prox = {p_["id"]: next((f for f in p_["fechas"] if f >= hoy), None) for p_ in progs}
+    futuras = sorted((f, p_["nombre"], p_["largo"]) for p_ in progs for f in p_["fechas"] if f >= hoy)
+    if not futuras:
+        return []
+    p0 = futuras[0]
+    dias = (p0[0] - hoy).days
+    titulo = f"Canada Benefit Payment Dates {ult}: CPP, OAS, CCB and GST Credit (CGEB)"
+    h1 = f"Canada benefit payment dates {ult}"
+    respuesta = ("CPP and OAS arrive near the end of each month, the Canada child benefit around the 20th, and the Groceries and Essentials Benefit, "
+                 "which replaced the GST/HST credit, four times a year. December payments come early because of the holidays.")
+    principales = [p_ for p_ in progs if p_["id"] in ("cpp-oas", "ccb", "cgeb")]
+    extras = hitos_html([(p_["nombre"], prox[p_["id"]]) for p_ in principales if prox[p_["id"]]], hoy)
+    hero = heroe(h1, dias, respuesta, extras, f"{base}/benefit-payments.ics", taco_html(p0[0], p0[1]))
+    hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next payment: <b>{esc(p0[1])}</b>, {esc(larga(p0[0]))}</p><p class="num"', 1)
+    ics_ev = [(f"{p_['nombre']} payment", f) for p_ in progs for f in p_["fechas"] if f.year == ult and p_["id"] in ("cpp-oas", "ccb", "cgeb", "acwb", "cdb")]
+    (salida / "benefit-payments.ics").write_text(_ca_ics("Canada benefit payments", ics_ev, f"{base}/"), encoding="utf-8")
+    cols = [p_ for p_ in progs if p_["id"] in ("cpp-oas", "ccb", "cgeb", "acwb", "cdb")]
+    filas = []
+    for m in range(1, 13):
+        celdas = []
+        for p_ in cols:
+            fs = [f for f in p_["fechas"] if f.year == ult and f.month == m]
+            celdas.append(f'<td{" class=\"pasado\"" if fs and fs[0] < hoy else ""}>{esc(", ".join(corta(f) for f in fs)) if fs else "·"}</td>')
+        filas.append(f'<tr><th scope="row">{esc(L["meses"][m - 1])}</th>{"".join(celdas)}</tr>')
+    tabla = (f'<section class="ca-anio"><h2>All payment dates {ult}</h2><div class="ca-m"><table class="ca-t"><thead><tr><th>Month</th>'
+             + "".join(f'<th>{esc(p_["nombre"])}</th>' for p_ in cols) + f'</tr></thead><tbody>{"".join(filas)}</tbody></table></div>'
+             '<p style="margin-top:8px;font-size:14px;color:var(--suave)">CPP and OAS: Canada Pension Plan and Old Age Security (including GIS). CCB: Canada child benefit. '
+             'CGEB: Canada Groceries and Essentials Benefit, formerly the GST/HST credit. ACWB: advance Canada workers benefit. CDB: Canada Disability Benefit.</p></section>')
+    prov = [p_ for p_ in progs if p_["id"] in ("otb", "acfb")]
+    prov_html = ('<section class="ca-anio"><h2>Provincial payments paid by the CRA</h2><table class="ca-t"><thead><tr><th>Benefit</th><th>Dates ' + str(ult) + '</th></tr></thead><tbody>'
+                 + "".join(f'<tr><td>{esc(p_["largo"])}</td><td>{esc(", ".join(corta(f) for f in p_["fechas"] if f.year == ult))}</td></tr>' for p_ in prov)
+                 + '</tbody></table></section>')
+    cpp = next(p_ for p_ in progs if p_["id"] == "cpp-oas")
+    ccb = next(p_ for p_ in progs if p_["id"] == "ccb")
+    cgeb = next(p_ for p_ in progs if p_["id"] == "cgeb")
+    dic = lambda p_: next((f for f in p_["fechas"] if f.year == ult and f.month == 12), None)
+    faq = [(f"When are CPP and OAS paid in {ult}?", "; ".join(corta(f) for f in cpp["fechas"] if f.year == ult) + f", {ult}. Both arrive on the same day."),
+           (f"When is the Canada child benefit paid in {ult}?", "; ".join(corta(f) for f in ccb["fechas"] if f.year == ult) + f", {ult}."),
+           ("What happened to the GST/HST credit?",
+            "It was replaced by the Canada Groceries and Essentials Benefit (CGEB) in July 2026. It is still paid four times a year: "
+            + ", ".join(corta(f) for f in cgeb["fechas"] if f.year == ult) + f", {ult}."),
+           ("Why are December payments early?",
+            f"Because of the Christmas holidays: in {ult} CPP and OAS arrive on {corta(dic(cpp))} and the child benefit on {corta(dic(ccb))}."),
+           ("What if my payment does not arrive?",
+            "Check your direct deposit details and the payment status in My Service Canada Account (CPP, OAS, CDB) or your CRA account (CCB, CGEB, ACWB) before calling.")]
+    fuentes = ('<li><a href="https://www.canada.ca/en/services/benefits/calendar.html" rel="nofollow noopener">Canada.ca: Benefits payment dates</a></li>'
+               '<li><a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html" rel="nofollow noopener">CRA: Payment dates for benefits and credits</a></li>')
+    main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}</div><div class="w cuerpo"><div>{prov_html}</div><div>{faq_html(faq)}'
+                 f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Dates copied from the Government of Canada payment calendar, checked on '
+                 f'{larga(date.fromisoformat(datos["revisado"]))}. Not affiliated with the Government of Canada. Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
+                 f'<p style="margin-top:10px">Statutory holidays by province: <a href="{u["en_root"]}/statutory-holidays/">Canada statutory holidays</a>.</p></div></div></div></div>')
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Canada benefit payment dates", f"{base}/")]
+    desc = (f"Next payment: {p0[1]}, {larga(p0[0])}. Every {ult} date for CPP, OAS, the Canada child benefit, the Groceries and Essentials Benefit "
+            "(formerly GST/HST credit), ACWB and the Canada Disability Benefit.")
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-CA",
+                  "dateModified": hoy.isoformat(), "description": desc}
+    estilo = '<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td,.ssa-tabla th{white-space:nowrap}@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>'
+    (salida / "index.html").write_text(pagina(ctx, TEMA_CA, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              p0[0], extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
+    print("Canadá pagos: 1 página en canada-benefit-payment-dates")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
 TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
 UK_NACIONES = [
@@ -1769,7 +1849,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)

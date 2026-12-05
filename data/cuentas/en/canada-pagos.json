@@ -1,0 +1,20 @@
+{
+ "_nota": "Fechas oficiales de canada.ca/en/services/benefits/calendar.html (Service Canada y CRA). Revisar cada diciembre.",
+ "revisado": "2026-12-05",
+ "programas": [
+  {"id": "cpp-oas", "nombre": "CPP and OAS", "largo": "Canada Pension Plan (CPP) and Old Age Security (OAS, GIS)", "frecuencia": "Monthly",
+   "fechas": ["2026-12-22","2027-01-27","2027-02-24","2027-03-25","2027-04-28","2027-05-27","2027-06-28","2027-07-28","2027-08-27","2027-09-27","2027-10-27","2027-11-26","2027-12-22"]},
+  {"id": "ccb", "nombre": "CCB", "largo": "Canada child benefit (CCB)", "frecuencia": "Monthly",
+   "fechas": ["2026-12-11","2027-01-20","2027-02-19","2027-03-19","2027-04-20","2027-05-20","2027-06-18","2027-07-20","2027-08-20","2027-09-20","2027-10-20","2027-11-19","2027-12-13"]},
+  {"id": "cgeb", "nombre": "CGEB", "largo": "Canada Groceries and Essentials Benefit (formerly the GST/HST credit)", "frecuencia": "Quarterly",
+   "fechas": ["2027-01-05","2027-04-05","2027-07-05","2027-10-05"]},
+  {"id": "acwb", "nombre": "ACWB", "largo": "Advanced Canada workers benefit", "frecuencia": "3 times a year",
+   "fechas": ["2027-01-12","2027-07-12","2027-10-12"]},
+  {"id": "cdb", "nombre": "CDB", "largo": "Canada Disability Benefit", "frecuencia": "Monthly",
+   "fechas": ["2026-12-17","2027-01-21","2027-02-18","2027-03-18","2027-04-15","2027-05-20","2027-06-17","2027-07-15","2027-08-19","2027-09-16","2027-10-21","2027-11-18","2027-12-16"]},
+  {"id": "otb", "nombre": "OTB", "largo": "Ontario trillium benefit", "frecuencia": "Monthly",
+   "fechas": ["2027-01-08","2027-02-10","2027-03-10","2027-04-09","2027-05-10","2027-06-10","2027-07-09","2027-08-10","2027-09-10","2027-10-08","2027-11-10","2027-12-10"]},
+  {"id": "acfb", "nombre": "ACFB", "largo": "Alberta child and family benefit", "frecuencia": "Quarterly",
+   "fechas": ["2027-02-26","2027-05-27","2027-08-27","2027-11-26"]}
+ ]
+}
