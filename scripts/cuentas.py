@@ -837,6 +837,7 @@ def generar(lang, cfg, args, salida_raiz):
                  + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
                  + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
+                     fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
@@ -1378,6 +1379,8 @@ def generar_us(cfg, args, salida_raiz):
     fuentes = ('<li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM: Federal holidays</a></li>'
                '<li><a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve: Holidays observed</a></li>'
                '<li><a href="https://about.usps.com/newsroom/events/" rel="nofollow noopener">USPS: Holidays</a></li>')
+    cierres += (f'<p style="margin-top:12px">Social Security and SSI payments also move when they fall on these holidays: see the '
+                f'<a href="{u["en_root"]}/social-security-payment-schedule/">Social Security payment schedule</a>.</p>')
     main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{pronto}{tablas}{cierres}{puentes_html}</div><div>{faq_html(faq)}'
                  f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Dates calculated from the rules in 5 U.S.C. 6103 and checked against the OPM '
                  f'schedule on {larga(date(2026, 12, 4))}. Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div></div></div></div>')
@@ -1389,6 +1392,130 @@ def generar_us(cfg, args, salida_raiz):
     (salida / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
                                               prox[3], extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
     print("US: 1 página en us-federal-holidays")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
+# ---------- Estados Unidos: calendario de pagos del Seguro Social (SSA, publicación 05-10031) ----------
+TEMA_SSA = {"fondo": "#EEF3EE", "texto": "#14261B", "suave": "#4A5F51", "acento": "#1F6B3A", "suelo": "#D5E2D7", "fuente": "serif"}
+
+
+def _us_festivos_obs(y0, y1):
+    return {_us_observado(fecha_de(r, y)) for y in range(y0, y1 + 1) for _, _, _, r, _ in US_FEDERALES}
+
+
+def _ssa_habil(d, fest):
+    """Sábado, domingo o festivo federal: se paga el día hábil anterior (20 CFR 404.1807)."""
+    while d.weekday() >= 5 or d in fest:
+        d -= timedelta(days=1)
+    return d
+
+
+def _ssa_miercoles(y, m, n):
+    p = date(y, m, 1)
+    return p + timedelta(days=(2 - p.weekday()) % 7 + 7 * (n - 1))
+
+
+def _ssa_mes(y, m, fest):
+    """Pagos que corresponden al mes m: SSI (día 1), grupo del día 3 y los tres miércoles."""
+    return {"ssi": _ssa_habil(date(y, m, 1), fest), "tercero": _ssa_habil(date(y, m, 3), fest),
+            "m1": _ssa_habil(_ssa_miercoles(y, m, 2), fest), "m2": _ssa_habil(_ssa_miercoles(y, m, 3), fest),
+            "m3": _ssa_habil(_ssa_miercoles(y, m, 4), fest)}
+
+
+def generar_ssa(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/social-security-payment-schedule"
+    salida = raiz_en / "social-security-payment-schedule"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    fest = _us_festivos_obs(hoy.year - 1, hoy.year + 2)
+    anios = [hoy.year + 1] if hoy.month >= 10 else [hoy.year]
+    ult = anios[-1]
+    corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
+    meses = [(y, m, _ssa_mes(y, m, fest)) for y in (hoy.year, hoy.year + 1, hoy.year + 2) for m in range(1, 13)]
+    grupos = [("ssi", "SSI"), ("tercero", "Paid on the 3rd"), ("m1", "Born 1st–10th"), ("m2", "Born 11th–20th"), ("m3", "Born 21st–31st")]
+    todos = sorted((v[k], k, y, m) for y, m, v in meses for k, _ in grupos)
+    prox = [x for x in todos if x[0] >= hoy]
+    p0 = prox[0]
+    nombre_g = dict(grupos)
+    dias = (p0[0] - hoy).days
+    titulo = f"Social Security Payment Schedule {ult}: Dates by Birthday and SSI"
+    h1 = f"Social Security payment schedule {ult}"
+    respuesta = ("Retirement, disability and survivor benefits arrive on the 2nd, 3rd or 4th Wednesday of the month, depending on the beneficiary's "
+                 "birthday. SSI arrives on the 1st. When a date falls on a weekend or federal holiday, it is paid the business day before.")
+    sig = {}
+    for k, nm in grupos:
+        sig[k] = next(x for x in prox if x[1] == k)
+    extras = hitos_html([(nombre_g[k], sig[k][0]) for k in ("m1", "m2", "m3")], hoy)
+    hero = heroe(h1, dias, respuesta, extras, None, taco_html(p0[0], nombre_g[p0[1]]))
+    hero = re.sub(r'<a class="ics" href="None"[^>]*>.*?</a>', '', hero)
+    hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next payment: <b>{esc(nombre_g[p0[1]])}</b>, {esc(larga(p0[0]))}</p><p class="num"', 1)
+    # Buscador: día de nacimiento -> próximas fechas
+    datos_js = {k: [x[0].isoformat() for x in prox if x[1] == k][:14] for k, _ in grupos}
+    buscador = ('<section class="anio-libre"><h2>Find my next payment</h2><form onsubmit="return false">'
+                '<label for="ssa-d">Day of the month you were born</label><input id="ssa-d" type="number" inputmode="numeric" min="1" max="31" value="15">'
+                '<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="ssa-v" type="checkbox" style="width:auto"> '
+                'I got benefits before May 1997, or I get both Social Security and SSI</label></form><p id="ssa-r" aria-live="polite"></p></section>'
+                "<script>(function(){var D=" + json.dumps(datos_js, separators=(",", ":")) + ";"
+                "var f=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});"
+                "var d=document.getElementById('ssa-d'),v=document.getElementById('ssa-v'),o=document.getElementById('ssa-r');"
+                "function go(){var n=parseInt(d.value,10);var k=v.checked?'tercero':(n<=10?'m1':(n<=20?'m2':'m3'));if(!v.checked&&!(n>=1&&n<=31)){o.textContent='';return}"
+                "var x=D[k].slice(0,3).map(function(s){return f.format(new Date(s+'T00:00:00Z'))});"
+                "o.textContent='Your next payments: '+x.join('; ')+'.'}"
+                "d.addEventListener('input',go);v.addEventListener('change',go);go()})();</script>")
+    tablas = ""
+    for y in anios:
+        filas = []
+        for yy, m, v in meses:
+            if yy != y:
+                continue
+            celdas = []
+            for k in ("m1", "m2", "m3", "tercero", "ssi"):
+                d = v[k]
+                pasado = d < hoy
+                movido = (d.month != m or d.year != y)
+                txt = f"{L['meses'][d.month - 1][:3]} {d.day}" + (f", {d.year}" if d.year != y else "")
+                nota = "<small>early</small>" if (k in ("ssi", "tercero") and d.day != (1 if k == "ssi" else 3)) else ""
+                celdas.append(f'<td{" class=\"pasado\"" if pasado else ""}>{esc(txt)}{nota}</td>')
+            filas.append(f'<tr><th scope="row">{esc(L["meses"][m - 1])}</th>{"".join(celdas)}</tr>')
+        tablas += (f'<section class="ca-anio"><h2>Payment dates {y}</h2><div class="ca-m"><table class="ca-t"><thead><tr><th>Month</th><th>Born 1–10</th>'
+                   f'<th>Born 11–20</th><th>Born 21–31</th><th>Paid on 3rd</th><th>SSI</th></tr></thead><tbody>{"".join(filas)}</tbody></table></div>'
+                   f'<p style="margin-top:8px;font-size:14px;color:var(--suave)">"Early" means the usual day falls on a weekend or federal holiday, so the payment comes the business day before, '
+                   f'sometimes in the previous month.</p></section>')
+    dobles = [(y, m, v["ssi"]) for y, m, v in meses if (v["ssi"].year, v["ssi"].month) != (y, m) and v["ssi"].year == ult]
+    dobles_txt = ", ".join(f"{L['meses'][d.month - 1][:3]} {d.day} (for {L['meses'][m - 1]}{' ' + str(y) if y != ult else ''})" for y, m, d in dobles)
+    faq = [(f"When will I get my Social Security payment in {ult}?",
+            "It depends on your birthday: the 2nd Wednesday of the month if you were born on the 1st to the 10th, the 3rd Wednesday for the 11th to the 20th, "
+            "and the 4th Wednesday for the 21st to the 31st."),
+           ("When is SSI paid?",
+            "On the 1st of each month. When the 1st is a weekend or federal holiday, SSI is paid the business day before"
+            + (f". In {ult} the early SSI payments are on {dobles_txt}, so those months get two payments and the next month none." if dobles else ".")),
+           ("Who gets paid on the 3rd of the month?",
+            "People who started getting Social Security before May 1997, and people who get both Social Security and SSI. Their SSI still arrives on the 1st."),
+           ("What if my payment does not arrive?",
+            "Social Security asks people to wait three more mailing days before contacting them."),
+           (f"How much is the Social Security increase for {ult}?" if ult == 2027 else "When does the yearly increase start?",
+            "The cost-of-living adjustment for 2027 is 3.6%. It starts with the January 2027 Social Security payments; SSI recipients see it in the payment issued on December 31, 2026."
+            if ult == 2027 else "The cost-of-living adjustment starts with the January payments.")]
+    fuentes = ('<li><a href="https://www.ssa.gov/pubs/EN-05-10031-2027.pdf" rel="nofollow noopener">SSA: Schedule of Social Security Benefit Payments 2027</a></li>'
+               '<li><a href="https://www.ssa.gov/cola/" rel="nofollow noopener">SSA: Cost-of-living adjustment</a></li>'
+               '<li><a href="https://www.ecfr.gov/current/title-20/chapter-III/part-404/subpart-T/section-404.1807" rel="nofollow noopener">20 CFR 404.1807</a></li>')
+    main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tablas}</div><div class="w cuerpo"><div>{buscador}</div><div>{faq_html(faq)}'
+                 f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Dates follow SSA rules and its {ult} schedule, with weekends and federal holidays moved to the '
+                 f'business day before. Not affiliated with the Social Security Administration. Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div></div></div></div>')
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Social Security payment schedule", f"{base}/")]
+    desc = (f"Next Social Security payment: {nombre_g[p0[1]]}, {larga(p0[0])}. Every {ult} payment date by birthday, SSI and the 3rd-of-month group, "
+            "with the dates moved by weekends and holidays.")
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
+                  "dateModified": hoy.isoformat(), "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_SSA, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              p0[0], extra_head=CSS_CA + '<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td,.ssa-tabla th{white-space:nowrap}@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}.ssa-tabla td small{display:none}}</style>', pagina_web=pagina_web), encoding="utf-8")
+    print("SSA: 1 página en social-security-payment-schedule")
     return [[f"{base}/", hoy.isoformat()]]
 
 
@@ -1642,7 +1769,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
