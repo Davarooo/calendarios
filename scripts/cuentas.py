@@ -30,6 +30,14 @@ RAIZ = Path(__file__).resolve().parent.parent
 _PUB = json.loads((RAIZ / "config.json").read_text(encoding="utf-8")).get("adsense_pub", "")
 ADSENSE_META = f'<meta name="google-adsense-account" content="ca-{_PUB}">' if _PUB else ""
 ADSENSE_JS = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{_PUB}" crossorigin="anonymous"></script>' if _PUB else ""  # tambien muestra el mensaje de consentimiento de Google
+
+def cf_beacon(token):
+    """Cloudflare Web Analytics: sin cookies ni almacenamiento local (dic 2026)."""
+    return ("<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+            f"data-cf-beacon='{{\"token\": \"{token}\"}}'></script>") if token else ""
+
+_CFG_CF = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
+
 PLANT = RAIZ / "plantillas/cuentas"
 FORMAS = {"circulo": "50%", "confeti": "1px", "petalo": "50% 50% 0 50%", "hoja": "60% 0 60% 0"}
 esc = html.escape
@@ -473,6 +481,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
 <footer class="w pie">{pie}<span>{L['pie']}</span></footer>
 {script}
 {ADSENSE_JS if L['html_lang'].startswith('es') else ''}
+{cf_beacon(_CFG_CF.get('cf_beacon' if LANG == 'es' else 'cf_beacon_en', ''))}
 </body></html>
 """)
 
@@ -880,7 +889,7 @@ def generar(lang, cfg, args, salida_raiz):
 
 PAGINAS_EN = {
     "about": ("About Calendar Today", "Calendar Today is the English edition of Calendario Hoy. It shows when holidays and special days fall and how many days are left, calculated from each country’s public rules (fixed dates, a set weekday of the month, or Easter). Pages are rebuilt every day so the count is always current. Each page lists the sources used to check its rule."),
-    "privacy": ("Privacy policy", "This site does not ask you to create an account and does not collect personal data through forms. The countdown is calculated in your browser using your device’s clock and time zone; that information is not sent to us. The site is hosted on GitHub Pages, which may keep standard server logs. The site shows ads from Google AdSense. Google, as a third-party vendor, and its partners use cookies to serve ads based on your previous visits to this and other websites. You can turn off personalized advertising in Google Ads Settings (adssettings.google.com) and read how Google uses data at policies.google.com/technologies/partner-sites. Visitors from the European Economic Area, the United Kingdom and Switzerland are asked for consent before non-essential cookies are used, through Google’s certified consent message, and can change their choice at any time."),
+    "privacy": ("Privacy policy", "This site does not ask you to create an account and does not collect personal data through forms. The countdown is calculated in your browser using your device’s clock and time zone; that information is not sent to us. The site is hosted on GitHub Pages, which may keep standard server logs. To count visits we use Cloudflare Web Analytics, which does not use cookies or local storage and does not track individual visitors; it records the page, the referring site, the country and the type of device. The site shows ads from Google AdSense. Google, as a third-party vendor, and its partners use cookies to serve ads based on your previous visits to this and other websites. You can turn off personalized advertising in Google Ads Settings (adssettings.google.com) and read how Google uses data at policies.google.com/technologies/partner-sites. Visitors from the European Economic Area, the United Kingdom and Switzerland are asked for consent before non-essential cookies are used, through Google’s certified consent message, and can change their choice at any time."),
     "contact": ("Contact", "Spotted a date that does not match the official rule? Email calendars261@gmail.com with the page address and the source you are using. Every report is checked against the rule and its sources."),
 }
 

@@ -20,6 +20,14 @@ RAIZ = Path(__file__).resolve().parent.parent
 _PUB = json.loads((RAIZ / "config.json").read_text(encoding="utf-8")).get("adsense_pub", "")
 ADSENSE_META = f'<meta name="google-adsense-account" content="ca-{_PUB}">' if _PUB else ""
 ADSENSE_JS = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{_PUB}" crossorigin="anonymous"></script>' if _PUB else ""  # tambien muestra el mensaje de consentimiento de Google
+
+def cf_beacon(token):
+    """Cloudflare Web Analytics: sin cookies ni almacenamiento local (dic 2026)."""
+    return ("<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
+            f"data-cf-beacon='{{\"token\": \"{token}\"}}'></script>") if token else ""
+
+CF_JS = cf_beacon(json.loads((RAIZ / "config.json").read_text(encoding="utf-8")).get("cf_beacon", ""))
+
 DOCS = RAIZ / "docs"
 COLA = RAIZ / "queue.csv"
 INDICE = "calendario-laboral-2027-espana"  # la pagina indice es la portada
@@ -136,6 +144,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
 </main>
 <footer class="pie"><div class="w"><a href="{sitio}/acerca/">Acerca de</a><a href="{sitio}/metodologia/">Metodología</a><a href="{sitio}/privacidad/">Privacidad</a><a href="{sitio}/contacto/">Contacto</a><a href="{sitio}/aviso-legal/">Aviso legal</a><span>Datos oficiales del BOE y de los boletines autonómicos.</span></div></footer>
 {ADSENSE_JS}
+{CF_JS}
 </body></html>
 """
 
