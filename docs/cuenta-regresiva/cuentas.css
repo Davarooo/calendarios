@@ -156,3 +156,11 @@ main:has(.papel)+.pie,main:has(.papel)+.pie a{color:#C9D2E3}
 .heroe h1.num{color:var(--texto);font-size:clamp(44px,7vw,96px);max-width:none}
 .texto-p{padding-top:44px;padding-bottom:72px}
 .texto-p>p{margin:0;max-width:66ch;font-size:18px;line-height:1.7}
+
+/* ¿Y en otro año? */
+.anio-libre form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 10px}
+.anio-libre label{font-weight:600;font-size:15px}
+.anio-libre input{width:110px;font:inherit;font-size:18px;padding:8px 10px;border:2px solid var(--tinta,#1d1d1b);border-radius:3px;background:#fff;color:var(--tinta,#1d1d1b)}
+.anio-libre button{font:inherit;font-size:15px;font-weight:600;padding:10px 16px;border:0;border-radius:3px;background:var(--acento);color:#fff;cursor:pointer}
+.anio-libre button:focus-visible,.anio-libre input:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.anio-libre #anio-r{font-family:"Young Serif",Georgia,serif;font-size:clamp(18px,2.2vw,22px);line-height:1.35;min-height:1.4em}
