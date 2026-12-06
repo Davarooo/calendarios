@@ -2137,6 +2137,202 @@
      ]
     ]
    }
+  },
+  {
+   "id": "chinese-new-year",
+   "slug": "chinese-new-year",
+   "corto": "Chinese New Year",
+   "nombre": "Chinese New Year",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-02-06",
+      "2028-01-26",
+      "2029-02-13",
+      "2030-02-03",
+      "2031-01-23"
+     ],
+     "texto": "on the second new moon after the winter solstice, between January 21 and February 20"
+    }
+   },
+   "texto": "Chinese New Year (Lunar New Year) 2027 begins on Saturday, February 6, the start of the Year of the Goat. Celebrations run for 15 days and end with the Lantern Festival on February 20. It is a public holiday in China, Hong Kong, Taiwan, Singapore and other countries; in the US it is not a federal holiday, although New York City public schools close for it.",
+   "fuentes": [
+    [
+     "Royal Museums Greenwich: Lunar New Year dates",
+     "https://www.rmg.co.uk/stories/time/lunar-new-year-dates-animals-zodiac"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "faq_extra": [
+    [
+     "What animal is 2027 in the Chinese zodiac?",
+     "The Goat (also called the Sheep or Ram). The Year of the Goat runs from February 6, 2027 to January 25, 2028; the Year of the Monkey starts on January 26, 2028."
+    ],
+    [
+     "When is the Lantern Festival 2027?",
+     "On Saturday, February 20, 2027, the 15th day of the new year, which closes the celebrations."
+    ]
+   ],
+   "tema": {
+    "fondo": "#FBEFEA",
+    "texto": "#3A0C0C",
+    "suave": "#7A3B32",
+    "acento": "#C8102E",
+    "suelo": "#F2D7CF",
+    "fuente": "anton",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#C8102E",
+      "#E0A82E"
+     ],
+     "forma": "confeti",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "farol",
+      3,
+      40,
+      100,
+      "#C8102E",
+      "",
+      "mecer"
+     ],
+     [
+      "estrella",
+      15,
+      110,
+      40,
+      "#E0A82E"
+     ],
+     [
+      "farol",
+      22,
+      60,
+      70,
+      "#D7263D",
+      "",
+      "mecer"
+     ],
+     [
+      "farol",
+      64,
+      50,
+      80,
+      "#C8102E",
+      "",
+      "mecer"
+     ],
+     [
+      "estrella",
+      76,
+      120,
+      36,
+      "#E0A82E"
+     ],
+     [
+      "farol",
+      86,
+      30,
+      110,
+      "#B0102A",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "groundhog-day",
+   "slug": "groundhog-day",
+   "corto": "Groundhog Day",
+   "nombre": "Groundhog Day",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fija",
+     "mes": 2,
+     "dia": 2
+    }
+   },
+   "texto": "Groundhog Day is February 2 every year. In Punxsutawney, Pennsylvania, Punxsutawney Phil comes out at Gobbler's Knob at dawn: if he sees his shadow, the tradition says six more weeks of winter; if not, an early spring. The first official celebration there was on February 2, 1887. It is not a public holiday.",
+   "fuentes": [
+    [
+     "HISTORY: The first Groundhog Day",
+     "https://www.history.com/this-day-in-history/february-2/first-groundhog-day"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "faq_extra": [
+    [
+     "What time does Punxsutawney Phil come out?",
+     "Shortly after sunrise, around 7:25 a.m. Eastern time, at Gobbler's Knob. The event is streamed live."
+    ],
+    [
+     "What happens if the groundhog sees his shadow?",
+     "Tradition says six more weeks of winter. No shadow means an early spring. It is folklore, not a forecast."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EEF1EC",
+    "texto": "#1F2A1F",
+    "suave": "#55614F",
+    "acento": "#7A4B23",
+    "suelo": "#DCE5D6",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 3,
+     "max": 7,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "marmota",
+      5,
+      0,
+      100,
+      "#8A5A2B"
+     ],
+     [
+      "estrella",
+      18,
+      110,
+      48,
+      "#E0A82E"
+     ],
+     [
+      "marmota",
+      28,
+      0,
+      58,
+      "#9C6B3A"
+     ],
+     [
+      "marmota",
+      70,
+      0,
+      70,
+      "#7A4B23"
+     ],
+     [
+      "estrella",
+      84,
+      120,
+      34,
+      "#E0A82E"
+     ]
+    ]
+   }
   }
  ]
 }

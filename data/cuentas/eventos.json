@@ -1839,6 +1839,101 @@
      ]
     ]
    }
+  },
+  {
+   "id": "candelaria",
+   "slug": "dia-de-la-candelaria",
+   "corto": "Día de la Candelaria",
+   "nombre": "el Día de la Candelaria",
+   "enfoque": "cuando",
+   "reglas": {
+    "mx": {
+     "tipo": "fija",
+     "mes": 2,
+     "dia": 2
+    }
+   },
+   "texto": "El Día de la Candelaria es el 2 de febrero. En México, quien sacó el muñeco del Niño Dios en la Rosca de Reyes el 6 de enero invita los tamales y el atole ese día, y con eso se cierran las fiestas navideñas. No es día de descanso obligatorio: el puente de febrero es por el Día de la Constitución, que en 2027 se descansa el lunes 1 de febrero.",
+   "fuentes": [
+    [
+     "UNAM: Día de la Candelaria",
+     "https://www.personal.unam.mx/Docs/Cendi/dia_Candelaria.pdf"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "faq_extra": [
+    [
+     "¿El 2 de febrero es día festivo?",
+     "No. La Ley Federal del Trabajo no lo incluye. El descanso de febrero es el primer lunes del mes por el Día de la Constitución: en 2027, el lunes 1 de febrero."
+    ],
+    [
+     "¿Quién paga los tamales de la Candelaria?",
+     "Por tradición, quien sacó el muñeco en la Rosca de Reyes del 6 de enero."
+    ]
+   ],
+   "tema": {
+    "fondo": "#FBF3E6",
+    "texto": "#3B2410",
+    "suave": "#7A5A3A",
+    "acento": "#B5541B",
+    "suelo": "#F1E2C8",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "subir",
+     "colores": [
+      "#F2C94C",
+      "#FFE7A3"
+     ],
+     "forma": "circulo",
+     "min": 3,
+     "max": 6,
+     "opacidad": 0.8
+    },
+    "escena": [
+     [
+      "vela",
+      4,
+      0,
+      90,
+      "#F7E9D2"
+     ],
+     [
+      "taza",
+      16,
+      0,
+      64,
+      "#B5541B"
+     ],
+     [
+      "vela",
+      26,
+      0,
+      60,
+      "#F7E9D2"
+     ],
+     [
+      "vela",
+      66,
+      0,
+      70,
+      "#F7E9D2"
+     ],
+     [
+      "taza",
+      78,
+      0,
+      56,
+      "#7A3B12"
+     ],
+     [
+      "vela",
+      88,
+      0,
+      100,
+      "#F7E9D2"
+     ]
+    ]
+   }
   }
  ]
 }
