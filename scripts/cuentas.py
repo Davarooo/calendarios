@@ -2119,11 +2119,9 @@ CSS_HOY = ('<style>'
            '.hh-r{margin:0;font:400 clamp(110px,17vw,220px)/.86 var(--serif);letter-spacing:-.04em;color:var(--texto)}'
            '.hh-r.si{color:var(--acento)}'
            '.hh-q{margin:12px 0 0;font:400 clamp(22px,2.9vw,34px)/1.3 var(--serif);max-width:24ch}'
-           '.hh-q select{font:inherit;color:inherit;background:transparent;border:0;border-bottom:3px dashed var(--acento);border-radius:0;padding:0 26px 2px 2px;'
-           'cursor:pointer;appearance:none;-webkit-appearance:none;max-width:100%;'
-           'background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);'
-           'background-position:calc(100% - 12px) 58%,calc(100% - 6px) 58%;background-size:6px 6px;background-repeat:no-repeat}'
-           '.hh-q select:focus-visible{outline:3px solid var(--acento);outline-offset:4px}'
+           '.hh-l{position:relative;display:inline-block;max-width:100%;cursor:pointer;border-bottom:3px dashed var(--acento);padding:0 30px 2px 2px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 58%,calc(100% - 7px) 58%;background-size:7px 7px;background-repeat:no-repeat}'
+           '.hh-l:hover{color:var(--acento)}.hh-l:focus-within{outline:3px solid var(--acento);outline-offset:4px}'
+           '.hh-l select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:400 16px/1.4 "Fira Sans",system-ui,sans-serif;color:#17211B;border:0;margin:0}'
            '.hh-p{margin:18px 0 0;max-width:50ch;font-size:17px;line-height:1.6;color:var(--suave)}.hh-p b{color:var(--texto);font-weight:600}'
            '.hh-o{margin:14px 0 0;font-size:15px;color:var(--suave);max-width:60ch}.hh-o b{color:var(--texto)}'
            '.ct{display:block;width:250px;transform:rotate(-2deg);filter:drop-shadow(0 18px 22px rgba(23,33,27,.26))}'
@@ -2168,7 +2166,7 @@ function pinta(){var k=sel.value,J=D[k],h=hoyISO(),x=J.d[h],dw=new Date().getDay
  var otros=[];for(var q in D){if(q!==k&&D[q].d[h])otros.push(D[q].c+' ('+D[q].d[h][0]+')')}
  $('h-o').innerHTML=otros.length?'<b>Holiday today elsewhere:</b> '+otros.slice(0,8).join('; ')+(otros.length>8?' and '+(otros.length-8)+' more':'')+'.':'No holiday today in any US state on this page, Canadian province or UK nation.';
  $('t-m').textContent=f(h,{month:'long',year:'numeric'});$('t-d').textContent=+h.split('-')[2];$('t-s').textContent=f(h,{weekday:'long'});$('t-f').textContent=x?x[0]:'Regular day';
- $('h-link').href=J.u;$('h-link').textContent='All '+J.c+' holidays';
+ $('h-ln').textContent=sel.options[sel.selectedIndex].text; $('h-link').href=J.u;$('h-link').textContent='All '+J.c+' holidays';
  try{localStorage.setItem('hoy-lugar',k)}catch(e){}
  try{history.replaceState(null,'','?in='+k+location.hash)}catch(e){}}
 var q=(location.search.match(/[?&]in=([a-z-]+)/)||[])[1],g='';try{g=localStorage.getItem('hoy-lugar')||''}catch(e){}
@@ -2283,7 +2281,7 @@ def generar_hoy(cfg, args, salida_raiz):
     otros_hoy = [f"{v['c']} ({v['d'][hoy.isoformat()][0]})" for k, v in datos.items() if k != "us" and hoy.isoformat() in v["d"]]
     hero = (f'<section class="w hh"><div><h1>Is today a holiday?</h1>'
             f'<p class="hh-r{" si" if x else ""}" id="h-r" aria-live="polite">{"Yes." if x else "No."}</p>'
-            f'<form class="hh-q" action="#" onsubmit="return false"><label for="h-lugar">Today, in </label><select id="h-lugar">{opciones}</select></form>'
+            f'<form class="hh-q" action="#" onsubmit="return false">Today, in <label class="hh-l" for="h-lugar"><span id="h-ln">the United States</span><select id="h-lugar" aria-label="Place">{opciones}</select></label></form>'
             f'<p class="hh-p" id="h-p">{esc(resp_txt)}</p>'
             f'<p class="hh-o" id="h-o">' + (f"<b>Holiday today elsewhere:</b> {esc('; '.join(otros_hoy[:8]))}." if otros_hoy else "No holiday today in any US state on this page, Canadian province or UK nation.") + '</p>'
             f'<p class="hh-o"><a id="h-link" href="{us["u"]}">All US federal holidays</a></p></div>'
