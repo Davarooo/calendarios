@@ -889,6 +889,7 @@ def generar(lang, cfg, args, salida_raiz):
                  f'<div><section><h2>{T("Fechas que cambian por país", "Dates that differ by country")}</h2>'
                  + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
                  + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
+                     fila(f"{u["en_root"]}/days-until-calculator/", "Days until calculator", "Count the days to any date or between two dates", ""),
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
                      fila(f"{u["en_root"]}/canada-benefit-payment-dates/", "Canada benefit payment dates", "CPP, OAS, child benefit and the GST credit (CGEB)", ""),
@@ -1878,6 +1879,176 @@ def generar_estados(cfg, args, salida_raiz):
     return salidas
 
 
+# ---------- Calculadora de días (#28): una sola página, sin páginas por fecha ----------
+TEMA_CALC = {"fondo": "#EAF0F2", "texto": "#14212B", "suave": "#4A5966", "acento": "#C2362B", "suelo": "#D3DEE3", "fuente": "serif"}
+
+CSS_CALC = ('<style>'
+            '.calc-h{padding-top:36px;padding-bottom:28px}'
+            '.calc-h h1{margin:0 0 14px;font-size:clamp(17px,1.8vw,20px);font-weight:500;color:var(--suave)}'
+            '.calc-h .num{margin:0}'
+            '.calc-h .cuando{margin:10px 0 0;font-size:clamp(18px,2.1vw,22px);font-family:"Young Serif",Georgia,serif}'
+            '.calc-f{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:22px 0 0}'
+            '.calc-f label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}'
+            '.calc-f input[type=date],.calc-f input[type=number]{font:inherit;font-size:18px;padding:8px 10px;border:2px solid var(--texto);border-radius:3px;background:#fff;color:var(--texto);min-height:46px}'
+            '.calc-f input[type=number]{width:120px}'
+            '.calc-f .chk{flex-direction:row;align-items:center;gap:8px;font-weight:400;font-size:15px;min-height:46px}'
+            '.calc-f .chk input{width:20px;height:20px;accent-color:var(--acento)}'
+            '.calc-f button,.calc-r button{font:inherit;font-size:15px;font-weight:600;padding:10px 16px;border:0;border-radius:3px;background:var(--acento);color:#fff;cursor:pointer;min-height:46px}'
+            '.calc-f :focus-visible,.calc-r :focus-visible{outline:3px solid var(--acento);outline-offset:2px}'
+            '.calc-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 0;border-top:2px solid var(--texto)}'
+            '.calc-d div{padding:12px 14px 4px 0}.calc-d div+div{padding-left:14px;border-left:1px solid var(--linea)}'
+            '.calc-d dt{font-size:13px;color:var(--suave);margin:0 0 4px}.calc-d dd{margin:0;font-family:"Young Serif",Georgia,serif;font-size:clamp(19px,2vw,24px);line-height:1.2}'
+            '.calc-s{margin:0 0 40px}.calc-s h2{margin-bottom:6px}.calc-s>p:not(.calc-out){margin:0 0 4px;color:var(--suave)}'
+            '.calc-out{font-family:"Young Serif",Georgia,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.35;margin:18px 0 0;min-height:1.4em;color:var(--texto)}.calc-out b{color:var(--acento);font-weight:400}'
+            '.calc-out small{display:block;font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;color:var(--suave);margin-top:4px}'
+            '.calc-r{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}'
+            '.calc-r button{background:#fff;color:var(--texto);border:2px solid var(--texto);font-weight:500;padding:8px 12px;min-height:40px}'
+            '.calc-r button[aria-pressed=true]{background:var(--texto);color:#fff}'
+            '@media (max-width:720px){.calc-d{grid-template-columns:1fr 1fr}.calc-d div:nth-child(3){padding-left:0;border-left:0}'
+            '.calc-d div:nth-child(n+3){border-top:1px solid var(--linea)}}'
+            '</style>')
+
+# Todo se calcula en el navegador con la fecha del aparato. Las fechas se manejan en UTC para que el cambio de hora no reste ni sume un día.
+CALC_JS = r"""<script>(function(){
+var MS=864e5,LOC='en-US';
+function hoyU(){var a=new Date();return Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function leer(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return null;var p=v.split('-');var t=Date.UTC(+p[0],+p[1]-1,+p[2]);return isNaN(t)?null:t}
+function larga(t){return new Intl.DateTimeFormat(LOC,{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(t))}
+function n(x,u){x=Math.abs(x);return x.toLocaleString(LOC)+' '+u+(x===1?'':'s')}
+function wd(y,m,dow,k){if(k>0){var d=new Date(Date.UTC(y,m,1));d.setUTCDate(1+(dow-d.getUTCDay()+7)%7+7*(k-1));return d.getTime()}
+ var u=new Date(Date.UTC(y,m+1,0));u.setUTCDate(u.getUTCDate()-((u.getUTCDay()-dow+7)%7));return u.getTime()}
+var FED={};
+function obs(t){var d=new Date(t).getUTCDay();return d===6?t-MS:d===0?t+MS:t}
+function fedAnio(y){if(FED[y])return FED[y];var s={},f=[Date.UTC(y,0,1),wd(y,0,1,3),wd(y,1,1,3),wd(y,4,1,-1),Date.UTC(y,6,4),wd(y,8,1,1),wd(y,9,1,2),Date.UTC(y,10,11),wd(y,10,4,4),Date.UTC(y,11,25)];
+ if(y>=2021)f.push(Date.UTC(y,5,19));f.forEach(function(t){var o=(t===Date.UTC(y,0,1)||t===Date.UTC(y,6,4)||t===Date.UTC(y,10,11)||t===Date.UTC(y,11,25)||t===Date.UTC(y,5,19))?obs(t):t;s[o]=1});return FED[y]=s}
+function esFed(t){var y=new Date(t).getUTCFullYear();return !!(fedAnio(y)[t]||fedAnio(y+1)[t])}
+function habiles(a,b,fed){var w=0,h=0;if(b-a>MS*366*300)return null;for(var t=a;t<b;t+=MS){var d=new Date(t).getUTCDay();if(d&&d<6){w++;if(!fed||!esFed(t))h++}}return [w,h]}
+function meses(a,b){var x=new Date(a),y=new Date(b),m=(y.getUTCFullYear()-x.getUTCFullYear())*12+y.getUTCMonth()-x.getUTCMonth();
+ function mas(k){var d=new Date(a);var dia=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+k);var fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(dia,fin));return d.getTime()}
+ while(m>0&&mas(m)>b)m--;return [m,Math.round((b-mas(m))/MS)]}
+function partes(dias,a,b){var w=Math.floor(dias/7),r=dias%7,mm=meses(a,b);
+ return {sem:w?n(w,'week')+(r?' and '+n(r,'day'):''):n(r,'day'),mes:mm[0]?n(mm[0],'month')+(mm[1]?' and '+n(mm[1],'day'):''):n(mm[1],'day')}}
+function $(id){return document.getElementById(id)}
+/* 1. Days until */
+var dU=$('u-fecha'),num=$('u-num'),cu=$('u-cuando');
+function hasta(){var hoy=hoyU(),t=leer(dU.value);if(t===null){num.innerHTML='';cu.textContent='Pick a date.';return}
+ var d=Math.round((t-hoy)/MS),a=Math.min(hoy,t),b=Math.max(hoy,t),p=partes(Math.abs(d),a,b),h=habiles(a+MS,b+MS,true);
+ num.innerHTML=d===0?'It’s <b>today</b>':'<b>'+Math.abs(d).toLocaleString(LOC)+'</b> '+(Math.abs(d)===1?'day':'days')+(d<0?' ago':' to go');
+ cu.textContent=(d<0?'Since ':'Until ')+larga(t)+'.';
+ $('u-sem').textContent=p.sem;$('u-mes').textContent=p.mes;
+ $('u-lab').textContent=h?h[0].toLocaleString(LOC):'—';$('u-fed').textContent=h?h[1].toLocaleString(LOC):'—';
+ try{history.replaceState(null,'','?date='+iso(t)+location.hash)}catch(e){}}
+/* 2. Between two dates */
+function entre(){var a=leer($('b-ini').value),b=leer($('b-fin').value),o=$('b-out');if(a===null||b===null){o.textContent='';return}
+ var x=Math.min(a,b),y=Math.max(a,b),inc=$('b-inc').checked,yy=inc?y+MS:y,d=Math.round((yy-x)/MS),p=partes(d,x,yy),h=habiles(x,yy,true);
+ o.innerHTML='<b>'+n(d,'day')+'</b> between '+larga(x)+' and '+larga(y)+(inc?', counting both dates':'')+'.'+
+ '<small>'+p.sem+'. '+(d>=28?p.mes+'. ':'')+(h?h[0].toLocaleString(LOC)+' weekdays, '+h[1].toLocaleString(LOC)+' of them not US federal holidays.':'')+'</small>'}
+/* 3. Add or subtract */
+var mod=1;
+function sumar(){var a=leer($('s-ini').value),k=parseInt($('s-n').value,10),o=$('s-out'),hab=$('s-hab').checked;if(a===null||isNaN(k)||Math.abs(k)>365000){o.textContent='';return}
+ var t=a,paso=k<0?-MS:MS,q=Math.abs(k);if(hab){if(q>50000){o.textContent='';return}while(q>0){t+=paso;var dd=new Date(t).getUTCDay();if(dd&&dd<6&&!esFed(t))q--}}else t=a+k*MS;
+ o.innerHTML='<b>'+larga(t)+'</b>'+'<small>'+n(k,hab?'business day':'day')+(k<0?' before ':' after ')+larga(a)+'.</small>'}
+function ini(){var q=(location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/)||[])[1],h=hoyU();
+ if(q&&leer(q)!==null)dU.value=q;$('b-ini').value=$('b-ini').value||iso(h);$('s-ini').value=$('s-ini').value||iso(h);
+ [dU].forEach(function(e){e.addEventListener('input',hasta);e.addEventListener('change',hasta)});
+ ['b-ini','b-fin','b-inc'].forEach(function(i){$(i).addEventListener('input',entre);$(i).addEventListener('change',entre)});
+ ['s-ini','s-n','s-hab'].forEach(function(i){$(i).addEventListener('input',sumar);$(i).addEventListener('change',sumar)});
+ document.querySelectorAll('.calc-r button').forEach(function(b){b.addEventListener('click',function(){$('s-ini').value=iso(hoyU());$('s-n').value=b.getAttribute('data-n');$('s-hab').checked=false;
+  document.querySelectorAll('.calc-r button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});sumar()})});
+ document.querySelectorAll('form.calc-f').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
+ hasta();entre();sumar()}
+ini()})();</script>"""
+
+
+def generar_calculadora(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/days-until-calculator"
+    salida = raiz_en / "days-until-calculator"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    datos = json.loads((L["datos"] / "eventos.json").read_text(encoding="utf-8"))
+    eventos = datos["eventos"] if isinstance(datos, dict) else datos
+    proximas = []
+    for ev in eventos:
+        regla = ev["reglas"].get("us") or ev["reglas"].get("todos")
+        if not regla:
+            continue
+        f = proxima(regla, hoy)
+        if f < hoy:
+            continue
+        nombre = ev["corto"] + (" (US)" if len(ev["reglas"]) > 1 and "us" in ev["reglas"] else "")
+        proximas.append({"fecha": f, "corto": nombre, "url": f"{u['en_base']}/{ev['slug']}/", "dias": (f - hoy).days})
+    proximas.sort(key=lambda x: x["fecha"])
+    proximas = proximas[:10]
+    # Por defecto cuenta hasta el próximo 1 de enero: es la fecha que más se busca en diciembre y sirve el resto del año.
+    destino = date(hoy.year + 1, 1, 1)
+    d0 = (destino - hoy).days
+    corta = lambda d: f"{L['meses'][d.month - 1]} {d.day}, {d.year}"
+    titulo = "Days Until Calculator: Count the Days to Any Date or Between Two Dates"
+    h1 = "Days until calculator"
+    num = f'<b>{d0:,}</b> days to go'
+    formulario = ('<form class="calc-f" action="#"><label for="u-fecha">Count the days until'
+                  f'<input id="u-fecha" type="date" value="{destino.isoformat()}" min="1600-01-01" max="9999-12-31"></label></form>')
+    sem, r = divmod(d0, 7)
+    detalle = ('<dl class="calc-d">'
+               f'<div><dt>In weeks</dt><dd id="u-sem">{sem} weeks{f" and {r} days" if r else ""}</dd></div>'
+               '<div><dt>In months</dt><dd id="u-mes">&nbsp;</dd></div>'
+               '<div><dt>Weekdays (Mon to Fri)</dt><dd id="u-lab">&nbsp;</dd></div>'
+               '<div><dt>Business days, without US federal holidays</dt><dd id="u-fed">&nbsp;</dd></div></dl>')
+    hero = (f'<section class="w calc-h"><h1>{h1}</h1><p class="num" id="u-num">{num}</p>'
+            f'<p class="cuando" id="u-cuando">Until {esc(larga(destino))}.</p>{formulario}{detalle}<p class="aviso" id="aviso"></p></section>')
+    entre = ('<section class="calc-s" id="between"><h2>Days between two dates</h2>'
+             '<p>The count leaves out the end date, the same way a calendar app counts nights. Tick the box to count both dates.</p>'
+             '<form class="calc-f" action="#"><label for="b-ini">From<input id="b-ini" type="date"></label>'
+             f'<label for="b-fin">To<input id="b-fin" type="date" value="{date(hoy.year + 1, 12, 25).isoformat()}"></label>'
+             '<label class="chk" for="b-inc"><input id="b-inc" type="checkbox">Count the end date too</label></form>'
+             '<p class="calc-out" id="b-out" aria-live="polite"></p></section>')
+    botones = "".join(f'<button type="button" data-n="{k}" aria-pressed="false">{k} days from today</button>' for k in (30, 60, 90, 100, 180, 365))
+    sumar = ('<section class="calc-s" id="add"><h2>Add or subtract days</h2>'
+             '<p>Find the date a number of days after or before another one. Use a minus sign to go back.</p>'
+             '<form class="calc-f" action="#"><label for="s-ini">Start date<input id="s-ini" type="date"></label>'
+             '<label for="s-n">Days<input id="s-n" type="number" inputmode="numeric" value="90" min="-365000" max="365000"></label>'
+             '<label class="chk" for="s-hab"><input id="s-hab" type="checkbox">Business days only</label></form>'
+             f'<div class="calc-r">{botones}</div><p class="calc-out" id="s-out" aria-live="polite"></p></section>')
+    filas = [fila(it["url"], it["corto"], larga(it["fecha"]), dias_txt(it["dias"])) for it in proximas]
+    lista = ('<section><h2>Days until the next holidays</h2>'
+             '<p>Counted from today. Each one opens its own countdown with the dates for the next few years.</p>' + lista_html(filas) + '</section>')
+    faq = [("How are the days counted?",
+            "From today's date on your device to the date you pick. Today does not count and the end date does, so from Monday to Friday is 4 days. "
+            "In the two-date calculator you can tick the box to count both dates, which adds one day."),
+           ("What counts as a business day?",
+            "Monday to Friday. The last figure also leaves out the 11 US federal holidays on the day they are observed: when one falls on a Saturday the day off is Friday, "
+            "and when it falls on a Sunday the day off is Monday. State holidays, bank holidays outside the US and company days off are not taken out."),
+           ("Do leap years and time changes affect the count?",
+            "Leap years are counted: February 29 is a day like any other. The clock change in March and November does not move the count, because the calculator works with whole dates, not hours."),
+           ("Can I share a countdown?",
+            "Yes. When you pick a date in the first box, the page address changes to include it (for example ?date=" + f"{hoy.year + 1}-07-04). "
+            "Anyone who opens that link sees the count to the same date from their own today."),
+           (f"How many days until New Year {hoy.year + 1}?",
+            f"{d0} days from {corta(hoy)}. The number at the top of the page updates every day.")]
+    fuentes = (f'<div class="fuentes"><h2>How it works</h2><p>Everything is calculated in your browser; the dates you type are not sent anywhere. '
+               f'US federal holidays follow 5 U.S.C. 6103 and the OPM rule for weekends. '
+               f'See them all on <a href="{u["en_root"]}/us-federal-holidays/">US federal holidays</a>.</p>'
+               f'<p style="margin-top:10px">Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div>')
+    main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{entre}{sumar}</div><div>{lista}{faq_html(faq)}{fuentes}</div></div></div>' + CALC_JS)
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Days until calculator", f"{base}/")]
+    desc = ("Pick any date and see how many days are left, in weeks, months and business days. Also counts the days between two dates "
+            "and adds or subtracts days, like 90 days from today.")
+    pagina_web = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Days until calculator", "url": f"{base}/",
+                  "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-US",
+                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_CALC, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              None, extra_head=CSS_CALC, pagina_web=pagina_web), encoding="utf-8")
+    print("Calculadora de días: 1 página en days-until-calculator")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
 TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
 UK_NACIONES = [
@@ -2128,7 +2299,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
