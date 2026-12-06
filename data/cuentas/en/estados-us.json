@@ -1,72 +1,1381 @@
 {
  "_nota": "Festivos de los empleados del estado (oficinas del gobierno estatal). Fuentes oficiales por estado. Revisar cada año: Texas publica su calendario por año fiscal (sep-ago).",
- "revisado": "2026-12-05",
+ "revisado": "2026-12-06",
  "estados": [
-  {"slug": "california", "nombre": "California", "abrev": "CA",
+  {
+   "slug": "california",
+   "nombre": "California",
+   "abrev": "CA",
    "fin_de_semana": "sab_credito",
    "ley": "California Government Code sections 19853 and 6700",
    "festivos": [
-    {"n": "New Year's Day", "r": {"tipo": "fija", "mes": 1, "dia": 1}},
-    {"n": "Martin Luther King Jr. Day", "r": {"tipo": "enesimo", "mes": 1, "dia_semana": 0, "n": 3}},
-    {"n": "Presidents' Day", "r": {"tipo": "enesimo", "mes": 2, "dia_semana": 0, "n": 3}},
-    {"n": "Cesar Chavez Day", "r": {"tipo": "fija", "mes": 3, "dia": 31}, "propio": true},
-    {"n": "Memorial Day", "r": {"tipo": "enesimo", "mes": 5, "dia_semana": 0, "n": -1}},
-    {"n": "Independence Day", "r": {"tipo": "fija", "mes": 7, "dia": 4}},
-    {"n": "Labor Day", "r": {"tipo": "enesimo", "mes": 9, "dia_semana": 0, "n": 1}},
-    {"n": "Veterans Day", "r": {"tipo": "fija", "mes": 11, "dia": 11}, "sab_viernes": true},
-    {"n": "Thanksgiving Day", "r": {"tipo": "enesimo", "mes": 11, "dia_semana": 3, "n": 4}},
-    {"n": "Day after Thanksgiving", "r": {"tipo": "enesimo", "mes": 11, "dia_semana": 3, "n": 4, "desplazamiento": 1}, "propio": true},
-    {"n": "Christmas Day", "r": {"tipo": "fija", "mes": 12, "dia": 25}}
+    {
+     "n": "New Year's Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 1,
+      "dia": 1
+     }
+    },
+    {
+     "n": "Martin Luther King Jr. Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 1,
+      "dia_semana": 0,
+      "n": 3
+     }
+    },
+    {
+     "n": "Presidents' Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 2,
+      "dia_semana": 0,
+      "n": 3
+     }
+    },
+    {
+     "n": "Cesar Chavez Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 3,
+      "dia": 31
+     },
+     "propio": true
+    },
+    {
+     "n": "Memorial Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 5,
+      "dia_semana": 0,
+      "n": -1
+     }
+    },
+    {
+     "n": "Independence Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 7,
+      "dia": 4
+     }
+    },
+    {
+     "n": "Labor Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 9,
+      "dia_semana": 0,
+      "n": 1
+     }
+    },
+    {
+     "n": "Veterans Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 11,
+      "dia": 11
+     },
+     "sab_viernes": true
+    },
+    {
+     "n": "Thanksgiving Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 11,
+      "dia_semana": 3,
+      "n": 4
+     }
+    },
+    {
+     "n": "Day after Thanksgiving",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 11,
+      "dia_semana": 3,
+      "n": 4,
+      "desplazamiento": 1
+     },
+     "propio": true
+    },
+    {
+     "n": "Christmas Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 12,
+      "dia": 25
+     }
+    }
    ],
    "opcionales": "State employees can choose to take Lunar New Year, Genocide Remembrance Day (April 24), Diwali, Juneteenth (June 19) or Native American Day (fourth Friday in September) instead of their personal holiday.",
-   "no_federales": ["Juneteenth", "Columbus Day"],
+   "no_federales": [
+    "Juneteenth",
+    "Columbus Day"
+   ],
    "regla_txt": "When a holiday falls on a Sunday, state offices close the following Monday. When it falls on a Saturday, offices stay open on Friday and employees get holiday credit instead, except Veterans Day, which moves to Friday.",
-   "fuentes": [["CalHR: State holidays", "https://www.calhr.ca.gov/about-calhr/divisions-programs/personnel-management/leave-benefits/state-holidays/"]]},
-  {"slug": "texas", "nombre": "Texas", "abrev": "TX",
+   "fuentes": [
+    [
+     "CalHR: State holidays",
+     "https://www.calhr.ca.gov/about-calhr/divisions-programs/personnel-management/leave-benefits/state-holidays/"
+    ]
+   ]
+  },
+  {
+   "slug": "texas",
+   "nombre": "Texas",
+   "abrev": "TX",
    "fin_de_semana": "no_se_mueve",
    "ley": "Texas Government Code chapter 662",
    "festivos": [
-    {"n": "New Year's Day", "r": {"tipo": "fija", "mes": 1, "dia": 1}},
-    {"n": "Martin Luther King Jr. Day", "r": {"tipo": "enesimo", "mes": 1, "dia_semana": 0, "n": 3}},
-    {"n": "Confederate Heroes Day", "r": {"tipo": "fija", "mes": 1, "dia": 19}, "propio": true, "estado": "guardia"},
-    {"n": "Presidents' Day", "r": {"tipo": "enesimo", "mes": 2, "dia_semana": 0, "n": 3}},
-    {"n": "Texas Independence Day", "r": {"tipo": "fija", "mes": 3, "dia": 2}, "propio": true, "estado": "guardia"},
-    {"n": "Good Friday", "r": {"tipo": "pascua", "desplazamiento": -2}, "propio": true, "estado": "opcional"},
-    {"n": "San Jacinto Day", "r": {"tipo": "fija", "mes": 4, "dia": 21}, "propio": true, "estado": "guardia"},
-    {"n": "Memorial Day", "r": {"tipo": "enesimo", "mes": 5, "dia_semana": 0, "n": -1}},
-    {"n": "Emancipation Day (Juneteenth)", "r": {"tipo": "fija", "mes": 6, "dia": 19}},
-    {"n": "Independence Day", "r": {"tipo": "fija", "mes": 7, "dia": 4}},
-    {"n": "LBJ Day", "r": {"tipo": "fija", "mes": 8, "dia": 27}, "propio": true, "estado": "guardia"},
-    {"n": "Labor Day", "r": {"tipo": "enesimo", "mes": 9, "dia_semana": 0, "n": 1}},
-    {"n": "Veterans Day", "r": {"tipo": "fija", "mes": 11, "dia": 11}},
-    {"n": "Thanksgiving Day", "r": {"tipo": "enesimo", "mes": 11, "dia_semana": 3, "n": 4}},
-    {"n": "Day after Thanksgiving", "r": {"tipo": "enesimo", "mes": 11, "dia_semana": 3, "n": 4, "desplazamiento": 1}, "propio": true},
-    {"n": "Christmas Eve", "r": {"tipo": "fija", "mes": 12, "dia": 24}, "propio": true},
-    {"n": "Christmas Day", "r": {"tipo": "fija", "mes": 12, "dia": 25}},
-    {"n": "Day after Christmas", "r": {"tipo": "fija", "mes": 12, "dia": 26}, "propio": true}
+    {
+     "n": "New Year's Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 1,
+      "dia": 1
+     }
+    },
+    {
+     "n": "Martin Luther King Jr. Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 1,
+      "dia_semana": 0,
+      "n": 3
+     }
+    },
+    {
+     "n": "Confederate Heroes Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 1,
+      "dia": 19
+     },
+     "propio": true,
+     "estado": "guardia"
+    },
+    {
+     "n": "Presidents' Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 2,
+      "dia_semana": 0,
+      "n": 3
+     }
+    },
+    {
+     "n": "Texas Independence Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 3,
+      "dia": 2
+     },
+     "propio": true,
+     "estado": "guardia"
+    },
+    {
+     "n": "Good Friday",
+     "r": {
+      "tipo": "pascua",
+      "desplazamiento": -2
+     },
+     "propio": true,
+     "estado": "opcional"
+    },
+    {
+     "n": "San Jacinto Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 4,
+      "dia": 21
+     },
+     "propio": true,
+     "estado": "guardia"
+    },
+    {
+     "n": "Memorial Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 5,
+      "dia_semana": 0,
+      "n": -1
+     }
+    },
+    {
+     "n": "Emancipation Day (Juneteenth)",
+     "r": {
+      "tipo": "fija",
+      "mes": 6,
+      "dia": 19
+     }
+    },
+    {
+     "n": "Independence Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 7,
+      "dia": 4
+     }
+    },
+    {
+     "n": "LBJ Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 8,
+      "dia": 27
+     },
+     "propio": true,
+     "estado": "guardia"
+    },
+    {
+     "n": "Labor Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 9,
+      "dia_semana": 0,
+      "n": 1
+     }
+    },
+    {
+     "n": "Veterans Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 11,
+      "dia": 11
+     }
+    },
+    {
+     "n": "Thanksgiving Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 11,
+      "dia_semana": 3,
+      "n": 4
+     }
+    },
+    {
+     "n": "Day after Thanksgiving",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 11,
+      "dia_semana": 3,
+      "n": 4,
+      "desplazamiento": 1
+     },
+     "propio": true
+    },
+    {
+     "n": "Christmas Eve",
+     "r": {
+      "tipo": "fija",
+      "mes": 12,
+      "dia": 24
+     },
+     "propio": true
+    },
+    {
+     "n": "Christmas Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 12,
+      "dia": 25
+     }
+    },
+    {
+     "n": "Day after Christmas",
+     "r": {
+      "tipo": "fija",
+      "mes": 12,
+      "dia": 26
+     },
+     "propio": true
+    }
    ],
    "opcionales": "Good Friday, Rosh Hashanah and Yom Kippur are optional holidays: state employees may take one of them instead of a skeleton-crew day. On skeleton-crew days (Confederate Heroes Day, Texas Independence Day, San Jacinto Day and LBJ Day) state offices stay open with minimum staff.",
-   "no_federales": ["Columbus Day"],
+   "no_federales": [
+    "Columbus Day"
+   ],
    "regla_txt": "Texas does not move holidays that fall on a weekend: if a holiday lands on a Saturday or Sunday, state employees do not get another day off.",
    "nota_fiscal": "Texas publishes its state holiday schedule by fiscal year (September to August). Dates from September 2027 follow the rules in chapter 662 and will be checked against the fiscal 2028 schedule when it comes out.",
-   "fuentes": [["Texas State Auditor's Office: State holiday schedule, fiscal 2027", "https://hr.sao.texas.gov/Documents/Holidays/Holidays2027.pdf"]]},
-  {"slug": "florida", "nombre": "Florida", "abrev": "FL",
+   "fuentes": [
+    [
+     "Texas State Auditor's Office: State holiday schedule, fiscal 2027",
+     "https://hr.sao.texas.gov/Documents/Holidays/Holidays2027.pdf"
+    ]
+   ]
+  },
+  {
+   "slug": "florida",
+   "nombre": "Florida",
+   "abrev": "FL",
    "fin_de_semana": "sab_viernes",
    "ley": "Florida Statutes section 110.117",
    "festivos": [
-    {"n": "New Year's Day", "r": {"tipo": "fija", "mes": 1, "dia": 1}},
-    {"n": "Martin Luther King Jr. Day", "r": {"tipo": "enesimo", "mes": 1, "dia_semana": 0, "n": 3}},
-    {"n": "Memorial Day", "r": {"tipo": "enesimo", "mes": 5, "dia_semana": 0, "n": -1}},
-    {"n": "Independence Day", "r": {"tipo": "fija", "mes": 7, "dia": 4}},
-    {"n": "Labor Day", "r": {"tipo": "enesimo", "mes": 9, "dia_semana": 0, "n": 1}},
-    {"n": "Veterans Day", "r": {"tipo": "fija", "mes": 11, "dia": 11}},
-    {"n": "Thanksgiving Day", "r": {"tipo": "enesimo", "mes": 11, "dia_semana": 3, "n": 4}},
-    {"n": "Friday after Thanksgiving", "r": {"tipo": "enesimo", "mes": 11, "dia_semana": 3, "n": 4, "desplazamiento": 1}, "propio": true},
-    {"n": "Christmas Day", "r": {"tipo": "fija", "mes": 12, "dia": 25}}
+    {
+     "n": "New Year's Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 1,
+      "dia": 1
+     }
+    },
+    {
+     "n": "Martin Luther King Jr. Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 1,
+      "dia_semana": 0,
+      "n": 3
+     }
+    },
+    {
+     "n": "Memorial Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 5,
+      "dia_semana": 0,
+      "n": -1
+     }
+    },
+    {
+     "n": "Independence Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 7,
+      "dia": 4
+     }
+    },
+    {
+     "n": "Labor Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 9,
+      "dia_semana": 0,
+      "n": 1
+     }
+    },
+    {
+     "n": "Veterans Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 11,
+      "dia": 11
+     }
+    },
+    {
+     "n": "Thanksgiving Day",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 11,
+      "dia_semana": 3,
+      "n": 4
+     }
+    },
+    {
+     "n": "Friday after Thanksgiving",
+     "r": {
+      "tipo": "enesimo",
+      "mes": 11,
+      "dia_semana": 3,
+      "n": 4,
+      "desplazamiento": 1
+     },
+     "propio": true
+    },
+    {
+     "n": "Christmas Day",
+     "r": {
+      "tipo": "fija",
+      "mes": 12,
+      "dia": 25
+     }
+    }
    ],
    "opcionales": "Each full-time state employee also gets one personal holiday a year, credited on July 1.",
-   "no_federales": ["Presidents' Day", "Juneteenth", "Columbus Day"],
+   "no_federales": [
+    "Presidents' Day",
+    "Juneteenth",
+    "Columbus Day"
+   ],
    "regla_txt": "When a holiday falls on a Saturday, state offices close the Friday before. When it falls on a Sunday, they close the Monday after.",
-   "fuentes": [["Florida Statutes 110.117: Paid holidays", "https://flsenate.gov/Laws/Statutes/2024/110.117"]]}
+   "fuentes": [
+    [
+     "Florida Statutes 110.117: Paid holidays",
+     "https://flsenate.gov/Laws/Statutes/2024/110.117"
+    ]
+   ]
+  },
+  {
+   "slug": "new-york",
+   "nombre": "New York",
+   "abrev": "NY",
+   "ley": "New York General Construction Law and the Civil Service Attendance Rules",
+   "lista": {
+    "2026": [
+     {
+      "n": "Christmas Day",
+      "f": "2026-12-25",
+      "c": "2026-12-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     }
+    ],
+    "2027": [
+     {
+      "n": "New Year's Day",
+      "f": "2027-01-01",
+      "c": "2027-01-01",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Martin Luther King Jr. Day",
+      "f": "2027-01-18",
+      "c": "2027-01-18",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Lincoln's Birthday",
+      "f": "2027-02-12",
+      "c": "",
+      "e": "flotante",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Washington's Birthday",
+      "f": "2027-02-15",
+      "c": "2027-02-15",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Memorial Day",
+      "f": "2027-05-31",
+      "c": "2027-05-31",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Juneteenth",
+      "f": "2027-06-19",
+      "c": "",
+      "e": "pase",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Independence Day",
+      "f": "2027-07-04",
+      "c": "2027-07-05",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Monday"
+     },
+     {
+      "n": "Labor Day",
+      "f": "2027-09-06",
+      "c": "2027-09-06",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Columbus Day",
+      "f": "2027-10-11",
+      "c": "2027-10-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Election Day",
+      "f": "2027-11-02",
+      "c": "",
+      "e": "flotante",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Veterans Day",
+      "f": "2027-11-11",
+      "c": "2027-11-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Thanksgiving Day",
+      "f": "2027-11-25",
+      "c": "2027-11-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2027-12-25",
+      "c": "",
+      "e": "pase",
+      "p": false,
+      "nota": ""
+     }
+    ]
+   },
+   "opcionales": "Lincoln's Birthday is a floating holiday for employees in certain bargaining units, and Election Day may be designated one too: offices stay open and eligible employees take the day at another time. Full-time employees get 13 holidays a year in total.",
+   "no_federales": [],
+   "regla_txt": "A holiday that falls on a Sunday is observed the following Monday. A holiday that falls on a Saturday is a pass day: state offices stay open on Friday and eligible employees earn 7.5 or 8 hours of holiday leave to use later. In 2027 that happens with Juneteenth and Christmas Day.",
+   "fuentes": [
+    [
+     "NYS Department of Civil Service: 2027 calendar of legal holidays",
+     "https://www.cs.ny.gov/attendance_leave/2027_legal_holidays.cfm"
+    ]
+   ]
+  },
+  {
+   "slug": "pennsylvania",
+   "nombre": "Pennsylvania",
+   "abrev": "PA",
+   "ley": "Administrative Circular 26-14 (Holidays 2027) of the Governor's Office",
+   "lista": {
+    "2026": [
+     {
+      "n": "Christmas Day",
+      "f": "2026-12-25",
+      "c": "2026-12-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     }
+    ],
+    "2027": [
+     {
+      "n": "New Year's Day",
+      "f": "2027-01-01",
+      "c": "2027-01-01",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Martin Luther King Jr. Day",
+      "f": "2027-01-18",
+      "c": "2027-01-18",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Presidents' Day",
+      "f": "2027-02-15",
+      "c": "2027-02-15",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Memorial Day",
+      "f": "2027-05-31",
+      "c": "2027-05-31",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Juneteenth National Freedom Day",
+      "f": "2027-06-19",
+      "c": "2027-06-18",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     },
+     {
+      "n": "Independence Day",
+      "f": "2027-07-04",
+      "c": "2027-07-05",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Monday"
+     },
+     {
+      "n": "Labor Day",
+      "f": "2027-09-06",
+      "c": "2027-09-06",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Indigenous Peoples' Day",
+      "f": "2027-10-11",
+      "c": "2027-10-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Veterans Day",
+      "f": "2027-11-11",
+      "c": "2027-11-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Thanksgiving Day",
+      "f": "2027-11-25",
+      "c": "2027-11-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Day after Thanksgiving",
+      "f": "2027-11-26",
+      "c": "2027-11-26",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2027-12-25",
+      "c": "2027-12-24",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     },
+     {
+      "n": "New Year's Day 2028",
+      "f": "2028-01-01",
+      "c": "2027-12-31",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday, December 31"
+     }
+    ]
+   },
+   "opcionales": "Commonwealth employees get 13 paid holidays in 2027, counting New Year's Day 2028, which is observed on Friday, December 31. Some employees follow the holiday rules of their collective bargaining agreement.",
+   "no_federales": [],
+   "regla_txt": "The Office of Administration publishes the observed dates each year. In 2027 holidays on a Saturday move to the Friday before (Juneteenth, Christmas and New Year's Day 2028) and Independence Day, on a Sunday, moves to Monday.",
+   "fuentes": [
+    [
+     "Commonwealth of Pennsylvania: Administrative Circular 26-14, Holidays 2027",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/oa/documents/policies/ac/26-14.pdf"
+    ]
+   ]
+  },
+  {
+   "slug": "illinois",
+   "nombre": "Illinois",
+   "abrev": "IL",
+   "ley": "the State of Illinois holiday schedule set by Central Management Services",
+   "lista": {
+    "2026": [
+     {
+      "n": "Christmas Day",
+      "f": "2026-12-25",
+      "c": "2026-12-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     }
+    ],
+    "2027": [
+     {
+      "n": "New Year's Day",
+      "f": "2027-01-01",
+      "c": "2027-01-01",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Martin Luther King Jr. Day",
+      "f": "2027-01-18",
+      "c": "2027-01-18",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Lincoln's Birthday",
+      "f": "2027-02-12",
+      "c": "2027-02-12",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Presidents' Day",
+      "f": "2027-02-15",
+      "c": "2027-02-15",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Memorial Day",
+      "f": "2027-05-31",
+      "c": "2027-05-31",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Juneteenth",
+      "f": "2027-06-19",
+      "c": "2027-06-18",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     },
+     {
+      "n": "Independence Day",
+      "f": "2027-07-04",
+      "c": "2027-07-05",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Monday"
+     },
+     {
+      "n": "Labor Day",
+      "f": "2027-09-06",
+      "c": "2027-09-06",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Columbus Day",
+      "f": "2027-10-11",
+      "c": "2027-10-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Veterans Day",
+      "f": "2027-11-11",
+      "c": "2027-11-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Thanksgiving Day",
+      "f": "2027-11-25",
+      "c": "2027-11-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Day after Thanksgiving",
+      "f": "2027-11-26",
+      "c": "2027-11-26",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2027-12-25",
+      "c": "2027-12-24",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     }
+    ]
+   },
+   "opcionales": "General Election Day is also a state holiday, but only in even-numbered years, so there is none in 2027.",
+   "no_federales": [],
+   "regla_txt": "Holidays that fall on a Saturday are observed the Friday before, and those on a Sunday the Monday after, as in the 2026 schedule.",
+   "nota_fiscal": "The official 2027 calendar from Central Management Services could not be opened when we checked, so the 2027 dates follow the holidays and weekend rule of the 2026 schedule. Holidays can change through union negotiations.",
+   "fuentes": [
+    [
+     "Illinois State Treasurer: State holiday calendar",
+     "https://illinoistreasurer.gov/Office_of_the_Treasurer/Contact_the_Treasurer's_Office/State_Holidays"
+    ]
+   ]
+  },
+  {
+   "slug": "ohio",
+   "nombre": "Ohio",
+   "abrev": "OH",
+   "ley": "Ohio Revised Code sections 124.19 and 124.18",
+   "lista": {
+    "2026": [
+     {
+      "n": "Christmas Day",
+      "f": "2026-12-25",
+      "c": "2026-12-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     }
+    ],
+    "2027": [
+     {
+      "n": "New Year's Day",
+      "f": "2027-01-01",
+      "c": "2027-01-01",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Martin Luther King Jr. Day",
+      "f": "2027-01-18",
+      "c": "2027-01-18",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Presidents' Day",
+      "f": "2027-02-15",
+      "c": "2027-02-15",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Memorial Day",
+      "f": "2027-05-31",
+      "c": "2027-05-31",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Juneteenth",
+      "f": "2027-06-19",
+      "c": "2027-06-18",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     },
+     {
+      "n": "Independence Day",
+      "f": "2027-07-04",
+      "c": "2027-07-05",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Monday"
+     },
+     {
+      "n": "Labor Day",
+      "f": "2027-09-06",
+      "c": "2027-09-06",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Columbus Day",
+      "f": "2027-10-11",
+      "c": "2027-10-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Veterans Day",
+      "f": "2027-11-11",
+      "c": "2027-11-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Thanksgiving Day",
+      "f": "2027-11-25",
+      "c": "2027-11-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2027-12-25",
+      "c": "2027-12-24",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     }
+    ]
+   },
+   "opcionales": "Ohio has the same 11 holidays as the federal government and no days of its own. The governor or the president can add a holiday by proclamation.",
+   "no_federales": [],
+   "regla_txt": "By law, a holiday that falls on a Saturday is observed the Friday before and one that falls on a Sunday the Monday after. Employees on seven-day operations observe the actual date.",
+   "fuentes": [
+    [
+     "Ohio Revised Code 124.19: State holidays",
+     "https://codes.ohio.gov/ohio-revised-code/section-124.19"
+    ],
+    [
+     "Ohio Revised Code 124.18: Weekend holidays",
+     "https://codes.ohio.gov/ohio-revised-code/section-124.18"
+    ]
+   ]
+  },
+  {
+   "slug": "georgia",
+   "nombre": "Georgia",
+   "abrev": "GA",
+   "ley": "the governor's annual state holiday memo",
+   "lista": {
+    "2026": [
+     {
+      "n": "Washington's Birthday",
+      "f": "2026-02-16",
+      "c": "2026-12-24",
+      "e": "cierre",
+      "p": false,
+      "nota": "moved to Thursday, December 24"
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2026-12-25",
+      "c": "2026-12-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     }
+    ],
+    "2027": [
+     {
+      "n": "New Year's Day",
+      "f": "2027-01-01",
+      "c": "2027-01-01",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Martin Luther King Jr. Day",
+      "f": "2027-01-18",
+      "c": "2027-01-18",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "State Holiday (spring)",
+      "f": "2027-03-26",
+      "c": "2027-03-26",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Memorial Day",
+      "f": "2027-05-31",
+      "c": "2027-05-31",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Juneteenth",
+      "f": "2027-06-19",
+      "c": "2027-06-18",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     },
+     {
+      "n": "Independence Day",
+      "f": "2027-07-04",
+      "c": "2027-07-05",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Monday"
+     },
+     {
+      "n": "Labor Day",
+      "f": "2027-09-06",
+      "c": "2027-09-06",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Columbus Day",
+      "f": "2027-10-11",
+      "c": "2027-10-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Veterans Day",
+      "f": "2027-11-11",
+      "c": "2027-11-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Thanksgiving Day",
+      "f": "2027-11-25",
+      "c": "2027-11-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "State Holiday (day after Thanksgiving)",
+      "f": "2027-11-26",
+      "c": "2027-11-26",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Washington's Birthday",
+      "f": "2027-02-15",
+      "c": "2027-12-23",
+      "e": "cierre",
+      "p": false,
+      "nota": "moved to Thursday, December 23"
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2027-12-25",
+      "c": "2027-12-24",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     }
+    ]
+   },
+   "opcionales": "Georgia does not close in February for Presidents' Day: the governor moves Washington's Birthday to the week of Christmas. The two unnamed State Holidays replaced Confederate Memorial Day and Robert E. Lee's Birthday in 2015.",
+   "no_federales": [],
+   "regla_txt": "The governor announces the observed dates each year. In 2027 Saturday holidays move to Friday and Sunday holidays to Monday.",
+   "fuentes": [
+    [
+     "Team Georgia: State of Georgia holiday schedule",
+     "https://team.georgia.gov/all-articles/state-georgia-holiday-schedule"
+    ]
+   ]
+  },
+  {
+   "slug": "north-carolina",
+   "nombre": "North Carolina",
+   "abrev": "NC",
+   "ley": "the holiday schedule of the State Human Resources Commission",
+   "lista": {
+    "2026": [
+     {
+      "n": "Christmas holiday",
+      "f": "2026-12-24",
+      "c": "2026-12-24",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2026-12-25",
+      "c": "2026-12-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Christmas holiday",
+      "f": "2026-12-28",
+      "c": "2026-12-28",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     }
+    ],
+    "2027": [
+     {
+      "n": "New Year's Day",
+      "f": "2027-01-01",
+      "c": "2027-01-01",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Martin Luther King Jr. Day",
+      "f": "2027-01-18",
+      "c": "2027-01-18",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Good Friday",
+      "f": "2027-03-26",
+      "c": "2027-03-26",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Memorial Day",
+      "f": "2027-05-31",
+      "c": "2027-05-31",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Independence Day",
+      "f": "2027-07-04",
+      "c": "2027-07-05",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Monday"
+     },
+     {
+      "n": "Labor Day",
+      "f": "2027-09-06",
+      "c": "2027-09-06",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Veterans Day",
+      "f": "2027-11-11",
+      "c": "2027-11-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Thanksgiving Day",
+      "f": "2027-11-25",
+      "c": "2027-11-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Day after Thanksgiving",
+      "f": "2027-11-26",
+      "c": "2027-11-26",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Christmas holiday",
+      "f": "2027-12-23",
+      "c": "2027-12-23",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Christmas holiday",
+      "f": "2027-12-24",
+      "c": "2027-12-24",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Christmas holiday",
+      "f": "2027-12-27",
+      "c": "2027-12-27",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     }
+    ]
+   },
+   "opcionales": "By law the schedule cannot exceed 12 paid holidays a year. North Carolina uses three of them for Christmas and one for Good Friday.",
+   "no_federales": [
+    "Presidents' Day",
+    "Juneteenth",
+    "Columbus Day"
+   ],
+   "regla_txt": "The State Human Resources Commission sets the observed dates each calendar year. In 2027 Independence Day, on a Sunday, is observed Monday, and the three Christmas days are December 23, 24 and 27 because Christmas falls on a Saturday.",
+   "fuentes": [
+    [
+     "NC Office of State Human Resources: 2027 holiday schedule",
+     "https://oshr.nc.gov/documents/2027-holiday-schedule/open"
+    ]
+   ]
+  },
+  {
+   "slug": "michigan",
+   "nombre": "Michigan",
+   "abrev": "MI",
+   "ley": "Michigan Civil Service Commission Regulation 5.08",
+   "lista": {
+    "2026": [
+     {
+      "n": "Christmas Eve",
+      "f": "2026-12-24",
+      "c": "2026-12-24",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2026-12-25",
+      "c": "2026-12-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "New Year's Eve",
+      "f": "2026-12-31",
+      "c": "2026-12-31",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     }
+    ],
+    "2027": [
+     {
+      "n": "New Year's Day",
+      "f": "2027-01-01",
+      "c": "2027-01-01",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Martin Luther King Jr. Day",
+      "f": "2027-01-18",
+      "c": "2027-01-18",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Presidents' Day",
+      "f": "2027-02-15",
+      "c": "2027-02-15",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Memorial Day",
+      "f": "2027-05-31",
+      "c": "2027-05-31",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Juneteenth",
+      "f": "2027-06-19",
+      "c": "2027-06-18",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     },
+     {
+      "n": "Independence Day",
+      "f": "2027-07-04",
+      "c": "2027-07-05",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Monday"
+     },
+     {
+      "n": "Labor Day",
+      "f": "2027-09-06",
+      "c": "2027-09-06",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Veterans Day",
+      "f": "2027-11-11",
+      "c": "2027-11-11",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Thanksgiving Day",
+      "f": "2027-11-25",
+      "c": "2027-11-25",
+      "e": "cierre",
+      "p": false,
+      "nota": ""
+     },
+     {
+      "n": "Day after Thanksgiving",
+      "f": "2027-11-26",
+      "c": "2027-11-26",
+      "e": "cierre",
+      "p": true,
+      "nota": ""
+     },
+     {
+      "n": "Christmas Eve",
+      "f": "2027-12-24",
+      "c": "2027-12-23",
+      "e": "cierre",
+      "p": true,
+      "nota": "observed Thursday"
+     },
+     {
+      "n": "Christmas Day",
+      "f": "2027-12-25",
+      "c": "2027-12-24",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     },
+     {
+      "n": "New Year's Eve",
+      "f": "2027-12-31",
+      "c": "2027-12-30",
+      "e": "cierre",
+      "p": true,
+      "nota": "observed Thursday"
+     },
+     {
+      "n": "New Year's Day 2028",
+      "f": "2028-01-01",
+      "c": "2027-12-31",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
+     }
+    ]
+   },
+   "opcionales": "General Election Day is a state holiday only in even-numbered years, so there is none in 2027. Michigan closes on Christmas Eve and New Year's Eve, which few states do.",
+   "no_federales": [
+    "Columbus Day"
+   ],
+   "regla_txt": "Under Regulation 5.08 a holiday on a Saturday is observed the Friday before and one on a Sunday the Monday after. In 2027 Christmas and New Year's Day 2028 fall on Saturdays, so Christmas Eve and New Year's Eve move back to Thursday.",
+   "nota_fiscal": "The state's holiday page does not list 2027 dates yet; these follow Regulation 5.08.",
+   "fuentes": [
+    [
+     "State of Michigan: State holidays",
+     "https://michigan.gov/som/government/state-holidays"
+    ],
+    [
+     "Civil Service Commission Regulation 5.08",
+     "https://www.michigan.gov/-/media/Project/Websites/mdcs/REGS/Reg508.pdf"
+    ]
+   ]
+  }
  ]
 }
