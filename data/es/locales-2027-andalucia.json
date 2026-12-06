@@ -1,0 +1,7761 @@
+{
+ "anio": 2027,
+ "region_clave": "Andalucía",
+ "region_slug": "andalucia",
+ "region_nombre": "Andalucía",
+ "region_en": "Andalucía",
+ "zona_tipo": "provincia",
+ "fuente": {
+  "id": "BOJA núm. 210, de 29 de octubre de 2026",
+  "titulo": "Resolución de 23 de octubre de 2026, de la Dirección General de Trabajo, Seguridad y Salud Laboral, por la que se publica la relación de fiestas locales de los municipios de la Comunidad Autónoma de Andalucía para el año 2027",
+  "boletin": "BOJA núm. 210, de 29 de octubre de 2026",
+  "url": "https://www.juntadeandalucia.es/boja/2026/210/25"
+ },
+ "transcrito": "2026-12-06: tablas del anexo leídas de la versión HTML oficial del BOJA (766 municipios en 8 provincias); copia literal en data/es/fuentes/boja-2026-210-25.txt con SHA-256 igual al de la página. Corregido el error tipográfico '10 DEMAYO' de Lepe (10 de mayo).",
+ "hub_por_zona": true,
+ "con_pagina": [
+  "sevilla",
+  "malaga",
+  "cordoba",
+  "granada",
+  "almeria",
+  "huelva",
+  "cadiz",
+  "jaen",
+  "jerez-de-la-frontera",
+  "marbella",
+  "dos-hermanas",
+  "algeciras",
+  "roquetas-de-mar",
+  "el-ejido",
+  "san-fernando",
+  "velez-malaga",
+  "mijas",
+  "fuengirola",
+  "alcala-de-guadaira",
+  "chiclana-de-la-frontera",
+  "torremolinos",
+  "benalmadena",
+  "estepona",
+  "motril",
+  "el-puerto-de-santa-maria",
+  "sanlucar-de-barrameda",
+  "la-linea-de-la-concepcion",
+  "linares",
+  "utrera",
+  "mairena-del-aljarafe",
+  "rincon-de-la-victoria",
+  "antequera",
+  "lucena",
+  "nijar",
+  "ecija"
+ ],
+ "orden_paginas": [
+  "sevilla",
+  "malaga",
+  "cordoba",
+  "granada",
+  "almeria",
+  "huelva",
+  "cadiz",
+  "jaen",
+  "jerez-de-la-frontera",
+  "marbella",
+  "dos-hermanas",
+  "algeciras",
+  "roquetas-de-mar",
+  "el-ejido",
+  "san-fernando",
+  "velez-malaga",
+  "mijas",
+  "fuengirola",
+  "alcala-de-guadaira",
+  "chiclana-de-la-frontera",
+  "torremolinos",
+  "benalmadena",
+  "estepona",
+  "motril",
+  "el-puerto-de-santa-maria",
+  "sanlucar-de-barrameda",
+  "la-linea-de-la-concepcion",
+  "linares",
+  "utrera",
+  "mairena-del-aljarafe",
+  "rincon-de-la-victoria",
+  "antequera",
+  "lucena",
+  "nijar",
+  "ecija"
+ ],
+ "destacados": [
+  "sevilla",
+  "malaga",
+  "cordoba",
+  "granada",
+  "almeria",
+  "huelva",
+  "cadiz"
+ ],
+ "municipios": [
+  {
+   "nombre": "Abla",
+   "slug": "abla",
+   "zona": "Almería",
+   "borm": "Almería 1. ABLA",
+   "fechas": [
+    "2027-04-20",
+    "2027-04-21"
+   ]
+  },
+  {
+   "nombre": "Abrucena",
+   "slug": "abrucena",
+   "zona": "Almería",
+   "borm": "Almería 2. ABRUCENA",
+   "fechas": [
+    "2027-03-19",
+    "2027-05-10"
+   ]
+  },
+  {
+   "nombre": "Adra",
+   "slug": "adra",
+   "zona": "Almería",
+   "borm": "Almería 3. ADRA",
+   "fechas": [
+    "2027-09-08",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Albánchez",
+   "slug": "albanchez",
+   "zona": "Almería",
+   "borm": "Almería 4. ALBÁNCHEZ",
+   "fechas": [
+    "2027-08-17",
+    "2027-08-18"
+   ]
+  },
+  {
+   "nombre": "Albox",
+   "slug": "albox",
+   "zona": "Almería",
+   "borm": "Almería 5. ALBOX",
+   "fechas": [
+    "2027-09-08",
+    "2027-10-29"
+   ]
+  },
+  {
+   "nombre": "Alcolea",
+   "slug": "alcolea",
+   "zona": "Almería",
+   "borm": "Almería 6. ALCOLEA",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Alcóntar",
+   "slug": "alcontar",
+   "zona": "Almería",
+   "borm": "Almería 7. ALCÓNTAR",
+   "fechas": [
+    "2027-06-14",
+    "2027-10-08"
+   ]
+  },
+  {
+   "nombre": "Alcudia de Monteagud",
+   "slug": "alcudia-de-monteagud",
+   "zona": "Almería",
+   "borm": "Almería 8. ALCUDIA DE MONTEAGUD",
+   "fechas": [
+    "2027-08-17",
+    "2027-12-10"
+   ]
+  },
+  {
+   "nombre": "Alhabia",
+   "slug": "alhabia",
+   "zona": "Almería",
+   "borm": "Almería 9. ALHABIA",
+   "fechas": [
+    "2027-02-04",
+    "2027-07-02"
+   ]
+  },
+  {
+   "nombre": "Alhama de Almería",
+   "slug": "alhama-de-almeria",
+   "zona": "Almería",
+   "borm": "Almería 10. ALHAMA DE ALMERÍA",
+   "fechas": [
+    "2027-07-23",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "Alicún",
+   "slug": "alicun",
+   "zona": "Almería",
+   "borm": "Almería 11. ALICÚN",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-26"
+   ]
+  },
+  {
+   "nombre": "Almería",
+   "slug": "almeria",
+   "zona": "Almería",
+   "borm": "Almería 12. ALMERÍA",
+   "fechas": [
+    "2027-06-24",
+    "2027-08-28"
+   ]
+  },
+  {
+   "nombre": "Almócita",
+   "slug": "almocita",
+   "zona": "Almería",
+   "borm": "Almería 13. ALMÓCITA",
+   "fechas": [
+    "2027-02-03",
+    "2027-02-08"
+   ]
+  },
+  {
+   "nombre": "Alsodux",
+   "slug": "alsodux",
+   "zona": "Almería",
+   "borm": "Almería 14. ALSODUX",
+   "fechas": [
+    "2027-02-04",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Antas",
+   "slug": "antas",
+   "zona": "Almería",
+   "borm": "Almería 15. ANTAS",
+   "fechas": [
+    "2027-08-17",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Arboleas",
+   "slug": "arboleas",
+   "zona": "Almería",
+   "borm": "Almería 16. ARBOLEAS",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Armuña de Almanzora",
+   "slug": "armuna-de-almanzora",
+   "zona": "Almería",
+   "borm": "Almería 17. ARMUÑA DE ALMANZORA",
+   "fechas": [
+    "2027-08-02",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Bacares",
+   "slug": "bacares",
+   "zona": "Almería",
+   "borm": "Almería 18. BACARES",
+   "fechas": [
+    "2027-02-02",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Balanegra",
+   "slug": "balanegra",
+   "zona": "Almería",
+   "borm": "Almería 19. BALANEGRA",
+   "fechas": [
+    "2027-06-02",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Bayárcal",
+   "slug": "bayarcal",
+   "zona": "Almería",
+   "borm": "Almería 20. BAYÁRCAL",
+   "fechas": [
+    "2027-12-03",
+    "2027-12-09"
+   ]
+  },
+  {
+   "nombre": "Bayarque",
+   "slug": "bayarque",
+   "zona": "Almería",
+   "borm": "Almería 21. BAYARQUE",
+   "fechas": [
+    "2027-06-14",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Bédar",
+   "slug": "bedar",
+   "zona": "Almería",
+   "borm": "Almería 22. BÉDAR",
+   "fechas": [
+    "2027-09-24",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Beires",
+   "slug": "beires",
+   "zona": "Almería",
+   "borm": "Almería 23. BEIRES",
+   "fechas": [
+    "2027-08-13",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Benahadux",
+   "slug": "benahadux",
+   "zona": "Almería",
+   "borm": "Almería 24. BENAHADUX",
+   "fechas": [
+    "2027-02-04",
+    "2027-03-12"
+   ]
+  },
+  {
+   "nombre": "Benitagla",
+   "slug": "benitagla",
+   "zona": "Almería",
+   "borm": "Almería 25. BENITAGLA",
+   "fechas": [
+    "2027-06-24",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Benizalón",
+   "slug": "benizalon",
+   "zona": "Almería",
+   "borm": "Almería 26. BENIZALÓN",
+   "fechas": [
+    "2027-06-24",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Bentarique",
+   "slug": "bentarique",
+   "zona": "Almería",
+   "borm": "Almería 27. BENTARIQUE",
+   "fechas": [
+    "2027-02-04",
+    "2027-07-08"
+   ]
+  },
+  {
+   "nombre": "Berja",
+   "slug": "berja",
+   "zona": "Almería",
+   "borm": "Almería 28. BERJA",
+   "fechas": [
+    "2027-07-30",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Canjáyar",
+   "slug": "canjayar",
+   "zona": "Almería",
+   "borm": "Almería 29. CANJÁYAR",
+   "fechas": [
+    "2027-04-19",
+    "2027-04-20"
+   ]
+  },
+  {
+   "nombre": "Cantoria",
+   "slug": "cantoria",
+   "zona": "Almería",
+   "borm": "Almería 30. CANTORIA",
+   "fechas": [
+    "2027-01-18",
+    "2027-03-29"
+   ]
+  },
+  {
+   "nombre": "Carboneras",
+   "slug": "carboneras",
+   "zona": "Almería",
+   "borm": "Almería 31. CARBONERAS",
+   "fechas": [
+    "2027-06-12",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Castro de Filabres",
+   "slug": "castro-de-filabres",
+   "zona": "Almería",
+   "borm": "Almería 32. CASTRO DE FILABRES",
+   "fechas": [
+    "2027-10-11",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "Chercos",
+   "slug": "chercos",
+   "zona": "Almería",
+   "borm": "Almería 33. CHERCOS",
+   "fechas": [
+    "2027-05-14",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Chirivel",
+   "slug": "chirivel",
+   "zona": "Almería",
+   "borm": "Almería 34. CHIRIVEL",
+   "fechas": [
+    "2027-04-30",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Cóbdar",
+   "slug": "cobdar",
+   "zona": "Almería",
+   "borm": "Almería 35. CÓBDAR",
+   "fechas": [
+    "2027-01-25",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Cuevas del Almanzora",
+   "slug": "cuevas-del-almanzora",
+   "zona": "Almería",
+   "borm": "Almería 36. CUEVAS DEL ALMANZORA",
+   "fechas": [
+    "2027-07-16",
+    "2027-11-13"
+   ]
+  },
+  {
+   "nombre": "Dalías",
+   "slug": "dalias",
+   "zona": "Almería",
+   "borm": "Almería 37. DALÍAS",
+   "fechas": [
+    "2027-09-20",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "El Ejido",
+   "slug": "el-ejido",
+   "zona": "Almería",
+   "borm": "Almería 38. EJIDO, EL",
+   "fechas": [
+    "2027-04-26",
+    "2027-06-28"
+   ]
+  },
+  {
+   "nombre": "Enix",
+   "slug": "enix",
+   "zona": "Almería",
+   "borm": "Almería 39. ENIX",
+   "fechas": [
+    "2027-10-07",
+    "2027-10-15"
+   ]
+  },
+  {
+   "nombre": "Félix",
+   "slug": "felix",
+   "zona": "Almería",
+   "borm": "Almería 40. FÉLIX",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Fines",
+   "slug": "fines",
+   "zona": "Almería",
+   "borm": "Almería 41. FINES",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Fiñana",
+   "slug": "finana",
+   "zona": "Almería",
+   "borm": "Almería 42. FIÑANA",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Gádor",
+   "slug": "gador",
+   "zona": "Almería",
+   "borm": "Almería 43. GÁDOR",
+   "fechas": [
+    "2027-02-04",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Los Gallardos",
+   "slug": "los-gallardos",
+   "zona": "Almería",
+   "borm": "Almería 44. GALLARDOS, LOS",
+   "fechas": [
+    "2027-07-16",
+    "2027-07-19"
+   ]
+  },
+  {
+   "nombre": "Garrucha",
+   "slug": "garrucha",
+   "zona": "Almería",
+   "borm": "Almería 45. GARRUCHA",
+   "fechas": [
+    "2027-06-24",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Gérgal",
+   "slug": "gergal",
+   "zona": "Almería",
+   "borm": "Almería 46. GÉRGAL",
+   "fechas": [
+    "2027-01-25",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Huécija",
+   "slug": "huecija",
+   "zona": "Almería",
+   "borm": "Almería 47. HUÉCIJA",
+   "fechas": [
+    "2027-02-03",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Huércal de Almería",
+   "slug": "huercal-de-almeria",
+   "zona": "Almería",
+   "borm": "Almería 48. HUÉRCAL DE ALMERÍA",
+   "fechas": [
+    "2027-05-03",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Huércal-Overa",
+   "slug": "huercal-overa",
+   "zona": "Almería",
+   "borm": "Almería 49. HUÉRCAL-OVERA",
+   "fechas": [
+    "2027-10-15",
+    "2027-10-19"
+   ]
+  },
+  {
+   "nombre": "Íllar",
+   "slug": "illar",
+   "zona": "Almería",
+   "borm": "Almería 50. ÍLLAR",
+   "fechas": [
+    "2027-03-04",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Instinción",
+   "slug": "instincion",
+   "zona": "Almería",
+   "borm": "Almería 51. INSTINCIÓN",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Laroya",
+   "slug": "laroya",
+   "zona": "Almería",
+   "borm": "Almería 52. LAROYA",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-31"
+   ]
+  },
+  {
+   "nombre": "Láujar de Andarax",
+   "slug": "laujar-de-andarax",
+   "zona": "Almería",
+   "borm": "Almería 53. LÁUJAR DE ANDARAX",
+   "fechas": [
+    "2027-01-22",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Líjar",
+   "slug": "lijar",
+   "zona": "Almería",
+   "borm": "Almería 54. LÍJAR",
+   "fechas": [
+    "2027-02-03",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Lubrín",
+   "slug": "lubrin",
+   "zona": "Almería",
+   "borm": "Almería 55. LUBRÍN",
+   "fechas": [
+    "2027-01-20",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Lúcar",
+   "slug": "lucar",
+   "zona": "Almería",
+   "borm": "Almería 56. LÚCAR",
+   "fechas": [
+    "2027-01-20",
+    "2027-01-21"
+   ]
+  },
+  {
+   "nombre": "Macael",
+   "slug": "macael",
+   "zona": "Almería",
+   "borm": "Almería 57. MACAEL",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "María",
+   "slug": "maria",
+   "zona": "Almería",
+   "borm": "Almería 58. MARIA",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Mojácar",
+   "slug": "mojacar",
+   "zona": "Almería",
+   "borm": "Almería 59. MOJÁCAR",
+   "fechas": [
+    "2027-06-11",
+    "2027-08-27"
+   ]
+  },
+  {
+   "nombre": "La Mojonera",
+   "slug": "la-mojonera",
+   "zona": "Almería",
+   "borm": "Almería 60. MOJONERA, LA",
+   "fechas": [
+    "2027-06-29",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Nacimiento",
+   "slug": "nacimiento",
+   "zona": "Almería",
+   "borm": "Almería 61. NACIMIENTO",
+   "fechas": [
+    "2027-03-19",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Níjar",
+   "slug": "nijar",
+   "zona": "Almería",
+   "borm": "Almería 62. NÍJAR",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-15"
+   ]
+  },
+  {
+   "nombre": "Ohanes",
+   "slug": "ohanes",
+   "zona": "Almería",
+   "borm": "Almería 63. OHANES",
+   "fechas": [
+    "2027-04-25",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Olula de Castro",
+   "slug": "olula-de-castro",
+   "zona": "Almería",
+   "borm": "Almería 64. OLULA DE CASTRO",
+   "fechas": [
+    "2027-08-16",
+    "2027-11-22"
+   ]
+  },
+  {
+   "nombre": "Olula del Río",
+   "slug": "olula-del-rio",
+   "zona": "Almería",
+   "borm": "Almería 65. OLULA DEL RÍO",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Padules",
+   "slug": "padules",
+   "zona": "Almería",
+   "borm": "Almería 66. PADULES",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Partaloa",
+   "slug": "partaloa",
+   "zona": "Almería",
+   "borm": "Almería 67. PARTALOA",
+   "fechas": [
+    "2027-06-14",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Paterna del Río",
+   "slug": "paterna-del-rio",
+   "zona": "Almería",
+   "borm": "Almería 68. PATERNA DEL RIO",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Pechina",
+   "slug": "pechina",
+   "zona": "Almería",
+   "borm": "Almería 69. PECHINA",
+   "fechas": [
+    "2027-05-14",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Pulpí",
+   "slug": "pulpi",
+   "zona": "Almería",
+   "borm": "Almería 70. PULPÍ",
+   "fechas": [
+    "2027-03-04",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Purchena",
+   "slug": "purchena",
+   "zona": "Almería",
+   "borm": "Almería 71. PURCHENA",
+   "fechas": [
+    "2027-07-16",
+    "2027-08-25"
+   ]
+  },
+  {
+   "nombre": "Rágol",
+   "slug": "ragol",
+   "zona": "Almería",
+   "borm": "Almería 72. RÁGOL",
+   "fechas": [
+    "2027-08-18",
+    "2027-08-19"
+   ]
+  },
+  {
+   "nombre": "Rioja",
+   "slug": "rioja",
+   "zona": "Almería",
+   "borm": "Almería 73. RIOJA",
+   "fechas": [
+    "2027-02-04",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Roquetas de Mar",
+   "slug": "roquetas-de-mar",
+   "zona": "Almería",
+   "borm": "Almería 74. ROQUETAS DE MAR",
+   "fechas": [
+    "2027-07-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Santa Cruz de Marchena",
+   "slug": "santa-cruz-de-marchena",
+   "zona": "Almería",
+   "borm": "Almería 75. SANTA CRUZ DE MARCHENA",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-28"
+   ]
+  },
+  {
+   "nombre": "Santa Fe de Mondújar",
+   "slug": "santa-fe-de-mondujar",
+   "zona": "Almería",
+   "borm": "Almería 76. SANTA FÉ DE MONDÚJAR",
+   "fechas": [
+    "2027-02-04",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Senés",
+   "slug": "senes",
+   "zona": "Almería",
+   "borm": "Almería 77. SENÉS",
+   "fechas": [
+    "2027-08-09",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Serón",
+   "slug": "seron",
+   "zona": "Almería",
+   "borm": "Almería 78. SERÓN",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Sierro",
+   "slug": "sierro",
+   "zona": "Almería",
+   "borm": "Almería 79. SIERRO",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Somontín",
+   "slug": "somontin",
+   "zona": "Almería",
+   "borm": "Almería 80. SOMONTÍN",
+   "fechas": [
+    "2027-01-20",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Sorbas",
+   "slug": "sorbas",
+   "zona": "Almería",
+   "borm": "Almería 81. SORBAS",
+   "fechas": [
+    "2027-08-17",
+    "2027-08-18"
+   ]
+  },
+  {
+   "nombre": "Sufli",
+   "slug": "sufli",
+   "zona": "Almería",
+   "borm": "Almería 82. SUFLI",
+   "fechas": [
+    "2027-08-17",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "Tabernas",
+   "slug": "tabernas",
+   "zona": "Almería",
+   "borm": "Almería 83. TABERNAS",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Taberno",
+   "slug": "taberno",
+   "zona": "Almería",
+   "borm": "Almería 84. TABERNO",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Tahal",
+   "slug": "tahal",
+   "zona": "Almería",
+   "borm": "Almería 85. TAHAL",
+   "fechas": [
+    "2027-09-14",
+    "2027-09-15"
+   ]
+  },
+  {
+   "nombre": "Terque",
+   "slug": "terque",
+   "zona": "Almería",
+   "borm": "Almería 86. TERQUE",
+   "fechas": [
+    "2027-02-04",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Tíjola",
+   "slug": "tijola",
+   "zona": "Almería",
+   "borm": "Almería 87. TÍJOLA",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-15"
+   ]
+  },
+  {
+   "nombre": "Las Tres Villas",
+   "slug": "las-tres-villas",
+   "zona": "Almería",
+   "borm": "Almería 88. TRES VILLAS, LAS",
+   "fechas": [
+    "2027-08-20",
+    "2027-10-15"
+   ]
+  },
+  {
+   "nombre": "Turre",
+   "slug": "turre",
+   "zona": "Almería",
+   "borm": "Almería 89. TURRE",
+   "fechas": [
+    "2027-10-04",
+    "2027-10-05"
+   ]
+  },
+  {
+   "nombre": "Turrillas",
+   "slug": "turrillas",
+   "zona": "Almería",
+   "borm": "Almería 90. TURRILLAS",
+   "fechas": [
+    "2027-06-14",
+    "2027-12-27"
+   ]
+  },
+  {
+   "nombre": "Uleila del Campo",
+   "slug": "uleila-del-campo",
+   "zona": "Almería",
+   "borm": "Almería 91. ULEILA DEL CAMPO",
+   "fechas": [
+    "2027-09-13",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Urrácal",
+   "slug": "urracal",
+   "zona": "Almería",
+   "borm": "Almería 92. URRÁCAL",
+   "fechas": [
+    "2027-02-03",
+    "2027-02-04"
+   ]
+  },
+  {
+   "nombre": "Velefique",
+   "slug": "velefique",
+   "zona": "Almería",
+   "borm": "Almería 93. VELEFIQUE",
+   "fechas": [
+    "2027-08-17",
+    "2027-08-18"
+   ]
+  },
+  {
+   "nombre": "Vélez Rubio",
+   "slug": "velez-rubio",
+   "zona": "Almería",
+   "borm": "Almería 94. VÉLEZ RUBIO",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Vera",
+   "slug": "vera",
+   "zona": "Almería",
+   "borm": "Almería 95. VERA",
+   "fechas": [
+    "2027-06-10",
+    "2027-09-25"
+   ]
+  },
+  {
+   "nombre": "Viator",
+   "slug": "viator",
+   "zona": "Almería",
+   "borm": "Almería 96. VIATOR",
+   "fechas": [
+    "2027-10-29",
+    "2027-11-02"
+   ]
+  },
+  {
+   "nombre": "Vícar",
+   "slug": "vicar",
+   "zona": "Almería",
+   "borm": "Almería 97. VÍCAR",
+   "fechas": [
+    "2027-06-21",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Zurgena",
+   "slug": "zurgena",
+   "zona": "Almería",
+   "borm": "Almería 98. ZURGENA",
+   "fechas": [
+    "2027-07-16",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Alcalá de los Gazules",
+   "slug": "alcala-de-los-gazules",
+   "zona": "Cádiz",
+   "borm": "Cádiz 1. ALCALÁ DE LOS GAZULES",
+   "fechas": [
+    "2027-04-23",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Alcalá del Valle",
+   "slug": "alcala-del-valle",
+   "zona": "Cádiz",
+   "borm": "Cádiz 2. ALCALÁ DEL VALLE",
+   "fechas": [
+    "2027-04-05",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Algeciras",
+   "slug": "algeciras",
+   "zona": "Cádiz",
+   "borm": "Cádiz 3. ALGECIRAS",
+   "fechas": [
+    "2027-06-23",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Algodonales",
+   "slug": "algodonales",
+   "zona": "Cádiz",
+   "borm": "Cádiz 4. ALGODONALES",
+   "fechas": [
+    "2027-06-07",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Barbate",
+   "slug": "barbate",
+   "zona": "Cádiz",
+   "borm": "Cádiz 5. BARBATE",
+   "fechas": [
+    "2027-04-30",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Los Barrios",
+   "slug": "los-barrios",
+   "zona": "Cádiz",
+   "borm": "Cádiz 6. BARRIOS, LOS",
+   "fechas": [
+    "2027-05-14",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Benalup-Casas Viejas",
+   "slug": "benalup-casas-viejas",
+   "zona": "Cádiz",
+   "borm": "Cádiz 7. BENALUP-CASAS VIEJAS",
+   "fechas": [
+    "2027-03-22",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Benaocaz",
+   "slug": "benaocaz",
+   "zona": "Cádiz",
+   "borm": "Cádiz 8. BENAOCAZ",
+   "fechas": [
+    "2027-02-03",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Bornos",
+   "slug": "bornos",
+   "zona": "Cádiz",
+   "borm": "Cádiz 9. BORNOS",
+   "fechas": [
+    "2027-02-15",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "El Bosque",
+   "slug": "el-bosque",
+   "zona": "Cádiz",
+   "borm": "Cádiz 10. BOSQUE, EL",
+   "fechas": [
+    "2027-06-11",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Cádiz",
+   "slug": "cadiz",
+   "zona": "Cádiz",
+   "borm": "Cádiz 11. CÁDIZ",
+   "fechas": [
+    "2027-02-08",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Castellar de la Frontera",
+   "slug": "castellar-de-la-frontera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 12. CASTELLAR DE LA FRONTERA",
+   "fechas": [
+    "2027-02-15",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Chiclana de la Frontera",
+   "slug": "chiclana-de-la-frontera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 13. CHICLANA DE LA FRONTERA",
+   "fechas": [
+    "2027-06-11",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Chipiona",
+   "slug": "chipiona",
+   "zona": "Cádiz",
+   "borm": "Cádiz 14. CHIPIONA",
+   "fechas": [
+    "2027-02-15",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Conil de la Frontera",
+   "slug": "conil-de-la-frontera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 15. CONIL DE LA FRONTERA",
+   "fechas": [
+    "2027-07-16",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Espera",
+   "slug": "espera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 16. ESPERA",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "El Gastor",
+   "slug": "el-gastor",
+   "zona": "Cádiz",
+   "borm": "Cádiz 17. GASTOR, EL",
+   "fechas": [
+    "2027-05-31",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Grazalema",
+   "slug": "grazalema",
+   "zona": "Cádiz",
+   "borm": "Cádiz 18. GRAZALEMA",
+   "fechas": [
+    "2027-07-19",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Jerez de la Frontera",
+   "slug": "jerez-de-la-frontera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 19. JEREZ DE LA FRONTERA",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-24"
+   ]
+  },
+  {
+   "nombre": "Jimena de la Frontera",
+   "slug": "jimena-de-la-frontera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 20. JIMENA DE LA FRONTERA",
+   "fechas": [
+    "2027-05-10",
+    "2027-07-05"
+   ]
+  },
+  {
+   "nombre": "La Línea de la Concepción",
+   "slug": "la-linea-de-la-concepcion",
+   "zona": "Cádiz",
+   "borm": "Cádiz 21. LÍNEA DE LA CONCEPCIÓN, LA",
+   "fechas": [
+    "2027-07-20",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Medina Sidonia",
+   "slug": "medina-sidonia",
+   "zona": "Cádiz",
+   "borm": "Cádiz 22. MEDINA SIDONIA",
+   "fechas": [
+    "2027-01-25",
+    "2027-05-31"
+   ]
+  },
+  {
+   "nombre": "Olvera",
+   "slug": "olvera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 23. OLVERA",
+   "fechas": [
+    "2027-04-05",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Paterna de Rivera",
+   "slug": "paterna-de-rivera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 24. PATERNA DE RIVERA",
+   "fechas": [
+    "2027-01-20",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Prado del Rey",
+   "slug": "prado-del-rey",
+   "zona": "Cádiz",
+   "borm": "Cádiz 25. PRADO DEL REY",
+   "fechas": [
+    "2027-05-17",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "El Puerto de Santa María",
+   "slug": "el-puerto-de-santa-maria",
+   "zona": "Cádiz",
+   "borm": "Cádiz 26. PUERTO DE SANTA MARÍA, EL",
+   "fechas": [
+    "2027-06-07",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Puerto Real",
+   "slug": "puerto-real",
+   "zona": "Cádiz",
+   "borm": "Cádiz 27. PUERTO REAL",
+   "fechas": [
+    "2027-02-11",
+    "2027-05-10"
+   ]
+  },
+  {
+   "nombre": "Puerto Serrano",
+   "slug": "puerto-serrano",
+   "zona": "Cádiz",
+   "borm": "Cádiz 28. PUERTO SERRANO",
+   "fechas": [
+    "2027-02-22",
+    "2027-07-19"
+   ]
+  },
+  {
+   "nombre": "Rota",
+   "slug": "rota",
+   "zona": "Cádiz",
+   "borm": "Cádiz 29. ROTA",
+   "fechas": [
+    "2027-05-03",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "San Fernando",
+   "slug": "san-fernando",
+   "zona": "Cádiz",
+   "borm": "Cádiz 30. SAN FERNANDO",
+   "fechas": [
+    "2027-07-16",
+    "2027-09-24"
+   ]
+  },
+  {
+   "nombre": "San José del Valle",
+   "slug": "san-jose-del-valle",
+   "zona": "Cádiz",
+   "borm": "Cádiz 31. SAN JOSÉ DEL VALLE",
+   "fechas": [
+    "2027-03-19",
+    "2027-05-24"
+   ]
+  },
+  {
+   "nombre": "San Martín del Tesorillo",
+   "slug": "san-martin-del-tesorillo",
+   "zona": "Cádiz",
+   "borm": "Cádiz 32. SAN MARTÍN DEL TESORILLO",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-02"
+   ]
+  },
+  {
+   "nombre": "San Roque",
+   "slug": "san-roque",
+   "zona": "Cádiz",
+   "borm": "Cádiz 33. SAN ROQUE",
+   "fechas": [
+    "2027-05-21",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Sanlúcar de Barrameda",
+   "slug": "sanlucar-de-barrameda",
+   "zona": "Cádiz",
+   "borm": "Cádiz 34. SANLÚCAR DE BARRAMEDA",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-18"
+   ]
+  },
+  {
+   "nombre": "Setenil de las Bodegas",
+   "slug": "setenil-de-las-bodegas",
+   "zona": "Cádiz",
+   "borm": "Cádiz 35. SETENIL DE LAS BODEGAS",
+   "fechas": [
+    "2027-03-29",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Tarifa",
+   "slug": "tarifa",
+   "zona": "Cádiz",
+   "borm": "Cádiz 36. TARIFA",
+   "fechas": [
+    "2027-07-16",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Trebujena",
+   "slug": "trebujena",
+   "zona": "Cádiz",
+   "borm": "Cádiz 37. TREBUJENA",
+   "fechas": [
+    "2027-04-21",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Ubrique",
+   "slug": "ubrique",
+   "zona": "Cádiz",
+   "borm": "Cádiz 38. UBRIQUE",
+   "fechas": [
+    "2027-05-31",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Vejer de la Frontera",
+   "slug": "vejer-de-la-frontera",
+   "zona": "Cádiz",
+   "borm": "Cádiz 39. VEJER DE LA FRONTERA",
+   "fechas": [
+    "2027-04-09",
+    "2027-05-07"
+   ]
+  },
+  {
+   "nombre": "Villaluenga del Rosario",
+   "slug": "villaluenga-del-rosario",
+   "zona": "Cádiz",
+   "borm": "Cádiz 40. VILLALUENGA DEL ROSARIO",
+   "fechas": [
+    "2027-09-06",
+    "2027-09-07"
+   ]
+  },
+  {
+   "nombre": "Villamartín",
+   "slug": "villamartin",
+   "zona": "Cádiz",
+   "borm": "Cádiz 41. VILLAMARTIN",
+   "fechas": [
+    "2027-09-08",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Zahara de la Sierra",
+   "slug": "zahara-de-la-sierra",
+   "zona": "Cádiz",
+   "borm": "Cádiz 42. ZAHARA DE LA SIERRA",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-28"
+   ]
+  },
+  {
+   "nombre": "Adamuz",
+   "slug": "adamuz",
+   "zona": "Córdoba",
+   "borm": "Córdoba 1. ADAMUZ",
+   "fechas": [
+    "2027-04-19",
+    "2027-11-30"
+   ]
+  },
+  {
+   "nombre": "Aguilar de la Frontera",
+   "slug": "aguilar-de-la-frontera",
+   "zona": "Córdoba",
+   "borm": "Córdoba 2. AGUILAR DE LA FRONTERA",
+   "fechas": [
+    "2027-08-09",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Alcaracejos",
+   "slug": "alcaracejos",
+   "zona": "Córdoba",
+   "borm": "Córdoba 3. ALCARACEJOS",
+   "fechas": [
+    "2027-02-24",
+    "2027-07-19"
+   ]
+  },
+  {
+   "nombre": "Almedinilla",
+   "slug": "almedinilla",
+   "zona": "Córdoba",
+   "borm": "Córdoba 4. ALMEDINILLA",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Almodóvar del Río",
+   "slug": "almodovar-del-rio",
+   "zona": "Córdoba",
+   "borm": "Córdoba 5. ALMODÓVAR DEL RÍO",
+   "fechas": [
+    "2027-10-01",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Añora",
+   "slug": "anora",
+   "zona": "Córdoba",
+   "borm": "Córdoba 6. AÑORA",
+   "fechas": [
+    "2027-05-03",
+    "2027-11-11"
+   ]
+  },
+  {
+   "nombre": "Baena",
+   "slug": "baena",
+   "zona": "Córdoba",
+   "borm": "Córdoba 7. BAENA",
+   "fechas": [
+    "2027-03-19",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Belalcázar",
+   "slug": "belalcazar",
+   "zona": "Córdoba",
+   "borm": "Córdoba 8. BELALCÁZAR",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Belmez",
+   "slug": "belmez",
+   "zona": "Córdoba",
+   "borm": "Córdoba 9. BELMEZ",
+   "fechas": [
+    "2027-05-15",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Benamejí",
+   "slug": "benameji",
+   "zona": "Córdoba",
+   "borm": "Córdoba 10. BENAMEJÍ",
+   "fechas": [
+    "2027-02-03",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Los Blázquez",
+   "slug": "los-blazquez",
+   "zona": "Córdoba",
+   "borm": "Córdoba 11. BLÁZQUEZ, LOS",
+   "fechas": [
+    "2027-08-06",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Bujalance",
+   "slug": "bujalance",
+   "zona": "Córdoba",
+   "borm": "Córdoba 12. BUJALANCE",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Cabra",
+   "slug": "cabra",
+   "zona": "Córdoba",
+   "borm": "Córdoba 13. CABRA",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Cañete de las Torres",
+   "slug": "canete-de-las-torres",
+   "zona": "Córdoba",
+   "borm": "Córdoba 14. CAÑETE DE LAS TORRES",
+   "fechas": [
+    "2027-09-09",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Carcabuey",
+   "slug": "carcabuey",
+   "zona": "Córdoba",
+   "borm": "Córdoba 15. CARCABUEY",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Cardeña",
+   "slug": "cardena",
+   "zona": "Córdoba",
+   "borm": "Córdoba 16. CARDEÑA",
+   "fechas": [
+    "2027-05-14",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "La Carlota",
+   "slug": "la-carlota",
+   "zona": "Córdoba",
+   "borm": "Córdoba 17. CARLOTA, LA",
+   "fechas": [
+    "2027-05-15",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "El Carpio",
+   "slug": "el-carpio",
+   "zona": "Córdoba",
+   "borm": "Córdoba 18. CARPIO, EL",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Castro del Río",
+   "slug": "castro-del-rio",
+   "zona": "Córdoba",
+   "borm": "Córdoba 19. CASTRO DEL RÍO",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Conquista",
+   "slug": "conquista",
+   "zona": "Córdoba",
+   "borm": "Córdoba 20. CONQUISTA",
+   "fechas": [
+    "2027-05-07",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Córdoba",
+   "slug": "cordoba",
+   "zona": "Córdoba",
+   "borm": "Córdoba 21. CÓRDOBA",
+   "fechas": [
+    "2027-09-08",
+    "2027-10-25"
+   ]
+  },
+  {
+   "nombre": "Doña Mencía",
+   "slug": "dona-mencia",
+   "zona": "Córdoba",
+   "borm": "Córdoba 22. DOÑA MENCÍA",
+   "fechas": [
+    "2027-04-29",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Dos Torres",
+   "slug": "dos-torres",
+   "zona": "Córdoba",
+   "borm": "Córdoba 23. DOS TORRES",
+   "fechas": [
+    "2027-03-29",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Encinas Reales",
+   "slug": "encinas-reales",
+   "zona": "Córdoba",
+   "borm": "Córdoba 24. ENCINAS REALES",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Espejo",
+   "slug": "espejo",
+   "zona": "Córdoba",
+   "borm": "Córdoba 25. ESPEJO",
+   "fechas": [
+    "2027-08-24",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Espiel",
+   "slug": "espiel",
+   "zona": "Córdoba",
+   "borm": "Córdoba 26. ESPIEL",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Fernán-Núñez",
+   "slug": "fernan-nunez",
+   "zona": "Córdoba",
+   "borm": "Córdoba 27. FERNÁN-NÚÑEZ",
+   "fechas": [
+    "2027-02-04",
+    "2027-07-18"
+   ]
+  },
+  {
+   "nombre": "Fuente Carreteros",
+   "slug": "fuente-carreteros",
+   "zona": "Córdoba",
+   "borm": "Córdoba 28. FUENTE CARRETEROS",
+   "fechas": [
+    "2027-03-08",
+    "2027-12-28"
+   ]
+  },
+  {
+   "nombre": "Fuente la Lancha",
+   "slug": "fuente-la-lancha",
+   "zona": "Córdoba",
+   "borm": "Córdoba 29. FUENTE LA LANCHA",
+   "fechas": [
+    "2027-05-03",
+    "2027-07-30"
+   ]
+  },
+  {
+   "nombre": "Fuente Obejuna",
+   "slug": "fuente-obejuna",
+   "zona": "Córdoba",
+   "borm": "Córdoba 30. FUENTE OBEJUNA",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Fuente Palmera",
+   "slug": "fuente-palmera",
+   "zona": "Córdoba",
+   "borm": "Córdoba 31. FUENTE PALMERA",
+   "fechas": [
+    "2027-07-05",
+    "2027-08-20"
+   ]
+  },
+  {
+   "nombre": "Fuente-Tójar",
+   "slug": "fuente-tojar",
+   "zona": "Córdoba",
+   "borm": "Córdoba 32. FUENTE-TÓJAR",
+   "fechas": [
+    "2027-05-14",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "La Granjuela",
+   "slug": "la-granjuela",
+   "zona": "Córdoba",
+   "borm": "Córdoba 33. GRANJUELA, LA",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-02"
+   ]
+  },
+  {
+   "nombre": "Guadalcázar",
+   "slug": "guadalcazar",
+   "zona": "Córdoba",
+   "borm": "Córdoba 34. GUADALCÁZAR",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "La Guijarrosa",
+   "slug": "la-guijarrosa",
+   "zona": "Córdoba",
+   "borm": "Córdoba 35. GUIJARROSA, LA",
+   "fechas": [
+    "2027-07-30",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "El Guijo",
+   "slug": "el-guijo",
+   "zona": "Córdoba",
+   "borm": "Córdoba 36. GUIJO, EL",
+   "fechas": [
+    "2027-03-29",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Hinojosa del Duque",
+   "slug": "hinojosa-del-duque",
+   "zona": "Córdoba",
+   "borm": "Córdoba 37. HINOJOSA DEL DUQUE",
+   "fechas": [
+    "2027-04-12",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Hornachuelos",
+   "slug": "hornachuelos",
+   "zona": "Córdoba",
+   "borm": "Córdoba 38. HORNACHUELOS",
+   "fechas": [
+    "2027-07-12",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Iznájar",
+   "slug": "iznajar",
+   "zona": "Córdoba",
+   "borm": "Córdoba 39. IZNÁJAR",
+   "fechas": [
+    "2027-06-21",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Lucena",
+   "slug": "lucena",
+   "zona": "Córdoba",
+   "borm": "Córdoba 40. LUCENA",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Luque",
+   "slug": "luque",
+   "zona": "Córdoba",
+   "borm": "Córdoba 41. LUQUE",
+   "fechas": [
+    "2027-08-24",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Montalbán de Córdoba",
+   "slug": "montalban-de-cordoba",
+   "zona": "Córdoba",
+   "borm": "Córdoba 42. MONTALBÁN DE CÓRDOBA",
+   "fechas": [
+    "2027-05-15",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Montemayor",
+   "slug": "montemayor",
+   "zona": "Córdoba",
+   "borm": "Córdoba 43. MONTEMAYOR",
+   "fechas": [
+    "2027-05-17",
+    "2027-06-22"
+   ]
+  },
+  {
+   "nombre": "Montilla",
+   "slug": "montilla",
+   "zona": "Córdoba",
+   "borm": "Córdoba 44. MONTILLA",
+   "fechas": [
+    "2027-07-14",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Montoro",
+   "slug": "montoro",
+   "zona": "Córdoba",
+   "borm": "Córdoba 45. MONTORO",
+   "fechas": [
+    "2027-08-24",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Monturque",
+   "slug": "monturque",
+   "zona": "Córdoba",
+   "borm": "Córdoba 46. MONTURQUE",
+   "fechas": [
+    "2027-08-28",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Moriles",
+   "slug": "moriles",
+   "zona": "Córdoba",
+   "borm": "Córdoba 47. MORILES",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Nueva Carteya",
+   "slug": "nueva-carteya",
+   "zona": "Córdoba",
+   "borm": "Córdoba 48. NUEVA CARTEYA",
+   "fechas": [
+    "2027-06-29",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Obejo",
+   "slug": "obejo",
+   "zona": "Córdoba",
+   "borm": "Córdoba 49. OBEJO",
+   "fechas": [
+    "2027-07-09",
+    "2027-12-03"
+   ]
+  },
+  {
+   "nombre": "Palenciana",
+   "slug": "palenciana",
+   "zona": "Córdoba",
+   "borm": "Córdoba 50. PALENCIANA",
+   "fechas": [
+    "2027-08-17",
+    "2027-12-03"
+   ]
+  },
+  {
+   "nombre": "Palma del Río",
+   "slug": "palma-del-rio",
+   "zona": "Córdoba",
+   "borm": "Córdoba 51. PALMA DEL RIO",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Pedro Abad",
+   "slug": "pedro-abad",
+   "zona": "Córdoba",
+   "borm": "Córdoba 52. PEDRO ABAD",
+   "fechas": [
+    "2027-05-18",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Pedroche",
+   "slug": "pedroche",
+   "zona": "Córdoba",
+   "borm": "Córdoba 53. PEDROCHE",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Peñarroya-Pueblonuevo",
+   "slug": "penarroya-pueblonuevo",
+   "zona": "Córdoba",
+   "borm": "Córdoba 54. PEÑARROYA-PUEBLONUEVO",
+   "fechas": [
+    "2027-10-07",
+    "2027-12-04"
+   ]
+  },
+  {
+   "nombre": "Posadas",
+   "slug": "posadas",
+   "zona": "Córdoba",
+   "borm": "Córdoba 55. POSADAS",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Pozoblanco",
+   "slug": "pozoblanco",
+   "zona": "Córdoba",
+   "borm": "Córdoba 56. POZOBLANCO",
+   "fechas": [
+    "2027-02-01",
+    "2027-05-07"
+   ]
+  },
+  {
+   "nombre": "Priego de Córdoba",
+   "slug": "priego-de-cordoba",
+   "zona": "Córdoba",
+   "borm": "Córdoba 57. PRIEGO DE CÓRDOBA",
+   "fechas": [
+    "2027-05-27",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Puente Genil",
+   "slug": "puente-genil",
+   "zona": "Córdoba",
+   "borm": "Córdoba 58. PUENTE GENIL",
+   "fechas": [
+    "2027-04-26",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "La Rambla",
+   "slug": "la-rambla",
+   "zona": "Córdoba",
+   "borm": "Córdoba 59. RAMBLA, LA",
+   "fechas": [
+    "2027-05-15",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "Rute",
+   "slug": "rute",
+   "zona": "Córdoba",
+   "borm": "Córdoba 60. RUTE",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "San Sebastián de los Ballesteros",
+   "slug": "san-sebastian-de-los-ballesteros",
+   "zona": "Córdoba",
+   "borm": "Córdoba 61. SAN SEBASTIÁN DE LOS BALLESTEROS",
+   "fechas": [
+    "2027-01-25",
+    "2027-07-23"
+   ]
+  },
+  {
+   "nombre": "Santa Eufemia",
+   "slug": "santa-eufemia",
+   "zona": "Córdoba",
+   "borm": "Córdoba 62. SANTA EUFEMIA",
+   "fechas": [
+    "2027-03-29",
+    "2027-06-29"
+   ]
+  },
+  {
+   "nombre": "Santaella",
+   "slug": "santaella",
+   "zona": "Córdoba",
+   "borm": "Córdoba 63. SANTAELLA",
+   "fechas": [
+    "2027-05-15",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Torrecampo",
+   "slug": "torrecampo",
+   "zona": "Córdoba",
+   "borm": "Córdoba 64. TORRECAMPO",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Valenzuela",
+   "slug": "valenzuela",
+   "zona": "Córdoba",
+   "borm": "Córdoba 65. VALENZUELA",
+   "fechas": [
+    "2027-04-26",
+    "2027-05-31"
+   ]
+  },
+  {
+   "nombre": "Valsequillo",
+   "slug": "valsequillo",
+   "zona": "Córdoba",
+   "borm": "Córdoba 66. VALSEQUILLO",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-20"
+   ]
+  },
+  {
+   "nombre": "La Victoria",
+   "slug": "la-victoria",
+   "zona": "Córdoba",
+   "borm": "Córdoba 67. VICTORIA, LA",
+   "fechas": [
+    "2027-02-08",
+    "2027-06-25"
+   ]
+  },
+  {
+   "nombre": "Villa del Río",
+   "slug": "villa-del-rio",
+   "zona": "Córdoba",
+   "borm": "Córdoba 68. VILLA DEL RÍO",
+   "fechas": [
+    "2027-05-15",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Villafranca de Córdoba",
+   "slug": "villafranca-de-cordoba",
+   "zona": "Córdoba",
+   "borm": "Córdoba 69. VILLAFRANCA DE CÓRDOBA",
+   "fechas": [
+    "2027-05-14",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Villaharta",
+   "slug": "villaharta",
+   "zona": "Córdoba",
+   "borm": "Córdoba 70. VILLAHARTA",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-25"
+   ]
+  },
+  {
+   "nombre": "Villanueva de Córdoba",
+   "slug": "villanueva-de-cordoba",
+   "zona": "Córdoba",
+   "borm": "Córdoba 71. VILLANUEVA DE CÓRDOBA",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Villanueva del Duque",
+   "slug": "villanueva-del-duque",
+   "zona": "Córdoba",
+   "borm": "Córdoba 72. VILLANUEVA DEL DUQUE",
+   "fechas": [
+    "2027-03-29",
+    "2027-12-13"
+   ]
+  },
+  {
+   "nombre": "Villanueva del Rey",
+   "slug": "villanueva-del-rey",
+   "zona": "Córdoba",
+   "borm": "Córdoba 73. VILLANUEVA DEL REY",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-20"
+   ]
+  },
+  {
+   "nombre": "Villaralto",
+   "slug": "villaralto",
+   "zona": "Córdoba",
+   "borm": "Córdoba 74. VILLARALTO",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Villaviciosa de Córdoba",
+   "slug": "villaviciosa-de-cordoba",
+   "zona": "Córdoba",
+   "borm": "Córdoba 75. VILLAVICIOSA DE CÓRDOBA",
+   "fechas": [
+    "2027-03-19",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "El Viso",
+   "slug": "el-viso",
+   "zona": "Córdoba",
+   "borm": "Córdoba 76. VISO, EL",
+   "fechas": [
+    "2027-03-29",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Zuheros",
+   "slug": "zuheros",
+   "zona": "Córdoba",
+   "borm": "Córdoba 77. ZUHEROS",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Agrón",
+   "slug": "agron",
+   "zona": "Granada",
+   "borm": "Granada 1. AGRÓN",
+   "fechas": [
+    "2027-02-01",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Alamedilla",
+   "slug": "alamedilla",
+   "zona": "Granada",
+   "borm": "Granada 2. ALAMEDILLA",
+   "fechas": [
+    "2027-01-17",
+    "2027-04-25"
+   ]
+  },
+  {
+   "nombre": "Albolote",
+   "slug": "albolote",
+   "zona": "Granada",
+   "borm": "Granada 3. ALBOLOTE",
+   "fechas": [
+    "2027-05-27",
+    "2027-07-30"
+   ]
+  },
+  {
+   "nombre": "Albondón",
+   "slug": "albondon",
+   "zona": "Granada",
+   "borm": "Granada 4. ALBONDÓN",
+   "fechas": [
+    "2027-08-25",
+    "2027-08-26"
+   ]
+  },
+  {
+   "nombre": "Albuñán",
+   "slug": "albunan",
+   "zona": "Granada",
+   "borm": "Granada 5. ALBUÑÁN",
+   "fechas": [
+    "2027-02-02",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Albuñol",
+   "slug": "albunol",
+   "zona": "Granada",
+   "borm": "Granada 6. ALBUÑOL",
+   "fechas": [
+    "2027-03-17",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Albuñuelas",
+   "slug": "albunuelas",
+   "zona": "Granada",
+   "borm": "Granada 7. ALBUÑUELAS",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Aldeire",
+   "slug": "aldeire",
+   "zona": "Granada",
+   "borm": "Granada 8. ALDEIRE",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Alfacar",
+   "slug": "alfacar",
+   "zona": "Granada",
+   "borm": "Granada 9. ALFACAR",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Algarinejo",
+   "slug": "algarinejo",
+   "zona": "Granada",
+   "borm": "Granada 10. ALGARINEJO",
+   "fechas": [
+    "2027-05-14",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Alhama de Granada",
+   "slug": "alhama-de-granada",
+   "zona": "Granada",
+   "borm": "Granada 11. ALHAMA DE GRANADA",
+   "fechas": [
+    "2027-02-15",
+    "2027-03-19"
+   ]
+  },
+  {
+   "nombre": "Alhendín",
+   "slug": "alhendin",
+   "zona": "Granada",
+   "borm": "Granada 12. ALHENDÍN",
+   "fechas": [
+    "2027-05-27",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Almegíjar",
+   "slug": "almegijar",
+   "zona": "Granada",
+   "borm": "Granada 13. ALMEGÍJAR",
+   "fechas": [
+    "2027-08-23",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Almuñécar",
+   "slug": "almunecar",
+   "zona": "Granada",
+   "borm": "Granada 14. ALMUÑÉCAR",
+   "fechas": [
+    "2027-03-19",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Alpujarra de la Sierra",
+   "slug": "alpujarra-de-la-sierra",
+   "zona": "Granada",
+   "borm": "Granada 15. ALPUJARRA DE LA SIERRA",
+   "fechas": [
+    "2027-01-04",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Alquife",
+   "slug": "alquife",
+   "zona": "Granada",
+   "borm": "Granada 16. ALQUIFE",
+   "fechas": [
+    "2027-05-03",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "Arenas del Rey",
+   "slug": "arenas-del-rey",
+   "zona": "Granada",
+   "borm": "Granada 17. ARENAS DEL REY",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Armilla",
+   "slug": "armilla",
+   "zona": "Granada",
+   "borm": "Granada 18. ARMILLA",
+   "fechas": [
+    "2027-05-27",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Atarfe",
+   "slug": "atarfe",
+   "zona": "Granada",
+   "borm": "Granada 19. ATARFE",
+   "fechas": [
+    "2027-07-23",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Baza",
+   "slug": "baza",
+   "zona": "Granada",
+   "borm": "Granada 20. BAZA",
+   "fechas": [
+    "2027-09-08",
+    "2027-12-04"
+   ]
+  },
+  {
+   "nombre": "Beas de Granada",
+   "slug": "beas-de-granada",
+   "zona": "Granada",
+   "borm": "Granada 21. BEAS DE GRANADA",
+   "fechas": [
+    "2027-05-27",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Beas de Guadix",
+   "slug": "beas-de-guadix",
+   "zona": "Granada",
+   "borm": "Granada 22. BEAS DE GUADIX",
+   "fechas": [
+    "2027-01-22",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Benalúa",
+   "slug": "benalua",
+   "zona": "Granada",
+   "borm": "Granada 23. BENALÚA",
+   "fechas": [
+    "2027-03-19",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Benalúa de las Villas",
+   "slug": "benalua-de-las-villas",
+   "zona": "Granada",
+   "borm": "Granada 24. BENALÚA DE LAS VILLAS",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Benamaurel",
+   "slug": "benamaurel",
+   "zona": "Granada",
+   "borm": "Granada 25. BENAMAUREL",
+   "fechas": [
+    "2027-04-26",
+    "2027-04-27"
+   ]
+  },
+  {
+   "nombre": "Bérchules",
+   "slug": "berchules",
+   "zona": "Granada",
+   "borm": "Granada 26. BÉRCHULES",
+   "fechas": [
+    "2027-07-27",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Bubión",
+   "slug": "bubion",
+   "zona": "Granada",
+   "borm": "Granada 27. BUBIÓN",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Busquístar",
+   "slug": "busquistar",
+   "zona": "Granada",
+   "borm": "Granada 28. BUSQUÍSTAR",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-04"
+   ]
+  },
+  {
+   "nombre": "Cacín",
+   "slug": "cacin",
+   "zona": "Granada",
+   "borm": "Granada 29. CACÍN",
+   "fechas": [
+    "2027-01-22",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Cádiar",
+   "slug": "cadiar",
+   "zona": "Granada",
+   "borm": "Granada 30. CÁDIAR",
+   "fechas": [
+    "2027-10-08",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Cájar",
+   "slug": "cajar",
+   "zona": "Granada",
+   "borm": "Granada 31. CÁJAR",
+   "fechas": [
+    "2027-05-27",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "La Calahorra",
+   "slug": "la-calahorra",
+   "zona": "Granada",
+   "borm": "Granada 32. CALAHORRA, LA",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Calicasas",
+   "slug": "calicasas",
+   "zona": "Granada",
+   "borm": "Granada 33. CALICASAS",
+   "fechas": [
+    "2027-05-03",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Campotéjar",
+   "slug": "campotejar",
+   "zona": "Granada",
+   "borm": "Granada 34. CAMPOTÉJAR",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Caniles",
+   "slug": "caniles",
+   "zona": "Granada",
+   "borm": "Granada 35. CANILES",
+   "fechas": [
+    "2027-01-20",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Cáñar",
+   "slug": "canar",
+   "zona": "Granada",
+   "borm": "Granada 36. CÁÑAR",
+   "fechas": [
+    "2027-07-26",
+    "2027-12-28"
+   ]
+  },
+  {
+   "nombre": "Capileira",
+   "slug": "capileira",
+   "zona": "Granada",
+   "borm": "Granada 37. CAPILEIRA",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Carataunas",
+   "slug": "carataunas",
+   "zona": "Granada",
+   "borm": "Granada 38. CARATAUNAS",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Cástaras",
+   "slug": "castaras",
+   "zona": "Granada",
+   "borm": "Granada 39. CÁSTARAS",
+   "fechas": [
+    "2027-08-23",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Castilléjar",
+   "slug": "castillejar",
+   "zona": "Granada",
+   "borm": "Granada 40. CASTILLÉJAR",
+   "fechas": [
+    "2027-02-01",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "Castril",
+   "slug": "castril",
+   "zona": "Granada",
+   "borm": "Granada 41. CASTRIL",
+   "fechas": [
+    "2027-10-04",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Cenes de la Vega",
+   "slug": "cenes-de-la-vega",
+   "zona": "Granada",
+   "borm": "Granada 42. CENES DE LA VEGA",
+   "fechas": [
+    "2027-05-27",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "Chauchina",
+   "slug": "chauchina",
+   "zona": "Granada",
+   "borm": "Granada 43. CHAUCHINA",
+   "fechas": [
+    "2027-04-09",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Chimeneas",
+   "slug": "chimeneas",
+   "zona": "Granada",
+   "borm": "Granada 44. CHIMENEAS",
+   "fechas": [
+    "2027-01-25",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Churriana de la Vega",
+   "slug": "churriana-de-la-vega",
+   "zona": "Granada",
+   "borm": "Granada 45. CHURRIANA DE LA VEGA",
+   "fechas": [
+    "2027-02-04",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Cijuela",
+   "slug": "cijuela",
+   "zona": "Granada",
+   "borm": "Granada 46. CIJUELA",
+   "fechas": [
+    "2027-09-17",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Cogollos de Guadix",
+   "slug": "cogollos-de-guadix",
+   "zona": "Granada",
+   "borm": "Granada 47. COGOLLOS DE GUADIX",
+   "fechas": [
+    "2027-04-26",
+    "2027-12-30"
+   ]
+  },
+  {
+   "nombre": "Cogollos de la Vega",
+   "slug": "cogollos-de-la-vega",
+   "zona": "Granada",
+   "borm": "Granada 48. COGOLLOS DE LA VEGA",
+   "fechas": [
+    "2027-05-03",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Colomera",
+   "slug": "colomera",
+   "zona": "Granada",
+   "borm": "Granada 49. COLOMERA",
+   "fechas": [
+    "2027-04-22",
+    "2027-09-15"
+   ]
+  },
+  {
+   "nombre": "Cortes de Baza",
+   "slug": "cortes-de-baza",
+   "zona": "Granada",
+   "borm": "Granada 50. CORTES DE BAZA",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Cortes y Graena",
+   "slug": "cortes-y-graena",
+   "zona": "Granada",
+   "borm": "Granada 51. CORTES Y GRAENA",
+   "fechas": [
+    "2027-08-10",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Cuevas del Campo",
+   "slug": "cuevas-del-campo",
+   "zona": "Granada",
+   "borm": "Granada 52. CUEVAS DEL CAMPO",
+   "fechas": [
+    "2027-05-17",
+    "2027-10-02"
+   ]
+  },
+  {
+   "nombre": "Cúllar",
+   "slug": "cullar",
+   "zona": "Granada",
+   "borm": "Granada 53. CÚLLAR",
+   "fechas": [
+    "2027-03-19",
+    "2027-04-26"
+   ]
+  },
+  {
+   "nombre": "Cúllar Vega",
+   "slug": "cullar-vega",
+   "zona": "Granada",
+   "borm": "Granada 54. CÚLLAR VEGA",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Darro",
+   "slug": "darro",
+   "zona": "Granada",
+   "borm": "Granada 55. DARRO",
+   "fechas": [
+    "2027-10-01",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Dehesas de Guadix",
+   "slug": "dehesas-de-guadix",
+   "zona": "Granada",
+   "borm": "Granada 56. DEHESAS DE GUADIX",
+   "fechas": [
+    "2027-05-20",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Dehesas Viejas",
+   "slug": "dehesas-viejas",
+   "zona": "Granada",
+   "borm": "Granada 57. DEHESAS VIEJAS",
+   "fechas": [
+    "2027-05-03",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Deifontes",
+   "slug": "deifontes",
+   "zona": "Granada",
+   "borm": "Granada 58. DEIFONTES",
+   "fechas": [
+    "2027-05-14",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Diezma",
+   "slug": "diezma",
+   "zona": "Granada",
+   "borm": "Granada 59. DIEZMA",
+   "fechas": [
+    "2027-02-08",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Dílar",
+   "slug": "dilar",
+   "zona": "Granada",
+   "borm": "Granada 60. DÍLAR",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Dólar",
+   "slug": "dolar",
+   "zona": "Granada",
+   "borm": "Granada 61. DÓLAR",
+   "fechas": [
+    "2027-07-16",
+    "2027-11-30"
+   ]
+  },
+  {
+   "nombre": "Domingo Pérez",
+   "slug": "domingo-perez",
+   "zona": "Granada",
+   "borm": "Granada 62. DOMINGO PÉREZ",
+   "fechas": [
+    "2027-03-17",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Dúdar",
+   "slug": "dudar",
+   "zona": "Granada",
+   "borm": "Granada 63. DÚDAR",
+   "fechas": [
+    "2027-02-03",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Dúrcal",
+   "slug": "durcal",
+   "zona": "Granada",
+   "borm": "Granada 64. DÚRCAL",
+   "fechas": [
+    "2027-02-03",
+    "2027-08-31"
+   ]
+  },
+  {
+   "nombre": "Escúzar",
+   "slug": "escuzar",
+   "zona": "Granada",
+   "borm": "Granada 65. ESCÚZAR",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-20"
+   ]
+  },
+  {
+   "nombre": "Ferreira",
+   "slug": "ferreira",
+   "zona": "Granada",
+   "borm": "Granada 66. FERREIRA",
+   "fechas": [
+    "2027-04-30",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Fonelas",
+   "slug": "fonelas",
+   "zona": "Granada",
+   "borm": "Granada 67. FONELAS",
+   "fechas": [
+    "2027-03-19",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Fornes",
+   "slug": "fornes",
+   "zona": "Granada",
+   "borm": "Granada 68. FORNES",
+   "fechas": [
+    "2027-03-19",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Freila",
+   "slug": "freila",
+   "zona": "Granada",
+   "borm": "Granada 69. FREILA",
+   "fechas": [
+    "2027-04-23",
+    "2027-09-15"
+   ]
+  },
+  {
+   "nombre": "Fuente Vaqueros",
+   "slug": "fuente-vaqueros",
+   "zona": "Granada",
+   "borm": "Granada 70. FUENTE VAQUEROS",
+   "fechas": [
+    "2027-09-02",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Las Gabias",
+   "slug": "las-gabias",
+   "zona": "Granada",
+   "borm": "Granada 71. GABIAS, LAS",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-05"
+   ]
+  },
+  {
+   "nombre": "Galera",
+   "slug": "galera",
+   "zona": "Granada",
+   "borm": "Granada 72. GALERA",
+   "fechas": [
+    "2027-02-04",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Gobernador",
+   "slug": "gobernador",
+   "zona": "Granada",
+   "borm": "Granada 73. GOBERNADOR",
+   "fechas": [
+    "2027-08-13",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Gójar",
+   "slug": "gojar",
+   "zona": "Granada",
+   "borm": "Granada 74. GÓJAR",
+   "fechas": [
+    "2027-05-27",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Gor",
+   "slug": "gor",
+   "zona": "Granada",
+   "borm": "Granada 75. GOR",
+   "fechas": [
+    "2027-02-03",
+    "2027-08-07"
+   ]
+  },
+  {
+   "nombre": "Gorafe",
+   "slug": "gorafe",
+   "zona": "Granada",
+   "borm": "Granada 76. GORAFE",
+   "fechas": [
+    "2027-02-03",
+    "2027-04-23"
+   ]
+  },
+  {
+   "nombre": "Granada",
+   "slug": "granada",
+   "zona": "Granada",
+   "borm": "Granada 77. GRANADA",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Guadahortuna",
+   "slug": "guadahortuna",
+   "zona": "Granada",
+   "borm": "Granada 78. GUADAHORTUNA",
+   "fechas": [
+    "2027-03-09",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Guadix",
+   "slug": "guadix",
+   "zona": "Granada",
+   "borm": "Granada 79. GUADIX",
+   "fechas": [
+    "2027-05-15",
+    "2027-09-09"
+   ]
+  },
+  {
+   "nombre": "Los Guájares",
+   "slug": "los-guajares",
+   "zona": "Granada",
+   "borm": "Granada 80. GUÁJARES, LOS",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "Gualchos",
+   "slug": "gualchos",
+   "zona": "Granada",
+   "borm": "Granada 81. GUALCHOS",
+   "fechas": [
+    "2027-07-16",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Güéjar Sierra",
+   "slug": "guejar-sierra",
+   "zona": "Granada",
+   "borm": "Granada 82. GÜÉJAR SIERRA",
+   "fechas": [
+    "2027-05-27",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Güevéjar",
+   "slug": "guevejar",
+   "zona": "Granada",
+   "borm": "Granada 83. GÜEVÉJAR",
+   "fechas": [
+    "2027-05-27",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Huélago",
+   "slug": "huelago",
+   "zona": "Granada",
+   "borm": "Granada 84. HUÉLAGO",
+   "fechas": [
+    "2027-04-26",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Huéneja",
+   "slug": "hueneja",
+   "zona": "Granada",
+   "borm": "Granada 85. HUÉNEJA",
+   "fechas": [
+    "2027-05-27",
+    "2027-11-22"
+   ]
+  },
+  {
+   "nombre": "Huéscar",
+   "slug": "huescar",
+   "zona": "Granada",
+   "borm": "Granada 86. HUÉSCAR",
+   "fechas": [
+    "2027-05-17",
+    "2027-10-22"
+   ]
+  },
+  {
+   "nombre": "Huétor Santillán",
+   "slug": "huetor-santillan",
+   "zona": "Granada",
+   "borm": "Granada 87. HUÉTOR SANTILLÁN",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Huétor Tájar",
+   "slug": "huetor-tajar",
+   "zona": "Granada",
+   "borm": "Granada 88. HUÉTOR TÁJAR",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Huétor Vega",
+   "slug": "huetor-vega",
+   "zona": "Granada",
+   "borm": "Granada 89. HUÉTOR VEGA",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-28"
+   ]
+  },
+  {
+   "nombre": "Íllora",
+   "slug": "illora",
+   "zona": "Granada",
+   "borm": "Granada 90. ÍLLORA",
+   "fechas": [
+    "2027-09-16",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Ítrabo",
+   "slug": "itrabo",
+   "zona": "Granada",
+   "borm": "Granada 91. ÍTRABO",
+   "fechas": [
+    "2027-02-05",
+    "2027-08-27"
+   ]
+  },
+  {
+   "nombre": "Iznalloz",
+   "slug": "iznalloz",
+   "zona": "Granada",
+   "borm": "Granada 92. IZNALLOZ",
+   "fechas": [
+    "2027-05-14",
+    "2027-08-20"
+   ]
+  },
+  {
+   "nombre": "Játar",
+   "slug": "jatar",
+   "zona": "Granada",
+   "borm": "Granada 93. JÁTAR",
+   "fechas": [
+    "2027-05-03",
+    "2027-10-15"
+   ]
+  },
+  {
+   "nombre": "Jayena",
+   "slug": "jayena",
+   "zona": "Granada",
+   "borm": "Granada 94. JAYENA",
+   "fechas": [
+    "2027-06-14",
+    "2027-08-20"
+   ]
+  },
+  {
+   "nombre": "Jérez del Marquesado",
+   "slug": "jerez-del-marquesado",
+   "zona": "Granada",
+   "borm": "Granada 95. JÉREZ DEL MARQUESADO",
+   "fechas": [
+    "2027-02-02",
+    "2027-09-09"
+   ]
+  },
+  {
+   "nombre": "Jete",
+   "slug": "jete",
+   "zona": "Granada",
+   "borm": "Granada 96. JETE",
+   "fechas": [
+    "2027-01-04",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Jun",
+   "slug": "jun",
+   "zona": "Granada",
+   "borm": "Granada 97. JUN",
+   "fechas": [
+    "2027-05-27",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Juviles",
+   "slug": "juviles",
+   "zona": "Granada",
+   "borm": "Granada 98. JUVILES",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Lanjarón",
+   "slug": "lanjaron",
+   "zona": "Granada",
+   "borm": "Granada 99. LANJARÓN",
+   "fechas": [
+    "2027-06-24",
+    "2027-06-25"
+   ]
+  },
+  {
+   "nombre": "Lanteira",
+   "slug": "lanteira",
+   "zona": "Granada",
+   "borm": "Granada 100. LANTEIRA",
+   "fechas": [
+    "2027-09-14",
+    "2027-09-16"
+   ]
+  },
+  {
+   "nombre": "Lecrín",
+   "slug": "lecrin",
+   "zona": "Granada",
+   "borm": "Granada 101. LECRÍN",
+   "fechas": [
+    "2027-05-03",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Lentegí",
+   "slug": "lentegi",
+   "zona": "Granada",
+   "borm": "Granada 102. LENTEGÍ",
+   "fechas": [
+    "2027-03-19",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Lobras",
+   "slug": "lobras",
+   "zona": "Granada",
+   "borm": "Granada 103. LOBRAS",
+   "fechas": [
+    "2027-05-07",
+    "2027-08-27"
+   ]
+  },
+  {
+   "nombre": "Loja",
+   "slug": "loja",
+   "zona": "Granada",
+   "borm": "Granada 104. LOJA",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Lugros",
+   "slug": "lugros",
+   "zona": "Granada",
+   "borm": "Granada 105. LUGROS",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Lújar",
+   "slug": "lujar",
+   "zona": "Granada",
+   "borm": "Granada 106. LÚJAR",
+   "fechas": [
+    "2027-05-13",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "La Malahá",
+   "slug": "la-malaha",
+   "zona": "Granada",
+   "borm": "Granada 107. MALAHÁ, LA",
+   "fechas": [
+    "2027-05-13",
+    "2027-05-14"
+   ]
+  },
+  {
+   "nombre": "Maracena",
+   "slug": "maracena",
+   "zona": "Granada",
+   "borm": "Granada 108. MARACENA",
+   "fechas": [
+    "2027-03-19",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Marchal",
+   "slug": "marchal",
+   "zona": "Granada",
+   "borm": "Granada 109. MARCHAL",
+   "fechas": [
+    "2027-01-29",
+    "2027-06-04"
+   ]
+  },
+  {
+   "nombre": "Moclín",
+   "slug": "moclin",
+   "zona": "Granada",
+   "borm": "Granada 110. MOCLÍN",
+   "fechas": [
+    "2027-01-18",
+    "2027-10-05"
+   ]
+  },
+  {
+   "nombre": "Molvízar",
+   "slug": "molvizar",
+   "zona": "Granada",
+   "borm": "Granada 111. MOLVÍZAR",
+   "fechas": [
+    "2027-07-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Monachil",
+   "slug": "monachil",
+   "zona": "Granada",
+   "borm": "Granada 112. MONACHIL",
+   "fechas": [
+    "2027-01-18",
+    "2027-04-12"
+   ]
+  },
+  {
+   "nombre": "Montefrío",
+   "slug": "montefrio",
+   "zona": "Granada",
+   "borm": "Granada 113. MONTEFRÍO",
+   "fechas": [
+    "2027-03-08",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Montejícar",
+   "slug": "montejicar",
+   "zona": "Granada",
+   "borm": "Granada 114. MONTEJÍCAR",
+   "fechas": [
+    "2027-02-26",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Montillana",
+   "slug": "montillana",
+   "zona": "Granada",
+   "borm": "Granada 115. MONTILLANA",
+   "fechas": [
+    "2027-05-03",
+    "2027-10-08"
+   ]
+  },
+  {
+   "nombre": "Moraleda de Zafayona",
+   "slug": "moraleda-de-zafayona",
+   "zona": "Granada",
+   "borm": "Granada 116. MORALEDA DE ZAFAYONA",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Morelábor",
+   "slug": "morelabor",
+   "zona": "Granada",
+   "borm": "Granada 117. MORELÁBOR",
+   "fechas": [
+    "2027-03-19",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Motril",
+   "slug": "motril",
+   "zona": "Granada",
+   "borm": "Granada 118. MOTRIL",
+   "fechas": [
+    "2027-05-03",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Murtas",
+   "slug": "murtas",
+   "zona": "Granada",
+   "borm": "Granada 119. MURTAS",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Nevada",
+   "slug": "nevada",
+   "zona": "Granada",
+   "borm": "Granada 120. NEVADA",
+   "fechas": [
+    "2027-01-25",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Nigüelas",
+   "slug": "niguelas",
+   "zona": "Granada",
+   "borm": "Granada 121. NIGÜELAS",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Nívar",
+   "slug": "nivar",
+   "zona": "Granada",
+   "borm": "Granada 122. NÍVAR",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Ogíjares",
+   "slug": "ogijares",
+   "zona": "Granada",
+   "borm": "Granada 123. OGÍJARES",
+   "fechas": [
+    "2027-05-27",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Orce",
+   "slug": "orce",
+   "zona": "Granada",
+   "borm": "Granada 124. ORCE",
+   "fechas": [
+    "2027-01-15",
+    "2027-02-04"
+   ]
+  },
+  {
+   "nombre": "Órgiva",
+   "slug": "orgiva",
+   "zona": "Granada",
+   "borm": "Granada 125. ÓRGIVA",
+   "fechas": [
+    "2027-03-12",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Otívar",
+   "slug": "otivar",
+   "zona": "Granada",
+   "borm": "Granada 126. OTÍVAR",
+   "fechas": [
+    "2027-03-19",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "Padul",
+   "slug": "padul",
+   "zona": "Granada",
+   "borm": "Granada 127. PADUL",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-24"
+   ]
+  },
+  {
+   "nombre": "Pampaneira",
+   "slug": "pampaneira",
+   "zona": "Granada",
+   "borm": "Granada 128. PAMPANEIRA",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Pedro Martínez",
+   "slug": "pedro-martinez",
+   "zona": "Granada",
+   "borm": "Granada 129. PEDRO MARTÍNEZ",
+   "fechas": [
+    "2027-05-14",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Peligros",
+   "slug": "peligros",
+   "zona": "Granada",
+   "borm": "Granada 130. PELIGROS",
+   "fechas": [
+    "2027-01-25",
+    "2027-05-25"
+   ]
+  },
+  {
+   "nombre": "La Peza",
+   "slug": "la-peza",
+   "zona": "Granada",
+   "borm": "Granada 131. PEZA, LA",
+   "fechas": [
+    "2027-10-08",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "El Pinar",
+   "slug": "el-pinar",
+   "zona": "Granada",
+   "borm": "Granada 132. PINAR, EL",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Pinos Genil",
+   "slug": "pinos-genil",
+   "zona": "Granada",
+   "borm": "Granada 133. PINOS GENIL",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Pinos Puente",
+   "slug": "pinos-puente",
+   "zona": "Granada",
+   "borm": "Granada 134. PINOS PUENTE",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-20"
+   ]
+  },
+  {
+   "nombre": "Píñar",
+   "slug": "pinar",
+   "zona": "Granada",
+   "borm": "Granada 135. PÍÑAR",
+   "fechas": [
+    "2027-05-04",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Polícar",
+   "slug": "policar",
+   "zona": "Granada",
+   "borm": "Granada 136. POLÍCAR",
+   "fechas": [
+    "2027-04-26",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Polopos-La Mamola",
+   "slug": "polopos-la-mamola",
+   "zona": "Granada",
+   "borm": "Granada 137. POLOPOS – LA MAMOLA",
+   "fechas": [
+    "2027-02-02",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Pórtugos",
+   "slug": "portugos",
+   "zona": "Granada",
+   "borm": "Granada 138. PÓRTUGOS",
+   "fechas": [
+    "2027-01-24",
+    "2027-10-10"
+   ]
+  },
+  {
+   "nombre": "Puebla de Don Fadrique",
+   "slug": "puebla-de-don-fadrique",
+   "zona": "Granada",
+   "borm": "Granada 139. PUEBLA DE DON FADRIQUE",
+   "fechas": [
+    "2027-05-17",
+    "2027-12-28"
+   ]
+  },
+  {
+   "nombre": "Pulianas",
+   "slug": "pulianas",
+   "zona": "Granada",
+   "borm": "Granada 140. PULIANAS",
+   "fechas": [
+    "2027-02-04",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Purullena",
+   "slug": "purullena",
+   "zona": "Granada",
+   "borm": "Granada 141. PURULLENA",
+   "fechas": [
+    "2027-08-20",
+    "2027-11-11"
+   ]
+  },
+  {
+   "nombre": "Quéntar",
+   "slug": "quentar",
+   "zona": "Granada",
+   "borm": "Granada 142. QUÉNTAR",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Rubite",
+   "slug": "rubite",
+   "zona": "Granada",
+   "borm": "Granada 143. RUBITE",
+   "fechas": [
+    "2027-08-23",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Salar",
+   "slug": "salar",
+   "zona": "Granada",
+   "borm": "Granada 144. SALAR",
+   "fechas": [
+    "2027-07-26",
+    "2027-10-15"
+   ]
+  },
+  {
+   "nombre": "Salobreña",
+   "slug": "salobrena",
+   "zona": "Granada",
+   "borm": "Granada 145. SALOBREÑA",
+   "fechas": [
+    "2027-06-24",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Santa Cruz del Comercio",
+   "slug": "santa-cruz-del-comercio",
+   "zona": "Granada",
+   "borm": "Granada 146. SANTA CRUZ DEL COMERCIO",
+   "fechas": [
+    "2027-05-03",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Santa Fe",
+   "slug": "santa-fe",
+   "zona": "Granada",
+   "borm": "Granada 147. SANTA FE",
+   "fechas": [
+    "2027-04-16",
+    "2027-11-25"
+   ]
+  },
+  {
+   "nombre": "Soportújar",
+   "slug": "soportujar",
+   "zona": "Granada",
+   "borm": "Granada 148. SOPORTÚJAR",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Sorvilán",
+   "slug": "sorvilan",
+   "zona": "Granada",
+   "borm": "Granada 149. SORVILÁN",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "La Taha",
+   "slug": "la-taha",
+   "zona": "Granada",
+   "borm": "Granada 150. TAHA, LA",
+   "fechas": [
+    "2027-03-12",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Torre-Cardela",
+   "slug": "torre-cardela",
+   "zona": "Granada",
+   "borm": "Granada 151. TORRE-CARDELA",
+   "fechas": [
+    "2027-05-14",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Torrenueva Costa",
+   "slug": "torrenueva-costa",
+   "zona": "Granada",
+   "borm": "Granada 152. TORRENUEVA COSTA",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-09"
+   ]
+  },
+  {
+   "nombre": "Torvizcón",
+   "slug": "torvizcon",
+   "zona": "Granada",
+   "borm": "Granada 153. TORVIZCÓN",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Trevélez",
+   "slug": "trevelez",
+   "zona": "Granada",
+   "borm": "Granada 154. TREVÉLEZ",
+   "fechas": [
+    "2027-06-14",
+    "2027-10-25"
+   ]
+  },
+  {
+   "nombre": "Turón",
+   "slug": "turon",
+   "zona": "Granada",
+   "borm": "Granada 155. TURÓN",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Ugíjar",
+   "slug": "ugijar",
+   "zona": "Granada",
+   "borm": "Granada 156. UGÍJAR",
+   "fechas": [
+    "2027-10-14",
+    "2027-10-15"
+   ]
+  },
+  {
+   "nombre": "Valderrubio",
+   "slug": "valderrubio",
+   "zona": "Granada",
+   "borm": "Granada 157. VALDERRUBIO",
+   "fechas": [
+    "2027-09-08",
+    "2027-12-20"
+   ]
+  },
+  {
+   "nombre": "Valle del Zalabí",
+   "slug": "valle-del-zalabi",
+   "zona": "Granada",
+   "borm": "Granada 158. VALLE DEL ZALABÍ",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "El Valle",
+   "slug": "el-valle",
+   "zona": "Granada",
+   "borm": "Granada 159. VALLE, EL",
+   "fechas": [
+    "2027-07-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Válor",
+   "slug": "valor",
+   "zona": "Granada",
+   "borm": "Granada 160. VÁLOR",
+   "fechas": [
+    "2027-09-14",
+    "2027-09-15"
+   ]
+  },
+  {
+   "nombre": "Vegas del Genil",
+   "slug": "vegas-del-genil",
+   "zona": "Granada",
+   "borm": "Granada 161. VEGAS DEL GENIL",
+   "fechas": [
+    "2027-03-19",
+    "2027-04-23"
+   ]
+  },
+  {
+   "nombre": "Vélez de Benaudalla",
+   "slug": "velez-de-benaudalla",
+   "zona": "Granada",
+   "borm": "Granada 162. VÉLEZ DE BENAUDALLA",
+   "fechas": [
+    "2027-05-03",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Ventas de Huelma",
+   "slug": "ventas-de-huelma",
+   "zona": "Granada",
+   "borm": "Granada 163. VENTAS DE HUELMA",
+   "fechas": [
+    "2027-05-14",
+    "2027-07-23"
+   ]
+  },
+  {
+   "nombre": "Villa de Otura",
+   "slug": "villa-de-otura",
+   "zona": "Granada",
+   "borm": "Granada 164. VILLA DE OTURA",
+   "fechas": [
+    "2027-05-27",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Villamena",
+   "slug": "villamena",
+   "zona": "Granada",
+   "borm": "Granada 165. VILLAMENA",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Villanueva de las Torres",
+   "slug": "villanueva-de-las-torres",
+   "zona": "Granada",
+   "borm": "Granada 166. VILLANUEVA DE LAS TORRES",
+   "fechas": [
+    "2027-02-03",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Villanueva Mesía",
+   "slug": "villanueva-mesia",
+   "zona": "Granada",
+   "borm": "Granada 167. VILLANUEVA MESÍA",
+   "fechas": [
+    "2027-07-26",
+    "2027-10-18"
+   ]
+  },
+  {
+   "nombre": "Víznar",
+   "slug": "viznar",
+   "zona": "Granada",
+   "borm": "Granada 168. VÍZNAR",
+   "fechas": [
+    "2027-02-03",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Zafarraya",
+   "slug": "zafarraya",
+   "zona": "Granada",
+   "borm": "Granada 169. ZAFARRAYA",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Zagra",
+   "slug": "zagra",
+   "zona": "Granada",
+   "borm": "Granada 170. ZAGRA",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "La Zubia",
+   "slug": "la-zubia",
+   "zona": "Granada",
+   "borm": "Granada 171. ZUBIA, LA",
+   "fechas": [
+    "2027-05-17",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Zújar",
+   "slug": "zujar",
+   "zona": "Granada",
+   "borm": "Granada 172. ZÚJAR",
+   "fechas": [
+    "2027-04-26",
+    "2027-04-27"
+   ]
+  },
+  {
+   "nombre": "Alájar",
+   "slug": "alajar",
+   "zona": "Huelva",
+   "borm": "Huelva 1. ALÁJAR",
+   "fechas": [
+    "2027-09-07",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Aljaraque",
+   "slug": "aljaraque",
+   "zona": "Huelva",
+   "borm": "Huelva 2. ALJARAQUE",
+   "fechas": [
+    "2027-05-03",
+    "2027-06-07"
+   ]
+  },
+  {
+   "nombre": "El Almendro",
+   "slug": "el-almendro",
+   "zona": "Huelva",
+   "borm": "Huelva 3. ALMENDRO, EL",
+   "fechas": [
+    "2027-03-30",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Almonaster la Real",
+   "slug": "almonaster-la-real",
+   "zona": "Huelva",
+   "borm": "Huelva 4. ALMONASTER LA REAL",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Almonte",
+   "slug": "almonte",
+   "zona": "Huelva",
+   "borm": "Huelva 5. ALMONTE",
+   "fechas": [
+    "2027-05-17",
+    "2027-07-05"
+   ]
+  },
+  {
+   "nombre": "Alosno",
+   "slug": "alosno",
+   "zona": "Huelva",
+   "borm": "Huelva 6. ALOSNO",
+   "fechas": [
+    "2027-05-10",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Aracena",
+   "slug": "aracena",
+   "zona": "Huelva",
+   "borm": "Huelva 7. ARACENA",
+   "fechas": [
+    "2027-02-03",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Aroche",
+   "slug": "aroche",
+   "zona": "Huelva",
+   "borm": "Huelva 8. AROCHE",
+   "fechas": [
+    "2027-05-31",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Arroyomolinos de León",
+   "slug": "arroyomolinos-de-leon",
+   "zona": "Huelva",
+   "borm": "Huelva 9. ARROYOMOLINOS DE LEÓN",
+   "fechas": [
+    "2027-05-17",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Ayamonte",
+   "slug": "ayamonte",
+   "zona": "Huelva",
+   "borm": "Huelva 10. AYAMONTE",
+   "fechas": [
+    "2027-02-10",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Beas",
+   "slug": "beas",
+   "zona": "Huelva",
+   "borm": "Huelva 11. BEAS",
+   "fechas": [
+    "2027-08-14",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "Berrocal",
+   "slug": "berrocal",
+   "zona": "Huelva",
+   "borm": "Huelva 12. BERROCAL",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Bollullos Par del Condado",
+   "slug": "bollullos-par-del-condado",
+   "zona": "Huelva",
+   "borm": "Huelva 13. BOLLULLOS PAR DEL CONDADO",
+   "fechas": [
+    "2027-01-23",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Bonares",
+   "slug": "bonares",
+   "zona": "Huelva",
+   "borm": "Huelva 14. BONARES",
+   "fechas": [
+    "2027-05-21",
+    "2027-10-22"
+   ]
+  },
+  {
+   "nombre": "Cabezas Rubias",
+   "slug": "cabezas-rubias",
+   "zona": "Huelva",
+   "borm": "Huelva 15. CABEZAS RUBIAS",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Cala",
+   "slug": "cala",
+   "zona": "Huelva",
+   "borm": "Huelva 16. CALA",
+   "fechas": [
+    "2027-09-08",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Calañas",
+   "slug": "calanas",
+   "zona": "Huelva",
+   "borm": "Huelva 17. CALAÑAS",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "El Campillo",
+   "slug": "el-campillo",
+   "zona": "Huelva",
+   "borm": "Huelva 18. CAMPILLO, EL",
+   "fechas": [
+    "2027-05-03",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Campofrío",
+   "slug": "campofrio",
+   "zona": "Huelva",
+   "borm": "Huelva 19. CAMPOFRÍO",
+   "fechas": [
+    "2027-05-24",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Cañaveral de León",
+   "slug": "canaveral-de-leon",
+   "zona": "Huelva",
+   "borm": "Huelva 20. CAÑAVERAL DE LEÓN",
+   "fechas": [
+    "2027-07-19",
+    "2027-07-20"
+   ]
+  },
+  {
+   "nombre": "Cartaya",
+   "slug": "cartaya",
+   "zona": "Huelva",
+   "borm": "Huelva 21. CARTAYA",
+   "fechas": [
+    "2027-09-30",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Castaño del Robledo",
+   "slug": "castano-del-robledo",
+   "zona": "Huelva",
+   "borm": "Huelva 22. CASTAÑO DEL ROBLEDO",
+   "fechas": [
+    "2027-06-29",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "El Cerro de Andévalo",
+   "slug": "el-cerro-de-andevalo",
+   "zona": "Huelva",
+   "borm": "Huelva 23. CERRO DE ANDÉVALO, EL",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Chucena",
+   "slug": "chucena",
+   "zona": "Huelva",
+   "borm": "Huelva 24. CHUCENA",
+   "fechas": [
+    "2027-04-30",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Corteconcepción",
+   "slug": "corteconcepcion",
+   "zona": "Huelva",
+   "borm": "Huelva 25. CORTECONCEPCIÓN",
+   "fechas": [
+    "2027-08-09",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Cortegana",
+   "slug": "cortegana",
+   "zona": "Huelva",
+   "borm": "Huelva 26. CORTEGANA",
+   "fechas": [
+    "2027-06-14",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Cortelazor la Real",
+   "slug": "cortelazor-la-real",
+   "zona": "Huelva",
+   "borm": "Huelva 27. CORTELAZOR LA REAL",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Cumbres de Enmedio",
+   "slug": "cumbres-de-enmedio",
+   "zona": "Huelva",
+   "borm": "Huelva 28. CUMBRES DE ENMEDIO",
+   "fechas": [
+    "2027-07-05",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Cumbres de San Bartolomé",
+   "slug": "cumbres-de-san-bartolome",
+   "zona": "Huelva",
+   "borm": "Huelva 29. CUMBRES DE SAN BARTOLOMÉ",
+   "fechas": [
+    "2027-08-24",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Cumbres Mayores",
+   "slug": "cumbres-mayores",
+   "zona": "Huelva",
+   "borm": "Huelva 30. CUMBRES MAYORES",
+   "fechas": [
+    "2027-04-05",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Encinasola",
+   "slug": "encinasola",
+   "zona": "Huelva",
+   "borm": "Huelva 31. ENCINASOLA",
+   "fechas": [
+    "2027-04-05",
+    "2027-11-30"
+   ]
+  },
+  {
+   "nombre": "Escacena del Campo",
+   "slug": "escacena-del-campo",
+   "zona": "Huelva",
+   "borm": "Huelva 32. ESCACENA DEL CAMPO",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Fuenteheridos",
+   "slug": "fuenteheridos",
+   "zona": "Huelva",
+   "borm": "Huelva 33. FUENTEHERIDOS",
+   "fechas": [
+    "2027-08-17",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Galaroza",
+   "slug": "galaroza",
+   "zona": "Huelva",
+   "borm": "Huelva 34. GALAROZA",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Gibraleón",
+   "slug": "gibraleon",
+   "zona": "Huelva",
+   "borm": "Huelva 35. GIBRALEÓN",
+   "fechas": [
+    "2027-05-10",
+    "2027-10-18"
+   ]
+  },
+  {
+   "nombre": "La Granada de Riotinto",
+   "slug": "la-granada-de-riotinto",
+   "zona": "Huelva",
+   "borm": "Huelva 36. GRANADA DE RIO TINTO, LA",
+   "fechas": [
+    "2027-04-23",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "El Granado",
+   "slug": "el-granado",
+   "zona": "Huelva",
+   "borm": "Huelva 37. GRANADO, EL",
+   "fechas": [
+    "2027-05-03",
+    "2027-11-29"
+   ]
+  },
+  {
+   "nombre": "Higuera de la Sierra",
+   "slug": "higuera-de-la-sierra",
+   "zona": "Huelva",
+   "borm": "Huelva 38. HIGUERA DE LA SIERRA",
+   "fechas": [
+    "2027-08-17",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Hinojales",
+   "slug": "hinojales",
+   "zona": "Huelva",
+   "borm": "Huelva 39. HINOJALES",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-04"
+   ]
+  },
+  {
+   "nombre": "Hinojos",
+   "slug": "hinojos",
+   "zona": "Huelva",
+   "borm": "Huelva 40. HINOJOS",
+   "fechas": [
+    "2027-05-31",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Huelva",
+   "slug": "huelva",
+   "zona": "Huelva",
+   "borm": "Huelva 41. HUELVA",
+   "fechas": [
+    "2027-08-03",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Isla Cristina",
+   "slug": "isla-cristina",
+   "zona": "Huelva",
+   "borm": "Huelva 42. ISLA CRISTINA",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Jabugo",
+   "slug": "jabugo",
+   "zona": "Huelva",
+   "borm": "Huelva 43. JABUGO",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Lepe",
+   "slug": "lepe",
+   "zona": "Huelva",
+   "borm": "Huelva 44. LEPE",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Linares de la Sierra",
+   "slug": "linares-de-la-sierra",
+   "zona": "Huelva",
+   "borm": "Huelva 45. LINARES DE LA SIERRA",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Lucena del Puerto",
+   "slug": "lucena-del-puerto",
+   "zona": "Huelva",
+   "borm": "Huelva 46. LUCENA DEL PUERTO",
+   "fechas": [
+    "2027-01-22",
+    "2027-01-25"
+   ]
+  },
+  {
+   "nombre": "Manzanilla",
+   "slug": "manzanilla",
+   "zona": "Huelva",
+   "borm": "Huelva 47. MANZANILLA",
+   "fechas": [
+    "2027-06-21",
+    "2027-08-16"
+   ]
+  },
+  {
+   "nombre": "Moguer",
+   "slug": "moguer",
+   "zona": "Huelva",
+   "borm": "Huelva 48. MOGUER",
+   "fechas": [
+    "2027-05-10",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "La Nava",
+   "slug": "la-nava",
+   "zona": "Huelva",
+   "borm": "Huelva 49. NAVA, LA",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Nerva",
+   "slug": "nerva",
+   "zona": "Huelva",
+   "borm": "Huelva 50. NERVA",
+   "fechas": [
+    "2027-08-06",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "Niebla",
+   "slug": "niebla",
+   "zona": "Huelva",
+   "borm": "Huelva 51. NIEBLA",
+   "fechas": [
+    "2027-05-24",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "La Palma del Condado",
+   "slug": "la-palma-del-condado",
+   "zona": "Huelva",
+   "borm": "Huelva 52. PALMA DEL CONDADO, LA",
+   "fechas": [
+    "2027-09-17",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Palos de la Frontera",
+   "slug": "palos-de-la-frontera",
+   "zona": "Huelva",
+   "borm": "Huelva 53. PALOS DE LA FRONTERA",
+   "fechas": [
+    "2027-03-15",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Paymogo",
+   "slug": "paymogo",
+   "zona": "Huelva",
+   "borm": "Huelva 54. PAYMOGO",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Puebla de Guzmán",
+   "slug": "puebla-de-guzman",
+   "zona": "Huelva",
+   "borm": "Huelva 55. PUEBLA DE GUZMÁN",
+   "fechas": [
+    "2027-04-27",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "Puerto Moral",
+   "slug": "puerto-moral",
+   "zona": "Huelva",
+   "borm": "Huelva 56. PUERTO MORAL",
+   "fechas": [
+    "2027-04-05",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Punta Umbría",
+   "slug": "punta-umbria",
+   "zona": "Huelva",
+   "borm": "Huelva 57. PUNTA UMBRÍA",
+   "fechas": [
+    "2027-05-31",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Rociana del Condado",
+   "slug": "rociana-del-condado",
+   "zona": "Huelva",
+   "borm": "Huelva 58. ROCIANA DEL CONDADO",
+   "fechas": [
+    "2027-08-24",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Rosal de la Frontera",
+   "slug": "rosal-de-la-frontera",
+   "zona": "Huelva",
+   "borm": "Huelva 59. ROSAL DE LA FRONTERA",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "San Bartolomé de la Torre",
+   "slug": "san-bartolome-de-la-torre",
+   "zona": "Huelva",
+   "borm": "Huelva 60. SAN BARTOLOMÉ DE LA TORRE",
+   "fechas": [
+    "2027-08-24",
+    "2027-08-25"
+   ]
+  },
+  {
+   "nombre": "San Juan del Puerto",
+   "slug": "san-juan-del-puerto",
+   "zona": "Huelva",
+   "borm": "Huelva 61. SAN JUAN DEL PUERTO",
+   "fechas": [
+    "2027-06-24",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "San Silvestre de Guzmán",
+   "slug": "san-silvestre-de-guzman",
+   "zona": "Huelva",
+   "borm": "Huelva 62. SAN SILVESTRE DE GUZMÁN",
+   "fechas": [
+    "2027-04-05",
+    "2027-12-31"
+   ]
+  },
+  {
+   "nombre": "Sanlúcar de Guadiana",
+   "slug": "sanlucar-de-guadiana",
+   "zona": "Huelva",
+   "borm": "Huelva 63. SANLÚCAR DE GUADIANA",
+   "fechas": [
+    "2027-04-05",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Santa Ana la Real",
+   "slug": "santa-ana-la-real",
+   "zona": "Huelva",
+   "borm": "Huelva 64. SANTA ANA LA REAL",
+   "fechas": [
+    "2027-05-27",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Santa Bárbara de Casa",
+   "slug": "santa-barbara-de-casa",
+   "zona": "Huelva",
+   "borm": "Huelva 65. SANTA BÁRBARA DE CASA",
+   "fechas": [
+    "2027-04-19",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Santa Olalla del Cala",
+   "slug": "santa-olalla-del-cala",
+   "zona": "Huelva",
+   "borm": "Huelva 66. SANTA OLALLA DEL CALA",
+   "fechas": [
+    "2027-08-23",
+    "2027-12-10"
+   ]
+  },
+  {
+   "nombre": "Trigueros",
+   "slug": "trigueros",
+   "zona": "Huelva",
+   "borm": "Huelva 67. TRIGUEROS",
+   "fechas": [
+    "2027-01-25",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Valdelarco",
+   "slug": "valdelarco",
+   "zona": "Huelva",
+   "borm": "Huelva 68. VALDELARCO",
+   "fechas": [
+    "2027-08-06",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Valverde del Camino",
+   "slug": "valverde-del-camino",
+   "zona": "Huelva",
+   "borm": "Huelva 69. VALVERDE DEL CAMINO",
+   "fechas": [
+    "2027-08-13",
+    "2027-09-11"
+   ]
+  },
+  {
+   "nombre": "Villablanca",
+   "slug": "villablanca",
+   "zona": "Huelva",
+   "borm": "Huelva 70. VILLABLANCA",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Villalba del Alcor",
+   "slug": "villalba-del-alcor",
+   "zona": "Huelva",
+   "borm": "Huelva 71. VILLALBA DEL ALCOR",
+   "fechas": [
+    "2027-02-05",
+    "2027-07-12"
+   ]
+  },
+  {
+   "nombre": "Villanueva de las Cruces",
+   "slug": "villanueva-de-las-cruces",
+   "zona": "Huelva",
+   "borm": "Huelva 72. VILLANUEVA DE LAS CRUCES",
+   "fechas": [
+    "2027-01-25",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Villanueva de los Castillejos",
+   "slug": "villanueva-de-los-castillejos",
+   "zona": "Huelva",
+   "borm": "Huelva 73. VILLANUEVA DE LOS CASTILLEJOS",
+   "fechas": [
+    "2027-03-30",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Villarrasa",
+   "slug": "villarrasa",
+   "zona": "Huelva",
+   "borm": "Huelva 74. VILLARRASA",
+   "fechas": [
+    "2027-08-23",
+    "2027-12-18"
+   ]
+  },
+  {
+   "nombre": "Zalamea la Real",
+   "slug": "zalamea-la-real",
+   "zona": "Huelva",
+   "borm": "Huelva 75. ZALAMEA LA REAL",
+   "fechas": [
+    "2027-09-02",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "La Zarza-Perrunal",
+   "slug": "la-zarza-perrunal",
+   "zona": "Huelva",
+   "borm": "Huelva 76. ZARZA-PERRUNAL, LA",
+   "fechas": [
+    "2027-03-29",
+    "2027-07-19"
+   ]
+  },
+  {
+   "nombre": "Zufre",
+   "slug": "zufre",
+   "zona": "Huelva",
+   "borm": "Huelva 77. ZUFRE",
+   "fechas": [
+    "2027-09-03",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Albanchez de Mágina",
+   "slug": "albanchez-de-magina",
+   "zona": "Jaén",
+   "borm": "Jaén 1. ALBANCHEZ DE MÁGINA",
+   "fechas": [
+    "2027-04-30",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Alcalá la Real",
+   "slug": "alcala-la-real",
+   "zona": "Jaén",
+   "borm": "Jaén 2. ALCALÁ LA REAL",
+   "fechas": [
+    "2027-09-17",
+    "2027-12-20"
+   ]
+  },
+  {
+   "nombre": "Alcaudete",
+   "slug": "alcaudete",
+   "zona": "Jaén",
+   "borm": "Jaén 3. ALCAUDETE",
+   "fechas": [
+    "2027-09-16",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Aldeaquemada",
+   "slug": "aldeaquemada",
+   "zona": "Jaén",
+   "borm": "Jaén 4. ALDEAQUEMADA",
+   "fechas": [
+    "2027-09-29",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Andújar",
+   "slug": "andujar",
+   "zona": "Jaén",
+   "borm": "Jaén 5. ANDÚJAR",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Arjona",
+   "slug": "arjona",
+   "zona": "Jaén",
+   "borm": "Jaén 6. ARJONA",
+   "fechas": [
+    "2027-03-19",
+    "2027-08-21"
+   ]
+  },
+  {
+   "nombre": "Arjonilla",
+   "slug": "arjonilla",
+   "zona": "Jaén",
+   "borm": "Jaén 7. ARJONILLA",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Arquillos",
+   "slug": "arquillos",
+   "zona": "Jaén",
+   "borm": "Jaén 8. ARQUILLOS",
+   "fechas": [
+    "2027-01-18",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Arroyo del Ojanco",
+   "slug": "arroyo-del-ojanco",
+   "zona": "Jaén",
+   "borm": "Jaén 9. ARROYO DEL OJANCO",
+   "fechas": [
+    "2027-04-23",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Baeza",
+   "slug": "baeza",
+   "zona": "Jaén",
+   "borm": "Jaén 10. BAEZA",
+   "fechas": [
+    "2027-08-13",
+    "2027-11-30"
+   ]
+  },
+  {
+   "nombre": "Bailén",
+   "slug": "bailen",
+   "zona": "Jaén",
+   "borm": "Jaén 11. BAILEN",
+   "fechas": [
+    "2027-07-19",
+    "2027-08-05"
+   ]
+  },
+  {
+   "nombre": "Baños de la Encina",
+   "slug": "banos-de-la-encina",
+   "zona": "Jaén",
+   "borm": "Jaén 12. BAÑOS DE LA ENCINA",
+   "fechas": [
+    "2027-05-10",
+    "2027-10-29"
+   ]
+  },
+  {
+   "nombre": "Beas de Segura",
+   "slug": "beas-de-segura",
+   "zona": "Jaén",
+   "borm": "Jaén 13. BEAS DE SEGURA",
+   "fechas": [
+    "2027-04-23",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Bedmar y Garcíez",
+   "slug": "bedmar-y-garciez",
+   "zona": "Jaén",
+   "borm": "Jaén 14. BEDMAR Y GARCÍEZ",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Begíjar",
+   "slug": "begijar",
+   "zona": "Jaén",
+   "borm": "Jaén 15. BEGÍJAR",
+   "fechas": [
+    "2027-07-26",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Bélmez de la Moraleda",
+   "slug": "belmez-de-la-moraleda",
+   "zona": "Jaén",
+   "borm": "Jaén 16. BÉLMEZ DE LA MORALEDA",
+   "fechas": [
+    "2027-08-20",
+    "2027-11-30"
+   ]
+  },
+  {
+   "nombre": "Benatae",
+   "slug": "benatae",
+   "zona": "Jaén",
+   "borm": "Jaén 17. BENATAE",
+   "fechas": [
+    "2027-04-25",
+    "2027-08-25"
+   ]
+  },
+  {
+   "nombre": "Cabra del Santo Cristo",
+   "slug": "cabra-del-santo-cristo",
+   "zona": "Jaén",
+   "borm": "Jaén 18. CABRA DEL SANTO CRISTO",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Cambil",
+   "slug": "cambil",
+   "zona": "Jaén",
+   "borm": "Jaén 19. CAMBIL",
+   "fechas": [
+    "2027-02-26",
+    "2027-05-21"
+   ]
+  },
+  {
+   "nombre": "Campillo de Arenas",
+   "slug": "campillo-de-arenas",
+   "zona": "Jaén",
+   "borm": "Jaén 20. CAMPILLO DE ARENAS",
+   "fechas": [
+    "2027-04-22",
+    "2027-06-04"
+   ]
+  },
+  {
+   "nombre": "Canena",
+   "slug": "canena",
+   "zona": "Jaén",
+   "borm": "Jaén 21. CANENA",
+   "fechas": [
+    "2027-04-26",
+    "2027-05-15"
+   ]
+  },
+  {
+   "nombre": "Carboneros",
+   "slug": "carboneros",
+   "zona": "Jaén",
+   "borm": "Jaén 22. CARBONEROS",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Cárcheles",
+   "slug": "carcheles",
+   "zona": "Jaén",
+   "borm": "Jaén 23. CARCHELES",
+   "fechas": [
+    "2027-01-15",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "La Carolina",
+   "slug": "la-carolina",
+   "zona": "Jaén",
+   "borm": "Jaén 24. CAROLINA, LA",
+   "fechas": [
+    "2027-05-14",
+    "2027-11-24"
+   ]
+  },
+  {
+   "nombre": "Castellar",
+   "slug": "castellar",
+   "zona": "Jaén",
+   "borm": "Jaén 25. CASTELLAR",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Castillo de Locubín",
+   "slug": "castillo-de-locubin",
+   "zona": "Jaén",
+   "borm": "Jaén 26. CASTILLO DE LOCUBÍN",
+   "fechas": [
+    "2027-06-18",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Cazalilla",
+   "slug": "cazalilla",
+   "zona": "Jaén",
+   "borm": "Jaén 27. CAZALILLA",
+   "fechas": [
+    "2027-02-03",
+    "2027-05-03"
+   ]
+  },
+  {
+   "nombre": "Cazorla",
+   "slug": "cazorla",
+   "zona": "Jaén",
+   "borm": "Jaén 28. CAZORLA",
+   "fechas": [
+    "2027-05-15",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Chiclana de Segura",
+   "slug": "chiclana-de-segura",
+   "zona": "Jaén",
+   "borm": "Jaén 29. CHICLANA DE SEGURA",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Chilluevar",
+   "slug": "chilluevar",
+   "zona": "Jaén",
+   "borm": "Jaén 30. CHILLUEVAR",
+   "fechas": [
+    "2027-01-25",
+    "2027-12-14"
+   ]
+  },
+  {
+   "nombre": "Escañuela",
+   "slug": "escanuela",
+   "zona": "Jaén",
+   "borm": "Jaén 31. ESCAÑUELA",
+   "fechas": [
+    "2027-08-02",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Espeluy",
+   "slug": "espeluy",
+   "zona": "Jaén",
+   "borm": "Jaén 32. ESPELUY",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Frailes",
+   "slug": "frailes",
+   "zona": "Jaén",
+   "borm": "Jaén 33. FRAILES",
+   "fechas": [
+    "2027-06-29",
+    "2027-12-13"
+   ]
+  },
+  {
+   "nombre": "Fuensanta de Martos",
+   "slug": "fuensanta-de-martos",
+   "zona": "Jaén",
+   "borm": "Jaén 34. FUENSANTA DE MARTOS",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-24"
+   ]
+  },
+  {
+   "nombre": "Fuerte del Rey",
+   "slug": "fuerte-del-rey",
+   "zona": "Jaén",
+   "borm": "Jaén 35. FUERTE DEL REY",
+   "fechas": [
+    "2027-05-14",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Génave",
+   "slug": "genave",
+   "zona": "Jaén",
+   "borm": "Jaén 36. GÉNAVE",
+   "fechas": [
+    "2027-08-06",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "La Guardia de Jaén",
+   "slug": "la-guardia-de-jaen",
+   "zona": "Jaén",
+   "borm": "Jaén 37. GUARDIA DE JAEN, LA",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "Guarromán",
+   "slug": "guarroman",
+   "zona": "Jaén",
+   "borm": "Jaén 38. GUARROMÁN",
+   "fechas": [
+    "2027-06-04",
+    "2027-07-23"
+   ]
+  },
+  {
+   "nombre": "Higuera de Calatrava",
+   "slug": "higuera-de-calatrava",
+   "zona": "Jaén",
+   "borm": "Jaén 39. HIGUERA DE CALATRAVA",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Hinojares",
+   "slug": "hinojares",
+   "zona": "Jaén",
+   "borm": "Jaén 40. HINOJARES",
+   "fechas": [
+    "2027-02-02",
+    "2027-12-13"
+   ]
+  },
+  {
+   "nombre": "Hornos de Segura",
+   "slug": "hornos-de-segura",
+   "zona": "Jaén",
+   "borm": "Jaén 41. HORNOS DE SEGURA",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Huelma",
+   "slug": "huelma",
+   "zona": "Jaén",
+   "borm": "Jaén 42. HUELMA",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-27"
+   ]
+  },
+  {
+   "nombre": "Huesa",
+   "slug": "huesa",
+   "zona": "Jaén",
+   "borm": "Jaén 43. HUESA",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "Ibros",
+   "slug": "ibros",
+   "zona": "Jaén",
+   "borm": "Jaén 44. IBROS",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-04"
+   ]
+  },
+  {
+   "nombre": "La Iruela",
+   "slug": "la-iruela",
+   "zona": "Jaén",
+   "borm": "Jaén 45. IRUELA, LA",
+   "fechas": [
+    "2027-02-03",
+    "2027-12-20"
+   ]
+  },
+  {
+   "nombre": "Iznatoraf",
+   "slug": "iznatoraf",
+   "zona": "Jaén",
+   "borm": "Jaén 46. IZNATORAF",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Jabalquinto",
+   "slug": "jabalquinto",
+   "zona": "Jaén",
+   "borm": "Jaén 47. JABALQUINTO",
+   "fechas": [
+    "2027-05-15",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Jaén",
+   "slug": "jaen",
+   "zona": "Jaén",
+   "borm": "Jaén 48. JAÉN",
+   "fechas": [
+    "2027-06-11",
+    "2027-10-18"
+   ]
+  },
+  {
+   "nombre": "Jamilena",
+   "slug": "jamilena",
+   "zona": "Jaén",
+   "borm": "Jaén 49. JAMILENA",
+   "fechas": [
+    "2027-05-10",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Jimena",
+   "slug": "jimena",
+   "zona": "Jaén",
+   "borm": "Jaén 50. JIMENA",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Jódar",
+   "slug": "jodar",
+   "zona": "Jaén",
+   "borm": "Jaén 51. JÓDAR",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Lahiguera",
+   "slug": "lahiguera",
+   "zona": "Jaén",
+   "borm": "Jaén 52. LAHIGUERA",
+   "fechas": [
+    "2027-06-24",
+    "2027-08-11"
+   ]
+  },
+  {
+   "nombre": "Larva",
+   "slug": "larva",
+   "zona": "Jaén",
+   "borm": "Jaén 53. LARVA",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Linares",
+   "slug": "linares",
+   "zona": "Jaén",
+   "borm": "Jaén 54. LINARES",
+   "fechas": [
+    "2027-08-05",
+    "2027-08-28"
+   ]
+  },
+  {
+   "nombre": "Lopera",
+   "slug": "lopera",
+   "zona": "Jaén",
+   "borm": "Jaén 55. LOPERA",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-25"
+   ]
+  },
+  {
+   "nombre": "Lupión",
+   "slug": "lupion",
+   "zona": "Jaén",
+   "borm": "Jaén 56. LUPIÓN",
+   "fechas": [
+    "2027-03-05",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Mancha Real",
+   "slug": "mancha-real",
+   "zona": "Jaén",
+   "borm": "Jaén 57. MANCHA REAL",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Marmolejo",
+   "slug": "marmolejo",
+   "zona": "Jaén",
+   "borm": "Jaén 58. MARMOLEJO",
+   "fechas": [
+    "2027-01-25",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Martos",
+   "slug": "martos",
+   "zona": "Jaén",
+   "borm": "Jaén 59. MARTOS",
+   "fechas": [
+    "2027-05-05",
+    "2027-07-29"
+   ]
+  },
+  {
+   "nombre": "Mengíbar",
+   "slug": "mengibar",
+   "zona": "Jaén",
+   "borm": "Jaén 60. MENGÍBAR",
+   "fechas": [
+    "2027-05-03",
+    "2027-07-22"
+   ]
+  },
+  {
+   "nombre": "Montizón",
+   "slug": "montizon",
+   "zona": "Jaén",
+   "borm": "Jaén 61. MONTIZÓN",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Navas de San Juan",
+   "slug": "navas-de-san-juan",
+   "zona": "Jaén",
+   "borm": "Jaén 62. NAVAS DE SAN JUAN",
+   "fechas": [
+    "2027-05-03",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Noalejo",
+   "slug": "noalejo",
+   "zona": "Jaén",
+   "borm": "Jaén 63. NOALEJO",
+   "fechas": [
+    "2027-05-14",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Orcera",
+   "slug": "orcera",
+   "zona": "Jaén",
+   "borm": "Jaén 64. ORCERA",
+   "fechas": [
+    "2027-02-02",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Peal de Becerro",
+   "slug": "peal-de-becerro",
+   "zona": "Jaén",
+   "borm": "Jaén 65. PEAL DE BECERRO",
+   "fechas": [
+    "2027-04-10",
+    "2027-08-18"
+   ]
+  },
+  {
+   "nombre": "Pegalajar",
+   "slug": "pegalajar",
+   "zona": "Jaén",
+   "borm": "Jaén 66. PEGALAJAR",
+   "fechas": [
+    "2027-05-10",
+    "2027-08-05"
+   ]
+  },
+  {
+   "nombre": "Porcuna",
+   "slug": "porcuna",
+   "zona": "Jaén",
+   "borm": "Jaén 67. PORCUNA",
+   "fechas": [
+    "2027-03-13",
+    "2027-09-04"
+   ]
+  },
+  {
+   "nombre": "Pozo Alcón",
+   "slug": "pozo-alcon",
+   "zona": "Jaén",
+   "borm": "Jaén 68. POZO ALCÓN",
+   "fechas": [
+    "2027-05-10",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Puente de Génave",
+   "slug": "puente-de-genave",
+   "zona": "Jaén",
+   "borm": "Jaén 69. PUENTE DE GÉNAVE",
+   "fechas": [
+    "2027-05-13",
+    "2027-05-14"
+   ]
+  },
+  {
+   "nombre": "La Puerta de Segura",
+   "slug": "la-puerta-de-segura",
+   "zona": "Jaén",
+   "borm": "Jaén 70. PUERTA DE SEGURA, LA",
+   "fechas": [
+    "2027-02-03",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Quesada",
+   "slug": "quesada",
+   "zona": "Jaén",
+   "borm": "Jaén 71. QUESADA",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Rus",
+   "slug": "rus",
+   "zona": "Jaén",
+   "borm": "Jaén 72. RUS",
+   "fechas": [
+    "2027-02-03",
+    "2027-09-22"
+   ]
+  },
+  {
+   "nombre": "Sabiote",
+   "slug": "sabiote",
+   "zona": "Jaén",
+   "borm": "Jaén 73. SABIOTE",
+   "fechas": [
+    "2027-05-15",
+    "2027-08-25"
+   ]
+  },
+  {
+   "nombre": "Santa Elena",
+   "slug": "santa-elena",
+   "zona": "Jaén",
+   "borm": "Jaén 74. SANTA ELENA",
+   "fechas": [
+    "2027-08-17",
+    "2027-08-18"
+   ]
+  },
+  {
+   "nombre": "Santiago de Calatrava",
+   "slug": "santiago-de-calatrava",
+   "zona": "Jaén",
+   "borm": "Jaén 75. SANTIAGO DE CALATRAVA",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-10"
+   ]
+  },
+  {
+   "nombre": "Santiago-Pontones",
+   "slug": "santiago-pontones",
+   "zona": "Jaén",
+   "borm": "Jaén 76. SANTIAGO-PONTONES",
+   "fechas": [
+    "2027-08-09",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Santisteban del Puerto",
+   "slug": "santisteban-del-puerto",
+   "zona": "Jaén",
+   "borm": "Jaén 77. SANTISTEBAN DEL PUERTO",
+   "fechas": [
+    "2027-05-14",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Santo Tomé",
+   "slug": "santo-tome",
+   "zona": "Jaén",
+   "borm": "Jaén 78. SANTO TOMÉ",
+   "fechas": [
+    "2027-05-14",
+    "2027-09-24"
+   ]
+  },
+  {
+   "nombre": "Segura de la Sierra",
+   "slug": "segura-de-la-sierra",
+   "zona": "Jaén",
+   "borm": "Jaén 79. SEGURA DE LA SIERRA",
+   "fechas": [
+    "2027-05-14",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Siles",
+   "slug": "siles",
+   "zona": "Jaén",
+   "borm": "Jaén 80. SILES",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Sorihuela del Guadalimar",
+   "slug": "sorihuela-del-guadalimar",
+   "zona": "Jaén",
+   "borm": "Jaén 81. SORIHUELA DEL GUADALIMAR",
+   "fechas": [
+    "2027-02-05",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "Torreblascopedro",
+   "slug": "torreblascopedro",
+   "zona": "Jaén",
+   "borm": "Jaén 82. TORREBLASCOPEDRO",
+   "fechas": [
+    "2027-04-30",
+    "2027-05-14"
+   ]
+  },
+  {
+   "nombre": "Torredelcampo",
+   "slug": "torredelcampo",
+   "zona": "Jaén",
+   "borm": "Jaén 83. TORREDELCAMPO",
+   "fechas": [
+    "2027-06-10",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Torredonjimeno",
+   "slug": "torredonjimeno",
+   "zona": "Jaén",
+   "borm": "Jaén 84. TORREDONJIMENO",
+   "fechas": [
+    "2027-06-29",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Torreperogil",
+   "slug": "torreperogil",
+   "zona": "Jaén",
+   "borm": "Jaén 85. TORREPEROGIL",
+   "fechas": [
+    "2027-02-08",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Torres",
+   "slug": "torres",
+   "zona": "Jaén",
+   "borm": "Jaén 86. TORRES",
+   "fechas": [
+    "2027-04-26",
+    "2027-09-21"
+   ]
+  },
+  {
+   "nombre": "Torres de Albánchez",
+   "slug": "torres-de-albanchez",
+   "zona": "Jaén",
+   "borm": "Jaén 87. TORRES DE ALBÁNCHEZ",
+   "fechas": [
+    "2027-05-07",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Úbeda",
+   "slug": "ubeda",
+   "zona": "Jaén",
+   "borm": "Jaén 88. ÚBEDA",
+   "fechas": [
+    "2027-09-08",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Valdepeñas de Jaén",
+   "slug": "valdepenas-de-jaen",
+   "zona": "Jaén",
+   "borm": "Jaén 89. VALDEPEÑAS DE JAÉN",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-02"
+   ]
+  },
+  {
+   "nombre": "Vilches",
+   "slug": "vilches",
+   "zona": "Jaén",
+   "borm": "Jaén 90. VILCHES",
+   "fechas": [
+    "2027-05-10",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Villacarrillo",
+   "slug": "villacarrillo",
+   "zona": "Jaén",
+   "borm": "Jaén 91. VILLACARRILLO",
+   "fechas": [
+    "2027-05-03",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Villanueva de la Reina",
+   "slug": "villanueva-de-la-reina",
+   "zona": "Jaén",
+   "borm": "Jaén 92. VILLANUEVA DE LA REINA",
+   "fechas": [
+    "2027-05-07",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Villanueva del Arzobispo",
+   "slug": "villanueva-del-arzobispo",
+   "zona": "Jaén",
+   "borm": "Jaén 93. VILLANUEVA DEL ARZOBISPO",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Villardompardo",
+   "slug": "villardompardo",
+   "zona": "Jaén",
+   "borm": "Jaén 94. VILLARDOMPARDO",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Los Villares",
+   "slug": "los-villares",
+   "zona": "Jaén",
+   "borm": "Jaén 95. VILLARES, LOS",
+   "fechas": [
+    "2027-06-24",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Villarrodrigo",
+   "slug": "villarrodrigo",
+   "zona": "Jaén",
+   "borm": "Jaén 96. VILLARRODRIGO",
+   "fechas": [
+    "2027-08-24",
+    "2027-09-24"
+   ]
+  },
+  {
+   "nombre": "Villatorres",
+   "slug": "villatorres",
+   "zona": "Jaén",
+   "borm": "Jaén 97. VILLATORRES",
+   "fechas": [
+    "2027-04-26",
+    "2027-05-31"
+   ]
+  },
+  {
+   "nombre": "Alameda",
+   "slug": "alameda",
+   "zona": "Málaga",
+   "borm": "Málaga 1. ALAMEDA",
+   "fechas": [
+    "2027-05-15",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Alcaucín",
+   "slug": "alcaucin",
+   "zona": "Málaga",
+   "borm": "Málaga 2. ALCAUCÍN",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Alfarnate",
+   "slug": "alfarnate",
+   "zona": "Málaga",
+   "borm": "Málaga 3. ALFARNATE",
+   "fechas": [
+    "2027-06-14",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Alfarnatejo",
+   "slug": "alfarnatejo",
+   "zona": "Málaga",
+   "borm": "Málaga 4. ALFARNATEJO",
+   "fechas": [
+    "2027-09-29",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "Algarrobo",
+   "slug": "algarrobo",
+   "zona": "Málaga",
+   "borm": "Málaga 5. ALGARROBO",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Algatocín",
+   "slug": "algatocin",
+   "zona": "Málaga",
+   "borm": "Málaga 6. ALGATOCIN",
+   "fechas": [
+    "2027-10-04",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Alhaurín de la Torre",
+   "slug": "alhaurin-de-la-torre",
+   "zona": "Málaga",
+   "borm": "Málaga 7. ALHAURÍN DE LA TORRE",
+   "fechas": [
+    "2027-01-20",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Alhaurín el Grande",
+   "slug": "alhaurin-el-grande",
+   "zona": "Málaga",
+   "borm": "Málaga 8. ALHAURÍN EL GRANDE",
+   "fechas": [
+    "2027-05-03",
+    "2027-05-28"
+   ]
+  },
+  {
+   "nombre": "Almáchar",
+   "slug": "almachar",
+   "zona": "Málaga",
+   "borm": "Málaga 9. ALMÁCHAR",
+   "fechas": [
+    "2027-05-03",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Almargen",
+   "slug": "almargen",
+   "zona": "Málaga",
+   "borm": "Málaga 10. ALMARGEN",
+   "fechas": [
+    "2027-08-09",
+    "2027-09-27"
+   ]
+  },
+  {
+   "nombre": "Almogía",
+   "slug": "almogia",
+   "zona": "Málaga",
+   "borm": "Málaga 11. ALMOGÍA",
+   "fechas": [
+    "2027-03-29",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Álora",
+   "slug": "alora",
+   "zona": "Málaga",
+   "borm": "Málaga 12. ÁLORA",
+   "fechas": [
+    "2027-08-06",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Alozaina",
+   "slug": "alozaina",
+   "zona": "Málaga",
+   "borm": "Málaga 13. ALOZAINA",
+   "fechas": [
+    "2027-07-26",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Alpandeire",
+   "slug": "alpandeire",
+   "zona": "Málaga",
+   "borm": "Málaga 14. ALPANDEIRE",
+   "fechas": [
+    "2027-06-24",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Antequera",
+   "slug": "antequera",
+   "zona": "Málaga",
+   "borm": "Málaga 15. ANTEQUERA",
+   "fechas": [
+    "2027-08-20",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Árchez",
+   "slug": "archez",
+   "zona": "Málaga",
+   "borm": "Málaga 16. ÁRCHEZ",
+   "fechas": [
+    "2027-02-08",
+    "2027-07-12"
+   ]
+  },
+  {
+   "nombre": "Archidona",
+   "slug": "archidona",
+   "zona": "Málaga",
+   "borm": "Málaga 17. ARCHIDONA",
+   "fechas": [
+    "2027-05-15",
+    "2027-08-18"
+   ]
+  },
+  {
+   "nombre": "Ardales",
+   "slug": "ardales",
+   "zona": "Málaga",
+   "borm": "Málaga 18. ARDALES",
+   "fechas": [
+    "2027-05-15",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Arenas",
+   "slug": "arenas",
+   "zona": "Málaga",
+   "borm": "Málaga 19. ARENAS",
+   "fechas": [
+    "2027-08-09",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Arriate",
+   "slug": "arriate",
+   "zona": "Málaga",
+   "borm": "Málaga 20. ARRIATE",
+   "fechas": [
+    "2027-02-15",
+    "2027-06-29"
+   ]
+  },
+  {
+   "nombre": "Atajate",
+   "slug": "atajate",
+   "zona": "Málaga",
+   "borm": "Málaga 21. ATAJATE",
+   "fechas": [
+    "2027-10-11",
+    "2027-12-07"
+   ]
+  },
+  {
+   "nombre": "Benadalid",
+   "slug": "benadalid",
+   "zona": "Málaga",
+   "borm": "Málaga 22. BENADALID",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-08"
+   ]
+  },
+  {
+   "nombre": "Benahavís",
+   "slug": "benahavis",
+   "zona": "Málaga",
+   "borm": "Málaga 23. BENAHAVÍS",
+   "fechas": [
+    "2027-08-13",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Benalauría",
+   "slug": "benalauria",
+   "zona": "Málaga",
+   "borm": "Málaga 24. BENALAURÍA",
+   "fechas": [
+    "2027-08-05",
+    "2027-10-08"
+   ]
+  },
+  {
+   "nombre": "Benalmádena",
+   "slug": "benalmadena",
+   "zona": "Málaga",
+   "borm": "Málaga 25. BENALMÁDENA",
+   "fechas": [
+    "2027-06-24",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Benamargosa",
+   "slug": "benamargosa",
+   "zona": "Málaga",
+   "borm": "Málaga 26. BENAMARGOSA",
+   "fechas": [
+    "2027-01-20",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Benamocarra",
+   "slug": "benamocarra",
+   "zona": "Málaga",
+   "borm": "Málaga 27. BENAMOCARRA",
+   "fechas": [
+    "2027-05-17",
+    "2027-10-18"
+   ]
+  },
+  {
+   "nombre": "Benaoján",
+   "slug": "benaojan",
+   "zona": "Málaga",
+   "borm": "Málaga 28. BENAOJÁN",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Benarrabá",
+   "slug": "benarraba",
+   "zona": "Málaga",
+   "borm": "Málaga 29. BENARRABÁ",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "El Borge",
+   "slug": "el-borge",
+   "zona": "Málaga",
+   "borm": "Málaga 30. BORGE, EL",
+   "fechas": [
+    "2027-03-29",
+    "2027-04-26"
+   ]
+  },
+  {
+   "nombre": "El Burgo",
+   "slug": "el-burgo",
+   "zona": "Málaga",
+   "borm": "Málaga 31. BURGO, EL",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Campillos",
+   "slug": "campillos",
+   "zona": "Málaga",
+   "borm": "Málaga 32. CAMPILLOS",
+   "fechas": [
+    "2027-07-12",
+    "2027-11-08"
+   ]
+  },
+  {
+   "nombre": "Canillas de Aceituno",
+   "slug": "canillas-de-aceituno",
+   "zona": "Málaga",
+   "borm": "Málaga 33. CANILLAS DE ACEITUNO",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Canillas de Albaida",
+   "slug": "canillas-de-albaida",
+   "zona": "Málaga",
+   "borm": "Málaga 34. CANILLAS DE ALBAIDA",
+   "fechas": [
+    "2027-08-02",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Cañete la Real",
+   "slug": "canete-la-real",
+   "zona": "Málaga",
+   "borm": "Málaga 35. CAÑETE LA REAL",
+   "fechas": [
+    "2027-01-20",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Carratraca",
+   "slug": "carratraca",
+   "zona": "Málaga",
+   "borm": "Málaga 36. CARRATRACA",
+   "fechas": [
+    "2027-08-13",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Cartajima",
+   "slug": "cartajima",
+   "zona": "Málaga",
+   "borm": "Málaga 37. CARTAJIMA",
+   "fechas": [
+    "2027-08-17",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Cártama",
+   "slug": "cartama",
+   "zona": "Málaga",
+   "borm": "Málaga 38. CÁRTAMA",
+   "fechas": [
+    "2027-04-23",
+    "2027-05-15"
+   ]
+  },
+  {
+   "nombre": "Casabermeja",
+   "slug": "casabermeja",
+   "zona": "Málaga",
+   "borm": "Málaga 39. CASABERMEJA",
+   "fechas": [
+    "2027-01-25",
+    "2027-05-28"
+   ]
+  },
+  {
+   "nombre": "Casarabonela",
+   "slug": "casarabonela",
+   "zona": "Málaga",
+   "borm": "Málaga 40. CASARABONELA",
+   "fechas": [
+    "2027-08-02",
+    "2027-12-13"
+   ]
+  },
+  {
+   "nombre": "Casares",
+   "slug": "casares",
+   "zona": "Málaga",
+   "borm": "Málaga 41. CASARES",
+   "fechas": [
+    "2027-08-02",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Coín",
+   "slug": "coin",
+   "zona": "Málaga",
+   "borm": "Málaga 42. COÍN",
+   "fechas": [
+    "2027-05-03",
+    "2027-06-07"
+   ]
+  },
+  {
+   "nombre": "Colmenar",
+   "slug": "colmenar",
+   "zona": "Málaga",
+   "borm": "Málaga 43. COLMENAR",
+   "fechas": [
+    "2027-02-08",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Comares",
+   "slug": "comares",
+   "zona": "Málaga",
+   "borm": "Málaga 44. COMARES",
+   "fechas": [
+    "2027-01-18",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Cómpeta",
+   "slug": "competa",
+   "zona": "Málaga",
+   "borm": "Málaga 45. CÓMPETA",
+   "fechas": [
+    "2027-03-29",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Cortes de la Frontera",
+   "slug": "cortes-de-la-frontera",
+   "zona": "Málaga",
+   "borm": "Málaga 46. CORTES DE LA FRONTERA",
+   "fechas": [
+    "2027-08-20",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Cuevas Bajas",
+   "slug": "cuevas-bajas",
+   "zona": "Málaga",
+   "borm": "Málaga 47. CUEVAS BAJAS",
+   "fechas": [
+    "2027-06-24",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Cuevas de San Marcos",
+   "slug": "cuevas-de-san-marcos",
+   "zona": "Málaga",
+   "borm": "Málaga 48. CUEVAS DE SAN MARCOS",
+   "fechas": [
+    "2027-04-26",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Cuevas del Becerro",
+   "slug": "cuevas-del-becerro",
+   "zona": "Málaga",
+   "borm": "Málaga 49. CUEVAS DEL BECERRO",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Cútar",
+   "slug": "cutar",
+   "zona": "Málaga",
+   "borm": "Málaga 50. CÚTAR",
+   "fechas": [
+    "2027-05-28",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Estepona",
+   "slug": "estepona",
+   "zona": "Málaga",
+   "borm": "Málaga 51. ESTEPONA",
+   "fechas": [
+    "2027-05-15",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Faraján",
+   "slug": "farajan",
+   "zona": "Málaga",
+   "borm": "Málaga 52. FARAJÁN",
+   "fechas": [
+    "2027-08-09",
+    "2027-12-09"
+   ]
+  },
+  {
+   "nombre": "Frigiliana",
+   "slug": "frigiliana",
+   "zona": "Málaga",
+   "borm": "Málaga 53. FRIGILIANA",
+   "fechas": [
+    "2027-01-20",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Fuengirola",
+   "slug": "fuengirola",
+   "zona": "Málaga",
+   "borm": "Málaga 54. FUENGIROLA",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Fuente de Piedra",
+   "slug": "fuente-de-piedra",
+   "zona": "Málaga",
+   "borm": "Málaga 55. FUENTE DE PIEDRA",
+   "fechas": [
+    "2027-07-23",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Gaucín",
+   "slug": "gaucin",
+   "zona": "Málaga",
+   "borm": "Málaga 56. GAUCÍN",
+   "fechas": [
+    "2027-08-09",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Genalguacil",
+   "slug": "genalguacil",
+   "zona": "Málaga",
+   "borm": "Málaga 57. GENALGUACIL",
+   "fechas": [
+    "2027-04-29",
+    "2027-04-30"
+   ]
+  },
+  {
+   "nombre": "Guaro",
+   "slug": "guaro",
+   "zona": "Málaga",
+   "borm": "Málaga 58. GUARO",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Humilladero",
+   "slug": "humilladero",
+   "zona": "Málaga",
+   "borm": "Málaga 59. HUMILLADERO",
+   "fechas": [
+    "2027-06-24",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Igualeja",
+   "slug": "igualeja",
+   "zona": "Málaga",
+   "borm": "Málaga 60. IGUALEJA",
+   "fechas": [
+    "2027-03-12",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "Istán",
+   "slug": "istan",
+   "zona": "Málaga",
+   "borm": "Málaga 61. ISTÁN",
+   "fechas": [
+    "2027-09-29",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Iznate",
+   "slug": "iznate",
+   "zona": "Málaga",
+   "borm": "Málaga 62. IZNATE",
+   "fechas": [
+    "2027-03-19",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "Jimera de Líbar",
+   "slug": "jimera-de-libar",
+   "zona": "Málaga",
+   "borm": "Málaga 63. JIMERA DE LÍBAR",
+   "fechas": [
+    "2027-08-06",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Jubrique",
+   "slug": "jubrique",
+   "zona": "Málaga",
+   "borm": "Málaga 64. JUBRIQUE",
+   "fechas": [
+    "2027-10-01",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Júzcar",
+   "slug": "juzcar",
+   "zona": "Málaga",
+   "borm": "Málaga 65. JÚZCAR",
+   "fechas": [
+    "2027-03-19",
+    "2027-03-29"
+   ]
+  },
+  {
+   "nombre": "Macharaviaya",
+   "slug": "macharaviaya",
+   "zona": "Málaga",
+   "borm": "Málaga 66. MACHARAVIAYA",
+   "fechas": [
+    "2027-08-20",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Málaga",
+   "slug": "malaga",
+   "zona": "Málaga",
+   "borm": "Málaga 67. MÁLAGA",
+   "fechas": [
+    "2027-08-19",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Manilva",
+   "slug": "manilva",
+   "zona": "Málaga",
+   "borm": "Málaga 68. MANILVA",
+   "fechas": [
+    "2027-07-16",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Marbella",
+   "slug": "marbella",
+   "zona": "Málaga",
+   "borm": "Málaga 69. MARBELLA",
+   "fechas": [
+    "2027-06-11",
+    "2027-10-19"
+   ]
+  },
+  {
+   "nombre": "Mijas",
+   "slug": "mijas",
+   "zona": "Málaga",
+   "borm": "Málaga 70. MIJAS",
+   "fechas": [
+    "2027-09-08",
+    "2027-10-15"
+   ]
+  },
+  {
+   "nombre": "Moclinejo",
+   "slug": "moclinejo",
+   "zona": "Málaga",
+   "borm": "Málaga 71. MOCLINEJO",
+   "fechas": [
+    "2027-07-26",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "Mollina",
+   "slug": "mollina",
+   "zona": "Málaga",
+   "borm": "Málaga 72. MOLLINA",
+   "fechas": [
+    "2027-05-10",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Monda",
+   "slug": "monda",
+   "zona": "Málaga",
+   "borm": "Málaga 73. MONDA",
+   "fechas": [
+    "2027-08-13",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Montecorto",
+   "slug": "montecorto",
+   "zona": "Málaga",
+   "borm": "Málaga 74. MONTECORTO",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-18"
+   ]
+  },
+  {
+   "nombre": "Montejaque",
+   "slug": "montejaque",
+   "zona": "Málaga",
+   "borm": "Málaga 75. MONTEJAQUE",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Nerja",
+   "slug": "nerja",
+   "zona": "Málaga",
+   "borm": "Málaga 76. NERJA",
+   "fechas": [
+    "2027-06-24",
+    "2027-07-16"
+   ]
+  },
+  {
+   "nombre": "Ojén",
+   "slug": "ojen",
+   "zona": "Málaga",
+   "borm": "Málaga 77. OJÉN",
+   "fechas": [
+    "2027-10-11",
+    "2027-10-13"
+   ]
+  },
+  {
+   "nombre": "Parauta",
+   "slug": "parauta",
+   "zona": "Málaga",
+   "borm": "Málaga 78. PARAUTA",
+   "fechas": [
+    "2027-07-30",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Periana",
+   "slug": "periana",
+   "zona": "Málaga",
+   "borm": "Málaga 79. PERIANA",
+   "fechas": [
+    "2027-05-14",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Pizarra",
+   "slug": "pizarra",
+   "zona": "Málaga",
+   "borm": "Málaga 80. PIZARRA",
+   "fechas": [
+    "2027-01-19",
+    "2027-08-19"
+   ]
+  },
+  {
+   "nombre": "Pujerra",
+   "slug": "pujerra",
+   "zona": "Málaga",
+   "borm": "Málaga 81. PUJERRA",
+   "fechas": [
+    "2027-06-13",
+    "2027-11-03"
+   ]
+  },
+  {
+   "nombre": "Rincón de la Victoria",
+   "slug": "rincon-de-la-victoria",
+   "zona": "Málaga",
+   "borm": "Málaga 82. RINCÓN DE LA VICTORIA",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Riogordo",
+   "slug": "riogordo",
+   "zona": "Málaga",
+   "borm": "Málaga 83. RIOGORDO",
+   "fechas": [
+    "2027-05-31",
+    "2027-08-17"
+   ]
+  },
+  {
+   "nombre": "Ronda",
+   "slug": "ronda",
+   "zona": "Málaga",
+   "borm": "Málaga 84. RONDA",
+   "fechas": [
+    "2027-01-25",
+    "2027-09-02"
+   ]
+  },
+  {
+   "nombre": "Salares",
+   "slug": "salares",
+   "zona": "Málaga",
+   "borm": "Málaga 85. SALARES",
+   "fechas": [
+    "2027-01-25",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Sayalonga",
+   "slug": "sayalonga",
+   "zona": "Málaga",
+   "borm": "Málaga 86. SAYALONGA",
+   "fechas": [
+    "2027-07-19",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Sedella",
+   "slug": "sedella",
+   "zona": "Málaga",
+   "borm": "Málaga 87. SEDELLA",
+   "fechas": [
+    "2027-01-18",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Serrato",
+   "slug": "serrato",
+   "zona": "Málaga",
+   "borm": "Málaga 88. SERRATO",
+   "fechas": [
+    "2027-03-19",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Sierra de Yeguas",
+   "slug": "sierra-de-yeguas",
+   "zona": "Málaga",
+   "borm": "Málaga 89. SIERRA DE YEGUAS",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "Teba",
+   "slug": "teba",
+   "zona": "Málaga",
+   "borm": "Málaga 90. TEBA",
+   "fechas": [
+    "2027-08-10",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Tolox",
+   "slug": "tolox",
+   "zona": "Málaga",
+   "borm": "Málaga 91. TOLOX",
+   "fechas": [
+    "2027-02-09",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Torremolinos",
+   "slug": "torremolinos",
+   "zona": "Málaga",
+   "borm": "Málaga 92. TORREMOLINOS",
+   "fechas": [
+    "2027-07-16",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Torrox",
+   "slug": "torrox",
+   "zona": "Málaga",
+   "borm": "Málaga 93. TORROX",
+   "fechas": [
+    "2027-08-05",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Totalán",
+   "slug": "totalan",
+   "zona": "Málaga",
+   "borm": "Málaga 94. TOTALÁN",
+   "fechas": [
+    "2027-05-17",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Valle de Abdalajís",
+   "slug": "valle-de-abdalajis",
+   "zona": "Málaga",
+   "borm": "Málaga 95. VALLE DE ABDALAJIS",
+   "fechas": [
+    "2027-03-19",
+    "2027-08-10"
+   ]
+  },
+  {
+   "nombre": "Vélez-Málaga",
+   "slug": "velez-malaga",
+   "zona": "Málaga",
+   "borm": "Málaga 96. VÉLEZ-MÁLAGA",
+   "fechas": [
+    "2027-07-26",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Villanueva de Algaidas",
+   "slug": "villanueva-de-algaidas",
+   "zona": "Málaga",
+   "borm": "Málaga 97. VILLANUEVA DE ALGAIDAS",
+   "fechas": [
+    "2027-04-26",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Villanueva de la Concepción",
+   "slug": "villanueva-de-la-concepcion",
+   "zona": "Málaga",
+   "borm": "Málaga 98. VILLANUEVA DE LA CONCEPCIÓN",
+   "fechas": [
+    "2027-05-17",
+    "2027-11-03"
+   ]
+  },
+  {
+   "nombre": "Villanueva de Tapia",
+   "slug": "villanueva-de-tapia",
+   "zona": "Málaga",
+   "borm": "Málaga 99. VILLANUEVA DE TAPIA",
+   "fechas": [
+    "2027-06-14",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Villanueva del Rosario",
+   "slug": "villanueva-del-rosario",
+   "zona": "Málaga",
+   "borm": "Málaga 100. VILLANUEVA DEL ROSARIO",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Villanueva del Trabuco",
+   "slug": "villanueva-del-trabuco",
+   "zona": "Málaga",
+   "borm": "Málaga 101. VILLANUEVA DEL TRABUCO",
+   "fechas": [
+    "2027-08-27",
+    "2027-09-15"
+   ]
+  },
+  {
+   "nombre": "La Viñuela",
+   "slug": "la-vinuela",
+   "zona": "Málaga",
+   "borm": "Málaga 102. VIÑUELA, LA",
+   "fechas": [
+    "2027-05-31",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Yunquera",
+   "slug": "yunquera",
+   "zona": "Málaga",
+   "borm": "Málaga 103. YUNQUERA",
+   "fechas": [
+    "2027-05-27",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Alanís de la Sierra",
+   "slug": "alanis-de-la-sierra",
+   "zona": "Sevilla",
+   "borm": "Sevilla 1. ALANÍS DE LA SIERRA",
+   "fechas": [
+    "2027-05-31",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Albaida del Aljarafe",
+   "slug": "albaida-del-aljarafe",
+   "zona": "Sevilla",
+   "borm": "Sevilla 2. ALBAIDA DEL ALJARAFE",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Alcalá de Guadaíra",
+   "slug": "alcala-de-guadaira",
+   "zona": "Sevilla",
+   "borm": "Sevilla 3. ALCALÁ DE GUADAÍRA",
+   "fechas": [
+    "2027-06-04",
+    "2027-09-21"
+   ]
+  },
+  {
+   "nombre": "Alcalá del Río",
+   "slug": "alcala-del-rio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 4. ALCALÁ DEL RÍO",
+   "fechas": [
+    "2027-09-09",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Alcolea del Río",
+   "slug": "alcolea-del-rio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 5. ALCOLEA DEL RÍO",
+   "fechas": [
+    "2027-05-10",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "La Algaba",
+   "slug": "la-algaba",
+   "zona": "Sevilla",
+   "borm": "Sevilla 6. ALGABA, LA",
+   "fechas": [
+    "2027-06-07",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Almadén de la Plata",
+   "slug": "almaden-de-la-plata",
+   "zona": "Sevilla",
+   "borm": "Sevilla 7. ALMADÉN DE LA PLATA",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Almensilla",
+   "slug": "almensilla",
+   "zona": "Sevilla",
+   "borm": "Sevilla 8. ALMENSILLA",
+   "fechas": [
+    "2027-06-28",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Arahal",
+   "slug": "arahal",
+   "zona": "Sevilla",
+   "borm": "Sevilla 9. ARAHAL",
+   "fechas": [
+    "2027-07-22",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Aznalcázar",
+   "slug": "aznalcazar",
+   "zona": "Sevilla",
+   "borm": "Sevilla 10. AZNALCÁZAR",
+   "fechas": [
+    "2027-05-17",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Badolatosa",
+   "slug": "badolatosa",
+   "zona": "Sevilla",
+   "borm": "Sevilla 11. BADOLATOSA",
+   "fechas": [
+    "2027-08-06",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Benacazón",
+   "slug": "benacazon",
+   "zona": "Sevilla",
+   "borm": "Sevilla 12. BENACAZÓN",
+   "fechas": [
+    "2027-08-05",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Bollullos de la Mitación",
+   "slug": "bollullos-de-la-mitacion",
+   "zona": "Sevilla",
+   "borm": "Sevilla 13. BOLLULLOS DE LA MITACIÓN",
+   "fechas": [
+    "2027-09-17",
+    "2027-10-25"
+   ]
+  },
+  {
+   "nombre": "Bormujos",
+   "slug": "bormujos",
+   "zona": "Sevilla",
+   "borm": "Sevilla 14. BORMUJOS",
+   "fechas": [
+    "2027-05-12",
+    "2027-08-27"
+   ]
+  },
+  {
+   "nombre": "Brenes",
+   "slug": "brenes",
+   "zona": "Sevilla",
+   "borm": "Sevilla 15. BRENES",
+   "fechas": [
+    "2027-05-27",
+    "2027-10-08"
+   ]
+  },
+  {
+   "nombre": "Burguillos",
+   "slug": "burguillos",
+   "zona": "Sevilla",
+   "borm": "Sevilla 16. BURGUILLOS",
+   "fechas": [
+    "2027-06-11",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Las Cabezas de San Juan",
+   "slug": "las-cabezas-de-san-juan",
+   "zona": "Sevilla",
+   "borm": "Sevilla 17. CABEZAS DE SAN JUAN, LAS",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Camas",
+   "slug": "camas",
+   "zona": "Sevilla",
+   "borm": "Sevilla 18. CAMAS",
+   "fechas": [
+    "2027-03-19",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "La Campana",
+   "slug": "la-campana",
+   "zona": "Sevilla",
+   "borm": "Sevilla 19. CAMPANA, LA",
+   "fechas": [
+    "2027-05-10",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Cantillana",
+   "slug": "cantillana",
+   "zona": "Sevilla",
+   "borm": "Sevilla 20. CANTILLANA",
+   "fechas": [
+    "2027-03-19",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Cañada Rosal",
+   "slug": "canada-rosal",
+   "zona": "Sevilla",
+   "borm": "Sevilla 21. CAÑADA ROSAL",
+   "fechas": [
+    "2027-07-26",
+    "2027-08-27"
+   ]
+  },
+  {
+   "nombre": "Carmona",
+   "slug": "carmona",
+   "zona": "Sevilla",
+   "borm": "Sevilla 22. CARMONA",
+   "fechas": [
+    "2027-05-14",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Carrión de los Céspedes",
+   "slug": "carrion-de-los-cespedes",
+   "zona": "Sevilla",
+   "borm": "Sevilla 23. CARRIÓN DE LOS CÉSPEDES",
+   "fechas": [
+    "2027-05-27",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "Casariche",
+   "slug": "casariche",
+   "zona": "Sevilla",
+   "borm": "Sevilla 24. CASARICHE",
+   "fechas": [
+    "2027-03-29",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Castilblanco de los Arroyos",
+   "slug": "castilblanco-de-los-arroyos",
+   "zona": "Sevilla",
+   "borm": "Sevilla 25. CASTILBLANCO DE LOS ARROYOS",
+   "fechas": [
+    "2027-08-30",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Castilleja de Guzmán",
+   "slug": "castilleja-de-guzman",
+   "zona": "Sevilla",
+   "borm": "Sevilla 26. CASTILLEJA DE GUZMÁN",
+   "fechas": [
+    "2027-06-28",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Castilleja de la Cuesta",
+   "slug": "castilleja-de-la-cuesta",
+   "zona": "Sevilla",
+   "borm": "Sevilla 27. CASTILLEJA DE LA CUESTA",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Castilleja del Campo",
+   "slug": "castilleja-del-campo",
+   "zona": "Sevilla",
+   "borm": "Sevilla 28. CASTILLEJA DEL CAMPO",
+   "fechas": [
+    "2027-05-27",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "El Castillo de las Guardas",
+   "slug": "el-castillo-de-las-guardas",
+   "zona": "Sevilla",
+   "borm": "Sevilla 29. CASTILLO DE LAS GUARDAS, EL",
+   "fechas": [
+    "2027-06-24",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Cazalla de la Sierra",
+   "slug": "cazalla-de-la-sierra",
+   "zona": "Sevilla",
+   "borm": "Sevilla 30. CAZALLA DE LA SIERRA",
+   "fechas": [
+    "2027-02-05",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Coria del Río",
+   "slug": "coria-del-rio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 31. CORIA DEL RÍO",
+   "fechas": [
+    "2027-09-08",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Coripe",
+   "slug": "coripe",
+   "zona": "Sevilla",
+   "borm": "Sevilla 32. CORIPE",
+   "fechas": [
+    "2027-05-10",
+    "2027-06-29"
+   ]
+  },
+  {
+   "nombre": "El Coronil",
+   "slug": "el-coronil",
+   "zona": "Sevilla",
+   "borm": "Sevilla 33. CORONIL, EL",
+   "fechas": [
+    "2027-08-12",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "Los Corrales",
+   "slug": "los-corrales",
+   "zona": "Sevilla",
+   "borm": "Sevilla 34. CORRALES, LOS",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "El Cuervo de Sevilla",
+   "slug": "el-cuervo-de-sevilla",
+   "zona": "Sevilla",
+   "borm": "Sevilla 35. CUERVO DE SEVILLA, EL",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Dos Hermanas",
+   "slug": "dos-hermanas",
+   "zona": "Sevilla",
+   "borm": "Sevilla 36. DOS HERMANAS",
+   "fechas": [
+    "2027-04-29",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Écija",
+   "slug": "ecija",
+   "zona": "Sevilla",
+   "borm": "Sevilla 37. ÉCIJA",
+   "fechas": [
+    "2027-09-08",
+    "2027-09-17"
+   ]
+  },
+  {
+   "nombre": "Espartinas",
+   "slug": "espartinas",
+   "zona": "Sevilla",
+   "borm": "Sevilla 38. ESPARTINAS",
+   "fechas": [
+    "2027-05-12",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Estepa",
+   "slug": "estepa",
+   "zona": "Sevilla",
+   "borm": "Sevilla 39. ESTEPA",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Fuentes de Andalucía",
+   "slug": "fuentes-de-andalucia",
+   "zona": "Sevilla",
+   "borm": "Sevilla 40. FUENTES DE ANDALUCÍA",
+   "fechas": [
+    "2027-02-08",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "El Garrobo",
+   "slug": "el-garrobo",
+   "zona": "Sevilla",
+   "borm": "Sevilla 41. GARROBO, EL",
+   "fechas": [
+    "2027-08-23",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Gelves",
+   "slug": "gelves",
+   "zona": "Sevilla",
+   "borm": "Sevilla 42. GELVES",
+   "fechas": [
+    "2027-04-16",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Gerena",
+   "slug": "gerena",
+   "zona": "Sevilla",
+   "borm": "Sevilla 43. GERENA",
+   "fechas": [
+    "2027-05-28",
+    "2027-05-31"
+   ]
+  },
+  {
+   "nombre": "Gilena",
+   "slug": "gilena",
+   "zona": "Sevilla",
+   "borm": "Sevilla 44. GILENA",
+   "fechas": [
+    "2027-10-07",
+    "2027-12-29"
+   ]
+  },
+  {
+   "nombre": "Gines",
+   "slug": "gines",
+   "zona": "Sevilla",
+   "borm": "Sevilla 45. GINES",
+   "fechas": [
+    "2027-05-12",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Guadalcanal",
+   "slug": "guadalcanal",
+   "zona": "Sevilla",
+   "borm": "Sevilla 46. GUADALCANAL",
+   "fechas": [
+    "2027-03-29",
+    "2027-08-30"
+   ]
+  },
+  {
+   "nombre": "Guillena",
+   "slug": "guillena",
+   "zona": "Sevilla",
+   "borm": "Sevilla 47. GUILLENA",
+   "fechas": [
+    "2027-03-29",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Herrera",
+   "slug": "herrera",
+   "zona": "Sevilla",
+   "borm": "Sevilla 48. HERRERA",
+   "fechas": [
+    "2027-06-25",
+    "2027-08-06"
+   ]
+  },
+  {
+   "nombre": "Huévar del Aljarafe",
+   "slug": "huevar-del-aljarafe",
+   "zona": "Sevilla",
+   "borm": "Sevilla 49. HUEVAR DEL ALJARAFE",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-17"
+   ]
+  },
+  {
+   "nombre": "Isla Mayor",
+   "slug": "isla-mayor",
+   "zona": "Sevilla",
+   "borm": "Sevilla 50. ISLA MAYOR",
+   "fechas": [
+    "2027-07-16",
+    "2027-09-29"
+   ]
+  },
+  {
+   "nombre": "Lantejuela",
+   "slug": "lantejuela",
+   "zona": "Sevilla",
+   "borm": "Sevilla 51. LANTEJUELA",
+   "fechas": [
+    "2027-05-31",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Lebrija",
+   "slug": "lebrija",
+   "zona": "Sevilla",
+   "borm": "Sevilla 52. LEBRIJA",
+   "fechas": [
+    "2027-09-09",
+    "2027-09-10"
+   ]
+  },
+  {
+   "nombre": "Lora de Estepa",
+   "slug": "lora-de-estepa",
+   "zona": "Sevilla",
+   "borm": "Sevilla 53. LORA DE ESTEPA",
+   "fechas": [
+    "2027-09-29",
+    "2027-10-01"
+   ]
+  },
+  {
+   "nombre": "Lora del Río",
+   "slug": "lora-del-rio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 54. LORA DEL RÍO",
+   "fechas": [
+    "2027-05-27",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "La Luisiana",
+   "slug": "la-luisiana",
+   "zona": "Sevilla",
+   "borm": "Sevilla 55. LUISIANA, LA",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-13"
+   ]
+  },
+  {
+   "nombre": "El Madroño",
+   "slug": "el-madrono",
+   "zona": "Sevilla",
+   "borm": "Sevilla 56. MADROÑO, EL",
+   "fechas": [
+    "2027-02-08",
+    "2027-05-28"
+   ]
+  },
+  {
+   "nombre": "Mairena del Alcor",
+   "slug": "mairena-del-alcor",
+   "zona": "Sevilla",
+   "borm": "Sevilla 57. MAIRENA DEL ALCOR",
+   "fechas": [
+    "2027-04-12",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Mairena del Aljarafe",
+   "slug": "mairena-del-aljarafe",
+   "zona": "Sevilla",
+   "borm": "Sevilla 58. MAIRENA DEL ALJARAFE",
+   "fechas": [
+    "2027-01-23",
+    "2027-06-25"
+   ]
+  },
+  {
+   "nombre": "Marchena",
+   "slug": "marchena",
+   "zona": "Sevilla",
+   "borm": "Sevilla 59. MARCHENA",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Martín de la Jara",
+   "slug": "martin-de-la-jara",
+   "zona": "Sevilla",
+   "borm": "Sevilla 60. MARTÍN DE LA JARA",
+   "fechas": [
+    "2027-07-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Los Molares",
+   "slug": "los-molares",
+   "zona": "Sevilla",
+   "borm": "Sevilla 61. MOLARES, LOS",
+   "fechas": [
+    "2027-05-10",
+    "2027-07-29"
+   ]
+  },
+  {
+   "nombre": "Montellano",
+   "slug": "montellano",
+   "zona": "Sevilla",
+   "borm": "Sevilla 62. MONTELLANO",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-09"
+   ]
+  },
+  {
+   "nombre": "Morón de la Frontera",
+   "slug": "moron-de-la-frontera",
+   "zona": "Sevilla",
+   "borm": "Sevilla 63. MORÓN DE LA FRONTERA",
+   "fechas": [
+    "2027-09-17",
+    "2027-09-20"
+   ]
+  },
+  {
+   "nombre": "Las Navas de la Concepción",
+   "slug": "las-navas-de-la-concepcion",
+   "zona": "Sevilla",
+   "borm": "Sevilla 64. NAVAS DE LA CONCEPCIÓN, LAS",
+   "fechas": [
+    "2027-06-29",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Olivares",
+   "slug": "olivares",
+   "zona": "Sevilla",
+   "borm": "Sevilla 65. OLIVARES",
+   "fechas": [
+    "2027-05-27",
+    "2027-08-05"
+   ]
+  },
+  {
+   "nombre": "Osuna",
+   "slug": "osuna",
+   "zona": "Sevilla",
+   "borm": "Sevilla 66. OSUNA",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Los Palacios y Villafranca",
+   "slug": "los-palacios-y-villafranca",
+   "zona": "Sevilla",
+   "borm": "Sevilla 67. PALACIOS Y VILLAFRANCA, LOS",
+   "fechas": [
+    "2027-08-05",
+    "2027-09-23"
+   ]
+  },
+  {
+   "nombre": "El Palmar de Troya",
+   "slug": "el-palmar-de-troya",
+   "zona": "Sevilla",
+   "borm": "Sevilla 68. PALMAR DE TROYA, EL",
+   "fechas": [
+    "2027-07-16",
+    "2027-10-02"
+   ]
+  },
+  {
+   "nombre": "Palomares del Río",
+   "slug": "palomares-del-rio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 69. PALOMARES DEL RÍO",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-06"
+   ]
+  },
+  {
+   "nombre": "Paradas",
+   "slug": "paradas",
+   "zona": "Sevilla",
+   "borm": "Sevilla 70. PARADAS",
+   "fechas": [
+    "2027-05-10",
+    "2027-07-15"
+   ]
+  },
+  {
+   "nombre": "Pedrera",
+   "slug": "pedrera",
+   "zona": "Sevilla",
+   "borm": "Sevilla 71. PEDRERA",
+   "fechas": [
+    "2027-02-11",
+    "2027-06-14"
+   ]
+  },
+  {
+   "nombre": "El Pedroso",
+   "slug": "el-pedroso",
+   "zona": "Sevilla",
+   "borm": "Sevilla 72. PEDROSO, EL",
+   "fechas": [
+    "2027-08-02",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Peñaflor",
+   "slug": "penaflor",
+   "zona": "Sevilla",
+   "borm": "Sevilla 73. PEÑAFLOR",
+   "fechas": [
+    "2027-09-08",
+    "2027-11-02"
+   ]
+  },
+  {
+   "nombre": "Pilas",
+   "slug": "pilas",
+   "zona": "Sevilla",
+   "borm": "Sevilla 74. PILAS",
+   "fechas": [
+    "2027-03-29",
+    "2027-06-28"
+   ]
+  },
+  {
+   "nombre": "Pruna",
+   "slug": "pruna",
+   "zona": "Sevilla",
+   "borm": "Sevilla 75. PRUNA",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-23"
+   ]
+  },
+  {
+   "nombre": "La Puebla de Cazalla",
+   "slug": "la-puebla-de-cazalla",
+   "zona": "Sevilla",
+   "borm": "Sevilla 76. PUEBLA DE CAZALLA, LA",
+   "fechas": [
+    "2027-01-05",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "La Puebla de los Infantes",
+   "slug": "la-puebla-de-los-infantes",
+   "zona": "Sevilla",
+   "borm": "Sevilla 77. PUEBLA DE LOS INFANTES, LA",
+   "fechas": [
+    "2027-06-07",
+    "2027-08-19"
+   ]
+  },
+  {
+   "nombre": "La Puebla del Río",
+   "slug": "la-puebla-del-rio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 78. PUEBLA DEL RÍO, LA",
+   "fechas": [
+    "2027-01-20",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "El Real de la Jara",
+   "slug": "el-real-de-la-jara",
+   "zona": "Sevilla",
+   "borm": "Sevilla 79. REAL DE LA JARA, EL",
+   "fechas": [
+    "2027-08-23",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "La Rinconada",
+   "slug": "la-rinconada",
+   "zona": "Sevilla",
+   "borm": "Sevilla 80. RINCONADA, LA",
+   "fechas": [
+    "2027-03-19",
+    "2027-09-15"
+   ]
+  },
+  {
+   "nombre": "La Roda de Andalucía",
+   "slug": "la-roda-de-andalucia",
+   "zona": "Sevilla",
+   "borm": "Sevilla 81. RODA DE ANDALUCÍA, LA",
+   "fechas": [
+    "2027-07-02",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "El Ronquillo",
+   "slug": "el-ronquillo",
+   "zona": "Sevilla",
+   "borm": "Sevilla 82. RONQUILLO, EL",
+   "fechas": [
+    "2027-08-06",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "El Rubio",
+   "slug": "el-rubio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 83. RUBIO, EL",
+   "fechas": [
+    "2027-05-03",
+    "2027-08-02"
+   ]
+  },
+  {
+   "nombre": "Salteras",
+   "slug": "salteras",
+   "zona": "Sevilla",
+   "borm": "Sevilla 84. SALTERAS",
+   "fechas": [
+    "2027-02-02",
+    "2027-02-08"
+   ]
+  },
+  {
+   "nombre": "San Juan de Aznalfarache",
+   "slug": "san-juan-de-aznalfarache",
+   "zona": "Sevilla",
+   "borm": "Sevilla 85. SAN JUAN DE AZNALFARACHE",
+   "fechas": [
+    "2027-05-27",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Sanlúcar la Mayor",
+   "slug": "sanlucar-la-mayor",
+   "zona": "Sevilla",
+   "borm": "Sevilla 86. SANLÚCAR LA MAYOR",
+   "fechas": [
+    "2027-04-30",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Santiponce",
+   "slug": "santiponce",
+   "zona": "Sevilla",
+   "borm": "Sevilla 87. SANTIPONCE",
+   "fechas": [
+    "2027-10-01",
+    "2027-10-04"
+   ]
+  },
+  {
+   "nombre": "El Saucejo",
+   "slug": "el-saucejo",
+   "zona": "Sevilla",
+   "borm": "Sevilla 88. SAUCEJO, EL",
+   "fechas": [
+    "2027-04-26",
+    "2027-10-07"
+   ]
+  },
+  {
+   "nombre": "Sevilla",
+   "slug": "sevilla",
+   "zona": "Sevilla",
+   "borm": "Sevilla 89. SEVILLA",
+   "fechas": [
+    "2027-04-14",
+    "2027-05-27"
+   ]
+  },
+  {
+   "nombre": "Tocina",
+   "slug": "tocina",
+   "zona": "Sevilla",
+   "borm": "Sevilla 90. TOCINA",
+   "fechas": [
+    "2027-05-13",
+    "2027-09-14"
+   ]
+  },
+  {
+   "nombre": "Tomares",
+   "slug": "tomares",
+   "zona": "Sevilla",
+   "borm": "Sevilla 91. TOMARES",
+   "fechas": [
+    "2027-05-27",
+    "2027-09-03"
+   ]
+  },
+  {
+   "nombre": "Umbrete",
+   "slug": "umbrete",
+   "zona": "Sevilla",
+   "borm": "Sevilla 92. UMBRETE",
+   "fechas": [
+    "2027-05-17",
+    "2027-08-24"
+   ]
+  },
+  {
+   "nombre": "Utrera",
+   "slug": "utrera",
+   "zona": "Sevilla",
+   "borm": "Sevilla 93. UTRERA",
+   "fechas": [
+    "2027-06-24",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "Valencina de la Concepción",
+   "slug": "valencina-de-la-concepcion",
+   "zona": "Sevilla",
+   "borm": "Sevilla 94. VALENCINA DE LA CONCEPCIÓN",
+   "fechas": [
+    "2027-05-27",
+    "2027-10-11"
+   ]
+  },
+  {
+   "nombre": "Villamanrique de la Condesa",
+   "slug": "villamanrique-de-la-condesa",
+   "zona": "Sevilla",
+   "borm": "Sevilla 95. VILLAMANRIQUE DE LA CONDESA",
+   "fechas": [
+    "2027-05-17",
+    "2027-09-13"
+   ]
+  },
+  {
+   "nombre": "Villanueva de San Juan",
+   "slug": "villanueva-de-san-juan",
+   "zona": "Sevilla",
+   "borm": "Sevilla 96. VILLANUEVA DE SAN JUAN",
+   "fechas": [
+    "2027-03-29",
+    "2027-06-24"
+   ]
+  },
+  {
+   "nombre": "Villanueva del Río y Minas",
+   "slug": "villanueva-del-rio-y-minas",
+   "zona": "Sevilla",
+   "borm": "Sevilla 97. VILLANUEVA DEL RÍO Y MINAS",
+   "fechas": [
+    "2027-05-31",
+    "2027-12-04"
+   ]
+  },
+  {
+   "nombre": "Villanueva del Ariscal",
+   "slug": "villanueva-del-ariscal",
+   "zona": "Sevilla",
+   "borm": "Sevilla 98. VILLANUEVA DEL ARISCAL",
+   "fechas": [
+    "2027-03-19",
+    "2027-07-26"
+   ]
+  },
+  {
+   "nombre": "Villaverde del Río",
+   "slug": "villaverde-del-rio",
+   "zona": "Sevilla",
+   "borm": "Sevilla 99. VILLAVERDE DEL RÍO",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-08"
+   ]
+  },
+  {
+   "nombre": "El Viso del Alcor",
+   "slug": "el-viso-del-alcor",
+   "zona": "Sevilla",
+   "borm": "Sevilla 100. VISO DEL ALCOR, EL",
+   "fechas": [
+    "2027-05-03",
+    "2027-09-13"
+   ]
+  }
+ ]
+}

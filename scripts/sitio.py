@@ -100,10 +100,14 @@ CIUDADES = [  # (comunidad, [(slug, nombre)]), solo las de mas busquedas; enlaza
     ("Canarias", [("las-palmas-de-gran-canaria", "Las Palmas de Gran Canaria"), ("santa-cruz-de-tenerife", "Santa Cruz de Tenerife"),
                   ("san-cristobal-de-la-laguna", "San Cristóbal de La Laguna"), ("telde", "Telde"), ("arona", "Arona")]),
     ("Región de Murcia", [("murcia-capital", "Murcia"), ("cartagena", "Cartagena"), ("lorca", "Lorca"), ("molina-de-segura", "Molina de Segura")]),
+    ("Andalucía", [("sevilla", "Sevilla"), ("malaga", "Málaga"), ("cordoba", "Córdoba"), ("granada", "Granada"), ("almeria", "Almería"),
+                   ("cadiz", "Cádiz"), ("huelva", "Huelva"), ("jaen", "Jaén"), ("jerez-de-la-frontera", "Jerez de la Frontera"), ("marbella", "Marbella")]),
 ]
 PROVINCIAS = [("fiestas-locales-2027-provincia-de-a-coruna", "Provincia de A Coruña"), ("fiestas-locales-2027-provincia-de-lugo", "Provincia de Lugo"),
               ("fiestas-locales-2027-provincia-de-ourense", "Provincia de Ourense"), ("fiestas-locales-2027-provincia-de-pontevedra", "Provincia de Pontevedra"),
-              ("fiestas-locales-2027-canarias", "Canarias"), ("fiestas-locales-2027-region-de-murcia", "Región de Murcia")]
+              ("fiestas-locales-2027-canarias", "Canarias"), ("fiestas-locales-2027-region-de-murcia", "Región de Murcia")] + [
+              (f"fiestas-locales-2027-provincia-de-{s_}", f"Provincia de {n}") for s_, n in (("almeria", "Almería"), ("cadiz", "Cádiz"), ("cordoba", "Córdoba"),
+              ("granada", "Granada"), ("huelva", "Huelva"), ("jaen", "Jaén"), ("malaga", "Málaga"), ("sevilla", "Sevilla"))]
 
 
 def franja_ciudades(urls, actual):

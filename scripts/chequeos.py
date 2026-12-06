@@ -123,8 +123,9 @@ def main():
         except Exception as exc:
             fallos.append(f"{slug}: JSON-LD invalido ({exc})")
         # 3. Peso del codigo propio
-        if len(html.encode()) > LIMITE_BYTES:
-            fallos.append(f"{slug}: {len(html.encode())} bytes > 30 KB")
+        limite = LIMITE_BYTES + (10 * 1024 if slug.startswith("fiestas-locales-") else 0)  # listados de provincia grandes (Granada: 172 municipios)
+        if len(html.encode()) > limite:
+            fallos.append(f"{slug}: {len(html.encode())} bytes > {limite // 1024} KB")
         # 4. Respaldo local: la herramienta trae sus datos dentro de la pagina
         if '"f":["' not in html:
             fallos.append(f"{slug}: sin datos locales de respaldo")

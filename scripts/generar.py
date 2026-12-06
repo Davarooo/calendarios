@@ -134,7 +134,7 @@ def datos_municipio(base, cfg, regiones, loc, m, sin_pagina=()):
     for x in m["fechas"]:
         mismos = [o for o in otros if x in o["fechas"]]
         cerca = [o for o in mismos if (o.get("zona") or o.get("isla")) == zona]
-        comparten.append({"fecha": x, "municipios": [[o["slug"], nombre_pag(o)] for o in cerca],
+        comparten.append({"fecha": x, "municipios": [[None if o["slug"] in sin_pagina and loc.get("con_pagina") else o["slug"], nombre_pag(o)] for o in cerca],
                           "fuera": len(mismos) - len(cerca), "todos": len(mismos)})
     # Mosaico: misma isla primero (si la hay), compartiendo fecha; luego vecinos alfabeticos de la misma isla; luego el resto
     grupo = [o for o in loc["municipios"] if (o.get("zona") or o.get("isla")) == zona] if zona else loc["municipios"]
@@ -412,7 +412,7 @@ def bloque_comparten(d):
     for c in d["comparten"]:
         donde = f" de {html.escape(d['zona_txt'])}" if d.get("zona_txt") else ""
         if c["municipios"]:
-            lista = ", ".join(f"<a href=\"@@URL:calendario-laboral-{d['anio']}-{s_}@@\">{html.escape(n)}</a>" for s_, n in c["municipios"])
+            lista = ", ".join(f"<a href=\"@@URL:calendario-laboral-{d['anio']}-{s_}@@\">{html.escape(n)}</a>" if s_ else html.escape(n) for s_, n in c["municipios"])
             txt = f"También es fiesta local en {lista}{donde if donde else ''}."
         else:
             txt = f"Ningún otro municipio{donde or ' de ' + html.escape(d['comunidad_en'])} tiene fiesta local ese día."
@@ -722,7 +722,9 @@ def datos_hub(base, cfg, regiones, loc, datos_mu, igual=None):
     anio = loc["anio"]
     reg = datos_region(base, loc["region_clave"], cfg, regiones)
     igual = igual or {}
-    munis = [{"slug": m["slug"], "nombre": nombre_pag(m), "fechas": m["fechas"], "pagina": igual.get(m["slug"], m["slug"]), "isla": m.get("zona") or m.get("isla") or "",
+    con_pag = set(loc.get("con_pagina") or [m["slug"] for m in loc.get("todos", loc["municipios"])])
+    munis = [{"slug": m["slug"], "nombre": nombre_pag(m), "fechas": m["fechas"],
+              "pagina": igual.get(m["slug"], m["slug"]) if (m["slug"] in con_pag or m["slug"] in igual) else None, "isla": m.get("zona") or m.get("isla") or "",
               "igual_que": nombre_pag(next(o for o in loc.get("todos", loc["municipios"]) if o["slug"] == igual[m["slug"]])) if m["slug"] in igual else ""}
              for m in loc["municipios"]]
     cuenta = {}
@@ -748,13 +750,14 @@ def datos_hub(base, cfg, regiones, loc, datos_mu, igual=None):
         "fuente": reg["fuente"], "fuente_local": loc["fuente"], "sitio": cfg["sitio"], "assets": cfg["assets"],
         "miga": [[f"calendario-laboral-{anio}-{loc['region_slug']}", nombre], [None, f"Fiestas locales {anio}"]],
         "destacados": loc["destacados"],
+        "todos_mu": [{"slug": o["slug"], "nombre": nombre_pag(o), "fechas": o["fechas"]} for o in loc.get("todos", loc["municipios"])],
     }
 
 
 def valores_hub(d, cfg):
     a, nom, en = d["anio"], d["region"], d["region_en"]
-    filas = "".join(f'<li data-n="{sin_tildes(m["nombre"] + " " + m["isla"])}"><a href="@@URL:calendario-laboral-{a}-{m["pagina"]}@@">{html.escape(m["nombre"])}</a>'
-                    f'<span>{dia_fecha(m["fechas"][0])} y {dia_fecha(m["fechas"][1])}'
+    filas = "".join(f'<li data-n="{sin_tildes(m["nombre"] + " " + m["isla"])}">' + (f'<a href="@@URL:calendario-laboral-{a}-{m["pagina"]}@@">{html.escape(m["nombre"])}</a>' if m["pagina"] else f'<b>{html.escape(m["nombre"])}</b>')
+                    + f'<span>{dia_fecha(m["fechas"][0])} y {dia_fecha(m["fechas"][1])}'
                     + (f'. Mismas fechas festivas que {html.escape(m["igual_que"])}' if m["igual_que"] else "") + '</span>'
                     + (f'<em>{html.escape(m["isla"])}</em>' if m["isla"] and len({x["isla"] for x in d["municipios"]}) > 1 else "") + '</li>' for m in d["municipios"])
     tot = d["totales_mu"]
@@ -789,7 +792,7 @@ def valores_hub(d, cfg):
          "license": f"{d['sitio']}/aviso-legal/",
          "creator": {"@type": "Organization", "name": "Calendario Hoy", "url": d["sitio"]}},
     ], ensure_ascii=False).replace("</", "<\\/")
-    por_slug = {m["slug"]: m for m in d["municipios"]}
+    por_slug = {m["slug"]: m for m in d.get("todos_mu") or d["municipios"]}
     mos = [f"<li><a href=\"@@URL:calendario-laboral-{a}-{d['comunidad_slug']}@@\"><span>{html.escape(nom)}</span><small>Calendario laboral de toda la comunidad</small><b>{d['regionales']} festivos</b></a></li>"]
     for s_ in d["destacados"]:
         m = por_slug[s_]
@@ -921,7 +924,11 @@ def main():
         cola.append(fila_cola(d, slug, "pagina_indice" if clave == "ES" else "entrada", 100 - prioridad if clave == "ES" else 50))
     for loc in locs:
         datos_mu, vistos, sin_pagina, igual = [], {}, set(), {}
+        solo_lista = {m["slug"] for m in loc["municipios"]} - set(loc["con_pagina"]) if loc.get("con_pagina") else set()
         for m in loc["municipios"]:
+            if m["slug"] in solo_lista:  # comunidades muy grandes: pagina propia solo para las ciudades con busquedas; el resto va en el listado
+                sin_pagina.add(m["slug"])
+                continue
             if m["slug"] in loc.get("agrupar", {}):  # mismas fechas e isla que otro: se enlaza a la pagina elegida
                 sin_pagina.add(m["slug"])
                 igual[m["slug"]] = loc["agrupar"][m["slug"]]
@@ -951,6 +958,9 @@ def main():
                 mz = [m for m in loc["municipios"] if m["zona"] == z]
                 con_pagina = [m["slug"] for m in mz if m["slug"] not in sin_pagina]
                 dest = sorted(con_pagina, key=lambda s_: (rank.get(s_, 999), s_))[:7]
+                if len(dest) < 6:  # provincia con pocas paginas propias: se completa con ciudades de otras provincias de la comunidad
+                    resto = [s_ for s_ in sorted((m["slug"] for m in loc["municipios"] if m["slug"] not in sin_pagina), key=lambda s_: (rank.get(s_, 999), s_)) if s_ not in dest]
+                    dest += resto[:6 - len(dest)]
                 partes.append((z, dict(loc, municipios=mz, todos=loc["municipios"], region_en=f"la {loc['zona_tipo']} de {z}",
                                        hub_slug=hub_slug(loc, z), destacados=dest)))
         for z, lz in partes:
