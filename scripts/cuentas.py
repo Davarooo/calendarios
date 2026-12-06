@@ -458,7 +458,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
         menu = [(f"{u['sitio']}/", "Calendario laboral"), (f"{u['es_base']}/", "Cuenta regresiva"), (f"{u['es_base']}/insertar/", "Ponla en tu web")]
         confianza = [(f"{u['sitio']}/{s}/", n) for s, n in L["confianza"]]
     else:
-        menu = [(f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
+        menu = [(f"{u['en_root']}/is-today-a-holiday/", "Is today a holiday?"), (f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
                 (f"{u['en_root']}/us-federal-holidays/", "US federal holidays"),
                 (f"{u['en_base']}/embed/", "Add to your site"), (f"{u['es_base']}/", "En español")]
         confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("privacy", "Privacy"), ("contact", "Contact"))]
@@ -895,6 +895,7 @@ def generar(lang, cfg, args, salida_raiz):
                  f'<div><section><h2>{T("Fechas que cambian por país", "Dates that differ by country")}</h2>'
                  + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
                  + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
+                     fila(f"{u["en_root"]}/is-today-a-holiday/", "Is today a holiday?", "Live answer for the US, banks, Canada and the UK", ""),
                      fila(f"{u["en_root"]}/days-until-calculator/", "Days until calculator", "Count the days to any date or between two dates", ""),
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
@@ -2109,6 +2110,240 @@ def generar_calculadora(cfg, args, salida_raiz):
     return [[f"{base}/", hoy.isoformat()]]
 
 
+# ---------- ¿Hoy es festivo? (#41): una sola página que responde en vivo según la fecha del visitante ----------
+TEMA_HOY = {"fondo": "#EDF0EA", "texto": "#17211B", "suave": "#4C5A50", "acento": "#B83A2E", "suelo": "#D5DECF", "fuente": "serif"}
+
+CSS_HOY = ('<style>'
+           '.hh{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px 64px;align-items:center;padding-top:34px;padding-bottom:52px}'
+           '.hh h1{margin:0 0 4px;font:500 clamp(16px,1.6vw,18px)/1.3 "Fira Sans",system-ui,sans-serif;color:var(--suave)}'
+           '.hh-r{margin:0;font:400 clamp(110px,17vw,220px)/.86 var(--serif);letter-spacing:-.04em;color:var(--texto)}'
+           '.hh-r.si{color:var(--acento)}'
+           '.hh-q{margin:12px 0 0;font:400 clamp(22px,2.9vw,34px)/1.3 var(--serif);max-width:24ch}'
+           '.hh-q select{font:inherit;color:inherit;background:transparent;border:0;border-bottom:3px dashed var(--acento);border-radius:0;padding:0 26px 2px 2px;'
+           'cursor:pointer;appearance:none;-webkit-appearance:none;max-width:100%;'
+           'background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);'
+           'background-position:calc(100% - 12px) 58%,calc(100% - 6px) 58%;background-size:6px 6px;background-repeat:no-repeat}'
+           '.hh-q select:focus-visible{outline:3px solid var(--acento);outline-offset:4px}'
+           '.hh-p{margin:18px 0 0;max-width:50ch;font-size:17px;line-height:1.6;color:var(--suave)}.hh-p b{color:var(--texto);font-weight:600}'
+           '.hh-o{margin:14px 0 0;font-size:15px;color:var(--suave);max-width:60ch}.hh-o b{color:var(--texto)}'
+           '.ct{display:block;width:250px;transform:rotate(-2deg);filter:drop-shadow(0 18px 22px rgba(23,33,27,.26))}'
+           '.ct>span{display:block;background:#fff;color:#17211B;text-align:center;border-radius:3px;overflow:hidden;position:relative}'
+           '.ct>span::before,.ct>span::after{content:"";position:absolute;top:10px;width:14px;height:14px;border-radius:50%;background:#7D8798;box-shadow:inset 0 2px 2px rgba(0,0,0,.45)}'
+           '.ct>span::before{left:30%}.ct>span::after{right:30%}'
+           '.ct i,.ct b,.ct em,.ct small{display:block;font-style:normal}'
+           '.ct i{background:#B83A2E;color:#fff;font:600 15px/1 "Fira Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:34px 8px 12px}'
+           '.ct b{font:400 128px/1 var(--serif);padding:16px 0 0;letter-spacing:-.03em}'
+           '.ct em{font:600 17px/1.3 "Fira Sans",sans-serif;color:#B83A2E;padding:4px 0 0}'
+           '.ct small{font:400 18px/1.3 var(--serif);padding:10px 16px 18px;min-height:2.6em}'
+           '.hx{padding-top:48px;padding-bottom:8px}.hx h2{margin-bottom:8px}.hx>section>p{margin:0 0 18px;color:var(--gris,#566277);max-width:60ch}'
+           '.ht{width:100%;border-collapse:collapse;font-size:15.5px}.ht th{text-align:left;font-weight:600;font-size:13px;color:var(--gris,#566277);padding:0 12px 8px 0;border-bottom:2px solid #17211B}'
+           '.ht td{padding:11px 12px 11px 0;border-bottom:1px solid #DCE2D8;vertical-align:top}.ht td:first-child{white-space:nowrap;font-family:var(--serif);font-size:17px}'
+           '.ht small{display:block;color:var(--gris,#566277);font-size:13px}.ht a{color:inherit}'
+           '@media (max-width:820px){.hh{grid-template-columns:1fr;position:relative;padding-bottom:40px}.hh-r{font-size:clamp(96px,30vw,140px);padding-right:130px}'
+           '.ct{position:absolute;top:28px;right:clamp(20px,5vw,48px);width:118px}.ct b{font-size:54px;padding-top:8px}.ct i{font-size:10px;padding:22px 4px 8px}'
+           '.ct em{font-size:12px}.ct small{font-size:12.5px;padding:4px 6px 10px;min-height:0}.ct>span::before,.ct>span::after{top:7px;width:9px;height:9px}'
+           '.ht td:first-child{white-space:normal}}'
+           '</style>')
+
+HOY_JS = r"""<script>(function(){
+var D=%DATOS%,LOC='en-US',G={us:'United States',ca:'Canada',uk:'United Kingdom'};
+function hoyISO(){var a=new Date();return a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0')+'-'+String(a.getDate()).padStart(2,'0')}
+function f(iso,o){var p=iso.split('-');o.timeZone='UTC';return new Intl.DateTimeFormat(LOC,o).format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])))}
+function larga(iso){return f(iso,{weekday:'long',month:'long',day:'numeric'})}
+function dif(a,b){var x=a.split('-'),y=b.split('-');return Math.round((Date.UTC(+y[0],+y[1]-1,+y[2])-Date.UTC(+x[0],+x[1]-1,+x[2]))/864e5)}
+function $(i){return document.getElementById(i)}
+var sel=$('h-lugar');
+function porZona(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ var m={'Europe/London':'uk-england-and-wales','Europe/Belfast':'uk-northern-ireland','America/Toronto':'ca-ontario','America/Vancouver':'ca-british-columbia',
+ 'America/Edmonton':'ca-alberta','America/Regina':'ca-saskatchewan','America/Winnipeg':'ca-manitoba','America/Halifax':'ca-nova-scotia','America/Moncton':'ca-new-brunswick',
+ 'America/St_Johns':'ca-newfoundland-and-labrador','America/Whitehorse':'ca-yukon','America/Yellowknife':'ca-northwest-territories','America/Iqaluit':'ca-nunavut'};return m[z]||'us'}
+function pinta(){var k=sel.value,J=D[k],h=hoyISO(),x=J.d[h],dw=new Date().getDay(),finde=(dw===0||dw===6);
+ var r=$('h-r');r.textContent=x?'Yes.':'No.';r.className='hh-r'+(x?' si':'');
+ var p;
+ if(x){p='<b>'+larga(h)+'</b> is <b>'+x[0]+'</b>'+(x[1]?' ('+x[1]+')':'')+'. '+J.si+'.'+(k==='us'?(D['us-banks'].d[h]?' Banks are closed too.':' Banks that follow the Federal Reserve schedule are open.'):'')}
+ else{p='<b>'+larga(h)+'</b> is not a holiday '+J.en+'.'+(finde?' It is a '+f(h,{weekday:'long'})+', so many offices are closed anyway.':' '+J.no+'.')}
+ var prox=Object.keys(J.d).filter(function(i){return i>h}).sort()[0];
+ if(prox){var n=dif(h,prox);p+=' Next: <b>'+J.d[prox][0]+'</b>, '+larga(prox)+(n===1?', tomorrow.':', in '+n+' days.')}
+ $('h-p').innerHTML=p;
+ var otros=[];for(var q in D){if(q!==k&&D[q].d[h])otros.push(D[q].c+' ('+D[q].d[h][0]+')')}
+ $('h-o').innerHTML=otros.length?'<b>Holiday today elsewhere:</b> '+otros.slice(0,8).join('; ')+(otros.length>8?' and '+(otros.length-8)+' more':'')+'.':'No holiday today in any US state on this page, Canadian province or UK nation.';
+ $('t-m').textContent=f(h,{month:'long',year:'numeric'});$('t-d').textContent=+h.split('-')[2];$('t-s').textContent=f(h,{weekday:'long'});$('t-f').textContent=x?x[0]:'Regular day';
+ $('h-link').href=J.u;$('h-link').textContent='All '+J.c+' holidays';
+ try{localStorage.setItem('hoy-lugar',k)}catch(e){}
+ try{history.replaceState(null,'','?in='+k+location.hash)}catch(e){}}
+var q=(location.search.match(/[?&]in=([a-z-]+)/)||[])[1],g='';try{g=localStorage.getItem('hoy-lugar')||''}catch(e){}
+sel.value=(q&&D[q])?q:((g&&D[g])?g:porZona());if(!sel.value)sel.value='us';
+sel.addEventListener('change',pinta);pinta()})();</script>"""
+
+
+def _hoy_datos(u, hoy):
+    """Días de cierre por lugar, desde ayer hasta dentro de unos 400 días. {clave: {c, en, si, no, u, g, d: {iso: [nombre, nota]}}}"""
+    desde, hasta = hoy - timedelta(days=1), hoy + timedelta(days=400)
+    anios = range(hoy.year - 1, hoy.year + 3)
+    out = {}
+
+    def pon(clave, f, nombre, nota=""):
+        nombre = nombre.replace("’", "'")
+        if desde <= f <= hasta:
+            dd = out[clave]["d"]
+            if f.isoformat() in dd:
+                dd[f.isoformat()][0] += " and " + nombre
+            else:
+                dd[f.isoformat()] = [nombre, nota]
+
+    # EE. UU.: federal (5 U.S.C. 6103 y regla de fin de semana) y bancos (Reserva Federal, K.8)
+    out["us"] = {"c": "US federal", "en": "in the United States", "g": "us", "u": f"{u['en_root']}/us-federal-holidays/",
+                 "si": "Federal government offices are closed", "no": "Federal offices and banks keep normal hours", "d": {}}
+    out["us-banks"] = {"c": "US bank", "en": "for US banks", "g": "us", "u": f"{u['en_root']}/us-federal-holidays/",
+                       "si": "Banks that follow the Federal Reserve schedule are closed", "no": "Banks that follow the Federal Reserve schedule are open", "d": {}}
+    for y in anios:
+        for _, legal, comun, regla, _s in US_FEDERALES:
+            f = fecha_de(regla, y)
+            fo = _us_observado(f)
+            pon("us", fo, comun, "" if fo == f else "observed")
+            if f.weekday() == 6:
+                pon("us-banks", f + timedelta(days=1), comun, "observed")
+            elif f.weekday() < 5:
+                pon("us-banks", f, comun)
+    # Estados: días en que cierran las oficinas estatales
+    est = json.loads((L["datos"] / "estados-us.json").read_text(encoding="utf-8"))
+    for e in est["estados"]:
+        k = f"us-{e['slug']}"
+        out[k] = {"c": e["nombre"], "en": f"for {e['nombre']} state offices", "g": "us", "u": f"{u['en_root']}/us-state-holidays/{e['slug']}/",
+                  "si": f"{e['nombre']} state offices are closed", "no": f"{e['nombre']} state offices are open", "d": {}}
+        for y in anios:
+            if "lista" in e:
+                for r in e["lista"].get(str(y), []):
+                    if r["c"]:
+                        pon(k, date.fromisoformat(r["c"]), r["n"], "" if r["c"] == r["f"] else "observed")
+            else:
+                for hd in e["festivos"]:
+                    if hd.get("estado", "cierre") != "cierre":
+                        continue
+                    fe = fecha_de(hd["r"], y)
+                    c, _n = _estado_dia(fe, e["fin_de_semana"], hd.get("sab_viernes"))
+                    if c:
+                        pon(k, c, hd["n"], "" if c == fe else "observed")
+    # Canadá: fecha legal de cada festivo; Quebec da Viernes Santo o Lunes de Pascua a elección del empleador
+    ca = json.loads((L["datos"] / "canada.json").read_text(encoding="utf-8"))
+    for j in ca["jurisdicciones"]:
+        k = f"ca-{j['slug']}"
+        es_fed = j["slug"] == "federal"
+        nom = "Canada federal" if es_fed else j["nombre"]
+        out[k] = {"c": nom, "en": "for federally regulated workplaces in Canada" if es_fed else f"in {j['nombre']}", "g": "ca",
+                  "u": f"{u['en_root']}/statutory-holidays/{j['slug']}/",
+                  "si": "It is a statutory holiday" + (" for federally regulated employers" if es_fed else f" in {j['nombre']}"),
+                  "no": "It is a regular working day", "d": {}}
+        for y in anios:
+            for fid, nombre, regla, alt in _ca_lista(j, ca["festivos"]):
+                pon(k, fecha_de(regla, y), nombre, "or Easter Monday, at the employer's choice" if alt else "")
+                if alt:
+                    pon(k, fecha_de(ca["festivos"][alt]["regla"], y), ca["festivos"][alt]["nombre"], "or Good Friday, at the employer's choice")
+    # Reino Unido: lista oficial de GOV.UK (ya trae los días sustitutos)
+    uk = _uk_datos()
+    for n in UK_NACIONES:
+        k = f"uk-{n['slug']}"
+        out[k] = {"c": n["nombre"], "en": n["en"], "g": "uk", "u": f"{u['en_root']}/uk-bank-holidays/{n['slug']}/",
+                  "si": "Banks and many businesses are closed", "no": "Banks and businesses keep normal hours", "d": {}}
+        for e in uk[n["clave"]]["events"]:
+            pon(k, date.fromisoformat(e["date"]), _uk_nombre(e))
+    return out
+
+
+def generar_hoy(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/is-today-a-holiday"
+    salida = raiz_en / "is-today-a-holiday"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    datos = _hoy_datos(u, hoy)
+    M, Dn = L["meses"], L["dias"]
+    larga_c = lambda d: f"{Dn[d.weekday()]}, {M[d.month - 1]} {d.day}"
+    us = datos["us"]
+    x = us["d"].get(hoy.isoformat())
+    prox_iso = min(i for i in us["d"] if i > hoy.isoformat())
+    prox = date.fromisoformat(prox_iso)
+    n_prox = (prox - hoy).days
+    if x:
+        resp_txt = f"{larga_c(hoy)} is {x[0]}. {us['si']}." + (" Banks are closed too." if hoy.isoformat() in datos["us-banks"]["d"] else " Banks that follow the Federal Reserve schedule are open.")
+    else:
+        resp_txt = f"{larga_c(hoy)} is not a holiday in the United States." + (f" It is a {Dn[hoy.weekday()]}, so many offices are closed anyway." if hoy.weekday() >= 5 else f" {us['no']}.")
+    resp_txt += f" Next: {us['d'][prox_iso][0]}, {larga_c(prox)}, in {n_prox} day{'s' if n_prox != 1 else ''}."
+    grupos = {"us": "United States", "ca": "Canada", "uk": "United Kingdom"}
+    opciones = ""
+    for g, gn in grupos.items():
+        ops = "".join(f'<option value="{k}"{" selected" if k == "us" else ""}>{esc(v["c"] if k not in ("us", "us-banks") else ("the United States" if k == "us" else "US banks"))}</option>'
+                      for k, v in datos.items() if v["g"] == g)
+        opciones += f'<optgroup label="{gn}">{ops}</optgroup>'
+    otros_hoy = [f"{v['c']} ({v['d'][hoy.isoformat()][0]})" for k, v in datos.items() if k != "us" and hoy.isoformat() in v["d"]]
+    hero = (f'<section class="w hh"><div><h1>Is today a holiday?</h1>'
+            f'<p class="hh-r{" si" if x else ""}" id="h-r" aria-live="polite">{"Yes." if x else "No."}</p>'
+            f'<form class="hh-q" action="#" onsubmit="return false"><label for="h-lugar">Today, in </label><select id="h-lugar">{opciones}</select></form>'
+            f'<p class="hh-p" id="h-p">{esc(resp_txt)}</p>'
+            f'<p class="hh-o" id="h-o">' + (f"<b>Holiday today elsewhere:</b> {esc('; '.join(otros_hoy[:8]))}." if otros_hoy else "No holiday today in any US state on this page, Canadian province or UK nation.") + '</p>'
+            f'<p class="hh-o"><a id="h-link" href="{us["u"]}">All US federal holidays</a></p></div>'
+            f'<div class="ct" aria-hidden="true"><span><i id="t-m">{M[hoy.month - 1]} {hoy.year}</i><b id="t-d">{hoy.day}</b><em id="t-s">{Dn[hoy.weekday()]}</em>'
+            f'<small id="t-f">{esc(x[0]) if x else "Regular day"}</small></span></div></section>')
+    # Próximos festivos en todos los lugares (contenido fijo que Google puede leer; se rehace cada día)
+    por_dia = {}
+    for k, v in datos.items():
+        for iso, (nm, nota) in v["d"].items():
+            if hoy.isoformat() <= iso <= (hoy + timedelta(days=45)).isoformat():
+                por_dia.setdefault(iso, {}).setdefault(nm, []).append(v)
+    filas = ""
+    for iso in sorted(por_dia):
+        f = date.fromisoformat(iso)
+        n = (f - hoy).days
+        cuando = "Today" if n == 0 else ("Tomorrow" if n == 1 else f"In {n} days")
+        for nm, lugares in sorted(por_dia[iso].items(), key=lambda kv: -len(kv[1])):
+            gs = {l["g"] for l in lugares}
+            if len(lugares) > 6:
+                donde = "; ".join(f"{sum(1 for l in lugares if l['g'] == g)} places in {grupos[g]}" for g in grupos if g in gs)
+            else:
+                donde = ", ".join(f'<a href="{l["u"]}">{esc(l["c"])}</a>' for l in lugares)
+            filas += f'<tr><td>{esc(larga_c(f))}<small>{cuando}</small></td><td>{esc(nm)}</td><td>{donde}</td></tr>'
+    proximos = (f'<section><h2>Holidays in the next six weeks</h2><p>Every holiday on the calendar of the United States, the ten largest US states, '
+                f'every Canadian province and territory, and the UK, counted from {esc(larga(hoy))}.</p>'
+                f'<table class="ht"><thead><tr><th>Date</th><th>Holiday</th><th>Where</th></tr></thead><tbody>{filas}</tbody></table></section>')
+    fed_txt = (f"Yes. {larga_c(hoy)} is {x[0]}." if x else f"No. The next one is {us['d'][prox_iso][0]}, on {larga_c(prox)}.")
+    faq = [("Is today a federal holiday?", fed_txt + " The answer at the top of this page uses the date on your device, so it is right wherever you are."),
+           ("Are banks open today?",
+            "Most US banks follow the Federal Reserve schedule: they close on the 11 federal holidays. When a holiday falls on a Sunday, banks close the "
+            "Monday after; when it falls on a Saturday, banks stay open the Friday before, even though federal offices close that day."),
+           ("Why do federal offices and banks close on different days?",
+            "Federal employees get the Friday off when a holiday falls on a Saturday (5 U.S.C. 6103). The Federal Reserve does not move Saturday holidays, "
+            "so banks are open that Friday. In 2027 that happens on June 18 (Juneteenth), December 24 (Christmas) and December 31 (New Year’s Day 2028)."),
+           ("Is today a holiday in Canada?",
+            "It depends on the province: each one sets its own statutory holidays, and federally regulated workplaces follow the Canada Labour Code. "
+            "Choose your province in the box at the top."),
+           ("Is today a bank holiday in the UK?",
+            "Choose England and Wales, Scotland or Northern Ireland at the top. The dates come from the official GOV.UK list and include substitute days."),
+           ("What does observed mean?",
+            "When a holiday falls on a weekend, the day off moves to a weekday, usually the Friday before or the Monday after. That weekday is the observed holiday.")]
+    fuentes = (f'<div class="fuentes"><h2>Sources</h2><ul>'
+               f'<li><a href="https://www.law.cornell.edu/uscode/text/5/6103" rel="nofollow noopener">5 U.S.C. 6103: federal holidays</a></li>'
+               f'<li><a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve: holidays observed (K.8)</a></li>'
+               f'<li><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK: UK bank holidays</a></li>'
+               f'<li>State and provincial laws listed on each <a href="{u["en_root"]}/us-state-holidays/">state</a> and '
+               f'<a href="{u["en_root"]}/statutory-holidays/">province</a> page.</li></ul>'
+               f'<p>Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>. The answer at the top is worked out in your browser with your own date.</p></div>')
+    js = HOY_JS.replace("%DATOS%", json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
+    main_html = hero + f'<div class="papel"><div class="w hx">{proximos}</div><div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}</div></div></div>' + js
+    titulo = "Is Today a Holiday? Live Answer for the US, Banks, Canada and the UK"
+    desc = (resp_txt if len(resp_txt) < 150 else resp_txt[:147] + "...") + " Check any US state, Canadian province or UK nation."
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Is today a holiday?", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en", "dateModified": hoy.isoformat(), "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_HOY, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq, None,
+                                              extra_head=CSS_HOY, pagina_web=pagina_web), encoding="utf-8")
+    print(f"¿Hoy es festivo?: 1 página, {len(datos)} lugares")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
 TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
 UK_NACIONES = [
@@ -2359,7 +2594,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
