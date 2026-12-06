@@ -889,6 +889,7 @@ def generar(lang, cfg, args, salida_raiz):
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
                      fila(f"{u["en_root"]}/canada-benefit-payment-dates/", "Canada benefit payment dates", "CPP, OAS, child benefit and the GST credit (CGEB)", ""),
                      fila(f"{u["en_root"]}/daylight-saving-time/", "Daylight saving time", "When the clocks change in the US and the UK", ""),
+                     fila(f"{u["en_root"]}/us-state-holidays/", "US state holidays", "When state offices close in California, Texas and Florida", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
@@ -1726,6 +1727,135 @@ def generar_dst(cfg, args, salida_raiz):
     return [[f"{base}/", hoy.isoformat()]]
 
 
+# ---------- Festivos estatales de EE. UU. (#20): días que cierran las oficinas del estado ----------
+def _estado_dia(fe, regla_finde, sab_viernes=False):
+    """Devuelve (fecha en que cierran o None, nota) según la regla de fin de semana de cada estado."""
+    wd = fe.weekday()
+    if wd < 5:
+        return fe, ""
+    if regla_finde == "no_se_mueve":
+        return None, "falls on a " + L["dias"][wd] + "; no day off"
+    if wd == 6:
+        return fe + timedelta(days=1), "observed Monday"
+    if regla_finde == "sab_viernes" or sab_viernes:
+        return fe - timedelta(days=1), "observed Friday"
+    return None, "falls on a Saturday; holiday credit, offices open Friday"
+
+
+def _y_lista(xs):
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def generar_estados(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/us-state-holidays"
+    salida = raiz_en / "us-state-holidays"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    datos = json.loads((L["datos"] / "estados-us.json").read_text(encoding="utf-8"))
+    anio = hoy.year + 1 if hoy.month >= 10 else hoy.year
+    corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
+    estilo = '<style>.est-t{width:100%}.est-t td.no{color:var(--suave)}.est-t small{display:block;color:var(--suave);font-size:12.5px}</style>'
+    salidas, resumen = [], []
+    for e in datos["estados"]:
+        def lista(y):
+            out = []
+            for h in e["festivos"]:
+                fe = fecha_de(h["r"], y)
+                est = h.get("estado", "cierre")
+                if est == "cierre":
+                    cierre, nota = _estado_dia(fe, e["fin_de_semana"], h.get("sab_viernes"))
+                else:
+                    cierre, nota = None, ("skeleton crew; offices open" if est == "guardia" else "optional holiday")
+                out.append({"n": h["n"], "f": fe, "cierre": cierre, "nota": nota, "propio": h.get("propio"), "estado": est})
+            return out
+        todas = [x for y in (hoy.year, hoy.year + 1) for x in lista(y)]
+        prox = min((x for x in todas if x["cierre"] and x["cierre"] >= hoy), key=lambda x: x["cierre"])
+        dias = (prox["cierre"] - hoy).days
+        filas_y = lista(anio)
+        cierres = [x for x in filas_y if x["cierre"]]
+        dir_e = salida / e["slug"]
+        dir_e.mkdir()
+        url = f"{base}/{e['slug']}/"
+        titulo = f"{e['nombre']} State Holidays {anio}: When State Offices Close"
+        h1 = f"{e['nombre']} state holidays {anio}"
+        propios = [x["n"] for x in filas_y if x["propio"] and x["cierre"]]
+        nf = e["no_federales"]
+        nf_txt = (f"{_y_lista(nf)} {'are not state holidays' if len(nf) > 1 else 'is not a state holiday'}") if nf else ""
+        respuesta = (f"{e['nombre']} state offices close on {len(cierres)} days in {anio}. "
+                     + (f"Days off that are not federal holidays: {_y_lista(propios)}. " if propios else "")
+                     + (nf_txt + ". " if nf else ""))
+        hitos = hitos_html([(x["n"], x["cierre"]) for x in sorted(todas, key=lambda x: x["cierre"] or date.max) if x["cierre"] and x["cierre"] >= hoy][:4], hoy)
+        hero = heroe(h1, dias, respuesta.strip(), hitos, f"{url}{e['slug']}-state-holidays.ics", taco_html(prox["cierre"], prox["n"]))
+        hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next day off for state employees: <b>{esc(prox["n"])}</b>, {esc(larga(prox["cierre"]))}</p><p class="num"', 1)
+        (dir_e / f"{e['slug']}-state-holidays.ics").write_text(
+            _ca_ics(f"{e['nombre']} state holidays", [(x["n"], x["cierre"]) for y in (anio, anio + 1) for x in lista(y) if x["cierre"]], url), encoding="utf-8")
+        def tabla(y):
+            fs = []
+            for x in lista(y):
+                if x["cierre"] and x["cierre"] != x["f"]:
+                    est = f'Closed {esc(corta(x["cierre"]))}<small>{esc(x["nota"])}</small>'
+                elif x["cierre"]:
+                    est = "Closed"
+                else:
+                    est = f'<span class="no">{esc(x["nota"][0].upper() + x["nota"][1:])}</span>'
+                fs.append(f'<tr{" class=\"pasado\"" if (x["cierre"] or x["f"]) < hoy else ""}><td>{esc(x["n"])}{" <small>" + esc(e["nombre"]) + " only</small>" if x["propio"] else ""}</td>'
+                          f'<td>{esc(corta(x["f"]))}</td><td>{est}</td></tr>')
+            return (f'<section class="ca-anio"><h2>{e["nombre"]} state holidays {y}</h2><table class="ca-t est-t"><thead><tr><th>Holiday</th><th>Date</th>'
+                    f'<th>State offices</th></tr></thead><tbody>{"".join(fs)}</tbody></table></section>')
+        tablas = tabla(anio)
+        reglas_html = (f'<section><h2>Rules in {e["nombre"]}</h2><p>{esc(e["regla_txt"])}</p><p style="margin-top:10px">{esc(e["opcionales"])}</p>'
+                       + (f'<p style="margin-top:10px">{esc(e["nota_fiscal"])}</p>' if e.get("nota_fiscal") else "")
+                       + '<p style="margin-top:10px">These are the days state government offices close. Private employers in the United States do not have to give paid holidays, '
+                         f'and banks and the post office follow the <a href="{u["en_root"]}/us-federal-holidays/">federal holiday calendar</a>.</p></section>')
+        faq = [(f"How many state holidays does {e['nombre']} have in {anio}?",
+                f"State offices close on {len(cierres)} days in {anio}: " + "; ".join(f"{x['n']} ({corta(x['cierre'])})" for x in cierres) + "."),
+               (f"Is {e['nombre']} different from the federal holiday calendar?",
+                (f"Yes. {e['nombre']} adds {_y_lista(propios)}" if propios else f"{e['nombre']} adds no days of its own") +
+                (f", and {nf_txt}." if nf else ".")),
+               (f"What happens when a {e['nombre']} state holiday falls on a weekend?", e["regla_txt"]),
+               (f"Do private employers in {e['nombre']} have to give these days off?",
+                "No. State holidays apply to state government employees. Private companies decide their own paid holidays, unless a contract says otherwise.")]
+        fuentes = "".join(f'<li><a href="{f_[1]}" rel="nofollow noopener">{esc(f_[0])}</a></li>' for f_ in e["fuentes"])
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}</div><div>{reglas_html}{faq_html(faq)}'
+                     f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Based on {esc(e["ley"])}. Checked on {larga(date.fromisoformat(datos["revisado"]))}. '
+                     f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
+                     f'<p style="margin-top:10px">Other states: ' + ", ".join(f'<a href="{base}/{o["slug"]}/">{esc(o["nombre"])}</a>' for o in datos["estados"] if o is not e)
+                     + f'. All states: <a href="{base}/">US state holidays</a>.</p></div></div></div></div>')
+        miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/"), (e["nombre"], url)]
+        desc = (f"{e['nombre']} state offices close on {len(cierres)} days in {anio}. Next: {prox['n']}, {larga(prox['cierre'])}. "
+                "Full list with weekend rules and the days that differ from federal holidays.")
+        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url, "inLanguage": "en-US", "dateModified": hoy.isoformat(), "description": desc}
+        (dir_e / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, url, {"cielo": "", "main": main_html}, miga, faq,
+                                                 prox["cierre"], extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
+        salidas.append([url, hoy.isoformat()])
+        resumen.append((e, len(cierres), propios, prox))
+    # Índice
+    filas = [fila(f"{base}/{e['slug']}/", f"{e['nombre']} state holidays {anio}", f"{n} days off" + (f", including {_y_lista(pr)}" if pr else ""),
+                         dias_txt((px["cierre"] - hoy).days)) for e, n, pr, px in resumen]
+    titulo = f"US State Holidays {anio}: When State Offices Close, State by State"
+    h1 = f"US state holidays {anio}"
+    respuesta = ("Each state sets its own holidays for state employees. Some add days the federal government does not have, some skip federal ones, "
+                 "and each state has its own rule for holidays that fall on a weekend.")
+    main_html = (f'<section class="w heroe"><div class="heroe-t"><h1>{esc(h1)}</h1><p class="detalle respuesta">{esc(respuesta)}</p></div></section>'
+                 f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose a state</h2>{lista_html(filas)}</section></div>'
+                 f'<div><section><h2>More states are on the way</h2><p>We are adding the most populated states first, each checked against its own law or official schedule. '
+                 f'For federal holidays, see <a href="{u["en_root"]}/us-federal-holidays/">US federal holidays</a>.</p></section></div></div></div>')
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/")]
+    desc = f"State holidays {anio} for state employees in " + _y_lista([e["nombre"] for e, *_ in resumen]) + ", with weekend rules and days that differ from the federal calendar."
+    (salida / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, [], None,
+                                              extra_head=CSS_CA + estilo), encoding="utf-8")
+    salidas.append([f"{base}/", hoy.isoformat()])
+    print(f"Estados de EE. UU.: {len(resumen)} estados + índice en us-state-holidays")
+    return salidas
+
+
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
 TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
 UK_NACIONES = [
@@ -1976,7 +2106,7 @@ def main():
         todas += generar("es", cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
