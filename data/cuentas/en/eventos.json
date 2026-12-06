@@ -2333,6 +2333,472 @@
      ]
     ]
    }
+  },
+  {
+   "id": "first-day-of-spring",
+   "slug": "first-day-of-spring",
+   "corto": "First day of spring",
+   "nombre": "the First Day of Spring",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-03-20",
+      "2028-03-19",
+      "2029-03-20",
+      "2030-03-20",
+      "2031-03-20"
+     ],
+     "texto": "on the March equinox, March 19, 20 or 21 depending on the year and your time zone"
+    }
+   },
+   "texto": "Astronomical spring starts with the March equinox, the moment the Sun crosses the celestial equator heading north. In 2027 that is Saturday, March 20, at 4:25 p.m. Eastern time (8:25 p.m. in the UK). Dates on this page use US Eastern time; the equinox happens at the same instant everywhere, so in far western or eastern time zones the calendar date can differ by one day.",
+   "fuentes": [
+    [
+     "US Naval Observatory: Earth's seasons, equinoxes and solstices",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "National Weather Service: equinox and solstice dates (USNO data)",
+     "https://www.weather.gov/lmk/seasons"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "todos": "2027-03-21"
+   },
+   "faq_extra": [
+    [
+     "Isn't spring on March 1?",
+     "That is meteorological spring, which weather services use to keep statistics by whole months: March, April and May. Astronomical spring, the one on calendars, starts at the equinox."
+    ],
+    [
+     "Why is the first day of spring on March 19 in 2028?",
+     "2028 is a leap year, and the extra day in February pulls the equinox earlier. In US Eastern time it falls at 10:17 p.m. on March 19."
+    ],
+    [
+     "Are day and night really equal on the equinox?",
+     "Almost. Sunrise and sunset are measured from the top edge of the Sun and the atmosphere bends its light, so most places get a few minutes more daylight than darkness. The day of equal day and night comes a few days before the March equinox."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EEF6EA",
+    "texto": "#1D3320",
+    "suave": "#4F6A52",
+    "acento": "#3F7D3A",
+    "suelo": "#CFE6C4",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F7C6D9",
+      "#FFFFFF",
+      "#FFE58A"
+     ],
+     "forma": "petalo",
+     "min": 6,
+     "max": 11,
+     "opacidad": 0.85
+    },
+    "escena": [
+     [
+      "flor",
+      3,
+      0,
+      96,
+      "#F28DB2",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      12,
+      0,
+      120,
+      "#FFD43B",
+      "",
+      "mecer"
+     ],
+     [
+      "cometa",
+      22,
+      80,
+      60,
+      "#4DABF7",
+      "#F783AC",
+      "flotar"
+     ],
+     [
+      "flor",
+      68,
+      0,
+      110,
+      "#B197FC",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      80,
+      0,
+      86,
+      "#F28DB2",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      90,
+      0,
+      124,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "first-day-of-summer",
+   "slug": "first-day-of-summer",
+   "corto": "First day of summer",
+   "nombre": "the First Day of Summer",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-06-21",
+      "2028-06-20",
+      "2029-06-20",
+      "2030-06-21",
+      "2031-06-21"
+     ],
+     "texto": "on the June solstice, June 20 or 21 depending on the year and your time zone"
+    }
+   },
+   "texto": "Astronomical summer starts with the June solstice, when the Sun reaches its farthest point north and the Northern Hemisphere gets its longest day. In 2027 that is Monday, June 21, at 10:11 a.m. Eastern time (3:11 p.m. in the UK). Dates on this page use US Eastern time; the solstice happens at the same instant everywhere, so in some time zones the calendar date can differ by one day.",
+   "fuentes": [
+    [
+     "US Naval Observatory: Earth's seasons, equinoxes and solstices",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "National Weather Service: equinox and solstice dates (USNO data)",
+     "https://www.weather.gov/lmk/seasons"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "todos": "2027-06-22"
+   },
+   "faq_extra": [
+    [
+     "Isn't summer on June 1?",
+     "That is meteorological summer, which weather services count as June, July and August. Astronomical summer, the one on calendars, starts at the solstice."
+    ],
+    [
+     "Is the first day of summer the longest day of the year?",
+     "Yes, in the Northern Hemisphere the June solstice has the most daylight. The earliest sunrise comes about a week before it and the latest sunset about a week after."
+    ],
+    [
+     "When does summer start in Australia?",
+     "In the Southern Hemisphere the June solstice is the start of winter. Australia also counts seasons by whole months, so its summer starts on December 1."
+    ]
+   ],
+   "tema": {
+    "fondo": "#FFF7E3",
+    "texto": "#3A2A0E",
+    "suave": "#7A6235",
+    "acento": "#C2570C",
+    "suelo": "#F6DFA6",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "flotar",
+     "colores": [
+      "#FFD43B",
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "sol",
+      6,
+      46,
+      110,
+      "#FFB703",
+      "#FFF3B0",
+      "flotar"
+     ],
+     [
+      "globo",
+      22,
+      2,
+      80,
+      "#4DABF7",
+      "",
+      "mecer"
+     ],
+     [
+      "cometa",
+      66,
+      80,
+      64,
+      "#FF6B6B",
+      "#4DABF7",
+      "flotar"
+     ],
+     [
+      "flor",
+      80,
+      0,
+      100,
+      "#FFD43B",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      90,
+      0,
+      80,
+      "#FF922B",
+      "",
+      "mecer"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "first-day-of-fall",
+   "slug": "first-day-of-fall",
+   "corto": "First day of fall",
+   "nombre": "the First Day of Fall",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-09-23",
+      "2028-09-22",
+      "2029-09-22",
+      "2030-09-22",
+      "2031-09-23"
+     ],
+     "texto": "on the September equinox, September 22 or 23 depending on the year and your time zone"
+    }
+   },
+   "texto": "Astronomical fall, or autumn, starts with the September equinox, the moment the Sun crosses the celestial equator heading south. In 2027 that is Thursday, September 23, at 2:02 a.m. Eastern time (7:02 a.m. in the UK); on the US West Coast it is still September 22, at 11:02 p.m. Dates on this page use US Eastern time.",
+   "fuentes": [
+    [
+     "US Naval Observatory: Earth's seasons, equinoxes and solstices",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "National Weather Service: equinox and solstice dates (USNO data)",
+     "https://www.weather.gov/lmk/seasons"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "todos": "2027-09-24"
+   },
+   "faq_extra": [
+    [
+     "Isn't fall on September 1?",
+     "That is meteorological fall, which weather services count as September, October and November. Astronomical fall, the one on calendars, starts at the equinox."
+    ],
+    [
+     "Is it fall or autumn?",
+     "Both name the same season. Fall is more common in the US and autumn in the UK and the rest of the English-speaking world."
+    ],
+    [
+     "Why does the date change between September 22 and 23?",
+     "The equinox comes about six hours later each year and jumps back after a leap year, so in Eastern time it lands on either date."
+    ]
+   ],
+   "tema": {
+    "fondo": "#FBF0E4",
+    "texto": "#3B2212",
+    "suave": "#7A5238",
+    "acento": "#B4471B",
+    "suelo": "#EFD3B4",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#E8731A",
+      "#C2410C",
+      "#E0A82E",
+      "#8C2F12"
+     ],
+     "forma": "hoja",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "hoja",
+      4,
+      0,
+      70,
+      "#C2410C"
+     ],
+     [
+      "calabaza",
+      12,
+      0,
+      96,
+      "#E8731A"
+     ],
+     [
+      "hoja",
+      24,
+      0,
+      54,
+      "#E0A82E"
+     ],
+     [
+      "calabaza",
+      72,
+      0,
+      80,
+      "#E8731A"
+     ],
+     [
+      "hoja",
+      84,
+      0,
+      66,
+      "#8C2F12"
+     ],
+     [
+      "hoja",
+      92,
+      0,
+      50,
+      "#E0A82E"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "first-day-of-winter",
+   "slug": "first-day-of-winter",
+   "corto": "First day of winter",
+   "nombre": "the First Day of Winter",
+   "enfoque": "cuando",
+   "reglas": {
+    "todos": {
+     "tipo": "fechas",
+     "fechas": [
+      "2026-12-21",
+      "2027-12-21",
+      "2028-12-21",
+      "2029-12-21",
+      "2030-12-21",
+      "2031-12-21"
+     ],
+     "texto": "on the December solstice, December 21 or 22 depending on the year and your time zone"
+    }
+   },
+   "texto": "Astronomical winter starts with the December solstice, when the Sun is at its farthest point south and the Northern Hemisphere has its shortest day. In 2026 that is Monday, December 21, at 3:50 p.m. Eastern time (8:50 p.m. in the UK). In 2027 it is December 21 at 9:42 p.m. Eastern, which is already December 22 in the UK. Dates on this page use US Eastern time.",
+   "fuentes": [
+    [
+     "US Naval Observatory: Earth's seasons, equinoxes and solstices",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "National Weather Service: equinox and solstice dates (USNO data)",
+     "https://www.weather.gov/lmk/seasons"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "todos": "2026-12-22"
+   },
+   "faq_extra": [
+    [
+     "Isn't winter on December 1?",
+     "That is meteorological winter, which weather services count as December, January and February. Astronomical winter, the one on calendars, starts at the solstice."
+    ],
+    [
+     "Is the first day of winter the shortest day of the year?",
+     "Yes, in the Northern Hemisphere the December solstice has the least daylight. After it the days get longer again, although the earliest sunset comes about two weeks before and the latest sunrise in early January."
+    ],
+    [
+     "Is the winter solstice the same day in the UK?",
+     "In 2026 yes, December 21. In 2027 no: it happens at 2:42 a.m. on December 22 in the UK, while in the US it is still the evening of December 21."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EAF1F8",
+    "texto": "#14243A",
+    "suave": "#4D6078",
+    "acento": "#2F5D9A",
+    "suelo": "#F4F8FC",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FFFFFF",
+      "#DCE8F5"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 9,
+     "opacidad": 0.95
+    },
+    "escena": [
+     [
+      "copo",
+      5,
+      96,
+      60,
+      "#9FC2E7"
+     ],
+     [
+      "estrella",
+      14,
+      96,
+      36,
+      "#E0A82E"
+     ],
+     [
+      "copo",
+      26,
+      40,
+      44,
+      "#BCD4EE"
+     ],
+     [
+      "luna",
+      70,
+      56,
+      70
+     ],
+     [
+      "copo",
+      82,
+      60,
+      56,
+      "#9FC2E7"
+     ],
+     [
+      "copo",
+      92,
+      96,
+      40,
+      "#BCD4EE"
+     ]
+    ]
+   }
   }
  ]
 }
