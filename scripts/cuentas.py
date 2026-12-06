@@ -1880,83 +1880,127 @@ def generar_estados(cfg, args, salida_raiz):
 
 
 # ---------- Calculadora de días (#28): una sola página, sin páginas por fecha ----------
-TEMA_CALC = {"fondo": "#EAF0F2", "texto": "#14212B", "suave": "#4A5966", "acento": "#C2362B", "suelo": "#D3DEE3", "fuente": "serif"}
+# Diseño: la hoja de taco de la marca es la pieza central. Se toca la hoja (o la fecha subrayada) para elegir otra fecha.
+TEMA_CALC = {"fondo": "#E2E8EF", "texto": "#13203A", "suave": "#4E5B70", "acento": "#C8372D", "suelo": "#CED7E2", "fuente": "serif"}
 
 CSS_CALC = ('<style>'
-            '.calc-h{padding-top:36px;padding-bottom:28px}'
-            '.calc-h h1{margin:0 0 14px;font-size:clamp(17px,1.8vw,20px);font-weight:500;color:var(--suave)}'
-            '.calc-h .num{margin:0}'
-            '.calc-h .cuando{margin:10px 0 0;font-size:clamp(18px,2.1vw,22px);font-family:"Young Serif",Georgia,serif}'
-            '.calc-f{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:22px 0 0}'
-            '.calc-f label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}'
-            '.calc-f input[type=date],.calc-f input[type=number]{font:inherit;font-size:18px;padding:8px 10px;border:2px solid var(--texto);border-radius:3px;background:#fff;color:var(--texto);min-height:46px}'
-            '.calc-f input[type=number]{width:120px}'
-            '.calc-f .chk{flex-direction:row;align-items:center;gap:8px;font-weight:400;font-size:15px;min-height:46px}'
-            '.calc-f .chk input{width:20px;height:20px;accent-color:var(--acento)}'
-            '.calc-f button,.calc-r button{font:inherit;font-size:15px;font-weight:600;padding:10px 16px;border:0;border-radius:3px;background:var(--acento);color:#fff;cursor:pointer;min-height:46px}'
-            '.calc-f :focus-visible,.calc-r :focus-visible{outline:3px solid var(--acento);outline-offset:2px}'
-            '.calc-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 0;border-top:2px solid var(--texto)}'
-            '.calc-d div{padding:12px 14px 4px 0}.calc-d div+div{padding-left:14px;border-left:1px solid var(--linea)}'
-            '.calc-d dt{font-size:13px;color:var(--suave);margin:0 0 4px}.calc-d dd{margin:0;font-family:"Young Serif",Georgia,serif;font-size:clamp(19px,2vw,24px);line-height:1.2}'
-            '.calc-s{margin:0 0 40px}.calc-s h2{margin-bottom:6px}.calc-s>p:not(.calc-out){margin:0 0 4px;color:var(--suave)}'
-            '.calc-out{font-family:"Young Serif",Georgia,serif;font-size:clamp(19px,2.2vw,24px);line-height:1.35;margin:18px 0 0;min-height:1.4em;color:var(--texto)}.calc-out b{color:var(--acento);font-weight:400}'
-            '.calc-out small{display:block;font-family:"Fira Sans",system-ui,sans-serif;font-size:14px;color:var(--suave);margin-top:4px}'
-            '.calc-r{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}'
-            '.calc-r button{background:#fff;color:var(--texto);border:2px solid var(--texto);font-weight:500;padding:8px 12px;min-height:40px}'
-            '.calc-r button[aria-pressed=true]{background:var(--texto);color:#fff}'
-            '@media (max-width:720px){.calc-d{grid-template-columns:1fr 1fr}.calc-d div:nth-child(3){padding-left:0;border-left:0}'
-            '.calc-d div:nth-child(n+3){border-top:1px solid var(--linea)}}'
+            # Cabecera: número y frase a la izquierda, hoja de taco a la derecha
+            '.ch{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px 64px;align-items:center;padding-top:34px;padding-bottom:56px}'
+            '.ch h1{margin:0 0 6px;font:500 clamp(16px,1.6vw,18px)/1.3 "Fira Sans",system-ui,sans-serif;color:var(--suave)}'
+            '.ch-n{margin:0;font:400 clamp(96px,15vw,200px)/.9 var(--serif);letter-spacing:-.035em;color:var(--acento)}'
+            '.ch-q{margin:6px 0 0;font:400 clamp(24px,3.2vw,38px)/1.25 var(--serif);color:var(--texto)}'
+            '.ch-d{position:relative;display:inline-block;max-width:100%;cursor:pointer;border-bottom:3px dashed var(--acento);padding-bottom:1px}'
+            '.ch-d:hover{color:var(--acento)}.ch-d:focus-within{outline:3px solid var(--acento);outline-offset:4px}'
+            '.ch-d input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}'
+            '.ch-p{margin:18px 0 0;max-width:46ch;font-size:17px;line-height:1.6;color:var(--suave)}.ch-p b{color:var(--texto);font-weight:600}'
+            '.ch-a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:22px 0 0;font-size:15px;color:var(--suave)}'
+            '.ch-a button{font:inherit;font-weight:600;color:var(--texto);background:none;border:0;padding:4px 0;cursor:pointer;'
+            'text-decoration:underline;text-decoration-color:var(--acento);text-decoration-thickness:2px;text-underline-offset:5px}'
+            '.ch-a button:hover{color:var(--acento)}'
+            # La hoja de taco grande
+            '.ct{all:unset;box-sizing:border-box;display:block;width:260px;cursor:pointer;transform:rotate(2.4deg);transition:transform .25s;'
+            'filter:drop-shadow(0 18px 22px rgba(19,32,58,.28))}'
+            '.ct:hover{transform:rotate(.6deg) translateY(-3px)}.ct:focus-visible{outline:3px solid var(--acento);outline-offset:8px}'
+            '.ct>span{display:block;background:#fff;color:#13203A;text-align:center;border-radius:3px;overflow:hidden;position:relative}'
+            '.ct>span::before,.ct>span::after{content:"";position:absolute;top:10px;width:14px;height:14px;border-radius:50%;background:#7D8798;'
+            'box-shadow:inset 0 2px 2px rgba(0,0,0,.45)}.ct>span::before{left:30%}.ct>span::after{right:30%}'
+            '.ct i,.ct b,.ct em,.ct small{display:block;font-style:normal}'
+            '.ct i{background:#C8372D;color:#fff;font:600 15px/1 "Fira Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:34px 8px 12px}'
+            '.ct b{font:400 132px/1 var(--serif);font-weight:400;padding:16px 0 0;letter-spacing:-.03em}'
+            '.ct em{font:600 17px/1.3 "Fira Sans",sans-serif;color:#C8372D;padding:4px 0 0}'
+            '.ct small{font:400 18px/1.3 var(--serif);padding:10px 16px 18px;min-height:1.3em}'
+            '.ct small+span{display:block;height:54px;border-top:1px dashed #C9D0DD;background:repeating-linear-gradient(#fff 0 26px,#EEF1F6 26px 27px)}'
+            # Herramientas
+            '.cx{display:grid;grid-template-columns:1fr 1fr;padding-top:52px;padding-bottom:20px}'
+            '.cx>section{padding:0 44px 8px 0}.cx>section+section{padding:0 0 8px 44px;border-left:2px dashed #C9D0DD}'
+            '.cx h2{margin-bottom:8px}.cx section>p{margin:0;color:var(--gris,#566277);max-width:48ch}'
+            '.cf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 26px;margin:22px 0 0}'
+            '.cf label{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:600;color:var(--gris,#566277)}'
+            '.cf input[type=date],.cf input[type=number]{font:400 22px/1.3 var(--serif);color:#13203A;background:transparent;border:0;border-bottom:2px solid #13203A;'
+            'border-radius:0;padding:4px 0;min-height:44px}'
+            '.cf input[type=number]{width:110px}'
+            '.cf input:focus-visible{outline:none;border-bottom-color:#C8372D;box-shadow:0 2px 0 #C8372D}'
+            '.cf .k{flex-direction:row;align-items:center;gap:8px;font-size:15px;font-weight:400;color:#13203A;min-height:44px}'
+            '.cf .k input{width:19px;height:19px;accent-color:#C8372D;margin:0}'
+            '.co{margin:22px 0 0;font:400 clamp(22px,2.4vw,28px)/1.3 var(--serif);color:#13203A;min-height:1.3em}'
+            '.co b{color:#C8372D;font-weight:400}.co small{display:block;margin-top:6px;font:400 15px/1.5 "Fira Sans",sans-serif;color:var(--gris,#566277)}'
+            # Botones de días desde hoy: hojitas de taco
+            '.cq{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}'
+            '.cq button{all:unset;box-sizing:border-box;width:62px;cursor:pointer;background:#fff;text-align:center;border-radius:2px;'
+            'box-shadow:0 0 0 1px #D3DBE8,0 6px 10px -8px rgba(19,32,58,.5)}'
+            '.cq button span{display:block;background:#C8372D;color:#fff;font:600 10px/1 "Fira Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:6px 0 5px}'
+            '.cq button b{display:block;font:400 24px/1 var(--serif);color:#13203A;padding:7px 0 8px}'
+            '.cq button:hover,.cq button[aria-pressed=true]{transform:translateY(-2px)}.cq button[aria-pressed=true]{box-shadow:0 0 0 2px #C8372D}'
+            '.cq button:focus-visible{outline:3px solid #C8372D;outline-offset:3px}'
+            '.cv{padding-top:40px;padding-bottom:8px}.cv h2{margin-bottom:6px}.cv section>p{margin:0 0 22px;color:var(--gris,#566277)}'
+            '.cv .tacos{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}'
+            '.cq+.co{margin-top:26px}'
+            '@media (max-width:860px){.ch{grid-template-columns:1fr;padding-bottom:40px;position:relative}'
+            '.ch-q{padding-right:128px;font-size:24px}.ch-n{font-size:clamp(76px,24vw,112px);padding-right:136px}.ch-n.largo{font-size:clamp(52px,14vw,76px)}'
+            '.ct{position:absolute;top:30px;right:clamp(20px,5vw,48px);width:122px}'
+            '.ct b{font-size:56px;padding-top:8px}.ct i{font-size:10px;padding:22px 4px 8px}.ct em{font-size:12px}'
+            '.ct small{font-size:13px;padding:4px 8px 10px}.ct small+span{height:20px}'
+            '.ct>span::before,.ct>span::after{top:7px;width:9px;height:9px}'
+            '.cx{grid-template-columns:1fr;padding-top:40px}.cx>section{padding:0 0 36px}.cx>section+section{padding:32px 0 8px;border-left:0;border-top:2px dashed #C9D0DD}}'
+            '@media (prefers-reduced-motion:reduce){.ct,.ct:hover{transition:none;transform:rotate(2.4deg)}}'
             '</style>')
 
 # Todo se calcula en el navegador con la fecha del aparato. Las fechas se manejan en UTC para que el cambio de hora no reste ni sume un día.
 CALC_JS = r"""<script>(function(){
-var MS=864e5,LOC='en-US';
+var MS=864e5,LOC='en-US',FEST=%FEST%;
 function hoyU(){var a=new Date();return Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())}
 function iso(t){return new Date(t).toISOString().slice(0,10)}
 function leer(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return null;var p=v.split('-');var t=Date.UTC(+p[0],+p[1]-1,+p[2]);return isNaN(t)?null:t}
-function larga(t){return new Intl.DateTimeFormat(LOC,{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(t))}
+function fmt(t,o){o.timeZone='UTC';return new Intl.DateTimeFormat(LOC,o).format(new Date(t))}
+function larga(t){return fmt(t,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
 function n(x,u){x=Math.abs(x);return x.toLocaleString(LOC)+' '+u+(x===1?'':'s')}
 function wd(y,m,dow,k){if(k>0){var d=new Date(Date.UTC(y,m,1));d.setUTCDate(1+(dow-d.getUTCDay()+7)%7+7*(k-1));return d.getTime()}
  var u=new Date(Date.UTC(y,m+1,0));u.setUTCDate(u.getUTCDate()-((u.getUTCDay()-dow+7)%7));return u.getTime()}
 var FED={};
 function obs(t){var d=new Date(t).getUTCDay();return d===6?t-MS:d===0?t+MS:t}
-function fedAnio(y){if(FED[y])return FED[y];var s={},f=[Date.UTC(y,0,1),wd(y,0,1,3),wd(y,1,1,3),wd(y,4,1,-1),Date.UTC(y,6,4),wd(y,8,1,1),wd(y,9,1,2),Date.UTC(y,10,11),wd(y,10,4,4),Date.UTC(y,11,25)];
- if(y>=2021)f.push(Date.UTC(y,5,19));f.forEach(function(t){var o=(t===Date.UTC(y,0,1)||t===Date.UTC(y,6,4)||t===Date.UTC(y,10,11)||t===Date.UTC(y,11,25)||t===Date.UTC(y,5,19))?obs(t):t;s[o]=1});return FED[y]=s}
+function fedAnio(y){if(FED[y])return FED[y];var s={},fijas=[Date.UTC(y,0,1),Date.UTC(y,6,4),Date.UTC(y,10,11),Date.UTC(y,11,25)];if(y>=2021)fijas.push(Date.UTC(y,5,19));
+ fijas.forEach(function(t){s[obs(t)]=1});[wd(y,0,1,3),wd(y,1,1,3),wd(y,4,1,-1),wd(y,8,1,1),wd(y,9,1,2),wd(y,10,4,4)].forEach(function(t){s[t]=1});return FED[y]=s}
 function esFed(t){var y=new Date(t).getUTCFullYear();return !!(fedAnio(y)[t]||fedAnio(y+1)[t])}
-function habiles(a,b,fed){var w=0,h=0;if(b-a>MS*366*300)return null;for(var t=a;t<b;t+=MS){var d=new Date(t).getUTCDay();if(d&&d<6){w++;if(!fed||!esFed(t))h++}}return [w,h]}
+function habiles(a,b){var w=0,h=0;if(b-a>MS*366*300)return null;for(var t=a;t<b;t+=MS){var d=new Date(t).getUTCDay();if(d&&d<6){w++;if(!esFed(t))h++}}return [w,h]}
 function meses(a,b){var x=new Date(a),y=new Date(b),m=(y.getUTCFullYear()-x.getUTCFullYear())*12+y.getUTCMonth()-x.getUTCMonth();
  function mas(k){var d=new Date(a);var dia=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+k);var fin=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(dia,fin));return d.getTime()}
  while(m>0&&mas(m)>b)m--;return [m,Math.round((b-mas(m))/MS)]}
-function partes(dias,a,b){var w=Math.floor(dias/7),r=dias%7,mm=meses(a,b);
- return {sem:w?n(w,'week')+(r?' and '+n(r,'day'):''):n(r,'day'),mes:mm[0]?n(mm[0],'month')+(mm[1]?' and '+n(mm[1],'day'):''):n(mm[1],'day')}}
+function sem(d){var w=Math.floor(d/7),r=d%7;return w?n(w,'week')+(r?' and '+n(r,'day'):''):n(r,'day')}
+function mes(d,a,b){var m=meses(a,b);return m[0]?n(m[0],'month')+(m[1]?' and '+n(m[1],'day'):''):''}
 function $(id){return document.getElementById(id)}
-/* 1. Days until */
-var dU=$('u-fecha'),num=$('u-num'),cu=$('u-cuando');
-function hasta(){var hoy=hoyU(),t=leer(dU.value);if(t===null){num.innerHTML='';cu.textContent='Pick a date.';return}
- var d=Math.round((t-hoy)/MS),a=Math.min(hoy,t),b=Math.max(hoy,t),p=partes(Math.abs(d),a,b),h=habiles(a+MS,b+MS,true);
- num.innerHTML=d===0?'It’s <b>today</b>':'<b>'+Math.abs(d).toLocaleString(LOC)+'</b> '+(Math.abs(d)===1?'day':'days')+(d<0?' ago':' to go');
- cu.textContent=(d<0?'Since ':'Until ')+larga(t)+'.';
- $('u-sem').textContent=p.sem;$('u-mes').textContent=p.mes;
- $('u-lab').textContent=h?h[0].toLocaleString(LOC):'—';$('u-fed').textContent=h?h[1].toLocaleString(LOC):'—';
+/* 1. Days until: número, frase y hoja de taco */
+var dU=$('u-fecha');
+function hasta(){var hoy=hoyU(),t=leer(dU.value);if(t===null)return;
+ var d=Math.round((t-hoy)/MS),ad=Math.abs(d),a=Math.min(hoy,t),b=Math.max(hoy,t),h=habiles(a+MS,b+MS),m=mes(ad,a,b);
+ $('u-num').textContent=d===0?'0':ad.toLocaleString(LOC);$('u-num').classList.toggle('largo',ad>9999);
+ $('u-pre').textContent=d===0?'days. It’s today:':(ad===1?'day ':'days ')+(d<0?'since':'until');
+ var p=d===0?'':'That is <b>'+sem(ad)+'</b>'+(m&&ad>=28?', or <b>'+m+'</b>':'')+'. ';
+ if(h&&d!==0)p+='<b>'+h[0].toLocaleString(LOC)+'</b> '+(h[0]===1?'weekday':'weekdays')+(h[1]!==h[0]?', <b>'+h[1].toLocaleString(LOC)+'</b> once US federal holidays are taken off':'')+'.';
+ $('u-p').innerHTML=p;
+ $('t-m').textContent=fmt(t,{month:'long',year:'numeric'});$('t-d').textContent=new Date(t).getUTCDate();$('t-s').textContent=fmt(t,{weekday:'long'});
+ $('t-f').textContent=FEST[iso(t)]||(d===0?'Today':'Your date');
+ $('u-larga').textContent=larga(t);
  try{history.replaceState(null,'','?date='+iso(t)+location.hash)}catch(e){}}
 /* 2. Between two dates */
 function entre(){var a=leer($('b-ini').value),b=leer($('b-fin').value),o=$('b-out');if(a===null||b===null){o.textContent='';return}
- var x=Math.min(a,b),y=Math.max(a,b),inc=$('b-inc').checked,yy=inc?y+MS:y,d=Math.round((yy-x)/MS),p=partes(d,x,yy),h=habiles(x,yy,true);
- o.innerHTML='<b>'+n(d,'day')+'</b> between '+larga(x)+' and '+larga(y)+(inc?', counting both dates':'')+'.'+
- '<small>'+p.sem+'. '+(d>=28?p.mes+'. ':'')+(h?h[0].toLocaleString(LOC)+' weekdays, '+h[1].toLocaleString(LOC)+' of them not US federal holidays.':'')+'</small>'}
+ var x=Math.min(a,b),y=Math.max(a,b),inc=$('b-inc').checked,yy=inc?y+MS:y,d=Math.round((yy-x)/MS),m=mes(d,x,yy),h=habiles(x,yy);
+ o.innerHTML='<b>'+n(d,'day')+'</b>'+(inc?', counting both dates':'')+'<small>'+sem(d)+(m&&d>=28?', or '+m:'')+'. '+
+ (h?h[0].toLocaleString(LOC)+' weekdays, '+h[1].toLocaleString(LOC)+' of them not US federal holidays.':'')+'</small>'}
 /* 3. Add or subtract */
-var mod=1;
 function sumar(){var a=leer($('s-ini').value),k=parseInt($('s-n').value,10),o=$('s-out'),hab=$('s-hab').checked;if(a===null||isNaN(k)||Math.abs(k)>365000){o.textContent='';return}
  var t=a,paso=k<0?-MS:MS,q=Math.abs(k);if(hab){if(q>50000){o.textContent='';return}while(q>0){t+=paso;var dd=new Date(t).getUTCDay();if(dd&&dd<6&&!esFed(t))q--}}else t=a+k*MS;
- o.innerHTML='<b>'+larga(t)+'</b>'+'<small>'+n(k,hab?'business day':'day')+(k<0?' before ':' after ')+larga(a)+'.</small>'}
+ o.innerHTML='<b>'+larga(t)+'</b><small>'+n(k,hab?'business day':'day')+(k<0?' before ':' after ')+larga(a)+'.</small>'}
 function ini(){var q=(location.search.match(/[?&]date=(\d{4}-\d{2}-\d{2})/)||[])[1],h=hoyU();
  if(q&&leer(q)!==null)dU.value=q;$('b-ini').value=$('b-ini').value||iso(h);$('s-ini').value=$('s-ini').value||iso(h);
- [dU].forEach(function(e){e.addEventListener('input',hasta);e.addEventListener('change',hasta)});
- ['b-ini','b-fin','b-inc'].forEach(function(i){$(i).addEventListener('input',entre);$(i).addEventListener('change',entre)});
- ['s-ini','s-n','s-hab'].forEach(function(i){$(i).addEventListener('input',sumar);$(i).addEventListener('change',sumar)});
- document.querySelectorAll('.calc-r button').forEach(function(b){b.addEventListener('click',function(){$('s-ini').value=iso(hoyU());$('s-n').value=b.getAttribute('data-n');$('s-hab').checked=false;
-  document.querySelectorAll('.calc-r button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});sumar()})});
- document.querySelectorAll('form.calc-f').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
+ ['input','change'].forEach(function(ev){dU.addEventListener(ev,hasta);
+  ['b-ini','b-fin','b-inc'].forEach(function(i){$(i).addEventListener(ev,entre)});
+  ['s-ini','s-n','s-hab'].forEach(function(i){$(i).addEventListener(ev,function(){document.querySelectorAll('.cq button').forEach(function(x){x.setAttribute('aria-pressed','false')});sumar()})})});
+ function abre(e){if(e)e.preventDefault();try{dU.showPicker()}catch(x){dU.focus()}}
+ $('u-taco').addEventListener('click',abre);dU.addEventListener('click',abre);
+ document.querySelectorAll('.ch-a button').forEach(function(b){b.addEventListener('click',function(){dU.value=b.getAttribute('data-f');hasta()})});
+ document.querySelectorAll('.cq button').forEach(function(b){b.addEventListener('click',function(){$('s-ini').value=iso(hoyU());$('s-n').value=b.getAttribute('data-n');$('s-hab').checked=false;
+  document.querySelectorAll('.cq button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});sumar()})});
+ document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})});
  hasta();entre();sumar()}
 ini()})();</script>"""
 
@@ -1985,50 +2029,58 @@ def generar_calculadora(cfg, args, salida_raiz):
         nombre = ev["corto"] + (" (US)" if len(ev["reglas"]) > 1 and "us" in ev["reglas"] else "")
         proximas.append({"fecha": f, "corto": nombre, "url": f"{u['en_base']}/{ev['slug']}/", "dias": (f - hoy).days})
     proximas.sort(key=lambda x: x["fecha"])
-    proximas = proximas[:10]
     # Por defecto cuenta hasta el próximo 1 de enero: es la fecha que más se busca en diciembre y sirve el resto del año.
     destino = date(hoy.year + 1, 1, 1)
     d0 = (destino - hoy).days
-    corta = lambda d: f"{L['meses'][d.month - 1]} {d.day}, {d.year}"
+    fest = {}
+    for it in proximas:
+        fest.setdefault(it["fecha"].isoformat(), it["corto"].replace(" (US)", ""))
+    fest.setdefault(destino.isoformat(), "New Year's Day")
+    M, D = L["meses"], L["dias"]
+    corta = lambda d: f"{M[d.month - 1]} {d.day}, {d.year}"
     titulo = "Days Until Calculator: Count the Days to Any Date or Between Two Dates"
-    h1 = "Days until calculator"
-    num = f'<b>{d0:,}</b> days to go'
-    formulario = ('<form class="calc-f" action="#"><label for="u-fecha">Count the days until'
-                  f'<input id="u-fecha" type="date" value="{destino.isoformat()}" min="1600-01-01" max="9999-12-31"></label></form>')
+    atajos = "".join(f'<button type="button" data-f="{it["fecha"].isoformat()}">{esc(it["corto"].replace(" (US)", ""))}</button>'
+                     for it in proximas[:5])
     sem, r = divmod(d0, 7)
-    detalle = ('<dl class="calc-d">'
-               f'<div><dt>In weeks</dt><dd id="u-sem">{sem} weeks{f" and {r} days" if r else ""}</dd></div>'
-               '<div><dt>In months</dt><dd id="u-mes">&nbsp;</dd></div>'
-               '<div><dt>Weekdays (Mon to Fri)</dt><dd id="u-lab">&nbsp;</dd></div>'
-               '<div><dt>Business days, without US federal holidays</dt><dd id="u-fed">&nbsp;</dd></div></dl>')
-    hero = (f'<section class="w calc-h"><h1>{h1}</h1><p class="num" id="u-num">{num}</p>'
-            f'<p class="cuando" id="u-cuando">Until {esc(larga(destino))}.</p>{formulario}{detalle}<p class="aviso" id="aviso"></p></section>')
-    entre = ('<section class="calc-s" id="between"><h2>Days between two dates</h2>'
-             '<p>The count leaves out the end date, the same way a calendar app counts nights. Tick the box to count both dates.</p>'
-             '<form class="calc-f" action="#"><label for="b-ini">From<input id="b-ini" type="date"></label>'
-             f'<label for="b-fin">To<input id="b-fin" type="date" value="{date(hoy.year + 1, 12, 25).isoformat()}"></label>'
-             '<label class="chk" for="b-inc"><input id="b-inc" type="checkbox">Count the end date too</label></form>'
-             '<p class="calc-out" id="b-out" aria-live="polite"></p></section>')
-    botones = "".join(f'<button type="button" data-n="{k}" aria-pressed="false">{k} days from today</button>' for k in (30, 60, 90, 100, 180, 365))
-    sumar = ('<section class="calc-s" id="add"><h2>Add or subtract days</h2>'
-             '<p>Find the date a number of days after or before another one. Use a minus sign to go back.</p>'
-             '<form class="calc-f" action="#"><label for="s-ini">Start date<input id="s-ini" type="date"></label>'
-             '<label for="s-n">Days<input id="s-n" type="number" inputmode="numeric" value="90" min="-365000" max="365000"></label>'
-             '<label class="chk" for="s-hab"><input id="s-hab" type="checkbox">Business days only</label></form>'
-             f'<div class="calc-r">{botones}</div><p class="calc-out" id="s-out" aria-live="polite"></p></section>')
-    filas = [fila(it["url"], it["corto"], larga(it["fecha"]), dias_txt(it["dias"])) for it in proximas]
-    lista = ('<section><h2>Days until the next holidays</h2>'
-             '<p>Counted from today. Each one opens its own countdown with the dates for the next few years.</p>' + lista_html(filas) + '</section>')
+    hero = (f'<section class="w ch"><div>'
+            f'<h1>Days until calculator</h1>'
+            f'<p class="ch-n" id="u-num" aria-live="polite">{d0}</p>'
+            f'<form class="ch-q" action="#"><span id="u-pre">days until</span> '
+            f'<label class="ch-d" for="u-fecha"><span id="u-larga">{esc(larga(destino))}</span>'
+            f'<input id="u-fecha" type="date" aria-label="Pick a date" value="{destino.isoformat()}" min="1600-01-01" max="9999-12-31"></label></form>'
+            f'<p class="ch-p" id="u-p">That is <b>{sem} weeks{f" and {r} days" if r else ""}</b>.</p>'
+            f'<p class="ch-a">Count to {atajos}</p></div>'
+            f'<button class="ct" type="button" id="u-taco" aria-label="Pick another date"><span>'
+            f'<i id="t-m">{M[destino.month - 1]} {destino.year}</i><b id="t-d">{destino.day}</b><em id="t-s">{D[destino.weekday()]}</em>'
+            f'<small id="t-f">New Year\'s Day</small><span></span></span></button></section>')
+    botones = "".join(f'<li><button type="button" data-n="{k}" aria-pressed="false" aria-label="{k} days from today"><span>+ days</span><b>{k}</b></button></li>'
+                      for k in (30, 60, 90, 100, 180, 365))
+    herramientas = ('<div class="w cx">'
+                    '<section id="between"><h2>Days between two dates</h2>'
+                    '<p>The end date is left out, the way you count nights at a hotel. Tick the box to count it too.</p>'
+                    '<form class="cf" action="#"><label for="b-ini">From<input id="b-ini" type="date"></label>'
+                    f'<label for="b-fin">To<input id="b-fin" type="date" value="{date(hoy.year + 1, 12, 25).isoformat()}"></label>'
+                    '<label class="k" for="b-inc"><input id="b-inc" type="checkbox">Count the end date</label></form>'
+                    '<p class="co" id="b-out" aria-live="polite"></p></section>'
+                    '<section id="add"><h2>Add or subtract days</h2>'
+                    '<p>The date a number of days after or before another one. Type a minus sign to go back.</p>'
+                    '<form class="cf" action="#"><label for="s-ini">Start<input id="s-ini" type="date"></label>'
+                    '<label for="s-n">Days<input id="s-n" type="number" inputmode="numeric" value="90" min="-365000" max="365000"></label>'
+                    '<label class="k" for="s-hab"><input id="s-hab" type="checkbox">Business days only</label></form>'
+                    f'<ul class="cq" aria-label="Days from today">{botones}</ul>'
+                    '<p class="co" id="s-out" aria-live="polite"></p></section></div>')
+    vacaciones = ('<div class="w cv"><section><h2>Coming up</h2><p>Each holiday opens its own countdown, with the dates for the next few years.</p>'
+                  + tacos_html(proximas, 12) + '</section></div>')
     faq = [("How are the days counted?",
             "From today's date on your device to the date you pick. Today does not count and the end date does, so from Monday to Friday is 4 days. "
             "In the two-date calculator you can tick the box to count both dates, which adds one day."),
            ("What counts as a business day?",
-            "Monday to Friday. The last figure also leaves out the 11 US federal holidays on the day they are observed: when one falls on a Saturday the day off is Friday, "
+            "Monday to Friday. The business-day figure also leaves out the 11 US federal holidays on the day they are observed: when one falls on a Saturday the day off is Friday, "
             "and when it falls on a Sunday the day off is Monday. State holidays, bank holidays outside the US and company days off are not taken out."),
            ("Do leap years and time changes affect the count?",
             "Leap years are counted: February 29 is a day like any other. The clock change in March and November does not move the count, because the calculator works with whole dates, not hours."),
            ("Can I share a countdown?",
-            "Yes. When you pick a date in the first box, the page address changes to include it (for example ?date=" + f"{hoy.year + 1}-07-04). "
+            "Yes. When you pick a date at the top, the page address changes to include it (for example ?date=" + f"{hoy.year + 1}-07-04). "
             "Anyone who opens that link sees the count to the same date from their own today."),
            (f"How many days until New Year {hoy.year + 1}?",
             f"{d0} days from {corta(hoy)}. The number at the top of the page updates every day.")]
@@ -2036,7 +2088,8 @@ def generar_calculadora(cfg, args, salida_raiz):
                f'US federal holidays follow 5 U.S.C. 6103 and the OPM rule for weekends. '
                f'See them all on <a href="{u["en_root"]}/us-federal-holidays/">US federal holidays</a>.</p>'
                f'<p style="margin-top:10px">Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div>')
-    main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{entre}{sumar}</div><div>{lista}{faq_html(faq)}{fuentes}</div></div></div>' + CALC_JS)
+    js = CALC_JS.replace("%FEST%", json.dumps(fest, ensure_ascii=False))
+    main_html = (hero + f'<div class="papel">{herramientas}{vacaciones}<div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}</div></div></div>' + js)
     miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Days until calculator", f"{base}/")]
     desc = ("Pick any date and see how many days are left, in weeks, months and business days. Also counts the days between two dates "
             "and adds or subtracts days, like 90 days from today.")
@@ -2044,7 +2097,8 @@ def generar_calculadora(cfg, args, salida_raiz):
                   "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-US",
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": desc}
     (salida / "index.html").write_text(pagina(ctx, TEMA_CALC, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
-                                              None, extra_head=CSS_CALC, pagina_web=pagina_web), encoding="utf-8")
+                                              None, extra_head=CSS_CALC + '<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>',
+                                              pagina_web=pagina_web), encoding="utf-8")
     print("Calculadora de días: 1 página en days-until-calculator")
     return [[f"{base}/", hoy.isoformat()]]
 
