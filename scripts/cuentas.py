@@ -609,6 +609,8 @@ RELACIONADAS = {
     "first-day-of-spring": ["easter", "st-patricks-day", "first-day-of-summer"], "first-day-of-summer": ["fourth-of-july", "fathers-day", "first-day-of-fall"],
     "first-day-of-fall": ["halloween", "labor-day", "first-day-of-winter"], "first-day-of-winter": ["christmas", "new-year", "first-day-of-spring"],
     "candelaria": ["reyes", "san-valentin", "carnaval"],
+    "inicio-invierno": ["navidad", "anio-nuevo", "inicio-primavera"], "inicio-primavera": ["semana-santa", "dia-madre", "inicio-verano"],
+    "inicio-verano": ["dia-padre", "inicio-otono", "inicio-invierno"], "inicio-otono": ["halloween", "inicio-invierno", "inicio-primavera"],
     "navidad": ["anio-nuevo", "reyes", "vacaciones-invierno-sep"], "anio-nuevo": ["navidad", "reyes", "san-valentin"],
     "reyes": ["navidad", "anio-nuevo", "candelaria"], "vacaciones-invierno-sep": ["navidad", "anio-nuevo", "reyes"],
     "san-valentin": ["amor-amistad", "carnaval", "dia-mujer"], "carnaval": ["semana-santa", "dia-mujer", "san-valentin"],
@@ -643,7 +645,7 @@ def generar(lang, cfg, args, salida_raiz):
 
     def etiqueta(ev, q):
         o = ev.get("por_pais", {}).get(q)
-        return f"{nombre_p(q)}: {o['corto']}" if o else nombre_p(q)
+        return f"{nombre_p(q)}: {o['corto']}" if o and o.get("corto") else nombre_p(q)
 
     for ev in eventos:
         for p, lim in ev.get("revisar", {}).items():
@@ -714,7 +716,7 @@ def generar(lang, cfg, args, salida_raiz):
                                    [(s_.get("corto", s_["nombre"]), proxima(s_["regla"], hoy)) for s_ in secundarias_para(ev, None)], hoy)
             desc = T(f"{nombre_cap} cambia según el país. ", f"{nombre_cap} depends on the country. ") + "; ".join(f"{nombre_p(q)}: {larga(fq)}" for q, fq in orden[:3]) + "."
             faq = [(T(f"¿{nombre_cap} es el mismo día en todos los países?", f"Is {ev['nombre']} on the same day everywhere?"), ev["texto"]),
-                   (T(f"¿Qué país celebra primero {ev['nombre']}?", f"Which country celebrates {ev['nombre']} first?"),
+                   (T(f"¿Qué país {ev.get('verbo_primero', 'celebra primero')} {ev['nombre']}?", f"Which country celebrates {ev['nombre']} first?"),
                     T(f"De los países de esta página, el primero es {nombre_p(orden[0][0])}: {larga(orden[0][1])}.",
                       f"Of the countries on this page, {nombre_p(orden[0][0])} is first: {larga(orden[0][1])}."))] + \
                   [tuple(x) for x in ev.get("faq_extra", [])]
@@ -815,7 +817,7 @@ def generar(lang, cfg, args, salida_raiz):
                     T("Es hoy.", "It's today.") if n <= 0 else T(f"Faltan {dias_txt(n)}, es decir {semanas_txt(n)}, contando desde el {larga(hoy)}.",
                                                                    f"{dias_txt(n)}, or {semanas_txt(n)}, counting from {larga(hoy)}.")),
                    (T(f"¿Cómo se calcula la fecha de {ev['nombre']}{en_pais}?", f"How is the date of {ev['nombre']}{en_pais} worked out?"),
-                    T(f"Se celebra {regla_txt}. Por eso " + ("no cambia de día del mes." if fija else "cambia de día cada año."),
+                    T(f"{ev.get('verbo_regla', 'Se celebra')} {regla_txt}. Por eso " + ("no cambia de día del mes." if fija else "cambia de día cada año."),
                       f"It is held {regla_txt}. That is why it " + ("is always on the same date." if fija else "moves every year.")))]
             if ev.get("plural"):
                 faq = faq[1:2] if not estado else []

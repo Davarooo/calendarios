@@ -1934,6 +1934,622 @@
      ]
     ]
    }
+  },
+  {
+   "id": "inicio-invierno",
+   "slug": "inicio-del-invierno",
+   "corto": "Inicio del invierno",
+   "nombre": "el inicio del invierno",
+   "enfoque": "cuando",
+   "h1": "¿Cuándo empieza el invierno {anio}{en_pais}?",
+   "reglas": {
+    "es": {
+     "tipo": "fechas",
+     "fechas": [
+      "2026-12-21",
+      "2027-12-22",
+      "2028-12-21",
+      "2029-12-21",
+      "2030-12-21",
+      "2031-12-22"
+     ],
+     "texto": "con el solsticio de diciembre, el 21 o el 22 según el año"
+    },
+    "mx": {
+     "tipo": "fechas",
+     "fechas": [
+      "2026-12-21",
+      "2027-12-21",
+      "2028-12-21",
+      "2029-12-21",
+      "2030-12-21",
+      "2031-12-21"
+     ],
+     "texto": "con el solsticio de diciembre, el 21 o el 22 según el año"
+    },
+    "ar": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-06-21",
+      "2028-06-20",
+      "2029-06-20",
+      "2030-06-21",
+      "2031-06-21"
+     ],
+     "texto": "con el solsticio de junio, el 20 o el 21 según el año"
+    }
+   },
+   "por_pais": {
+    "es": {
+     "frase_regla": "empieza con el solsticio de diciembre, a las 21:50 hora peninsular (20:50 en Canarias).",
+     "texto": "El invierno astronómico empieza con el solsticio de diciembre, cuando el Sol llega a su punto más al sur y el hemisferio norte tiene el día más corto del año. En 2026 es el lunes 21 de diciembre a las 21:50 hora peninsular. En 2027 cae el miércoles 22 de diciembre a las 3:42 de la madrugada, ya pasada la medianoche."
+    },
+    "mx": {
+     "frase_regla": "empieza con el solsticio de diciembre, a las 14:50 hora del centro de México.",
+     "texto": "El invierno astronómico empieza con el solsticio de diciembre, cuando el Sol llega a su punto más al sur y el hemisferio norte tiene el día más corto del año. En 2026 es el lunes 21 de diciembre a las 14:50, hora del centro de México. En 2027 será el martes 21 de diciembre a las 20:42."
+    },
+    "ar": {
+     "frase_regla": "empieza con el solsticio de junio, a las 11:11 hora argentina.",
+     "texto": "Argentina está en el hemisferio sur, así que el invierno empieza con el solsticio de junio, el día más corto del año. En 2027 es el lunes 21 de junio a las 11:11 hora argentina. Mientras tanto, en España y México empieza el verano."
+    }
+   },
+   "texto": "El invierno no empieza el mismo día en todo el mundo hispanohablante: en el hemisferio norte llega con el solsticio de diciembre y en el hemisferio sur con el de junio. El momento exacto es el mismo en todo el planeta, pero la fecha del calendario puede cambiar un día según la zona horaria.",
+   "fuentes": [
+    [
+     "Observatorio Naval de EE. UU. (USNO): estaciones, equinoccios y solsticios",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "Planetario de Montreal (Espace pour la vie): tabla de equinoccios y solsticios",
+     "https://espacepourlavie.ca/en/equinoxes-and-solstices"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "es": "2026-12-22",
+    "mx": "2026-12-22",
+    "ar": "2027-06-22"
+   },
+   "faq_extra": [
+    [
+     "¿El invierno empieza el 1 de diciembre?",
+     "Ese es el invierno meteorológico, que los servicios del tiempo cuentan por meses completos: diciembre, enero y febrero en el hemisferio norte. El invierno del calendario, el astronómico, empieza con el solsticio."
+    ],
+    [
+     "¿El primer día del invierno es el más corto del año?",
+     "Sí, en el hemisferio norte el solsticio de diciembre es el día con menos horas de luz. Después los días se alargan, aunque el atardecer más temprano llega unas dos semanas antes y el amanecer más tardío a principios de enero."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EAF1F8",
+    "texto": "#14243A",
+    "suave": "#4D6078",
+    "acento": "#2F5D9A",
+    "suelo": "#F4F8FC",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#FFFFFF",
+      "#DCE8F5"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 9,
+     "opacidad": 0.95
+    },
+    "escena": [
+     [
+      "copo",
+      5,
+      96,
+      60,
+      "#9FC2E7"
+     ],
+     [
+      "estrella",
+      14,
+      96,
+      36,
+      "#E0A82E"
+     ],
+     [
+      "copo",
+      26,
+      40,
+      44,
+      "#BCD4EE"
+     ],
+     [
+      "luna",
+      70,
+      56,
+      70
+     ],
+     [
+      "copo",
+      82,
+      60,
+      56,
+      "#9FC2E7"
+     ],
+     [
+      "copo",
+      92,
+      96,
+      40,
+      "#BCD4EE"
+     ]
+    ]
+   },
+   "verbo_regla": "Empieza",
+   "verbo_primero": "tiene primero"
+  },
+  {
+   "id": "inicio-primavera",
+   "slug": "inicio-de-la-primavera",
+   "corto": "Inicio de la primavera",
+   "nombre": "el inicio de la primavera",
+   "enfoque": "cuando",
+   "h1": "¿Cuándo empieza la primavera {anio}{en_pais}?",
+   "reglas": {
+    "es": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-03-20",
+      "2028-03-20",
+      "2029-03-20",
+      "2030-03-20",
+      "2031-03-20"
+     ],
+     "texto": "con el equinoccio de marzo, el 19, 20 o 21 según el año"
+    },
+    "mx": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-03-20",
+      "2028-03-19",
+      "2029-03-20",
+      "2030-03-20",
+      "2031-03-20"
+     ],
+     "texto": "con el equinoccio de marzo, el 19, 20 o 21 según el año"
+    },
+    "ar": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-09-23",
+      "2028-09-22",
+      "2029-09-22",
+      "2030-09-22",
+      "2031-09-23"
+     ],
+     "texto": "con el equinoccio de septiembre, el 22 o el 23 según el año"
+    }
+   },
+   "por_pais": {
+    "es": {
+     "frase_regla": "empieza con el equinoccio de marzo, a las 21:25 hora peninsular (20:25 en Canarias).",
+     "texto": "La primavera astronómica empieza con el equinoccio de marzo, cuando el Sol cruza el ecuador celeste hacia el norte. En 2027 es el sábado 20 de marzo a las 21:25 hora peninsular. El cambio de hora llega una semana después, el domingo 28 de marzo."
+    },
+    "mx": {
+     "frase_regla": "empieza con el equinoccio de marzo, a las 14:25 hora del centro de México.",
+     "texto": "La primavera astronómica empieza con el equinoccio de marzo, cuando el Sol cruza el ecuador celeste hacia el norte. En 2027 es el sábado 20 de marzo a las 14:25, hora del centro de México. En 2028, por ser bisiesto, se adelanta al domingo 19 de marzo por la noche."
+    },
+    "ar": {
+     "frase_regla": "empieza con el equinoccio de septiembre, a las 3:02 hora argentina.",
+     "texto": "En el hemisferio sur la primavera empieza con el equinoccio de septiembre. En 2027 es el jueves 23 de septiembre a las 3:02 hora argentina. El Día de la Primavera y del Estudiante se festeja igual el 21 de septiembre, aunque el equinoccio caiga uno o dos días después."
+    }
+   },
+   "texto": "La primavera empieza con un equinoccio: el de marzo en el hemisferio norte y el de septiembre en el hemisferio sur. El momento exacto es el mismo en todo el planeta, pero la fecha del calendario puede cambiar un día según la zona horaria.",
+   "fuentes": [
+    [
+     "Observatorio Naval de EE. UU. (USNO): estaciones, equinoccios y solsticios",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "Planetario de Montreal (Espace pour la vie): tabla de equinoccios y solsticios",
+     "https://espacepourlavie.ca/en/equinoxes-and-solstices"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "es": "2027-03-21",
+    "mx": "2027-03-21",
+    "ar": "2027-09-24"
+   },
+   "faq_extra": [
+    [
+     "¿La primavera empieza el 21 de marzo?",
+     "Ya casi nunca. En el siglo XXI el equinoccio de marzo cae el 19 o el 20; el 21 de marzo es la fecha tradicional y la que se aprendía en la escuela."
+    ],
+    [
+     "¿El día y la noche duran lo mismo en el equinoccio?",
+     "Casi. Como el amanecer y el atardecer se miden desde el borde del Sol y la atmósfera desvía su luz, hay unos minutos más de día que de noche."
+    ]
+   ],
+   "tema": {
+    "fondo": "#EEF6EA",
+    "texto": "#1D3320",
+    "suave": "#4F6A52",
+    "acento": "#3F7D3A",
+    "suelo": "#CFE6C4",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#F7C6D9",
+      "#FFFFFF",
+      "#FFE58A"
+     ],
+     "forma": "petalo",
+     "min": 6,
+     "max": 11,
+     "opacidad": 0.85
+    },
+    "escena": [
+     [
+      "flor",
+      3,
+      0,
+      96,
+      "#F28DB2",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      12,
+      0,
+      120,
+      "#FFD43B",
+      "",
+      "mecer"
+     ],
+     [
+      "cometa",
+      22,
+      80,
+      60,
+      "#4DABF7",
+      "#F783AC",
+      "flotar"
+     ],
+     [
+      "flor",
+      68,
+      0,
+      110,
+      "#B197FC",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      80,
+      0,
+      86,
+      "#F28DB2",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      90,
+      0,
+      124,
+      "#FFFFFF",
+      "",
+      "mecer"
+     ]
+    ]
+   },
+   "verbo_regla": "Empieza",
+   "verbo_primero": "tiene primero"
+  },
+  {
+   "id": "inicio-verano",
+   "slug": "inicio-del-verano",
+   "corto": "Inicio del verano",
+   "nombre": "el inicio del verano",
+   "enfoque": "cuando",
+   "h1": "¿Cuándo empieza el verano {anio}{en_pais}?",
+   "reglas": {
+    "es": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-06-21",
+      "2028-06-20",
+      "2029-06-21",
+      "2030-06-21",
+      "2031-06-21"
+     ],
+     "texto": "con el solsticio de junio, el 20 o el 21 según el año"
+    },
+    "mx": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-06-21",
+      "2028-06-20",
+      "2029-06-20",
+      "2030-06-21",
+      "2031-06-21"
+     ],
+     "texto": "con el solsticio de junio, el 20 o el 21 según el año"
+    },
+    "ar": {
+     "tipo": "fechas",
+     "fechas": [
+      "2026-12-21",
+      "2027-12-21",
+      "2028-12-21",
+      "2029-12-21",
+      "2030-12-21",
+      "2031-12-21"
+     ],
+     "texto": "con el solsticio de diciembre, el 21 o el 22 según el año"
+    }
+   },
+   "por_pais": {
+    "es": {
+     "frase_regla": "empieza con el solsticio de junio, a las 16:11 hora peninsular (15:11 en Canarias).",
+     "texto": "El verano astronómico empieza con el solsticio de junio, el día más largo del año en el hemisferio norte. En 2027 es el lunes 21 de junio a las 16:11 hora peninsular, a tres días de la noche de San Juan."
+    },
+    "mx": {
+     "frase_regla": "empieza con el solsticio de junio, a las 8:11 hora del centro de México.",
+     "texto": "El verano astronómico empieza con el solsticio de junio, el día más largo del año en el hemisferio norte. En 2027 es el lunes 21 de junio a las 8:11, hora del centro de México."
+    },
+    "ar": {
+     "frase_regla": "empieza con el solsticio de diciembre, a las 17:50 hora argentina.",
+     "texto": "Argentina está en el hemisferio sur, así que el verano empieza con el solsticio de diciembre, el día más largo del año. En 2026 es el lunes 21 de diciembre a las 17:50 hora argentina, cuatro días antes de Navidad."
+    }
+   },
+   "texto": "El verano empieza con un solsticio: el de junio en el hemisferio norte y el de diciembre en el hemisferio sur. El momento exacto es el mismo en todo el planeta, pero la fecha del calendario puede cambiar un día según la zona horaria.",
+   "fuentes": [
+    [
+     "Observatorio Naval de EE. UU. (USNO): estaciones, equinoccios y solsticios",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "Planetario de Montreal (Espace pour la vie): tabla de equinoccios y solsticios",
+     "https://espacepourlavie.ca/en/equinoxes-and-solstices"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "es": "2027-06-22",
+    "mx": "2027-06-22",
+    "ar": "2026-12-22"
+   },
+   "faq_extra": [
+    [
+     "¿El primer día del verano es el más largo del año?",
+     "Sí: es el día con más horas de luz en su hemisferio. Después los días se acortan, aunque el atardecer más tardío llega una semana después."
+    ],
+    [
+     "¿El verano empieza el 1 del mes?",
+     "Ese es el verano meteorológico, que los servicios del tiempo cuentan por meses completos. El verano del calendario, el astronómico, empieza con el solsticio."
+    ]
+   ],
+   "tema": {
+    "fondo": "#FFF7E3",
+    "texto": "#3A2A0E",
+    "suave": "#7A6235",
+    "acento": "#C2570C",
+    "suelo": "#F6DFA6",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "flotar",
+     "colores": [
+      "#FFD43B",
+      "#FFFFFF"
+     ],
+     "forma": "circulo",
+     "min": 4,
+     "max": 8,
+     "opacidad": 0.7
+    },
+    "escena": [
+     [
+      "sol",
+      6,
+      46,
+      110,
+      "#FFB703",
+      "#FFF3B0",
+      "flotar"
+     ],
+     [
+      "globo",
+      22,
+      2,
+      80,
+      "#4DABF7",
+      "",
+      "mecer"
+     ],
+     [
+      "cometa",
+      66,
+      80,
+      64,
+      "#FF6B6B",
+      "#4DABF7",
+      "flotar"
+     ],
+     [
+      "flor",
+      80,
+      0,
+      100,
+      "#FFD43B",
+      "",
+      "mecer"
+     ],
+     [
+      "flor",
+      90,
+      0,
+      80,
+      "#FF922B",
+      "",
+      "mecer"
+     ]
+    ]
+   },
+   "verbo_regla": "Empieza",
+   "verbo_primero": "tiene primero"
+  },
+  {
+   "id": "inicio-otono",
+   "slug": "inicio-del-otono",
+   "corto": "Inicio del otoño",
+   "nombre": "el inicio del otoño",
+   "enfoque": "cuando",
+   "h1": "¿Cuándo empieza el otoño {anio}{en_pais}?",
+   "reglas": {
+    "es": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-09-23",
+      "2028-09-22",
+      "2029-09-22",
+      "2030-09-23",
+      "2031-09-23"
+     ],
+     "texto": "con el equinoccio de septiembre, el 22 o el 23 según el año"
+    },
+    "mx": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-09-23",
+      "2028-09-22",
+      "2029-09-22",
+      "2030-09-22",
+      "2031-09-23"
+     ],
+     "texto": "con el equinoccio de septiembre, el 22 o el 23 según el año"
+    },
+    "ar": {
+     "tipo": "fechas",
+     "fechas": [
+      "2027-03-20",
+      "2028-03-19",
+      "2029-03-20",
+      "2030-03-20",
+      "2031-03-20"
+     ],
+     "texto": "con el equinoccio de marzo, el 19, 20 o 21 según el año"
+    }
+   },
+   "por_pais": {
+    "es": {
+     "frase_regla": "empieza con el equinoccio de septiembre, a las 8:02 hora peninsular (7:02 en Canarias).",
+     "texto": "El otoño astronómico empieza con el equinoccio de septiembre, cuando el Sol cruza el ecuador celeste hacia el sur. En 2027 es el jueves 23 de septiembre a las 8:02 hora peninsular."
+    },
+    "mx": {
+     "frase_regla": "empieza con el equinoccio de septiembre, a las 0:02 hora del centro de México.",
+     "texto": "El otoño astronómico empieza con el equinoccio de septiembre, cuando el Sol cruza el ecuador celeste hacia el sur. En 2027 es el jueves 23 de septiembre, dos minutos después de la medianoche, hora del centro de México."
+    },
+    "ar": {
+     "frase_regla": "empieza con el equinoccio de marzo, a las 17:25 hora argentina.",
+     "texto": "En el hemisferio sur el otoño empieza con el equinoccio de marzo. En 2027 es el sábado 20 de marzo a las 17:25 hora argentina."
+    }
+   },
+   "texto": "El otoño empieza con un equinoccio: el de septiembre en el hemisferio norte y el de marzo en el hemisferio sur. El momento exacto es el mismo en todo el planeta, pero la fecha del calendario puede cambiar un día según la zona horaria.",
+   "fuentes": [
+    [
+     "Observatorio Naval de EE. UU. (USNO): estaciones, equinoccios y solsticios",
+     "https://aa.usno.navy.mil/data/Earth_Seasons"
+    ],
+    [
+     "Planetario de Montreal (Espace pour la vie): tabla de equinoccios y solsticios",
+     "https://espacepourlavie.ca/en/equinoxes-and-solstices"
+    ]
+   ],
+   "revisado": "2026-12-06",
+   "revisar": {
+    "es": "2027-09-24",
+    "mx": "2027-09-24",
+    "ar": "2027-03-21"
+   },
+   "faq_extra": [
+    [
+     "¿El otoño empieza el 21 de septiembre?",
+     "Ya casi nunca en el hemisferio norte: en estos años el equinoccio de septiembre cae el 22 o el 23."
+    ],
+    [
+     "¿Por qué cambia la fecha cada año?",
+     "El equinoccio llega unas seis horas más tarde cada año y se adelanta después de cada año bisiesto, así que el día del calendario va alternando."
+    ]
+   ],
+   "tema": {
+    "fondo": "#FBF0E4",
+    "texto": "#3B2212",
+    "suave": "#7A5238",
+    "acento": "#B4471B",
+    "suelo": "#EFD3B4",
+    "fuente": "serif",
+    "particulas": {
+     "anim": "caer",
+     "colores": [
+      "#E8731A",
+      "#C2410C",
+      "#E0A82E",
+      "#8C2F12"
+     ],
+     "forma": "hoja",
+     "min": 8,
+     "max": 14,
+     "opacidad": 0.9
+    },
+    "escena": [
+     [
+      "hoja",
+      4,
+      0,
+      70,
+      "#C2410C"
+     ],
+     [
+      "calabaza",
+      12,
+      0,
+      96,
+      "#E8731A"
+     ],
+     [
+      "hoja",
+      24,
+      0,
+      54,
+      "#E0A82E"
+     ],
+     [
+      "calabaza",
+      72,
+      0,
+      80,
+      "#E8731A"
+     ],
+     [
+      "hoja",
+      84,
+      0,
+      66,
+      "#8C2F12"
+     ],
+     [
+      "hoja",
+      92,
+      0,
+      50,
+      "#E0A82E"
+     ]
+    ]
+   },
+   "verbo_regla": "Empieza",
+   "verbo_primero": "tiene primero"
   }
  ]
 }
