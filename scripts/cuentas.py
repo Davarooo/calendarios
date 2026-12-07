@@ -949,6 +949,9 @@ def generar(lang, cfg, args, salida_raiz):
                          + (f'<section><h2>Days off around Christmas and New Year</h2><p>Is Christmas Eve a holiday? Are banks open on December 26 or New Year’s Eve? '
                             f'<a href="{u["en_root"]}/christmas-holidays/">See every day from December 24 to January 4</a> for the US, the UK and Canada.</p></section>'
                             if LANG == "en" and ev["slug"] in ("christmas", "new-year") else "")
+                         + (f'<section><h2>¿Qué días son festivos en Navidad en España?</h2><p>Nochebuena y Nochevieja no son festivos; San Esteban, solo en algunas comunidades. '
+                            f'<a href="{sitio}/festivos-navidad/">Ver día por día del 24 de diciembre al 6 de enero</a>.</p></section>'
+                            if LANG == "es" and ev["slug"] in ("navidad", "ano-nuevo", "dia-de-reyes") and p in (None, "es") else "")
                          + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
                          + otras + relacionadas_html(ev["id"], p, por_ev, base) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
@@ -2712,7 +2715,7 @@ def generar_hoy_es(cfg, args, salida_raiz):
             f'<select id="h-lugar" aria-label="Comunidad o isla">{opciones}</select></label></form>'
             f'<p class="hh-p" id="h-p">{esc(resp_txt)}</p><p class="hh-o" id="h-m"></p>'
             f'<p class="hh-o" id="h-o">' + (f"<b>Hoy sí es festivo en:</b> {esc(', '.join(regionales_hoy))}." if regionales_hoy and not x else "") + '</p>'
-            f'<p class="hh-o"><a id="h-link" href="{sitio}/">Calendario laboral 2027 de España</a></p></div>'
+            f'<p class="hh-o"><a id="h-link" href="{sitio}/">Calendario laboral 2027 de España</a></p><p class="hh-o"><a href="{sitio}/festivos-navidad/">Festivos de Navidad: ¿es festivo el 24, 26 o 31?</a></p></div>'
             f'<div class="ct" aria-hidden="true"><span><i id="t-m">{M[hoy.month - 1]} {hoy.year}</i><b id="t-d">{hoy.day}</b><em id="t-s">{Dn[hoy.weekday()]}</em>'
             f'<small id="t-f">{esc(x[0]) if x else "Sin festivo"}</small></span></div></section>')
     # Próximas seis semanas: contenido fijo que Google puede leer; se rehace cada día
@@ -2890,6 +2893,104 @@ def generar_navidad(cfg, args, salida_raiz):
     (salida / "index.html").write_text(pagina(ctx, TEMA_HOY, titulo, desc, f"{base}/", {"cielo": "", "main": hero + cuerpo}, miga, faq, None,
                                               extra_head=CSS_HOY + _US_CSS + css, pagina_web=pagina_web), encoding="utf-8")
     print("Navidad y Año Nuevo: 1 página")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
+def generar_navidad_es(cfg, args, salida_raiz):
+    """¿Es festivo el 24, 26 o 31 de diciembre? Del 24-dic al 6-ene, por comunidad (BOE)."""
+    set_idioma("es")
+    u = rutas(cfg, args)
+    sitio = u["sitio"]
+    base = f"{sitio}/festivos-navidad"
+    salida = salida_raiz / "festivos-navidad"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": sitio, "base": u["es_base"], "base_es": u["es_base"], "rutas": u, "assets": u["es_base"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/Madrid")).date()
+    y = hoy.year if hoy >= date(hoy.year, 1, 8) else hoy.year - 1
+    dias = [date(y, 12, 24) + timedelta(days=k) for k in range(14)]
+    datos = _hoy_datos_es(sitio, min(hoy, date(y, 12, 23)))
+    M, Dn = L["meses"], L["dias"]
+    larga_c = lambda d: f"{Dn[d.weekday()]} {d.day} de {M[d.month - 1]}"
+    may = lambda t: t[:1].upper() + t[1:]
+    y_ = lambda lst: lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " y " + lst[-1]
+    regs = [(k, v) for k, v in datos.items() if k != "es" and not v.get("i")]
+    nombres_dia = {(12, 24): "Nochebuena", (12, 31): "Nochevieja"}
+
+    def donde(d):
+        iso = d.isoformat()
+        lug = [v for _, v in regs if iso in v["d"]]
+        nm = next((v["d"][iso][0] for v in lug), nombres_dia.get((d.month, d.day), ""))
+        return lug, nm
+
+    filas = ""
+    for d in dias:
+        lug, nm = donde(d)
+        finde = d.weekday() >= 5
+        if len(lug) == len(regs):
+            dn = "<b>Toda España</b>"
+        elif lug:
+            dn = "<b>" + ", ".join(f'<a href="{v["u"]}">{esc(v["c"])}</a>' for v in lug) + "</b>"
+        else:
+            dn = "Domingo" if d.weekday() == 6 else ("Sábado (no es festivo)" if d.weekday() == 5 else "No es festivo en ninguna comunidad")
+        filas += (f'<tr{" class=\"fin\"" if finde else ""}><th scope="row">{esc(may(larga_c(d)))}</th><td>{esc(nm)}</td><td>{dn}</td></tr>')
+    tabla = ('<div class="res-t"><table class="nv"><thead><tr><th>Día</th><th>Qué se celebra</th><th>Festivo en</th></tr></thead><tbody>' + filas + "</tbody></table></div>")
+    d24, d25, d26, d31, e1, e6 = date(y, 12, 24), date(y, 12, 25), date(y, 12, 26), date(y, 12, 31), date(y + 1, 1, 1), date(y + 1, 1, 6)
+    l26, n26 = donde(d26)
+    l6, n6 = donde(e6)
+    l24, _ = donde(d24)
+    l31, _ = donde(d31)
+    rapidas = [
+        ("Nochebuena", f"{may(larga_c(d24))}: " + ("no es festivo en ninguna comunidad." if not l24 else "festivo en " + y_([v['c'] for v in l24]) + ".")),
+        ("Navidad", f"{may(larga_c(d25))}: festivo en toda España."),
+        ("San Esteban", f"{may(larga_c(d26))}: " + ("festivo solo en " + y_([v['c'] for v in l26]) + "." if l26 else "no es festivo.")),
+        ("Nochevieja", f"{may(larga_c(d31))}: " + ("no es festivo." if not l31 else "festivo en " + y_([v['c'] for v in l31]) + ".")),
+        ("Año Nuevo", f"{may(larga_c(e1))}: festivo en toda España."),
+        ("Reyes", f"{may(larga_c(e6))}: " + ("festivo en toda España." if len(l6) == len(regs) else ("festivo en " + str(len(l6)) + " comunidades." if l6 else "sin datos todavía."))),
+    ]
+    faq = [
+        (f"¿Es festivo el 24 de diciembre de {y}?",
+         "No. Nochebuena no es fiesta laboral en ninguna comunidad según el BOE. Algunos convenios colectivos y empresas dan la tarde o el día libre, pero depende de cada uno."),
+        (f"¿Es festivo el 26 de diciembre de {y}?",
+         (f"Solo en {y_([v['c'] for v in l26])}, que celebran {n26}." if l26 else "No en ninguna comunidad.")
+         + (f" En {y} cae en {Dn[d26.weekday()]}." if d26.weekday() >= 5 else "")),
+        (f"¿Es festivo el 31 de diciembre de {y}?",
+         "No. Nochevieja es día laborable en toda España. Como el 24, algunos convenios lo dan libre."),
+        (f"¿Es festivo el 6 de enero de {y + 1}?",
+         ("Sí, el Día de Reyes (" + n6 + ") es festivo en toda España." if len(l6) == len(regs) else
+          (f"Es festivo en {len(l6)} comunidades." if l6 else "Todavía no está publicado."))
+         + f" En {y + 1} cae en {Dn[e6.weekday()]}."),
+        ("¿Hay puente en Navidad?",
+         f"Navidad cae en {Dn[d25.weekday()]} y Año Nuevo en {Dn[e1.weekday()]}"
+         + (", así que los dos dan un fin de semana de tres días sin pedir vacaciones." if d25.weekday() == 4 and e1.weekday() == 4 else ".")
+         + f" Reyes cae en {Dn[e6.weekday()]}."),
+        ("¿Y las fiestas locales?",
+         f'Algún municipio tiene una de sus dos fiestas locales en estas fechas. Están en el <a href="{sitio}/">calendario laboral</a> de cada ciudad.'),
+    ]
+    css = ('<style>.res-t .nv{min-width:0}.nv td,.nv th{vertical-align:top;white-space:normal}.nv b{font-weight:600}.nv tr.fin{opacity:.72}'
+           '.nv-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}'
+           '.nv-a li{background:#fff;border-top:4px solid var(--acento);padding:12px 14px;border-radius:3px;font-size:15px;line-height:1.45}.nv-a li b{display:block;font-family:var(--serif);font-size:19px;font-weight:400;margin-bottom:4px}</style>')
+    hero = (f'<section class="w heroe"><h1 class="num">Festivos de Navidad {y}</h1>'
+            f'<p class="detalle respuesta">Qué días del 24 de diciembre al 6 de enero son festivos en España y en qué comunidades, con los datos del BOE.</p>'
+            f'<ul class="nv-a">' + "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in rapidas) + "</ul></section>")
+    fuentes = (f'<div class="fuentes"><h2>Fuentes</h2><ul>'
+               f'<li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667" rel="nofollow noopener">BOE: fiestas laborales de 2026</a></li>'
+               f'<li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="nofollow noopener">BOE: fiestas laborales de 2027</a></li></ul>'
+               f'<p>Página actualizada el <time datetime="{hoy.isoformat()}">{larga_c(hoy)} de {hoy.year}</time>.</p></div>')
+    cuerpo = (f'<div class="papel"><div class="w hx"><section><h2>Día por día</h2><p>Fiestas nacionales y autonómicas. No incluye las fiestas locales de cada municipio.</p>{tabla}</section></div>'
+              f'<div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}<section><h2>Más</h2><ul>'
+              f'<li><a href="{sitio}/hoy-es-festivo/">¿Hoy es festivo?</a></li><li><a href="{u["es_base"]}/navidad/">Cuenta regresiva para Navidad</a></li>'
+              f'<li><a href="{u["es_base"]}/ano-nuevo/">Cuenta regresiva para Año Nuevo</a></li><li><a href="{u["es_base"]}/dia-de-reyes/">Cuenta regresiva para Reyes</a></li>'
+              f'<li><a href="{sitio}/">Calendario laboral 2027</a></li></ul></section></div></div></div>')
+    titulo = f"¿Es festivo el 24, 26 y 31 de diciembre? Festivos de Navidad {y} por comunidad"
+    desc = (f"Nochebuena y Nochevieja no son festivos. El 25 de diciembre y el 1 de enero, sí en toda España; San Esteban solo en "
+            + (y_([v['c'] for v in l26]) if l26 else "algunas comunidades") + ". Día por día hasta Reyes.")
+    miga = [(L["marca_inicio"], f"{sitio}/"), ("Festivos de Navidad", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "es", "dateModified": hoy.isoformat(), "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_HOY, titulo, desc, f"{base}/", {"cielo": "", "main": hero + cuerpo}, miga, faq, None,
+                                              extra_head=CSS_HOY + _US_CSS + css, pagina_web=pagina_web), encoding="utf-8")
+    print("Festivos de Navidad (España): 1 página")
     return [[f"{base}/", hoy.isoformat()]]
 
 
@@ -3140,7 +3241,7 @@ def main():
 
     todas = []
     if "es" in idiomas:
-        todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz)
+        todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz) + generar_navidad_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
         urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)

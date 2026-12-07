@@ -207,7 +207,7 @@ def main():
     # Paginas que ya no estan en la cola: se retiran
     validas = {ruta_de(f["slug"]).parent for f in publicadas} | {DOCS / s for s in CONFIANZA}
     for d in DOCS.iterdir():
-        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "hoy-es-festivo", "en", "fuentes") and d not in validas:
+        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "hoy-es-festivo", "festivos-navidad", "en", "fuentes") and d not in validas:
             shutil.rmtree(d)
     # 404, sitemap y robots
     (DOCS / "404.html").write_text(pagina(css, sitio, "Página no encontrada | Calendario Hoy", "La página no existe.", f"{sitio}/404.html",
