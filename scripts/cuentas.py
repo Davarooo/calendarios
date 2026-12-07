@@ -681,6 +681,81 @@ def _us_cierres_html(ev_slug, anios, u, hoy):
             f'<a href="{u["en_root"]}/us-state-holidays/">state page</a>.</p></section>')
 
 
+_ANIO_NUEVO_LUGARES = [  # (inglés, español, zona IANA), de este a oeste
+    ("Kiritimati (Kiribati)", "Kiritimati (Kiribati)", "Pacific/Kiritimati"),
+    ("Chatham Islands (New Zealand)", "Islas Chatham (Nueva Zelanda)", "Pacific/Chatham"),
+    ("Auckland, New Zealand", "Auckland, Nueva Zelanda", "Pacific/Auckland"),
+    ("Sydney, Australia", "Sídney, Australia", "Australia/Sydney"),
+    ("Tokyo, Japan", "Tokio, Japón", "Asia/Tokyo"),
+    ("Beijing, China", "Pekín, China", "Asia/Shanghai"),
+    ("New Delhi, India", "Nueva Delhi, India", "Asia/Kolkata"),
+    ("Dubai, UAE", "Dubái, Emiratos Árabes", "Asia/Dubai"),
+    ("Moscow, Russia", "Moscú, Rusia", "Europe/Moscow"),
+    ("Paris, France", "Madrid, España", "Europe/Madrid"),
+    ("London, UK", "Londres, Reino Unido", "Europe/London"),
+    ("Rio de Janeiro, Brazil", "Buenos Aires, Argentina", "America/Argentina/Buenos_Aires"),
+    ("New York, US", "Bogotá, Colombia", "America/Bogota"),
+    ("Chicago, US", "Ciudad de México", "America/Mexico_City"),
+    ("Denver, US", "Denver, EE. UU.", "America/Denver"),
+    ("Los Angeles, US", "Los Ángeles, EE. UU.", "America/Los_Angeles"),
+    ("Anchorage, Alaska", "Anchorage, Alaska", "America/Anchorage"),
+    ("Honolulu, Hawaii", "Honolulú, Hawái", "Pacific/Honolulu"),
+    ("Pago Pago, American Samoa", "Pago Pago, Samoa Americana", "Pacific/Pago_Pago"),
+]
+_ZONA_EN = {"Rio de Janeiro, Brazil": "America/Sao_Paulo", "New York, US": "America/New_York", "Chicago, US": "America/Chicago", "Paris, France": "Europe/Paris"}
+
+
+def _anio_nuevo_html(f):
+    """Año Nuevo en el mundo: a qué hora llega la medianoche en cada lugar, vista desde Nueva York y Londres (o Madrid y México)."""
+    from datetime import datetime as _dt
+    ref = [("New York", "America/New_York"), ("London", "Europe/London")] if LANG == "en" else [("Madrid", "Europe/Madrid"), ("Ciudad de México", "America/Mexico_City")]
+    filas = []
+    for en, es_, zona in _ANIO_NUEVO_LUGARES:
+        z = _ZONA_EN.get(en, zona) if LANG == "en" else zona
+        medianoche = _dt(f.year, f.month, f.day, tzinfo=ZoneInfo(z))
+        celdas = []
+        for _, rz in ref:
+            t = medianoche.astimezone(ZoneInfo(rz))
+            if LANG == "en":
+                h = t.strftime("%I:%M %p").lstrip("0").replace(":00", "")
+                dia = f"{L['dias'][t.weekday()][:3]} {L['meses'][t.month - 1][:3]} {t.day}"
+            else:
+                h = t.strftime("%H:%M")
+                dia = f"{L['dias'][t.weekday()][:3]}. {t.day} {L['meses'][t.month - 1][:3]}."
+            celdas.append(f"{h}<small>{dia}</small>")
+        filas.append((en if LANG == "en" else es_, celdas, medianoche))
+    cab = "".join(f"<th>{esc(T('Hora en ', 'Time in ') + n)}</th>" for n, _ in ref)
+    tabla = ('<div class="an-w"><table class="an"><thead><tr><th>' + T("Lugar", "Place") + f"</th>{cab}</tr></thead><tbody>"
+             + "".join(f'<tr><th scope="row">{esc(n)}</th>' + "".join(f"<td>{c}</td>" for c in cs) + "</tr>" for n, cs, _ in filas) + "</tbody></table></div>")
+    primero, ultimo = filas[0], filas[-1]
+    horas = round((ultimo[2] - primero[2]).total_seconds() / 3600)
+    t0 = primero[2].astimezone(ZoneInfo(ref[0][1]))
+    if LANG == "en":
+        texto = (f"The first inhabited place to reach {f.year} is Kiritimati, in Kiribati, at {t0.strftime('%I:%M %p').lstrip('0').replace(':00', '')} on "
+                 f"{L['dias'][t0.weekday()]}, {L['meses'][t0.month - 1]} {t0.day}, New York time. The last is American Samoa, {horas} hours later. "
+                 "The uninhabited Baker and Howland Islands, at UTC−12, are the very last spots on the calendar.")
+        faq = [("Which country celebrates New Year first?",
+                f"Kiribati: its Line Islands, including Kiritimati, are at UTC+14 and reach midnight first. In New York that is {t0.strftime('%I:%M %p').lstrip('0').replace(':00', '')} "
+                f"on {L['meses'][t0.month - 1]} {t0.day}. New Zealand follows about one to two hours later, then Australia's east coast."),
+               ("Which is the last place to celebrate New Year?",
+                f"American Samoa, at UTC−11, is the last inhabited place: midnight there comes {horas} hours after Kiritimati. Baker and Howland Islands, at UTC−12, are uninhabited.")]
+        h2 = f"New Year {f.year} around the world"
+    else:
+        t0m = primero[2].astimezone(ZoneInfo(ref[0][1]))
+        texto = (f"El primer lugar habitado que llega a {f.year} es Kiritimati, en Kiribati: a las {t0m.strftime('%H:%M')} del "
+                 f"{L['dias'][t0m.weekday()]} {t0m.day} de {L['meses'][t0m.month - 1]} en Madrid. El último es Samoa Americana, {horas} horas después.")
+        faq = [("¿Qué país recibe primero el Año Nuevo?",
+                f"Kiribati: las islas de la Línea, como Kiritimati, están en UTC+14 y llegan primero a la medianoche. En Madrid son las {t0m.strftime('%H:%M')} del {t0m.day} de {L['meses'][t0m.month - 1]}. "
+                "Le siguen Nueva Zelanda y la costa este de Australia."),
+               ("¿Cuál es el último lugar en recibir el Año Nuevo?",
+                f"Samoa Americana, en UTC−11, es el último lugar habitado: allí la medianoche llega {horas} horas después que en Kiritimati.")]
+        h2 = f"Año Nuevo {f.year} en el mundo"
+    css = ('<style>.an-w{overflow-x:auto;margin:10px 0 4px}.an{border-collapse:collapse;width:100%;font-size:15px}'
+           '.an td,.an th{padding:9px 10px 9px 0;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}'
+           '.an thead th{font-size:13px;color:var(--suave);font-weight:600}.an tbody th{font-weight:600}.an td small{display:block;font-size:12.5px;color:var(--suave)}</style>')
+    return (css + f'<section><h2>{esc(h2)}</h2><p>{esc(texto)}</p>{tabla}</section>', faq)
+
+
 def _resumen_extra(ev, orden, anio, nombre_p):
     """Regla de cada país y fechas de los próximos cinco años, para las páginas resumen de eventos con varios países."""
     M = L["meses"]
@@ -924,6 +999,10 @@ def generar(lang, cfg, args, salida_raiz):
                     faq.append(("How many sleeps until Christmas?",
                                 f"{n} sleeps, counting tonight, until Christmas morning on {larga(f)}." ))
             faq += [tuple(x) for x in ev.get("faq_extra", [])]
+            an_html = ""
+            if ev["id"] in ("new-year", "anio-nuevo") and not estado:
+                an_html, an_faq = _anio_nuevo_html(f)
+                faq += an_faq
             otras = ""
             if p and not pg.get("unico"):
                 ff = {q: proxima(r, hoy_de(paises[q]["zona"])) for q, r in ev["reglas"].items() if q != p}
@@ -952,6 +1031,7 @@ def generar(lang, cfg, args, salida_raiz):
                          + (f'<section><h2>¿Qué días son festivos en Navidad en España?</h2><p>Nochebuena y Nochevieja no son festivos; San Esteban, solo en algunas comunidades. '
                             f'<a href="{sitio}/festivos-navidad/">Ver día por día del 24 de diciembre al 6 de enero</a>.</p></section>'
                             if LANG == "es" and ev["slug"] in ("navidad", "ano-nuevo", "dia-de-reyes") and p in (None, "es") else "")
+                         + an_html
                          + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
                          + otras + relacionadas_html(ev["id"], p, por_ev, base) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
@@ -3064,7 +3144,8 @@ def generar_uk(cfg, args, salida_raiz):
         por_anio = {y: [(nm, f) for nm, f, _ in evs if f.year == y] for y in anios}
         resumen.append((n, prox, por_anio))
         cuenta = "; ".join(f"{len(por_anio[y])} in {y}" for y in anios)
-        titulo = f"Bank Holidays {n['nombre']} {anios_txt}: Dates and Full List"
+        cc = lambda d: f"{L['dias'][d.weekday()][:3]} {d.day} {L['meses'][d.month - 1][:3]}"
+        titulo = f"Bank Holidays {n['nombre']} {anios_txt}: Next Is {prox[0].replace(' (substitute day)', '')}, {cc(prox[1])}"
         h1 = f"Bank holidays {n['en']} {anios_txt}"
         respuesta = (f"{n['nombre']} {'have' if ' and ' in n['nombre'] else 'has'} " + " and ".join(f"{len(por_anio[y])} bank holidays in {y}" for y in anios)
                      + ", as listed by GOV.UK. When one falls on a weekend, a substitute weekday is given.")
@@ -3133,7 +3214,8 @@ def generar_uk(cfg, args, salida_raiz):
                  f"Scotland {cuentas['scotland']} and Northern Ireland {cuentas['northern-ireland']}. "
                  f"The next bank holiday in all of the UK is {prox_todos[0]}, {_uk_larga(prox_todos[1])}.")
     h1 = f"UK bank holidays {anios_txt}"
-    titulo = f"UK Bank Holidays {anios_txt}: England and Wales, Scotland and Northern Ireland"
+    titulo = (f"UK Bank Holidays {anios_txt}: Next Is {prox_todos[0]}, "
+              f"{L['dias'][prox_todos[1].weekday()][:3]} {prox_todos[1].day} {L['meses'][prox_todos[1].month - 1][:3]}")
     filas_n = lista_html([fila(url_n(r[0]), r[0]["nombre"], f"Next: {r[1][0]}, {corta(r[1][1])}", f"{len(r[2][ultimo])} in {ultimo}") for r in resumen])
     fechas_ult = sorted({(f, nm.replace(" (substitute day)", "")) for r in resumen for nm, f in r[2][ultimo]})
     cab = "".join(f'<th scope="col"><a href="{url_n(r[0])}">{esc(r[0]["corto"])}</a></th>' for r in resumen)
