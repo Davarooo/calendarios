@@ -946,6 +946,9 @@ def generar(lang, cfg, args, salida_raiz):
                          + f'</ul><p style="margin-top:16px">{esc(texto)}</p></section>'
                          + (f'<section><h2>{esc(ev["corto"])}{esc(en_pais)} {T("en los próximos años", "in the coming years")}</h2><ul class="datos">{filas_anios}</ul></section>' if len(anios) > 1 else "")
                          + (_US_CSS + cierres if (cierres := _us_cierres_html(ev["slug"], anios, u, hoy_general)) else "")
+                         + (f'<section><h2>Days off around Christmas and New Year</h2><p>Is Christmas Eve a holiday? Are banks open on December 26 or New Year’s Eve? '
+                            f'<a href="{u["en_root"]}/christmas-holidays/">See every day from December 24 to January 4</a> for the US, the UK and Canada.</p></section>'
+                            if LANG == "en" and ev["slug"] in ("christmas", "new-year") else "")
                          + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
                          + otras + relacionadas_html(ev["id"], p, por_ev, base) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
@@ -985,6 +988,7 @@ def generar(lang, cfg, args, salida_raiz):
                  + lista_html([fila(pg["url"], pg["ev"]["corto"], T(f'{len(pg["ev"]["reglas"])} países', f'{len(pg["ev"]["reglas"])} countries'), "") for pg in pags if pg.get("resumen")])
                  + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
                      fila(f"{u["en_root"]}/is-today-a-holiday/", "Is today a holiday?", "Live answer for the US, banks, Canada and the UK", ""),
+                     fila(f"{u["en_root"]}/christmas-holidays/", "Christmas and New Year holidays", "Is Dec 24, 26 or 31 a holiday? What is open, day by day", ""),
                      fila(f"{u["en_root"]}/days-until-calculator/", "Days until calculator", "Count the days to any date or between two dates", ""),
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
@@ -2764,6 +2768,131 @@ def generar_hoy_es(cfg, args, salida_raiz):
     return [[f"{base}/", iso]]
 
 
+# ---------- Navidad y Año Nuevo día por día (dic 2026): qué es festivo y qué abre ----------
+NYSE_NAVIDAD = {"2026-12-24": "Closes 1 p.m.", "2026-12-25": "Closed", "2026-12-31": "Open", "2027-01-01": "Closed",
+                "2027-12-24": "Closed", "2027-12-31": "Open"}  # calendario NYSE 2026-2028
+
+
+def generar_navidad(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    base = f"{u['en_root']}/christmas-holidays"
+    salida = raiz_en / "christmas-holidays"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    y = hoy.year if hoy >= date(hoy.year, 1, 8) else hoy.year - 1
+    dias = [date(y, 12, 24) + timedelta(days=k) for k in range(12)]
+    datos = _hoy_datos(u, min(hoy, date(y, 12, 23)))
+    M, Dn = L["meses"], L["dias"]
+    larga_c = lambda d: f"{Dn[d.weekday()]}, {M[d.month - 1]} {d.day}"
+    corta = lambda d: f"{Dn[d.weekday()][:3]}, {M[d.month - 1][:3]} {d.day}"
+    y_ = lambda lst: lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " and " + lst[-1]
+    estados = [(k, v) for k, v in datos.items() if k.startswith("us-") and k != "us-banks"]
+    provs = [(k, v) for k, v in datos.items() if k.startswith("ca-")]
+    uks = [(k, v) for k, v in datos.items() if k.startswith("uk-")]
+
+    def fila(d):
+        iso = d.isoformat()
+        finde = d.weekday() >= 5
+        fed = datos["us"]["d"].get(iso)
+        ban = datos["us-banks"]["d"].get(iso)
+        bolsa = "Weekend" if finde else NYSE_NAVIDAD.get(iso, "Closed" if fed else "Open")
+        est = [v["c"] for _, v in estados if iso in v["d"]]
+        uk = [v["c"] for _, v in uks if iso in v["d"]]
+        ca = [v["c"] for _, v in provs if iso in v["d"]]
+        nombre = (fed or ban or next((v["d"][iso] for _, v in uks if iso in v["d"]), None) or next((v["d"][iso] for _, v in provs if iso in v["d"]), None) or [""])[0]
+        if not nombre:
+            nombre = {(12, 24): "Christmas Eve", (12, 31): "New Year's Eve"}.get((d.month, d.day), "")
+        celda = lambda x, si="Closed", no="Open": (f"<b>{si}</b>" if x else ("Weekend" if finde else no))
+        uk_txt = "<b>All UK</b>" if len(uk) == len(uks) else ("<b>" + esc(", ".join(uk)) + "</b>" if uk else ("Weekend" if finde else "Working day"))
+        ca_txt = ("<b>Every province</b>" if len(ca) >= len(provs) - 1 else
+                  ("<b>" + esc(", ".join(c_ if c_ != "Canada federal" else "Federal" for c_ in ca)) + "</b>" if ca else ("Weekend" if finde else "Working day")))
+        est_txt = (f"<b>All 10</b>" if len(est) == len(estados) else (f"<b>{len(est)} of 10</b><small>{esc(', '.join(est))}</small>" if est else ("Weekend" if finde else "Open")))
+        bolsa_txt = f"<b>{bolsa}</b>" if bolsa not in ("Open", "Weekend") else bolsa
+        return (f'<tr{" class=\"fin\"" if finde else ""}><th scope="row">{esc(corta(d))}<small>{esc(nombre)}</small></th><td>{celda(fed)}</td><td>{celda(ban)}</td>'
+                f'<td>{bolsa_txt}</td><td>{est_txt}</td><td>{uk_txt}</td><td>{ca_txt}</td></tr>')
+
+    tabla = ('<div class="res-t"><table class="nv"><thead><tr><th>Day</th><th>US federal offices</th><th>US banks</th><th>Stock market</th>'
+             '<th>State offices (10 largest states)</th><th>UK bank holiday</th><th>Canada stat holiday</th></tr></thead><tbody>'
+             + "".join(fila(d) for d in dias) + "</tbody></table></div>")
+    # Respuestas cortas, calculadas con los mismos datos
+    d24, d26, d28, d31, e2, e4 = date(y, 12, 24), date(y, 12, 26), date(y, 12, 28), date(y, 12, 31), date(y + 1, 1, 2), date(y + 1, 1, 4)
+    est24 = [v["c"] for _, v in estados if d24.isoformat() in v["d"]]
+    est26 = [v["c"] for _, v in estados if d26.isoformat() in v["d"]]
+    ca26 = [v["c"] for _, v in provs if d26.isoformat() in v["d"]]
+    uk_box = next((date.fromisoformat(i) for i, x in datos["uk-england-and-wales"]["d"].items() if "Boxing" in x[0] and i.startswith(str(y))), None)
+    sc2 = next((date.fromisoformat(i) for i, x in datos["uk-scotland"]["d"].items() if "2nd January" in x[0] and i.startswith(str(y + 1))), None)
+    nyse24 = NYSE_NAVIDAD.get(d24.isoformat())
+    faq = [
+        (f"Is Christmas Eve, {larga_c(d24)}, {y}, a public holiday?",
+         "It is not a federal holiday in the United States, a bank holiday in the UK or a statutory holiday in Canada. "
+         + (f"Among the ten largest US states, state offices close in {y_(est24)}. " if est24 else "")
+         + "In some years the President gives federal employees the day off by executive order, usually announced in December."),
+        ("Are banks and the stock market open on Christmas Eve?",
+         "Banks that follow the Federal Reserve schedule are open, although each bank sets its own branch hours and many close early. "
+         + (f"The New York Stock Exchange and Nasdaq close early, at 1 p.m. Eastern, on {larga_c(d24)}." if nyse24 == "Closes 1 p.m." else
+            ("The New York Stock Exchange and Nasdaq are closed that day." if nyse24 == "Closed" else ""))),
+        (f"Is December 26, {y}, a holiday?",
+         ("Boxing Day falls on a " + Dn[d26.weekday()] + f" in {y}. " if d26.weekday() >= 5 else "")
+         + (f"In the UK the bank holiday is {larga_c(uk_box)}. " if uk_box else "")
+         + (f"In Canada it is a statutory holiday only in {y_([c_ if c_ != 'Canada federal' else 'federally regulated workplaces' for c_ in ca26])}. " if ca26 else "")
+         + "It is not a US federal holiday" + (f"; among the ten largest states, state offices close in {y_(est26)}." if est26 else ".")),
+        (f"Is December 28, {y}, a bank holiday?",
+         (f"Yes in the UK: it is the substitute day for Boxing Day, which falls on a {Dn[d26.weekday()]}. Banks and many businesses close in England, Wales, Scotland and Northern Ireland."
+          if uk_box == d28 else "No. It is a regular working day in the US, the UK and Canada.")),
+        (f"Is New Year's Eve, {larga_c(d31)}, a holiday?",
+         "No. It is not a public holiday in the US, the UK or Canada, and the stock market follows its normal schedule. "
+         "Many offices close early, but that is up to each employer."),
+        ("Is the post office open on Christmas Eve and New Year's Eve?",
+         "U.S. Postal Service offices are closed on Christmas Day and New Year's Day, both federal holidays. On Christmas Eve and New Year's Eve they are open, "
+         "though some offices shorten their hours, so check your local office."),
+        (f"Is January 2, {y + 1}, a holiday?",
+         (f"Only in Scotland, where 2 January is a bank holiday. In {y + 1} it falls on a {Dn[e2.weekday()]}, so the day off is {larga_c(sc2)}." if sc2 and sc2 != e2 else
+          ("Only in Scotland, where 2 January is a bank holiday." if sc2 else "No, except in Scotland when it falls on a weekday."))),
+    ]
+    fuentes = (f'<div class="fuentes"><h2>Sources</h2><ul>'
+               f'<li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM: federal holidays</a></li>'
+               f'<li><a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve: holidays observed (K.8)</a></li>'
+               f'<li><a href="https://www.nyse.com/markets/hours-calendars" rel="nofollow noopener">NYSE: holidays and trading hours</a></li>'
+               f'<li><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK: bank holidays</a></li>'
+               f'<li>State and provincial laws listed on each <a href="{u["en_root"]}/us-state-holidays/">state</a> and <a href="{u["en_root"]}/statutory-holidays/">province</a> page.</li></ul>'
+               f'<p>Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div>')
+    css = ('<style>.nv{min-width:880px}.nv th small,.nv td small{display:block;font-size:12.5px;color:var(--suave);font-weight:400;white-space:normal;max-width:190px}'
+           '.nv tr.fin{opacity:.72}.nv td,.nv th{vertical-align:top}.nv b{font-weight:600;color:var(--acento)}'
+           '.nv-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}'
+           '.nv-a li{background:#fff;border-top:4px solid var(--acento);padding:12px 14px;border-radius:3px;font-size:15px;line-height:1.45}.nv-a li b{display:block;font-family:var(--serif);font-size:19px;font-weight:400;margin-bottom:4px}</style>')
+    rapidas = [
+        ("Christmas Eve", f"{corta(d24)}: not a federal, UK or Canadian holiday." + (f" State offices close in {len(est24)} of the 10 largest states." if est24 else "")),
+        ("Christmas Day", f"{corta(date(y, 12, 25))}: holiday in the US, UK and Canada. Banks and markets closed."),
+        ("Boxing Day", (f"UK bank holiday on {corta(uk_box)}." if uk_box else "UK bank holiday.") + (" Falls on a weekend in " + str(y) + "." if d26.weekday() >= 5 else "")),
+        ("New Year's Eve", f"{corta(d31)}: not a holiday. Markets open as usual."),
+        ("New Year's Day", f"{corta(date(y + 1, 1, 1))}: holiday in the US, UK and Canada."),
+    ]
+    hero = (f'<section class="w heroe"><h1 class="num">Christmas and New Year holidays {y}</h1>'
+            f'<p class="detalle respuesta">Which days from Christmas Eve to January 4 are public holidays in the US, the UK and Canada, and what is open: '
+            f'federal offices, banks, the stock market and state offices.</p>'
+            f'<ul class="nv-a">' + "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in rapidas) + '</ul></section>')
+    cuerpo = (f'<div class="papel"><div class="w hx"><section><h2>Day by day, {esc(corta(dias[0]))} to {esc(corta(dias[-1]))}</h2>'
+              f'<p>Bold means closed or a holiday. Weekend days are shaded. State offices cover the ten largest states on this site; '
+              f'private employers and schools set their own schedules.</p>{tabla}</section></div>'
+              f'<div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}'
+              f'<section><h2>More</h2><ul><li><a href="{u["en_base"]}/christmas/">Christmas countdown</a></li><li><a href="{u["en_base"]}/new-year/">New Year countdown</a></li>'
+              f'<li><a href="{u["en_root"]}/is-today-a-holiday/">Is today a holiday?</a></li><li><a href="{u["en_root"]}/uk-bank-holidays/">UK bank holidays</a></li></ul></section></div></div></div>')
+    titulo = f"Christmas & New Year Holidays {y}: Is Dec 24, 26 or 31 a Holiday? (US, UK, Canada)"
+    desc = (f"Day by day from Christmas Eve to Jan 4: US federal offices, banks, the stock market, state offices, UK bank holidays "
+            f"and Canadian stat holidays. Christmas Eve and New Year's Eve are not public holidays.")
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Christmas and New Year holidays", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en", "dateModified": hoy.isoformat(), "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_HOY, titulo, desc, f"{base}/", {"cielo": "", "main": hero + cuerpo}, miga, faq, None,
+                                              extra_head=CSS_HOY + _US_CSS + css, pagina_web=pagina_web), encoding="utf-8")
+    print("Navidad y Año Nuevo: 1 página")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
 TEMA_UK = {"fondo": "#EEF2FA", "texto": "#141B33", "suave": "#4A5573", "acento": "#C8102E", "suelo": "#DCE3F2", "fuente": "serif"}
 UK_NACIONES = [
@@ -3014,7 +3143,7 @@ def main():
         todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
