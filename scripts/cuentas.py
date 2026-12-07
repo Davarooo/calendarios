@@ -462,6 +462,9 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
                 (f"{u['en_root']}/us-federal-holidays/", "US federal holidays"),
                 (f"{u['en_base']}/embed/", "Add to your site"), (f"{u['es_base']}/", "En español")]
         confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("how-we-verify-dates", "How we verify dates"), ("privacy", "Privacy"), ("terms", "Terms"), ("contact", "Contact"))]
+    _h = datetime.now(ZoneInfo("UTC")).date()
+    if _h.month == 12 or (_h.month == 1 and _h.day <= 6):  # temporada: enlace a los festivos de Navidad en el menú
+        menu.insert(1, (f"{u['sitio']}/festivos-navidad/", "Navidad") if LANG == "es" else (f"{u['en_root']}/christmas-holidays/", "Christmas holidays"))
     enlaces = []
     for href, nombre in menu:
         cur = ' aria-current="page"' if href == canonical else ""
