@@ -455,7 +455,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     script = SCRIPT.replace("%ZONAS%", json.dumps(ctx["zonas"])).replace("%ALT%", json.dumps(alternativas or {}, ensure_ascii=False)).replace("%I18N%", i18n_js())
     u = ctx["rutas"]
     if LANG == "es":
-        menu = [(f"{u['sitio']}/", "Calendario laboral"), (f"{u['es_base']}/", "Cuenta regresiva"), (f"{u['es_base']}/insertar/", "Ponla en tu web")]
+        menu = [(f"{u['sitio']}/hoy-es-festivo/", "¿Hoy es festivo?"), (f"{u['sitio']}/", "Calendario laboral"), (f"{u['es_base']}/", "Cuenta regresiva"), (f"{u['es_base']}/insertar/", "Ponla en tu web")]
         confianza = [(f"{u['sitio']}/{s}/", n) for s, n in L["confianza"]]
     else:
         menu = [(f"{u['en_root']}/is-today-a-holiday/", "Is today a holiday?"), (f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
@@ -2242,7 +2242,7 @@ CSS_HOY = ('<style>'
            '@media (max-width:820px){.hh{grid-template-columns:1fr;position:relative;padding-bottom:40px}.hh-r{font-size:clamp(96px,30vw,140px);padding-right:130px}'
            '.ct{position:absolute;top:28px;right:clamp(20px,5vw,48px);width:118px}.ct b{font-size:54px;padding-top:8px}.ct i{font-size:10px;padding:22px 4px 8px}'
            '.ct em{font-size:12px}.ct small{font-size:12.5px;padding:4px 6px 10px;min-height:0}.ct>span::before,.ct>span::after{top:7px;width:9px;height:9px}'
-           '.ht td:first-child{white-space:normal}}'
+           '.ht td:first-child{white-space:normal}.ct small{display:none}}'
            '</style>')
 
 HOY_JS = r"""<script>(function(){
@@ -2442,6 +2442,187 @@ def generar_hoy(cfg, args, salida_raiz):
                                               extra_head=CSS_HOY, pagina_web=pagina_web), encoding="utf-8")
     print(f"¿Hoy es festivo?: 1 página, {len(datos)} lugares")
     return [[f"{base}/", hoy.isoformat()]]
+
+
+# ---------- ¿Hoy es festivo? en España (#44): festivos nacionales y autonómicos del BOE, por comunidad e isla ----------
+HOY_ES_JS = r"""<script>(function(){
+var D=%DATOS%,LOC='es-ES';
+function hoyISO(){var a=new Date();return a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0')+'-'+String(a.getDate()).padStart(2,'0')}
+function mas(iso,n){var p=iso.split('-'),x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));return x.toISOString().slice(0,10)}
+function f(iso,o){var p=iso.split('-');o.timeZone='UTC';return new Intl.DateTimeFormat(LOC,o).format(new Date(Date.UTC(+p[0],+p[1]-1,+p[2])))}
+function larga(iso){return f(iso,{weekday:'long',day:'numeric',month:'long'}).replace(',','')}
+function may(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function dif(a,b){var x=a.split('-'),y=b.split('-');return Math.round((Date.UTC(+y[0],+y[1]-1,+y[2])-Date.UTC(+x[0],+x[1]-1,+x[2]))/864e5)}
+function dia(iso){var p=iso.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()}
+function $(i){return document.getElementById(i)}
+var sel=$('h-lugar');
+function porZona(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return {'Atlantic/Canary':'canarias','Africa/Ceuta':'ceuta'}[z]||'es'}
+function linea(J,iso,que){var x=J.d[iso],t=que==='El lunes'?larga(iso).replace(/^\S+ /,''):larga(iso);return que+' '+t+': '+(x?'<b>sí, '+x[0]+'</b>.':'no es festivo.')}
+function pinta(){var k=sel.value,J=D[k],h=hoyISO(),x=J.d[h],dw=dia(h);
+ var r=$('h-r');r.textContent=x?'Sí.':'No.';r.className='hh-r'+(x?' si':'');
+ var p;
+ if(x){p='<b>'+may(larga(h))+'</b> es <b>'+x[0]+'</b>'+(x[1]?' ('+x[1]+')':'')+', festivo laboral '+J.en+'.'}
+ else{p='<b>'+may(larga(h))+'</b> '+J.n+'.'+(dw===0?' Es domingo.':dw===6?' Es sábado.':'')}
+ var prox=Object.keys(J.d).filter(function(i){return i>h}).sort()[0];
+ if(prox){var n=dif(h,prox);p+=' El próximo: <b>'+J.d[prox][0]+'</b>, '+larga(prox)+(n===1?', mañana.':', dentro de '+n+' días.')}
+ $('h-p').innerHTML=p;
+ var lun=mas(h,((8-dw)%7)||7);
+ $('h-m').innerHTML=linea(J,mas(h,1),'Mañana,')+(lun!==mas(h,1)?'<br>'+linea(J,lun,'El lunes'):'');
+ var otros=[];for(var q in D){if(q!==k&&q!=='es'&&D[q].d[h]&&!(D[q].i&&D.canarias.d[h]))otros.push(D[q].c+(D[q].i?' ('+D[q].d[h][0]+')':''))}
+ $('h-o').innerHTML=(k==='es'||!x)&&otros.length?'<b>Hoy sí es festivo en:</b> '+otros.join(', ')+'.':(otros.length?'':'Hoy no es festivo en ninguna comunidad autónoma.');
+ $('t-m').textContent=f(h,{month:'long',year:'numeric'});$('t-d').textContent=+h.split('-')[2];$('t-s').textContent=f(h,{weekday:'long'});$('t-f').textContent=x?x[0]:'Sin festivo';
+ $('h-ln').textContent=sel.options[sel.selectedIndex].text;$('h-link').href=J.u;$('h-link').textContent=J.l;
+ try{localStorage.setItem('hoy-es-lugar',k)}catch(e){}
+ try{history.replaceState(null,'','?en='+k+location.hash)}catch(e){}}
+var q=(location.search.match(/[?&]en=([a-z-]+)/)||[])[1],g='';try{g=localStorage.getItem('hoy-es-lugar')||''}catch(e){}
+sel.value=(q&&D[q])?q:((g&&D[g])?g:porZona());if(!sel.value)sel.value='es';
+sel.addEventListener('change',pinta);pinta()})();</script>"""
+
+
+def _hoy_datos_es(sitio, hoy):
+    """Festivos por lugar en España, desde ayer hasta dentro de unos 400 días: {clave: {c, en, l, u, i?, d: {iso: [nombre, nota]}}}"""
+    desde, hasta = hoy - timedelta(days=1), hoy + timedelta(days=400)
+    regiones = json.loads((RAIZ / "data/es/regiones.json").read_text(encoding="utf-8"))
+    out = {"es": {"c": "toda España", "en": "en toda España", "n": "no es festivo nacional", "l": "Calendario laboral 2027 de España", "u": f"{sitio}/", "d": {}}}
+    for clave, r in regiones.items():
+        art = {"Comunidad de Madrid": "la ", "Región de Murcia": "la ", "Comunitat Valenciana": "la ", "Illes Balears": "las "}.get(r["nombre"], "")
+        out[r["slug"]] = {"c": r["nombre"], "en": f"en {art}{r['nombre']}", "n": f"no es festivo en {art}{r['nombre']}", "l": f"Calendario laboral 2027 de {r['nombre']}",
+                          "u": f"{sitio}/calendario-laboral-2027-{r['slug']}/", "d": {}}
+
+    def pon(k, iso, nombre, nota=""):
+        if desde.isoformat() <= iso <= hasta.isoformat():
+            dd = out[k]["d"]
+            if iso in dd and nombre not in dd[iso][0]:
+                dd[iso][0] += " y " + nombre
+            elif iso not in dd:
+                dd[iso] = [nombre, nota]
+
+    for y in range(hoy.year - 1, hoy.year + 3):
+        ruta = RAIZ / f"data/es/festivos-{y}.json"
+        if not ruta.exists():
+            continue
+        d = json.loads(ruta.read_text(encoding="utf-8"))
+        for fi in d["fiestas"]:
+            marcadas = [c for c, m in fi["marcas"].items() if m]
+            for c in marcadas:
+                pon(regiones[c]["slug"], fi["fecha"], fi["nombre"])
+            if len(marcadas) == len(d["regiones"]):
+                pon("es", fi["fecha"], fi["nombre"])
+        islas = (d.get("notas") or {}).get("Canarias (1)", {}).get("islas", {})
+        for isla, (iso, nombre) in sorted(islas.items()):
+            k = "canarias-" + slug_de(isla)
+            if k not in out:
+                out[k] = {"c": isla, "en": f"en {isla}", "n": f"no es festivo en {isla}", "l": "Calendario laboral 2027 de Canarias", "u": f"{sitio}/calendario-laboral-2027-canarias/", "i": 1, "d": {}}
+            pon(k, iso, nombre, "fiesta insular")
+    for k, v in out.items():  # cada isla lleva también los festivos de toda Canarias
+        if v.get("i"):
+            for iso, x in out["canarias"]["d"].items():
+                v["d"].setdefault(iso, list(x))
+            v["d"] = dict(sorted(v["d"].items()))
+    return out
+
+
+def slug_de(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def generar_hoy_es(cfg, args, salida_raiz):
+    set_idioma("es")
+    u = rutas(cfg, args)
+    sitio = u["sitio"]
+    base = f"{sitio}/hoy-es-festivo"
+    salida = salida_raiz / "hoy-es-festivo"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": sitio, "base": u["es_base"], "base_es": u["es_base"], "rutas": u, "assets": u["es_base"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/Madrid")).date()
+    datos = _hoy_datos_es(sitio, hoy)
+    M, Dn = L["meses"], L["dias"]
+    larga_c = lambda d: f"{Dn[d.weekday()]} {d.day} de {M[d.month - 1]}"
+    may = lambda t: t[:1].upper() + t[1:]
+    es = datos["es"]
+    iso = hoy.isoformat()
+    x = es["d"].get(iso)
+    regionales_hoy = [v["c"] for k, v in datos.items() if k != "es" and not v.get("i") and iso in v["d"]]
+    prox_iso = min((i for i in es["d"] if i > iso), default=None)
+    if x:
+        resp_txt = f"{may(larga_c(hoy))} es {x[0]}, festivo en toda España."
+    elif regionales_hoy:
+        resp_txt = f"{may(larga_c(hoy))} no es festivo nacional, pero sí en {len(regionales_hoy)} comunidad{'es' if len(regionales_hoy) > 1 else ''}: {', '.join(regionales_hoy)}."
+    else:
+        resp_txt = f"{may(larga_c(hoy))} no es festivo en ninguna comunidad autónoma."
+    if prox_iso:
+        pf = date.fromisoformat(prox_iso)
+        n = (pf - hoy).days
+        resp_txt += f" El próximo festivo nacional: {es['d'][prox_iso][0]}, {larga_c(pf)}, " + ("mañana." if n == 1 else f"dentro de {n} días.")
+    opciones = (f'<option value="es" selected>toda España</option><optgroup label="Comunidades y ciudades autónomas">'
+                + "".join(f'<option value="{k}">{esc(v["c"])}</option>' for k, v in datos.items() if k != "es" and not v.get("i")) + "</optgroup>")
+    islas = [(k, v) for k, v in datos.items() if v.get("i")]
+    if islas:
+        opciones += '<optgroup label="Islas Canarias">' + "".join(f'<option value="{k}">{esc(v["c"])}</option>' for k, v in islas) + "</optgroup>"
+    hero = (f'<section class="w hh"><div><h1>¿Hoy es festivo?</h1>'
+            f'<p class="hh-r{" si" if x else ""}" id="h-r" aria-live="polite">{"Sí." if x else "No."}</p>'
+            f'<form class="hh-q" action="#" onsubmit="return false">Hoy, en <label class="hh-l" for="h-lugar"><span id="h-ln">toda España</span>'
+            f'<select id="h-lugar" aria-label="Comunidad o isla">{opciones}</select></label></form>'
+            f'<p class="hh-p" id="h-p">{esc(resp_txt)}</p><p class="hh-o" id="h-m"></p>'
+            f'<p class="hh-o" id="h-o">' + (f"<b>Hoy sí es festivo en:</b> {esc(', '.join(regionales_hoy))}." if regionales_hoy and not x else "") + '</p>'
+            f'<p class="hh-o"><a id="h-link" href="{sitio}/">Calendario laboral 2027 de España</a></p></div>'
+            f'<div class="ct" aria-hidden="true"><span><i id="t-m">{M[hoy.month - 1]} {hoy.year}</i><b id="t-d">{hoy.day}</b><em id="t-s">{Dn[hoy.weekday()]}</em>'
+            f'<small id="t-f">{esc(x[0]) if x else "Sin festivo"}</small></span></div></section>')
+    # Próximas seis semanas: contenido fijo que Google puede leer; se rehace cada día
+    n_reg = sum(1 for k, v in datos.items() if k != "es" and not v.get("i"))
+    por_dia = {}
+    for k, v in datos.items():
+        if k == "es":
+            continue
+        for i, (nm, nota) in v["d"].items():
+            if v.get("i") and nota != "fiesta insular":
+                continue
+            if iso <= i <= (hoy + timedelta(days=45)).isoformat():
+                por_dia.setdefault(i, {}).setdefault(nm, []).append(v)
+    filas = ""
+    for i in sorted(por_dia):
+        fch = date.fromisoformat(i)
+        n = (fch - hoy).days
+        cuando = "Hoy" if n == 0 else ("Mañana" if n == 1 else f"Dentro de {n} días")
+        for nm, lugares in sorted(por_dia[i].items(), key=lambda kv: -len(kv[1])):
+            donde = "Toda España" if len(lugares) == n_reg else ", ".join(f'<a href="{l["u"]}">{esc(l["c"])}</a>' for l in lugares)
+            filas += f'<tr><td>{esc(may(larga_c(fch)))}<small>{cuando}</small></td><td>{esc(nm)}</td><td>{donde}</td></tr>'
+    proximos = (f'<section><h2>Festivos de las próximas seis semanas</h2><p>Fiestas nacionales y autonómicas de las 17 comunidades y de Ceuta y Melilla, '
+                f'contadas desde el {esc(larga_c(hoy))}. No incluye las dos fiestas locales de cada municipio.</p>'
+                f'<table class="ht"><thead><tr><th>Fecha</th><th>Festivo</th><th>Dónde</th></tr></thead><tbody>{filas}</tbody></table></section>')
+    nac_txt = (f"Sí. {may(larga_c(hoy))} es {x[0]}." if x else
+               (f"No. El próximo es {es['d'][prox_iso][0]}, el {larga_c(date.fromisoformat(prox_iso))}." if prox_iso else "No."))
+    faq = [("¿Hoy es festivo en España?", nac_txt + " La respuesta de arriba usa la fecha de tu dispositivo, así que está bien estés donde estés."),
+           ("¿Por qué un festivo es en unas comunidades y en otras no?",
+            "Cada año el Gobierno fija las fiestas nacionales y las comunidades pueden cambiar algunas por fiestas propias o pasar al lunes "
+            "las que caen en domingo. Por eso el BOE publica una tabla con los festivos de cada comunidad."),
+           ("¿Qué es un festivo trasladado al lunes?",
+            "Cuando una fiesta cae en domingo, la comunidad puede pasar el descanso al lunes siguiente. En 2026 pasó con el Día de la Constitución: "
+            "el domingo 6 de diciembre se trasladó al lunes 7 en diez comunidades."),
+           ("¿Y las fiestas locales de mi municipio?",
+            "Cada ayuntamiento tiene además dos fiestas locales, que publica el boletín de su comunidad. Esta página no las incluye; "
+            f'están en el <a href="{sitio}/">calendario laboral</a> de cada ciudad.'),
+           ("¿Qué pasa en Canarias?",
+            "Además de las fiestas de toda la comunidad, cada isla tiene una fiesta insular propia. Elige tu isla arriba para verla.")]
+    fuentes = (f'<div class="fuentes"><h2>Fuentes</h2><ul>'
+               f'<li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667" rel="nofollow noopener">BOE: fiestas laborales de 2026</a></li>'
+               f'<li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="nofollow noopener">BOE: fiestas laborales de 2027</a></li>'
+               f'<li>Fiestas insulares de Canarias: Decreto 115/2026 (BOC de 3 de julio de 2026).</li></ul>'
+               f'<p>Página actualizada el <time datetime="{iso}">{larga_c(hoy)} de {hoy.year}</time>. La respuesta de arriba se calcula en tu navegador con tu propia fecha.</p></div>')
+    js = HOY_ES_JS.replace("%DATOS%", json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
+    main_html = hero + f'<div class="papel"><div class="w hx">{proximos}</div><div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}</div></div></div>' + js
+    titulo = "¿Hoy es festivo? Respuesta al momento para España, cada comunidad y cada isla"
+    desc = (resp_txt if len(resp_txt) < 150 else resp_txt[:147] + "...") + " Elige tu comunidad o tu isla."
+    miga = [(L["marca_inicio"], f"{sitio}/"), ("¿Hoy es festivo?", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "es", "dateModified": iso, "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_HOY, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq, None,
+                                              extra_head=CSS_HOY, pagina_web=pagina_web), encoding="utf-8")
+    print(f"¿Hoy es festivo? (España): 1 página, {len(datos)} lugares")
+    return [[f"{base}/", iso]]
 
 
 # ---------- Reino Unido: bank holidays por nación (datos oficiales de GOV.UK) ----------
@@ -2691,7 +2872,7 @@ def main():
 
     todas = []
     if "es" in idiomas:
-        todas += generar("es", cfg, args, raiz)
+        todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
         urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz)

@@ -235,3 +235,13 @@ class TestSueltas(unittest.TestCase):
         for f in sueltas:
             with self.subTest(f.__name__):
                 f()
+
+
+def test_hoy_es_comunidades_e_islas():
+    from datetime import date
+    d = c._hoy_datos_es("https://calendariohoy.com", date(2026, 12, 7))
+    assert "2026-12-07" in d["castilla-y-leon"]["d"] and "2026-12-07" not in d["cataluna"]["d"]
+    assert "2026-12-07" not in d["es"]["d"] and "2026-12-08" in d["es"]["d"]
+    assert d["cataluna"]["d"]["2026-12-26"][0] == "San Esteban"
+    assert d["canarias-tenerife"]["d"]["2027-02-02"][0] == "Virgen de la Candelaria"
+    assert "2027-02-02" not in d["canarias"]["d"] and "2027-03-26" in d["canarias-tenerife"]["d"]

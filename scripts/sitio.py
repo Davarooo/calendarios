@@ -66,6 +66,11 @@ def enlace_cuentas(sitio):
     return f'<a href="{sitio}/cuenta-regresiva/">Cuenta regresiva</a>' if (DOCS / "cuenta-regresiva" / "index.html").exists() else ""
 
 
+def enlace_hoy(sitio):
+    """Enlace del menu a ¿Hoy es festivo?, solo si scripts/cuentas.py la genero."""
+    return f'<a href="{sitio}/hoy-es-festivo/">¿Hoy es festivo?</a>' if (DOCS / "hoy-es-festivo" / "index.html").exists() else ""
+
+
 def franja_cuentas(sitio, n=6):
     """Proximas cuentas regresivas, cada una con sus colores: enlaza el calendario laboral con las fechas especiales."""
     ruta = DOCS / "cuenta-regresiva" / "datos.json"
@@ -140,7 +145,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
 <link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">{ADSENSE_META}<link rel="preload" href="{sitio}/fuentes/youngserif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{sitio}/fuentes/firasans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
 <link rel="stylesheet" href="{css}"></head><body>
-<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav><a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
+<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav>{enlace_hoy(sitio)}<a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
 <div class="w cab">{miga}<h1>{html.escape(h1 or titulo)}</h1></div></header>
 <main class="w">
 {cuerpo}
@@ -202,7 +207,7 @@ def main():
     # Paginas que ya no estan en la cola: se retiran
     validas = {ruta_de(f["slug"]).parent for f in publicadas} | {DOCS / s for s in CONFIANZA}
     for d in DOCS.iterdir():
-        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "en", "fuentes") and d not in validas:
+        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "hoy-es-festivo", "en", "fuentes") and d not in validas:
             shutil.rmtree(d)
     # 404, sitemap y robots
     (DOCS / "404.html").write_text(pagina(css, sitio, "Página no encontrada | Calendario Hoy", "La página no existe.", f"{sitio}/404.html",
