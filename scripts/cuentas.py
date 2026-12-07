@@ -622,6 +622,65 @@ RELACIONADAS = {
 
 
 
+_US_CSS = ('<style>.res-t{overflow-x:auto;margin:10px 0 4px}.res-t table{border-collapse:collapse;font-size:15px;min-width:460px;width:100%}'
+           '.res-t th,.res-t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--linea);text-align:left;white-space:nowrap}'
+           '.res-t thead th{font-size:13px;color:var(--suave);font-weight:600}.res-t tbody th{font-weight:600}.res-f{font-size:14px;color:var(--suave)}</style>')
+_US_SIN_BOLSA = {"columbus", "veterans"}  # NYSE y Nasdaq abren (calendario NYSE 2026-2028)
+_CIERRES_CACHE = {}
+
+
+def _us_cierres_html(ev_slug, anios, u, hoy):
+    """Qué cierra en un festivo federal de EE. UU.: oficinas federales, bancos (Fed K.8), bolsa (NYSE), correo y oficinas estatales."""
+    fed = next((x for x in US_FEDERALES if x[4] == ev_slug), None)
+    if not fed or LANG != "en":
+        return ""
+    fid, legal, comun = fed[0], fed[1], fed[2]
+    corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
+    filas = ""
+    for fy in anios:
+        fo = _us_observado(fy)
+        if fy.weekday() == 6:
+            banco = corta(fy + timedelta(days=1))
+        elif fy.weekday() == 5:
+            banco = "None (open Fri)"
+        else:
+            banco = corta(fy)
+        bolsa = "Open" if fid in _US_SIN_BOLSA else corta(fo)
+        filas += f'<tr><th scope="row">{fy.year}</th><td>{esc(corta(fy))}</td><td>{esc(corta(fo))}</td><td>{esc(banco)}</td><td>{esc(bolsa)}</td></tr>'
+    tabla = (f'<div class="res-t"><table><thead><tr><th>Year</th><th>Holiday</th><th>Federal offices closed</th><th>Banks closed</th><th>Stock market closed</th></tr></thead>'
+             f'<tbody>{filas}</tbody></table></div>')
+    f0 = anios[0]
+    fo0 = _us_observado(f0)
+    if "d" not in _CIERRES_CACHE:
+        _CIERRES_CACHE["d"] = _hoy_datos(u, hoy)
+    datos = _CIERRES_CACHE["d"]
+    cerrados, abiertos = [], []
+    for k, v in datos.items():
+        if not k.startswith("us-") or k == "us-banks":
+            continue
+        (cerrados if any(i in v["d"] for i in {f0.isoformat(), fo0.isoformat()}) else abiertos).append(v["c"])
+    y_ = lambda lst: lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " and " + lst[-1]
+    if not cerrados and not abiertos:
+        estados = ""
+    elif not abiertos:
+        estados = f"In {f0.year}, state government offices close in all ten of the largest states."
+    elif not cerrados:
+        estados = f"In {f0.year}, none of the ten largest states closes its state offices for it."
+    else:
+        estados = (f"In {f0.year}, among the ten largest states, state government offices close in {y_(cerrados)}, "
+                   f"and stay open in {y_(abiertos)}.")
+    bolsa_txt = ("The New York Stock Exchange and Nasdaq stay open: it is one of the federal holidays that Wall Street does not observe."
+                 if fid in _US_SIN_BOLSA else "The New York Stock Exchange and Nasdaq close on the same weekday as federal offices.")
+    texto = (f"{comun} is a federal holiday (its legal name is {legal}). Federal offices close, and the U.S. Postal Service does not deliver regular mail. "
+             f"Banks that follow the Federal Reserve schedule close too, except when the holiday falls on a Saturday: then federal offices take the Friday off "
+             f"but banks stay open. {bolsa_txt} {estados} Schools and private employers set their own schedules.")
+    return (f'<section><h2>What is closed on {esc(fed[2])}</h2><p>{esc(texto)}</p>{tabla}'
+            f'<p class="res-f">Sources: <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM</a>, '
+            f'<a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve K.8</a>, '
+            f'<a href="https://www.nyse.com/markets/hours-calendars" rel="nofollow noopener">NYSE holidays</a> and each '
+            f'<a href="{u["en_root"]}/us-state-holidays/">state page</a>.</p></section>')
+
+
 def _resumen_extra(ev, orden, anio, nombre_p):
     """Regla de cada país y fechas de los próximos cinco años, para las páginas resumen de eventos con varios países."""
     M = L["meses"]
@@ -883,6 +942,7 @@ def generar(lang, cfg, args, salida_raiz):
                          + "".join(f"<li><span>{esc(k)}</span>{esc(v)}</li>" for k, v in datos)
                          + f'</ul><p style="margin-top:16px">{esc(texto)}</p></section>'
                          + (f'<section><h2>{esc(ev["corto"])}{esc(en_pais)} {T("en los próximos años", "in the coming years")}</h2><ul class="datos">{filas_anios}</ul></section>' if len(anios) > 1 else "")
+                         + (_US_CSS + cierres if (cierres := _us_cierres_html(ev["slug"], anios, u, hoy_general)) else "")
                          + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
                          + otras + relacionadas_html(ev["id"], p, por_ev, base) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
@@ -1198,6 +1258,52 @@ def generar_canada(cfg, args, salida_raiz):
     anios_txt = " and ".join(str(a) for a in anios)
     inicio = (L["marca_inicio"], f"{u['en_base']}/")
     urls = []
+    ids_de = lambda k: {x if isinstance(x, str) else x[0] for x in k["festivos"]}
+    provs_j = [k for k in jurs if k["slug"] != "federal"]
+    frec = {}
+    for k in provs_j:
+        for fid in ids_de(k):
+            frec[fid] = frec.get(fid, 0) + 1
+    fed_j = next((k for k in jurs if k["slug"] == "federal"), None)
+
+    def comparar_html(j):
+        """Lo que distingue a la provincia del resto de Canadá y de la lista federal (contenido propio de cada página)."""
+        if j["slug"] == "federal" or not fed_j:
+            return ""
+        mitad = len(provs_j) / 2
+        mios = ids_de(j)
+        nom_local = {fid: nm for fid, nm, _r, _a in _ca_lista(j, festivos)}
+        nm = lambda fid: nom_local.get(fid) or festivos[fid]["nombre"]
+        y_ = lambda lst: lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " and " + lst[-1]
+        propios = [nm(f_) for f_ in sorted(mios, key=lambda x: frec[x]) if frec[f_] <= mitad]
+        faltan = [festivos[f_]["nombre"] for f_ in festivos if f_ not in mios and frec.get(f_, 0) > mitad]
+        cuentas = sorted(((len(k["festivos"]), k["nombre"]) for k in provs_j), reverse=True)
+        mas = [n_ for c, n_ in cuentas if c == cuentas[0][0]]
+        menos = [n_ for c, n_ in cuentas if c == cuentas[-1][0]]
+        n = len(j["festivos"])
+        pos = 1 + sum(1 for c, _ in cuentas if c > n)
+        frases = [f"{j['nombre']} has {n} statutory holidays. That ranks {pos} of {len(provs_j)} provinces and territories: "
+                  f"{y_(mas)} {'has' if len(mas) == 1 else 'have'} the most ({cuentas[0][0]}), {y_(menos)} the fewest ({cuentas[-1][0]})."]
+        if propios:
+            frases.append(f"Less common elsewhere: {y_(propios)}, which fewer than half of the provinces and territories give as a statutory holiday.")
+        if faltan:
+            frases.append(f"Most provinces and territories have {y_(faltan)}, but {j['nombre']} does not.")
+        fed_ids = ids_de(fed_j)
+        solo_fed = [festivos[f_]["nombre"] for f_ in festivos if f_ in fed_ids and f_ not in mios]
+        solo_prov = [nm(f_) for f_ in festivos if f_ in mios and f_ not in fed_ids]
+        fed_txt = ("Federally regulated employees in " + j["nombre"] + ", such as those of banks, airlines, telecom companies and interprovincial "
+                   "transport, follow the Canada Labour Code list instead of the provincial one.")
+        if solo_fed:
+            fed_txt += f" They get {y_(solo_fed)}, which the provincial list does not include."
+        if solo_prov:
+            fed_txt += f" {y_(solo_prov)} {'is' if len(solo_prov) == 1 else 'are'} not on the federal list."
+        if not solo_fed and not solo_prov:
+            fed_txt += " Both lists have the same holidays."
+        frases.append(fed_txt)
+        return (f'<section><h2>How {esc(j["nombre"])} compares with the rest of Canada</h2>'
+                + "".join(f'<p style="margin:0 0 12px">{esc(x)}</p>' for x in frases)
+                + f'<p style="font-size:14px;color:var(--suave)">See the <a href="{base}/federal/">federal list</a> and '
+                  f'<a href="{base}/">every province and territory</a>.</p></section>')
 
     def nombre_j(j):
         return j.get("titulo", j["nombre"])
@@ -1310,7 +1416,7 @@ def generar_canada(cfg, args, salida_raiz):
                     "gets another day off with pay; the official source below explains the rules."))
         otras = lista_html([fila(url_j(k), nombre_j(k), f"{len(k['festivos'])} holidays", "") for k in jurs if k is not j])
         fuentes = "".join(f'<li><a href="{x}" rel="nofollow noopener">{esc(t)}</a></li>' for t, x in j["fuentes"])
-        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{pronto_html}{tablas}{puentes_html}{no_html}</div><div>{faq_html(faq)}'
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{pronto_html}{tablas}{puentes_html}{no_html}{comparar_html(j)}</div><div>{faq_html(faq)}'
                      f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>List checked against the official source on {larga(revisado)}. '
                      f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>. Dates are calculated from each holiday’s legal rule.</p></div>'
                      f'<section><h2>Other provinces and territories</h2>{otras}</section></div></div></div>')
