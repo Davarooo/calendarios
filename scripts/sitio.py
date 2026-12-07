@@ -71,6 +71,13 @@ def enlace_hoy(sitio):
     return f'<a href="{sitio}/hoy-es-festivo/">¿Hoy es festivo?</a>' if (DOCS / "hoy-es-festivo" / "index.html").exists() else ""
 
 
+def enlace_navidad(sitio):
+    """Del 1 de diciembre al 6 de enero, el menu lleva a los festivos de Navidad (la portada es la pagina que Google rastrea mas)."""
+    h = datetime.now(timezone.utc).date()
+    temporada = h.month == 12 or (h.month == 1 and h.day <= 6)
+    return f'<a href="{sitio}/festivos-navidad/">Navidad</a>' if temporada and (DOCS / "festivos-navidad" / "index.html").exists() else ""
+
+
 def franja_cuentas(sitio, n=6):
     """Proximas cuentas regresivas, cada una con sus colores: enlaza el calendario laboral con las fechas especiales."""
     ruta = DOCS / "cuenta-regresiva" / "datos.json"
@@ -145,7 +152,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
 <link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">{ADSENSE_META}<link rel="preload" href="{sitio}/fuentes/youngserif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{sitio}/fuentes/firasans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
 <link rel="stylesheet" href="{css}"></head><body>
-<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav>{enlace_hoy(sitio)}<a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
+<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav>{enlace_hoy(sitio)}{enlace_navidad(sitio)}<a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
 <div class="w cab">{miga}<h1>{html.escape(h1 or titulo)}</h1></div></header>
 <main class="w">
 {cuerpo}
