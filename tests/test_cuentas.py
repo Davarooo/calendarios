@@ -209,3 +209,29 @@ def test_puentes_canada():
     p = c._ca_puentes([("Christmas Day", date(2029, 12, 25)), ("Boxing Day", date(2029, 12, 26))], date(2029, 1, 1), date(2029, 12, 31))
     assert p == [("Christmas Day and Boxing Day", date(2029, 12, 22), date(2029, 12, 26), 5, [date(2029, 12, 24)])]
     assert c._ca_puentes([("Victoria Day", date(2027, 5, 24))], date(2027, 1, 1), date(2027, 12, 31))[0][4] == []
+
+
+def test_hoy_federal_y_bancos_2027():
+    # OPM: Juneteenth 2027 (sábado) se toma el viernes 18-jun; la Reserva Federal (K.8) abre ese viernes.
+    # Navidad 2027 (sábado): oficinas federales cierran el 24-dic, bancos abren. 4 de julio 2027 (domingo): ambos cierran el lunes 5.
+    from datetime import date
+    c.set_idioma("en")
+    u = {"en_root": "https://thecalendartoday.com", "es_base": "https://calendariohoy.com/cuenta-regresiva"}
+    d = c._hoy_datos(u, date(2027, 1, 2))
+    fed, ban = d["us"]["d"], d["us-banks"]["d"]
+    assert "2027-06-18" in fed and "2027-06-18" not in ban
+    assert "2027-12-24" in fed and "2027-12-24" not in ban
+    assert "2027-07-05" in fed and "2027-07-05" in ban
+    assert "2027-12-31" in fed and "2027-12-31" not in ban  # Año Nuevo 2028 cae sábado
+    assert "2027-11-25" in fed and "2027-11-25" in ban      # Thanksgiving, cuarto jueves
+    assert d["uk-england-and-wales"]["d"]["2027-12-28"][0].startswith("Boxing Day")  # sustituto de GOV.UK
+
+
+class TestSueltas(unittest.TestCase):
+    """unittest no recoge las funciones test_* sueltas; esta clase las corre para que también frenen la publicación."""
+    def test_funciones_sueltas(self):
+        sueltas = [f for n, f in sorted(globals().items()) if n.startswith("test_") and callable(f)]
+        self.assertGreaterEqual(len(sueltas), 5)
+        for f in sueltas:
+            with self.subTest(f.__name__):
+                f()

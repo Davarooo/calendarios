@@ -461,7 +461,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
         menu = [(f"{u['en_root']}/is-today-a-holiday/", "Is today a holiday?"), (f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
                 (f"{u['en_root']}/us-federal-holidays/", "US federal holidays"),
                 (f"{u['en_base']}/embed/", "Add to your site"), (f"{u['es_base']}/", "En español")]
-        confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("privacy", "Privacy"), ("contact", "Contact"))]
+        confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("how-we-verify-dates", "How we verify dates"), ("privacy", "Privacy"), ("contact", "Contact"))]
     enlaces = []
     for href, nombre in menu:
         cur = ' aria-current="page"' if href == canonical else ""
@@ -621,6 +621,31 @@ RELACIONADAS = {
 }
 
 
+
+def _resumen_extra(ev, orden, anio, nombre_p):
+    """Regla de cada país y fechas de los próximos cinco años, para las páginas resumen de eventos con varios países."""
+    M = L["meses"]
+
+    def corta(f):
+        return T(f"{f.day} {M[f.month - 1][:3]}.", f"{M[f.month - 1][:3]} {f.day}")
+    reglas = "".join(f"<li><b>{esc(nombre_p(q))}:</b> {esc(describe(regla_para(ev, q)))}.</li>" for q, _ in orden)
+    anios = list(range(anio, anio + 5))
+    filas = ""
+    for q, _ in orden:
+        celdas = ""
+        for y in anios:
+            try:
+                celdas += f"<td>{corta(fecha_de(regla_para(ev, q), y))}</td>"
+            except Exception:
+                celdas += "<td>—</td>"
+        filas += f"<tr><th scope=\"row\">{esc(nombre_p(q))}</th>{celdas}</tr>"
+    tabla = (f'<div class="res-t"><table><thead><tr><th>{T("País", "Country")}</th>' + "".join(f"<th>{y}</th>" for y in anios) + f"</tr></thead><tbody>{filas}</tbody></table></div>")
+    css = ('<style>.res-t{overflow-x:auto;margin:6px 0 4px}.res-t table{border-collapse:collapse;font-size:15px;min-width:460px;width:100%}'
+           '.res-t th,.res-t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--linea);text-align:left;white-space:nowrap}'
+           '.res-t thead th{font-size:13px;color:var(--suave);font-weight:600}.res-t tbody th{font-weight:600}.res-reglas{padding-left:18px}.res-reglas li{margin:0 0 6px}</style>')
+    return (css + f'<section><h2>{T("Cómo se fija la fecha en cada país", "How each country sets the date")}</h2><ul class="res-reglas">{reglas}</ul></section>'
+            f'<section><h2>{T("Fechas de los próximos cinco años", "Dates for the next five years")}</h2>{tabla}</section>')
+
 def generar(lang, cfg, args, salida_raiz):
     global _ESTILO_FECHA
     set_idioma(lang)
@@ -724,7 +749,8 @@ def generar(lang, cfg, args, salida_raiz):
                          f'<p class="num" id="num">{esc(ev["corto"])}</p>'
                          f'<p class="detalle respuesta">{esc(respuesta)}</p>{extra_sec}<p class="aviso" id="aviso"></p></section>'
                          + escena_html(tema, i) +
-                         f'<div class="papel"><div class="w cuerpo"><div><section><h2>{T("Fecha en cada país", "Date in each country")}</h2>{lista_html(filas)}</section></div>'
+                         f'<div class="papel"><div class="w cuerpo"><div><section><h2>{T("Fecha en cada país", "Date in each country")}</h2>{lista_html(filas)}</section>'
+                         f'{_resumen_extra(ev, orden, anio, nombre_p)}</div>'
                          f'<div>{faq_html(faq)}{fuentes_html(ev, hoy)}</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None
@@ -941,10 +967,79 @@ def generar(lang, cfg, args, salida_raiz):
 
 
 PAGINAS_EN = {
-    "about": ("About Calendar Today", "Calendar Today is the English edition of Calendario Hoy. It shows when holidays and special days fall and how many days are left, calculated from each country’s public rules (fixed dates, a set weekday of the month, or Easter). Pages are rebuilt every day so the count is always current. Each page lists the sources used to check its rule."),
+    "about": ("About Calendar Today", "Calendar Today is a free reference for holiday dates and countdowns in the United States, Canada and the United Kingdom, checked against official sources and rebuilt every day."),
+    "how-we-verify-dates": ("How we verify dates", "Where every date on Calendar Today comes from, how it is checked before it is published, and how often it is reviewed."),
     "privacy": ("Privacy policy", "This site does not ask you to create an account and does not collect personal data through forms. The countdown is calculated in your browser using your device’s clock and time zone; that information is not sent to us. The site is hosted on GitHub Pages, which may keep standard server logs. To count visits we use Cloudflare Web Analytics, which does not use cookies or local storage and does not track individual visitors; it records the page, the referring site, the country and the type of device. The site shows ads from Google AdSense. Google, as a third-party vendor, and its partners use cookies to serve ads based on your previous visits to this and other websites. You can turn off personalized advertising in Google Ads Settings (adssettings.google.com) and read how Google uses data at policies.google.com/technologies/partner-sites. Visitors from the European Economic Area, the United Kingdom and Switzerland are asked for consent before non-essential cookies are used, through Google’s certified consent message, and can change their choice at any time."),
     "contact": ("Contact", "Spotted a date that does not match the official rule? Email calendars261@gmail.com with the page address and the source you are using. Every report is checked against the rule and its sources."),
 }
+
+
+def _info_en_html(slug, u):
+    """Cuerpo de las páginas informativas en inglés. None = un solo párrafo con el texto de PAGINAS_EN."""
+    r = u["en_root"]
+    if slug == "about":
+        secciones = [
+            ("What you will find here",
+             f'<ul><li><a href="{r}/is-today-a-holiday/">Is today a holiday?</a> answers for your own date, for US federal offices, US banks, ten states, every Canadian province and the UK.</li>'
+             f'<li>Full holiday calendars: <a href="{r}/us-federal-holidays/">US federal holidays</a>, <a href="{r}/us-state-holidays/">US state holidays</a>, '
+             f'<a href="{r}/statutory-holidays/">Canadian statutory holidays</a> and <a href="{r}/uk-bank-holidays/">UK bank holidays</a>, with the observed day when a holiday falls on a weekend.</li>'
+             f'<li>Payment calendars: <a href="{r}/social-security-payment-schedule/">Social Security and SSI</a> and <a href="{r}/canada-benefit-payment-dates/">Canada benefit payment dates</a>.</li>'
+             f'<li><a href="{u["en_base"]}/">Countdowns</a> to nearly thirty holidays and events, from Christmas to the first day of spring, each with the dates for the next few years.</li>'
+             f'<li>A <a href="{r}/days-until-calculator/">days until calculator</a> and a free <a href="{u["en_base"]}/embed/">countdown widget</a> for your own website.</li></ul>'),
+            ("How the dates are worked out",
+             "<p>Most holidays follow a written rule: a fixed date (July 4), a weekday of a month (the fourth Thursday of November) or a distance from Easter. "
+             "We turn each rule into code and check the result against the dates that governments publish. Where a government publishes a list instead of a rule, "
+             "such as a state personnel office or GOV.UK, we copy that list and link to it. Seasons come from the US Naval Observatory. "
+             f'The full list of sources is on <a href="{r}/how-we-verify-dates/">How we verify dates</a>.</p>'),
+            ("How often it is updated",
+             "<p>Every page is rebuilt automatically once a day, so counts, tables of upcoming holidays and the answer to “is today a holiday” stay current. "
+             "Lists that change every year, like state holiday schedules and benefit payment dates, are checked again when the new year’s official schedule is published.</p>"),
+            ("What this site is not",
+             "<p>Calendar Today is an independent site. It is not run by, or connected to, any government or bank. Holiday rules for a particular job can differ: "
+             "your employer, union contract or school may give different days off. For pay or legal questions, check with your employer or the official source linked on each page.</p>"),
+            ("Corrections",
+             f"<p>If a date looks wrong, write to {ENLACE_CORREO} with the page and the source you are using. We check every report against the official rule and fix confirmed errors as soon as they are verified.</p>"),
+            ("Also in Spanish",
+             f'<p>Calendar Today is the English edition of <a href="{u["es_base"]}/">Calendario Hoy</a>, which covers public and local holidays in Spain and Latin America.</p>'),
+        ]
+        return "".join(f"<h2>{h}</h2>{b}" for h, b in secciones)
+    if slug == "how-we-verify-dates":
+        filas = [
+            ("US federal holidays", '<a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartE-chap61-subchapII-sec6103.htm" rel="nofollow noopener">5 U.S.C. 6103</a> and the <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM federal holiday schedule</a>', "The eleven holidays and the rule that moves a weekend holiday to Friday or Monday"),
+            ("US banks", '<a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve holiday schedule (K.8)</a>', "Bank closings, which differ from federal offices when a holiday falls on a Saturday"),
+            ("US states", "The personnel office or law of each state: CalHR, Texas State Auditor’s Office, Florida Statutes 110.117, New York Department of Civil Service, Pennsylvania, Ohio Revised Code 124.19, Georgia, North Carolina OSHR, Michigan Civil Service and Illinois", "State office closings, linked on each state page"),
+            ("Social Security and SSI", '<a href="https://www.ssa.gov/pubs/EN-05-10031-2027.pdf" rel="nofollow noopener">SSA schedule of payments</a>', "Payment days by birth date and the SSI first-of-month rule"),
+            ("Canada", "The Canada Labour Code and the employment standards law of each province and territory, linked on each province page", "Statutory holidays for federally regulated workplaces and for each province"),
+            ("Canada benefits", '<a href="https://www.canada.ca/en/services/benefits/calendar.html" rel="nofollow noopener">canada.ca benefit payment dates</a>', "CPP, OAS, Canada Child Benefit and the other federal payments"),
+            ("United Kingdom", '<a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK bank holidays</a>', "Bank holidays for England and Wales, Scotland and Northern Ireland, including substitute days"),
+            ("Easter and the seasons", '<a href="https://aa.usno.navy.mil/faq/easter" rel="nofollow noopener">US Naval Observatory</a>, cross-checked with the <a href="https://www.weather.gov/lmk/seasons" rel="nofollow noopener">National Weather Service</a>', "Easter and every holiday that depends on it, equinoxes and solstices"),
+            ("Dates set each year", "The organizer or the official calendar, named on each page (for example the NFL for the Super Bowl and Royal Museums Greenwich for Lunar New Year)", "Events that do not follow a fixed rule"),
+        ]
+        tabla = ('<table class="ca-t"><thead><tr><th>Area</th><th>Official source</th><th>Used for</th></tr></thead><tbody>'
+                 + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in filas) + "</tbody></table>")
+        secciones = [
+            ("Three kinds of dates",
+             "<p><b>Rules.</b> Most holidays are written as a rule in law: a fixed date, a weekday of a month or a number of days after Easter. We code the rule once and it gives the date for any year.</p>"
+             "<p><b>Official lists.</b> Some governments publish a list rather than a rule, or add one-off days. For those we copy the published list and link to it, and the page says until which year the list goes.</p>"
+             "<p><b>Astronomical and announced dates.</b> Seasons depend on the position of the Sun, and some events, like the Super Bowl, are set each year by their organizer. Those dates are loaded by hand from the source and carry a review date.</p>"),
+            ("Sources", tabla),
+            ("Checks before anything is published",
+             "<ul><li>The rules that most often go wrong are tested against dates already published by the official source: Easter, Mother’s Day in each country, Victoria Day, Canada Day on a Sunday, and the US federal and bank rules for weekend holidays.</li>"
+             "<li>Those tests run automatically before every daily update. If any of them fails, nothing is published that day.</li>"
+             "<li>Weekend rules are checked separately, because they are where most calendars go wrong: for example, US federal offices close on Friday, December 24, 2027 for Christmas, but banks stay open.</li>"
+             "<li>When two sources disagree, the legal text wins and the page explains the difference.</li></ul>"),
+            ("Reviews",
+             "<p>Each page shows the date it was last updated. Dates loaded by hand have a scheduled review, for example the day after each equinox or solstice, "
+             "and every December the next year’s official lists are checked as they come out.</p>"),
+            ("Report a mistake", f"<p>Email {ENLACE_CORREO} with the page address and your source. Confirmed errors are fixed as soon as they are verified.</p>"),
+        ]
+        return "".join(f"<h2>{h}</h2>{b}" for h, b in secciones)
+    if slug == "contact":
+        return (f"<p>Calendar Today is an independent project. The fastest way to reach us is email: {ENLACE_CORREO}.</p>"
+                "<h2>Report a wrong date</h2><p>Send the page address, the date you expected and the source you are using, such as a government page or your employer’s official calendar. "
+                "Every report is checked against the rule and its sources, and confirmed errors are fixed as soon as they are verified.</p>"
+                f'<h2>Widget and partnerships</h2><p>The <a href="{u["en_base"]}/embed/">countdown widget</a> is free to use on any site. For anything else, write to the same address.</p>')
+    return None
 
 
 CORREO = "calendars261@gmail.com"
@@ -961,11 +1056,18 @@ def paginas_en(cfg, args, salida_raiz):
         d = (salida_raiz if u["separado"] else salida_raiz / "en") / slug
         d.mkdir(parents=True, exist_ok=True)
         url = f"{u['en_root']}/{slug}/"
-        main_html = (f'<section class="w heroe"><h1 class="num">{esc(titulo)}</h1></section>'
-                     f'<div class="papel"><div class="w texto-p"><p>{esc(texto).replace(CORREO, ENLACE_CORREO)}</p></div></div>')
+        cuerpo = _info_en_html(slug, u) or f"<p>{esc(texto).replace(CORREO, ENLACE_CORREO)}</p>"
+        intro = f'<p class="detalle respuesta">{esc(texto)}</p>' if _info_en_html(slug, u) else ""
+        main_html = (f'<section class="w heroe"><h1 class="num">{esc(titulo)}</h1>{intro}</section>'
+                     f'<div class="papel"><div class="w texto-p">{cuerpo}</div></div>')
+        css_info = ('<style>.texto-p table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}'
+                    '.texto-p th,.texto-p td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--linea)}'
+                    '.texto-p th{font-size:13px;color:var(--suave);font-weight:600;border-bottom:2px solid currentColor}'
+                    '.texto-p td:first-child{font-weight:600;white-space:nowrap}.texto-p ul{padding-left:20px}.texto-p li{margin:0 0 8px}'
+                    '@media (max-width:700px){.texto-p td:first-child{white-space:normal}}</style>')
         miga = [(L["marca_inicio"], f"{base}/"), (titulo, url)]
         (d / "index.html").write_text(pagina(ctx, dict(TEMA_NEUTRO), f"{titulo} | Calendar Today", texto[:150], url,
-                                             {"cielo": "", "main": main_html}, miga, None), encoding="utf-8")
+                                             {"cielo": "", "main": main_html}, miga, None, extra_head=css_info), encoding="utf-8")
         urls.append([url, date.today().isoformat() if not args.hoy else args.hoy])
     return urls
 
