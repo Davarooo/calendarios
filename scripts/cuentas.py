@@ -461,7 +461,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
         menu = [(f"{u['en_root']}/is-today-a-holiday/", "Is today a holiday?"), (f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
                 (f"{u['en_root']}/us-federal-holidays/", "US federal holidays"),
                 (f"{u['en_base']}/embed/", "Add to your site"), (f"{u['es_base']}/", "En español")]
-        confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("how-we-verify-dates", "How we verify dates"), ("privacy", "Privacy"), ("contact", "Contact"))]
+        confianza = [(f"{u['en_root']}/{s}/", n) for s, n in (("about", "About"), ("how-we-verify-dates", "How we verify dates"), ("privacy", "Privacy"), ("terms", "Terms"), ("contact", "Contact"))]
     enlaces = []
     for href, nombre in menu:
         cur = ' aria-current="page"' if href == canonical else ""
@@ -1030,6 +1030,7 @@ PAGINAS_EN = {
     "about": ("About Calendar Today", "Calendar Today is a free reference for holiday dates and countdowns in the United States, Canada and the United Kingdom, checked against official sources and rebuilt every day."),
     "how-we-verify-dates": ("How we verify dates", "Where every date on Calendar Today comes from, how it is checked before it is published, and how often it is reviewed."),
     "privacy": ("Privacy policy", "This site does not ask you to create an account and does not collect personal data through forms. The countdown is calculated in your browser using your device’s clock and time zone; that information is not sent to us. The site is hosted on GitHub Pages, which may keep standard server logs. To count visits we use Cloudflare Web Analytics, which does not use cookies or local storage and does not track individual visitors; it records the page, the referring site, the country and the type of device. The site shows ads from Google AdSense. Google, as a third-party vendor, and its partners use cookies to serve ads based on your previous visits to this and other websites. You can turn off personalized advertising in Google Ads Settings (adssettings.google.com) and read how Google uses data at policies.google.com/technologies/partner-sites. Visitors from the European Economic Area, the United Kingdom and Switzerland are asked for consent before non-essential cookies are used, through Google’s certified consent message, and can change their choice at any time."),
+    "terms": ("Terms of use", "The rules for using Calendar Today and its free countdown widget, and what the dates on this site can and cannot be used for."),
     "contact": ("Contact", "Spotted a date that does not match the official rule? Email calendars261@gmail.com with the page address and the source you are using. Every report is checked against the rule and its sources."),
 }
 
@@ -1094,6 +1095,35 @@ def _info_en_html(slug, u):
             ("Report a mistake", f"<p>Email {ENLACE_CORREO} with the page address and your source. Confirmed errors are fixed as soon as they are verified.</p>"),
         ]
         return "".join(f"<h2>{h}</h2>{b}" for h, b in secciones)
+    if slug == "terms":
+        partes = [
+            ("Using this site",
+             "<p>Calendar Today is free to use and does not require an account. By using it you accept these terms. If you do not agree with them, please do not use the site.</p>"),
+            ("Not an official source",
+             "<p>Calendar Today is an independent site. It is not run by, endorsed by or connected to the U.S. government, the Social Security Administration, "
+             "the Government of Canada or any of its provinces, the UK government, the Federal Reserve, any bank or any stock exchange. "
+             "Names of holidays, agencies and programs are used only to describe the dates they set.</p>"),
+            ("Information only",
+             f'<p>Dates are worked out from published rules and checked against official sources, as explained in <a href="{r}/how-we-verify-dates/">How we verify dates</a>. '
+             "Even so, a mistake is possible, and rules can change after a page is updated. The site gives general information, not legal, payroll, tax or financial advice. "
+             "Before you make a decision that depends on a date, such as a payment, a deadline, a trade or time off, confirm it with the official source linked on each page "
+             "or with your employer. Calendar Today is not responsible for losses caused by relying on a date shown here.</p>"),
+            ("The countdown widget",
+             f'<p>The <a href="{u["en_base"]}/embed/">countdown widget</a> is free for personal and commercial sites. You may place it on any page that is lawful, '
+             "and you may change its size and position. Please keep the link back to Calendar Today that comes with the code, and do not change the widget "
+             "so that it shows a wrong date or suggests it is an official government tool. The widget is offered as it is: it may change or stop working, "
+             "and it may be removed from a site that uses it in a misleading way.</p>"),
+            ("Content and links",
+             "<p>The text, design and code of this site belong to Calendar Today. You may quote short parts with a link to the page. "
+             "Dates and holiday rules themselves are public facts and are free for anyone to use. Links to other sites are given as sources; "
+             "Calendar Today does not control those sites and is not responsible for their content.</p>"),
+            ("Advertising and privacy",
+             f'<p>The site may show ads from Google AdSense. How cookies and visit data are handled is explained in the <a href="{r}/privacy/">privacy policy</a>.</p>'),
+            ("Changes and contact",
+             f"<p>These terms may be updated; the date of the last change is shown below. Questions about them can be sent to {ENLACE_CORREO}.</p>"
+             "<p>Last updated: December 7, 2026.</p>"),
+        ]
+        return "".join(f"<h2>{esc(t)}</h2>{c}" for t, c in partes)
     if slug == "contact":
         return (f"<p>Calendar Today is an independent project. The fastest way to reach us is email: {ENLACE_CORREO}.</p>"
                 "<h2>Report a wrong date</h2><p>Send the page address, the date you expected and the source you are using, such as a government page or your employer’s official calendar. "
