@@ -2579,6 +2579,12 @@ def _hoy_datos(u, hoy):
     return out
 
 
+_CUENTA_DE_FESTIVO = [("Martin Luther King", "mlk-day"), ("Washington", "presidents-day"), ("Presidents", "presidents-day"),
+    ("Christmas Day", "christmas"), ("New Year's Day", "new-year"), ("Juneteenth", "juneteenth"), ("Memorial Day", "memorial-day"),
+    ("Independence Day", "fourth-of-july"), ("Labor Day", "labor-day"), ("Columbus", "columbus-day"), ("Veterans", "veterans-day"),
+    ("Thanksgiving", "thanksgiving"), ("Good Friday", "easter"), ("Easter", "easter"), ("Boxing Day", "christmas-holidays"),
+    ("Christmas Eve", "christmas-holidays"), ("New Year's Eve", "new-year")]
+
 def generar_hoy(cfg, args, salida_raiz):
     set_idioma("en")
     u = rutas(cfg, args)
@@ -2635,7 +2641,11 @@ def generar_hoy(cfg, args, salida_raiz):
                 donde = "; ".join(f"{sum(1 for l in lugares if l['g'] == g)} places in {grupos[g]}" for g in grupos if g in gs)
             else:
                 donde = ", ".join(f'<a href="{l["u"]}">{esc(l["c"])}</a>' for l in lugares)
-            filas += f'<tr><td>{esc(larga_c(f))}<small>{cuando}</small></td><td>{esc(nm)}</td><td>{donde}</td></tr>'
+            enl = next((s for clave, s in _CUENTA_DE_FESTIVO if clave in nm), None)
+            if enl == "presidents-day" and f.month != 2:
+                enl = None  # p. ej. Georgia pasa el Washington's Birthday a diciembre
+            nm_html = f'<a href="{u["en_root"]}/{enl}/">{esc(nm)}</a>' if enl else esc(nm)
+            filas += f'<tr><td>{esc(larga_c(f))}<small>{cuando}</small></td><td>{nm_html}</td><td>{donde}</td></tr>'
     proximos = (f'<section><h2>Holidays in the next six weeks</h2><p>Every holiday on the calendar of the United States, the ten largest US states, '
                 f'every Canadian province and territory, and the UK, counted from {esc(larga(hoy))}.</p>'
                 f'<table class="ht"><thead><tr><th>Date</th><th>Holiday</th><th>Where</th></tr></thead><tbody>{filas}</tbody></table></section>')
@@ -2909,6 +2919,9 @@ def generar_navidad(cfg, args, salida_raiz):
     d24, d26, d28, d31, e2, e4 = date(y, 12, 24), date(y, 12, 26), date(y, 12, 28), date(y, 12, 31), date(y + 1, 1, 2), date(y + 1, 1, 4)
     est24 = [v["c"] for _, v in estados if d24.isoformat() in v["d"]]
     est26 = [v["c"] for _, v in estados if d26.isoformat() in v["d"]]
+    _e1 = date(y + 1, 1, 1)
+    _mlk = _e1 + timedelta(days=(0 - _e1.weekday()) % 7 + 14)  # tercer lunes de enero
+    est_mlk = [v["c"] for _, v in estados if _mlk.isoformat() in v["d"]]
     ca26 = [v["c"] for _, v in provs if d26.isoformat() in v["d"]]
     uk_box = next((date.fromisoformat(i) for i, x in datos["uk-england-and-wales"]["d"].items() if "Boxing" in x[0] and i.startswith(str(y))), None)
     sc2 = next((date.fromisoformat(i) for i, x in datos["uk-scotland"]["d"].items() if "2nd January" in x[0] and i.startswith(str(y + 1))), None)
@@ -2939,6 +2952,9 @@ def generar_navidad(cfg, args, salida_raiz):
         (f"Is January 2, {y + 1}, a holiday?",
          (f"Only in Scotland, where 2 January is a bank holiday. In {y + 1} it falls on a {Dn[e2.weekday()]}, so the day off is {larga_c(sc2)}." if sc2 and sc2 != e2 else
           ("Only in Scotland, where 2 January is a bank holiday." if sc2 else "No, except in Scotland when it falls on a weekday."))),
+        (f"What is the next US holiday after New Year's Day {y + 1}?",
+         f"Martin Luther King Jr. Day, on {larga_c(_mlk)}. It is a federal holiday: federal offices, banks and the stock market are closed. "
+         + (("State offices close in all ten of the largest states." if len(est_mlk) == len(estados) else f"State offices close in {y_(est_mlk)}.") if est_mlk else "")),
     ]
     fuentes = (f'<div class="fuentes"><h2>Sources</h2><ul>'
                f'<li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM: federal holidays</a></li>'
@@ -2967,7 +2983,7 @@ def generar_navidad(cfg, args, salida_raiz):
               f'private employers and schools set their own schedules.</p>{tabla}</section></div>'
               f'<div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}'
               f'<section><h2>More</h2><ul><li><a href="{u["en_base"]}/christmas/">Christmas countdown</a></li><li><a href="{u["en_base"]}/new-year/">New Year countdown</a></li>'
-              f'<li><a href="{u["en_root"]}/is-today-a-holiday/">Is today a holiday?</a></li><li><a href="{u["en_root"]}/uk-bank-holidays/">UK bank holidays</a></li></ul></section></div></div></div>')
+              f'<li><a href="{u["en_base"]}/mlk-day/">Next: MLK Day, {esc(corta(_mlk))}</a></li><li><a href="{u["en_root"]}/is-today-a-holiday/">Is today a holiday?</a></li><li><a href="{u["en_root"]}/uk-bank-holidays/">UK bank holidays</a></li></ul></section></div></div></div>')
     titulo = f"Christmas & New Year Holidays {y}: Is Dec 24, 26 or 31 a Holiday? (US, UK, Canada)"
     desc = (f"Day by day from Christmas Eve to Jan 4: US federal offices, banks, the stock market, state offices, UK bank holidays "
             f"and Canadian stat holidays. Christmas Eve and New Year's Eve are not public holidays.")
