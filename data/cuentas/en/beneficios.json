@@ -1,0 +1,1046 @@
+{
+ "_nota": "Fechas de pago de beneficios provinciales (Alberta, Ontario) y de EE. UU. (DFAS, VA). Las marcadas est=true se calculan con la regla oficial porque la fuente aún no publicó la tabla del año; tests/test_cuentas.py comprueba que la regla reproduce las fechas oficiales. Revisar cada diciembre y cuando salga cada tabla.",
+ "paginas": [
+  {
+   "slug": "aish-payment-dates",
+   "pais": "ca",
+   "zona": "America/Edmonton",
+   "idioma": "en-CA",
+   "revisado": "2026-12-09",
+   "corto": "AISH",
+   "tema": {
+    "fondo": "#F4F1E6",
+    "texto": "#1E2433",
+    "suave": "#565C6E",
+    "acento": "#1F5FA8",
+    "suelo": "#E3DCC4",
+    "fuente": "serif"
+   },
+   "titulo": "AISH Payment Dates 2027: AISH, ADAP and Alberta Income Support",
+   "h1": "AISH payment dates 2027",
+   "respuesta": "AISH, ADAP and Income Support are paid 4 business days before the first of the month they cover. The January 2027 payment comes early: December 18 for AISH and ADAP, December 22 for Income Support.",
+   "desc": "Every AISH, ADAP and Alberta Income Support payment date for 2027, with the official December dates and the 4-business-day rule.",
+   "columnas": [
+    {
+     "id": "aish",
+     "nombre": "AISH and ADAP"
+    },
+    {
+     "id": "is",
+     "nombre": "Income Support"
+    }
+   ],
+   "col_mes": "Month of assistance",
+   "filas": [
+    {
+     "mes": "December 2026",
+     "fechas": {
+      "aish": "2026-11-25",
+      "is": "2026-11-25"
+     }
+    },
+    {
+     "mes": "January 2027",
+     "fechas": {
+      "aish": "2026-12-18",
+      "is": "2026-12-22"
+     }
+    },
+    {
+     "mes": "February 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-01-26",
+       "est": true
+      },
+      "is": {
+       "f": "2027-01-26",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "March 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-02-23",
+       "est": true
+      },
+      "is": {
+       "f": "2027-02-23",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "April 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-03-24",
+       "est": true
+      },
+      "is": {
+       "f": "2027-03-24",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "May 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-04-27",
+       "est": true
+      },
+      "is": {
+       "f": "2027-04-27",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "June 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-05-26",
+       "est": true
+      },
+      "is": {
+       "f": "2027-05-26",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "July 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-06-25",
+       "est": true
+      },
+      "is": {
+       "f": "2027-06-25",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "August 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-07-27",
+       "est": true
+      },
+      "is": {
+       "f": "2027-07-27",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "September 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-08-26",
+       "est": true
+      },
+      "is": {
+       "f": "2027-08-26",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "October 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-09-24",
+       "est": true
+      },
+      "is": {
+       "f": "2027-09-24",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "November 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-10-26",
+       "est": true
+      },
+      "is": {
+       "f": "2027-10-26",
+       "est": true
+      }
+     }
+    },
+    {
+     "mes": "December 2027",
+     "fechas": {
+      "aish": {
+       "f": "2027-11-25",
+       "est": true
+      },
+      "is": {
+       "f": "2027-11-25",
+       "est": true
+      }
+     }
+    }
+   ],
+   "leyenda": "AISH: Assured Income for the Severely Handicapped. ADAP: Alberta Disability Assistance Program. Dates in italics are calculated with Alberta’s 4-business-day rule because the Government of Alberta has not yet published its 2027 table; they will be replaced by the official dates when it does.",
+   "reglas": [
+    [
+     "How the date is set",
+     "The payment for each month arrives 4 business days before the first of that month. Weekends and statutory holidays are skipped, so a long weekend at the end of the month moves the payment a day earlier."
+    ],
+    [
+     "Direct deposit or cheque",
+     "Direct deposit lands 4 business days before the first of the month. Cheques are mailed 6 business days before the first, so they reach you later depending on the post."
+    ],
+    [
+     "December is different",
+     "The January payment is sent earlier in December because of the holidays. For January 2027, AISH and ADAP are paid on December 18 and Income Support on December 22, 2026."
+    ]
+   ],
+   "faq": [
+    [
+     "When is AISH paid in January 2027?",
+     "The January 2027 AISH and ADAP payment is issued on Friday, December 18, 2026. Income Support for January is issued on Tuesday, December 22, 2026."
+    ],
+    [
+     "When is AISH paid in February 2027?",
+     "The February 2027 payment is expected on Tuesday, January 26, 2027: 4 business days before February 1. Alberta has not yet published the official 2027 table."
+    ],
+    [
+     "Are AISH and ADAP paid on the same day?",
+     "Yes. ADAP, the new Alberta Disability Assistance Program, follows the same payment schedule as AISH."
+    ],
+    [
+     "Why did my payment not arrive?",
+     "Paper cheques depend on mail delivery. If a direct deposit is missing, check that your banking details are current and call the Alberta Supports Contact Centre at 1-877-644-9992."
+    ],
+    [
+     "Is AISH the same as the Canada Disability Benefit?",
+     "No. AISH is an Alberta program. The Canada Disability Benefit is federal and is paid on its own schedule, on the third Thursday of the month."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Alberta.ca: AISH, ADAP and Income Support payment dates",
+     "https://www.alberta.ca/aish-adap-and-income-support-payment-dates"
+    ]
+   ],
+   "nota_fuente": "Official dates copied from Alberta.ca; the rest are calculated with the rule published on the same page (4 business days before the first of the month, skipping weekends and Alberta public holidays). Not affiliated with the Government of Alberta.",
+   "relacionadas": [
+    [
+     "Canada benefit payment dates",
+     "canada-benefit-payment-dates"
+    ],
+    [
+     "ODSP payment dates",
+     "odsp-payment-dates"
+    ],
+    [
+     "Alberta statutory holidays",
+     "statutory-holidays/alberta"
+    ]
+   ]
+  },
+  {
+   "slug": "odsp-payment-dates",
+   "pais": "ca",
+   "zona": "America/Toronto",
+   "idioma": "en-CA",
+   "revisado": "2026-12-09",
+   "corto": "ODSP",
+   "tema": {
+    "fondo": "#EEF2EC",
+    "texto": "#17251C",
+    "suave": "#4C5E52",
+    "acento": "#00704A",
+    "suelo": "#D3DFD3",
+    "fuente": "serif"
+   },
+   "titulo": "ODSP Payment Dates 2027: Ontario Disability Support Program Schedule",
+   "h1": "ODSP payment dates 2027",
+   "respuesta": "ODSP is paid on the last business day of each month. December comes early: the December 2026 payment is on December 22.",
+   "desc": "Every ODSP payment date for 2027 from Ontario.ca, with the early December payment and the date of the next deposit.",
+   "columnas": [
+    {
+     "id": "odsp",
+     "nombre": "ODSP payment"
+    }
+   ],
+   "col_mes": "Benefit month",
+   "filas": [
+    {
+     "mes": "December 2026",
+     "fechas": {
+      "odsp": "2026-12-22"
+     }
+    },
+    {
+     "mes": "January 2027",
+     "fechas": {
+      "odsp": "2027-01-29"
+     }
+    },
+    {
+     "mes": "February 2027",
+     "fechas": {
+      "odsp": "2027-02-26"
+     }
+    },
+    {
+     "mes": "March 2027",
+     "fechas": {
+      "odsp": "2027-03-31"
+     }
+    },
+    {
+     "mes": "April 2027",
+     "fechas": {
+      "odsp": "2027-04-30"
+     }
+    },
+    {
+     "mes": "May 2027",
+     "fechas": {
+      "odsp": "2027-05-31"
+     }
+    },
+    {
+     "mes": "June 2027",
+     "fechas": {
+      "odsp": "2027-06-30"
+     }
+    },
+    {
+     "mes": "July 2027",
+     "fechas": {
+      "odsp": "2027-07-30"
+     }
+    },
+    {
+     "mes": "August 2027",
+     "fechas": {
+      "odsp": "2027-08-31"
+     }
+    },
+    {
+     "mes": "September 2027",
+     "fechas": {
+      "odsp": "2027-09-29"
+     }
+    },
+    {
+     "mes": "October 2027",
+     "fechas": {
+      "odsp": "2027-10-29"
+     }
+    },
+    {
+     "mes": "November 2027",
+     "fechas": {
+      "odsp": "2027-11-30"
+     }
+    }
+   ],
+   "leyenda": "ODSP: Ontario Disability Support Program. The December 2027 date has not been announced yet (Ontario lists it as TBC).",
+   "reglas": [
+    [
+     "How the date is set",
+     "Ontario pays ODSP on the last business day of each month. When the month ends on a weekend, the payment comes on the Friday before."
+    ],
+    [
+     "December",
+     "December payments may come earlier in the month. The December 2026 payment is on Tuesday, December 22, 2026."
+    ],
+    [
+     "Ontario Works is different",
+     "Ontario Works is also paid on the last business day of the month, but each payment is for the following month, so the two tables do not line up. See the Ontario Works payment dates."
+    ]
+   ],
+   "faq": [
+    [
+     "When is ODSP paid in December 2026?",
+     "On Tuesday, December 22, 2026, earlier than usual because of the holidays."
+    ],
+    [
+     "When is ODSP paid in January 2027?",
+     "On Friday, January 29, 2027, the last business day of the month."
+    ],
+    [
+     "Why is the September 2027 payment on the 29th?",
+     "Ontario lists Wednesday, September 29, 2027, not Thursday the 30th. September 30 is the National Day for Truth and Reconciliation."
+    ],
+    [
+     "Does the Canada Disability Benefit reduce my ODSP?",
+     "No. Ontario exempts the Canada Disability Benefit as income, so it does not change your ODSP payment."
+    ],
+    [
+     "What if my payment is late?",
+     "Check MyBenefits first. You can also call the Social Assistance Support Line at 1-888-999-1142 or your local ODSP office."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Ontario.ca: Ontario Disability Support Program, ODSP payment dates",
+     "https://www.ontario.ca/page/ontario-disability-support-program"
+    ]
+   ],
+   "nota_fuente": "Dates copied from the ODSP payment dates table on Ontario.ca (page updated November 18, 2026). Not affiliated with the Government of Ontario.",
+   "relacionadas": [
+    [
+     "Ontario Works payment dates",
+     "ontario-works-payment-dates"
+    ],
+    [
+     "Canada benefit payment dates",
+     "canada-benefit-payment-dates"
+    ],
+    [
+     "Ontario statutory holidays",
+     "statutory-holidays/ontario"
+    ]
+   ]
+  },
+  {
+   "slug": "ontario-works-payment-dates",
+   "pais": "ca",
+   "zona": "America/Toronto",
+   "idioma": "en-CA",
+   "revisado": "2026-12-09",
+   "corto": "Ontario Works",
+   "tema": {
+    "fondo": "#F3EFE9",
+    "texto": "#22201C",
+    "suave": "#5E574C",
+    "acento": "#9A4A12",
+    "suelo": "#E3D9CB",
+    "fuente": "serif"
+   },
+   "titulo": "Ontario Works Payment Dates 2027: Full OW Schedule",
+   "h1": "Ontario Works payment dates 2027",
+   "respuesta": "Ontario Works pays on the last business day of the month before the benefit month, so the January 2027 payment arrives on December 31, 2026.",
+   "desc": "Every Ontario Works payment date for 2027 from Ontario.ca, by benefit month, with the next deposit.",
+   "columnas": [
+    {
+     "id": "ow",
+     "nombre": "Payment date"
+    }
+   ],
+   "col_mes": "Benefit month",
+   "filas": [
+    {
+     "mes": "December 2026",
+     "fechas": {
+      "ow": "2026-11-30"
+     }
+    },
+    {
+     "mes": "January 2027",
+     "fechas": {
+      "ow": "2026-12-31"
+     }
+    },
+    {
+     "mes": "February 2027",
+     "fechas": {
+      "ow": "2027-01-29"
+     }
+    },
+    {
+     "mes": "March 2027",
+     "fechas": {
+      "ow": "2027-02-26"
+     }
+    },
+    {
+     "mes": "April 2027",
+     "fechas": {
+      "ow": "2027-03-31"
+     }
+    },
+    {
+     "mes": "May 2027",
+     "fechas": {
+      "ow": "2027-04-30"
+     }
+    },
+    {
+     "mes": "June 2027",
+     "fechas": {
+      "ow": "2027-05-31"
+     }
+    },
+    {
+     "mes": "July 2027",
+     "fechas": {
+      "ow": "2027-06-30"
+     }
+    },
+    {
+     "mes": "August 2027",
+     "fechas": {
+      "ow": "2027-07-30"
+     }
+    },
+    {
+     "mes": "September 2027",
+     "fechas": {
+      "ow": "2027-08-31"
+     }
+    },
+    {
+     "mes": "October 2027",
+     "fechas": {
+      "ow": "2027-09-29"
+     }
+    },
+    {
+     "mes": "November 2027",
+     "fechas": {
+      "ow": "2027-10-29"
+     }
+    },
+    {
+     "mes": "December 2027",
+     "fechas": {
+      "ow": "2027-11-30"
+     }
+    }
+   ],
+   "leyenda": "Each payment covers the following month: the money for February 2027 arrives on January 29, 2027.",
+   "reglas": [
+    [
+     "How the date is set",
+     "Ontario Works is paid on the last business day of the previous month, so you have the money at the start of the month it covers."
+    ],
+    [
+     "Weekends and holidays",
+     "When the month ends on a weekend or a holiday, the payment comes on the business day before: for example, July 30, 2027 is a Friday."
+    ],
+    [
+     "ODSP is different",
+     "ODSP is also paid at the end of the month, but Ontario lists it under the month it is paid in and pays December early. See the ODSP payment dates."
+    ]
+   ],
+   "faq": [
+    [
+     "When is Ontario Works paid for January 2027?",
+     "On Thursday, December 31, 2026, the last business day of December."
+    ],
+    [
+     "When is Ontario Works paid for February 2027?",
+     "On Friday, January 29, 2027."
+    ],
+    [
+     "Is Ontario Works paid on the same day as ODSP?",
+     "Usually both arrive at the end of the month, but not always: in December 2026 ODSP is paid on December 22 and Ontario Works on December 31."
+    ],
+    [
+     "Does the Canada Disability Benefit reduce Ontario Works?",
+     "No. Ontario exempts the Canada Disability Benefit as income for social assistance."
+    ],
+    [
+     "Who do I call if my payment is missing?",
+     "Check MyBenefits, then call your local Ontario Works office or the Social Assistance Support Line at 1-888-999-1142."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Ontario.ca: Ontario Works, payment dates",
+     "https://www.ontario.ca/page/ontario-works"
+    ]
+   ],
+   "nota_fuente": "Dates copied from the Ontario Works payment dates table on Ontario.ca (page updated November 18, 2026). Not affiliated with the Government of Ontario.",
+   "relacionadas": [
+    [
+     "ODSP payment dates",
+     "odsp-payment-dates"
+    ],
+    [
+     "Canada benefit payment dates",
+     "canada-benefit-payment-dates"
+    ],
+    [
+     "Ontario statutory holidays",
+     "statutory-holidays/ontario"
+    ]
+   ]
+  },
+  {
+   "slug": "military-pay-dates",
+   "pais": "us",
+   "zona": "America/New_York",
+   "idioma": "en-US",
+   "revisado": "2026-12-09",
+   "corto": "Military pay",
+   "tema": {
+    "fondo": "#ECEEE6",
+    "texto": "#1B2116",
+    "suave": "#525A47",
+    "acento": "#6B4E16",
+    "suelo": "#D6D9C8",
+    "fuente": "serif"
+   },
+   "titulo": "Military Pay Dates 2027: Active Duty, Retiree and Annuitant Paydays",
+   "h1": "Military pay dates 2027",
+   "respuesta": "Active duty is paid on the 1st and the 15th; retirees and annuitants on the 1st. When the 1st or 15th falls on a weekend or holiday, active duty and retirees are paid the business day before, and annuitants the business day after.",
+   "desc": "2027 military paydays: active duty mid-month and end-of-month pay, DFAS retired pay and annuitant (SBP) pay, month by month.",
+   "columnas": [
+    {
+     "id": "mid",
+     "nombre": "Active duty, mid-month"
+    },
+    {
+     "id": "eom",
+     "nombre": "Active duty, end of month"
+    },
+    {
+     "id": "ret",
+     "nombre": "Retired pay"
+    },
+    {
+     "id": "anu",
+     "nombre": "Annuitant pay"
+    }
+   ],
+   "col_mes": "Pay month",
+   "filas": [
+    {
+     "mes": "December 2026",
+     "fechas": {
+      "mid": "2026-12-15",
+      "eom": "2026-12-31",
+      "ret": "2026-12-31",
+      "anu": "2027-01-04"
+     }
+    },
+    {
+     "mes": "January 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-01-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-02-01",
+       "est": true
+      },
+      "ret": "2027-02-01",
+      "anu": "2027-02-01"
+     }
+    },
+    {
+     "mes": "February 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-02-12",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-03-01",
+       "est": true
+      },
+      "ret": "2027-03-01",
+      "anu": "2027-03-01"
+     }
+    },
+    {
+     "mes": "March 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-03-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-04-01",
+       "est": true
+      },
+      "ret": "2027-04-01",
+      "anu": "2027-04-01"
+     }
+    },
+    {
+     "mes": "April 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-04-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-04-30",
+       "est": true
+      },
+      "ret": "2027-04-30",
+      "anu": "2027-05-03"
+     }
+    },
+    {
+     "mes": "May 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-05-14",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-06-01",
+       "est": true
+      },
+      "ret": "2027-06-01",
+      "anu": "2027-06-01"
+     }
+    },
+    {
+     "mes": "June 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-06-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-07-01",
+       "est": true
+      },
+      "ret": "2027-07-01",
+      "anu": "2027-07-01"
+     }
+    },
+    {
+     "mes": "July 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-07-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-07-30",
+       "est": true
+      },
+      "ret": "2027-07-30",
+      "anu": "2027-08-02"
+     }
+    },
+    {
+     "mes": "August 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-08-13",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-09-01",
+       "est": true
+      },
+      "ret": "2027-09-01",
+      "anu": "2027-09-01"
+     }
+    },
+    {
+     "mes": "September 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-09-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-10-01",
+       "est": true
+      },
+      "ret": "2027-10-01",
+      "anu": "2027-10-01"
+     }
+    },
+    {
+     "mes": "October 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-10-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-11-01",
+       "est": true
+      },
+      "ret": "2027-11-01",
+      "anu": "2027-11-01"
+     }
+    },
+    {
+     "mes": "November 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-11-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-12-01",
+       "est": true
+      },
+      "ret": "2027-12-01",
+      "anu": "2027-12-01"
+     }
+    },
+    {
+     "mes": "December 2027",
+     "fechas": {
+      "mid": {
+       "f": "2027-12-15",
+       "est": true
+      },
+      "eom": {
+       "f": "2027-12-31",
+       "est": true
+      },
+      "ret": "2027-12-31",
+      "anu": "2028-01-03"
+     }
+    }
+   ],
+   "leyenda": "Retired and annuitant dates are DFAS’s official 2027 schedule. Active duty dates in italics are calculated with the DFAS rule (paid the business day before when the 1st or 15th is not a business day) because DFAS has not posted its 2027 active duty table yet; the end-of-month dates match DFAS’s official retired pay dates.",
+   "reglas": [
+    [
+     "Active duty",
+     "Mid-month pay arrives on the 15th and end-of-month pay on the 1st of the next month. If either is a weekend or a federal holiday, you are paid on the last business day before it."
+    ],
+    [
+     "Retirees",
+     "Retired pay for each month is due on the 1st of the next month. If the 1st is a weekend or holiday, retirees are paid on the last business day of the month."
+    ],
+    [
+     "Annuitants (SBP)",
+     "Annuitant pay is also due on the 1st, but when the 1st is a weekend or holiday it is paid on the first business day after: January 4, May 3 and August 2 in 2027."
+    ]
+   ],
+   "faq": [
+    [
+     "When is military pay in December 2026?",
+     "Mid-month pay on Tuesday, December 15, and end-of-month pay on Thursday, December 31, 2026, because January 1 is a holiday."
+    ],
+    [
+     "When do military retirees get paid in 2027?",
+     "February 1, March 1, April 1, April 30, June 1, July 1, July 30, September 1, October 1, November 1, December 1 and December 31, 2027 (official DFAS schedule)."
+    ],
+    [
+     "Why do annuitants get paid later than retirees?",
+     "DFAS pays retirees on the last business day before a weekend or holiday 1st, and annuitants on the first business day after it."
+    ],
+    [
+     "Is there a double payment in 2027?",
+     "Not in the usual sense: April 30 and July 30, 2027 pay April and July, so May and August have no payday on the 1st. December 31, 2027 pays December, so January 2028 has none."
+    ],
+    [
+     "When are LES and pay advisories posted?",
+     "Leave and Earnings Statements are posted in myPay about a week before payday. Check myPay for your own dates."
+    ]
+   ],
+   "fuentes": [
+    [
+     "DFAS: Retiree and annuitant pay dates (2026 and 2027)",
+     "https://www.dfas.mil/RetiredMilitary/manage/payschedule/"
+    ],
+    [
+     "DFAS: 2026 Active Duty Paydays",
+     "https://www.dfas.mil/MilitaryMembers/payentitlements/2026ACPayDay/"
+    ],
+    [
+     "Federal Reserve: holiday schedule (K.8)",
+     "https://www.federalreserve.gov/aboutthefed/k8.htm"
+    ]
+   ],
+   "nota_fuente": "Retired and annuitant dates copied from DFAS (page updated September 16, 2026). Active duty dates for 2027 are calculated with the rule DFAS applies in its 2026 table, using Federal Reserve bank holidays. Not affiliated with DFAS or the Department of Defense.",
+   "relacionadas": [
+    [
+     "VA payment dates",
+     "va-payment-dates"
+    ],
+    [
+     "Social Security payment schedule",
+     "social-security-payment-schedule"
+    ],
+    [
+     "US federal holidays",
+     "us-federal-holidays"
+    ]
+   ]
+  },
+  {
+   "slug": "va-payment-dates",
+   "pais": "us",
+   "zona": "America/New_York",
+   "idioma": "en-US",
+   "revisado": "2026-12-09",
+   "corto": "VA payment",
+   "tema": {
+    "fondo": "#EDF0F4",
+    "texto": "#14203A",
+    "suave": "#4A5674",
+    "acento": "#9E2A2B",
+    "suelo": "#D4DAE5",
+    "fuente": "serif"
+   },
+   "titulo": "VA Payment Dates 2027: Disability Compensation and Pension Schedule",
+   "h1": "VA payment dates 2027",
+   "respuesta": "VA disability compensation and pension are paid on the first of the month for the month before. When the first is a weekend or federal holiday, VA pays on the last business day before it.",
+   "desc": "2027 VA disability compensation and pension payment dates, month by month, with the weekend and holiday rule from 38 U.S.C. 5120.",
+   "columnas": [
+    {
+     "id": "va",
+     "nombre": "Payment date"
+    }
+   ],
+   "col_mes": "Benefit month",
+   "filas": [
+    {
+     "mes": "December 2026",
+     "fechas": {
+      "va": "2026-12-31"
+     }
+    },
+    {
+     "mes": "January 2027",
+     "fechas": {
+      "va": "2027-02-01"
+     }
+    },
+    {
+     "mes": "February 2027",
+     "fechas": {
+      "va": "2027-03-01"
+     }
+    },
+    {
+     "mes": "March 2027",
+     "fechas": {
+      "va": "2027-04-01"
+     }
+    },
+    {
+     "mes": "April 2027",
+     "fechas": {
+      "va": "2027-04-30"
+     }
+    },
+    {
+     "mes": "May 2027",
+     "fechas": {
+      "va": "2027-06-01"
+     }
+    },
+    {
+     "mes": "June 2027",
+     "fechas": {
+      "va": "2027-07-01"
+     }
+    },
+    {
+     "mes": "July 2027",
+     "fechas": {
+      "va": "2027-07-30"
+     }
+    },
+    {
+     "mes": "August 2027",
+     "fechas": {
+      "va": "2027-09-01"
+     }
+    },
+    {
+     "mes": "September 2027",
+     "fechas": {
+      "va": "2027-10-01"
+     }
+    },
+    {
+     "mes": "October 2027",
+     "fechas": {
+      "va": "2027-11-01"
+     }
+    },
+    {
+     "mes": "November 2027",
+     "fechas": {
+      "va": "2027-12-01"
+     }
+    },
+    {
+     "mes": "December 2027",
+     "fechas": {
+      "va": "2027-12-31"
+     }
+    }
+   ],
+   "leyenda": "VA does not publish a yearly table. These dates follow the rule in federal law and match DFAS’s official 2027 retired pay dates, which use the same rule.",
+   "reglas": [
+    [
+     "How the date is set",
+     "Each payment covers the previous month: the January 2027 benefit is paid on February 1, 2027."
+    ],
+    [
+     "Weekends and holidays",
+     "When the first falls on a Saturday, Sunday or federal holiday, federal law (38 U.S.C. 5120(e)) has VA pay on the last business day before. That is why the January 2027 payment for December arrives on December 31, 2026."
+    ],
+    [
+     "Months with two payments",
+     "Because of that rule, April 30 and July 30, 2027 bring the April and July payments, so May and August start without a deposit. December 31, 2027 brings the December payment."
+    ]
+   ],
+   "faq": [
+    [
+     "When is the VA payment for December 2026?",
+     "On Thursday, December 31, 2026, because January 1, 2027 is New Year’s Day."
+    ],
+    [
+     "When is the VA payment for April 2027?",
+     "On Friday, April 30, 2027, because May 1 is a Saturday."
+    ],
+    [
+     "Is the 2027 COLA in the January payment?",
+     "The cost-of-living increase that starts in December 2026 is in the payment you get on December 31, 2026."
+    ],
+    [
+     "Do VA and Social Security pay on the same day?",
+     "Not usually. Social Security pays on Wednesdays by birthday or on the 3rd; VA pays on the 1st or the business day before."
+    ],
+    [
+     "What if my payment is missing?",
+     "Check your payment history on VA.gov. If it is missing, call VA at 800-827-1000."
+    ]
+   ],
+   "fuentes": [
+    [
+     "38 U.S.C. 5120: Payment of benefits; delivery (subsection e)",
+     "https://www.law.cornell.edu/uscode/text/38/5120"
+    ],
+    [
+     "VA.gov: Review your VA payment history",
+     "https://www.va.gov/va-payment-history/"
+    ],
+    [
+     "DFAS: Retiree pay dates 2027 (same rule)",
+     "https://www.dfas.mil/RetiredMilitary/manage/payschedule/"
+    ]
+   ],
+   "nota_fuente": "Dates calculated with 38 U.S.C. 5120(e) and Federal Reserve bank holidays, and checked against DFAS’s 2027 retired pay schedule. Not affiliated with the Department of Veterans Affairs.",
+   "relacionadas": [
+    [
+     "Military pay dates",
+     "military-pay-dates"
+    ],
+    [
+     "Social Security payment schedule",
+     "social-security-payment-schedule"
+    ],
+    [
+     "US federal holidays",
+     "us-federal-holidays"
+    ]
+   ]
+  }
+ ]
+}

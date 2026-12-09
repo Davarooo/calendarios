@@ -1,5 +1,5 @@
 import json, subprocess, sys, tempfile, unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
@@ -245,3 +245,88 @@ def test_hoy_es_comunidades_e_islas():
     assert d["cataluna"]["d"]["2026-12-26"][0] == "San Esteban"
     assert d["canarias-tenerife"]["d"]["2027-02-02"][0] == "Virgen de la Candelaria"
     assert "2027-02-02" not in d["canarias"]["d"] and "2027-03-26" in d["canarias-tenerife"]["d"]
+
+
+# ---------- Fechas de pago de beneficios (data/cuentas/en/beneficios.json) ----------
+_AB_FEST = {date(*x) for x in [  # días no hábiles del Gobierno de Alberta (incluye el 30 de septiembre, que su tabla de 2026 salta)
+    (2026, 1, 1), (2026, 2, 16), (2026, 4, 3), (2026, 4, 6), (2026, 5, 18), (2026, 7, 1), (2026, 8, 3), (2026, 9, 7), (2026, 9, 30), (2026, 10, 12),
+    (2026, 11, 11), (2026, 12, 25), (2026, 12, 28), (2027, 1, 1), (2027, 2, 15), (2027, 3, 26), (2027, 3, 29), (2027, 5, 24), (2027, 7, 1),
+    (2027, 8, 2), (2027, 9, 6), (2027, 9, 30), (2027, 10, 11), (2027, 11, 11), (2027, 12, 27), (2027, 12, 28)]}
+
+
+def _ben():
+    d = json.loads((c.RAIZ / "data/cuentas/en/beneficios.json").read_text(encoding="utf-8"))
+    return {p["slug"]: p for p in d["paginas"]}
+
+
+def test_beneficios_estructura_y_fuentes():
+    oficiales = ("alberta.ca", "ontario.ca", "dfas.mil", "law.cornell.edu", "va.gov", "federalreserve.gov")
+    for slug, p in _ben().items():
+        assert p["fuentes"] and all(u.startswith("https://") and any(o in u for o in oficiales) for _, u in p["fuentes"]), slug
+        ids = [x["id"] for x in p["columnas"]]
+        for col in ids:
+            fs = [c._ben_fecha(f["fechas"][col])[0] for f in p["filas"] if col in f["fechas"]]
+            assert fs == sorted(fs) and len(fs) >= 12, (slug, col)
+            assert all(f.weekday() < 5 for f in fs), (slug, col)
+
+
+def test_aish_regla_oficial():
+    # Tabla oficial de alberta.ca (revisada el 9-dic-2026): mes de asistencia -> fecha de pago. Diciembre (pago de enero) es especial.
+    of = {2: "2026-01-27", 3: "2026-02-24", 4: "2026-03-26", 5: "2026-04-27", 6: "2026-05-26", 7: "2026-06-25", 8: "2026-07-28",
+          9: "2026-08-26", 10: "2026-09-24", 11: "2026-10-27", 12: "2026-11-25"}
+    for m, f in of.items():
+        assert c._ben_habiles_antes(date(2026, m, 1), 4, _AB_FEST) == date.fromisoformat(f), m
+    p = _ben()["aish-payment-dates"]
+    meses = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    oficiales_aish = {"January 2027": ("2026-12-18", "2026-12-22"), "December 2026": ("2026-11-25", "2026-11-25")}
+    for fila in p["filas"]:
+        if fila["mes"] in oficiales_aish:
+            assert (fila["fechas"]["aish"], fila["fechas"]["is"]) == oficiales_aish[fila["mes"]]
+            continue
+        nombre, y = fila["mes"].split()
+        esperada = c._ben_habiles_antes(date(int(y), meses.index(nombre) + 1, 1), 4, _AB_FEST)
+        for col in ("aish", "is"):
+            f, est = c._ben_fecha(fila["fechas"][col])
+            assert est and f == esperada, (fila["mes"], col)
+
+
+def test_militar_y_va():
+    banco = c._us_festivos_banco(2025, 2028)
+    # Tabla oficial DFAS 2026 de servicio activo: la regla (día hábil anterior al 15 y al 1) la reproduce.
+    dfas26 = {1: ("2026-01-15", "2026-01-30"), 2: ("2026-02-13", "2026-02-27"), 3: ("2026-03-13", "2026-04-01"), 4: ("2026-04-15", "2026-05-01"),
+              5: ("2026-05-15", "2026-06-01"), 6: ("2026-06-15", "2026-07-01"), 7: ("2026-07-15", "2026-07-31"), 8: ("2026-08-14", "2026-09-01"),
+              9: ("2026-09-15", "2026-10-01"), 10: ("2026-10-15", "2026-10-30"), 11: ("2026-11-13", "2026-12-01"), 12: ("2026-12-15", "2026-12-31")}
+    for m, (mid, eom) in dfas26.items():
+        sig = date(2026 + (m == 12), m % 12 + 1, 1)
+        assert c._ssa_habil(date(2026, m, 15), banco) == date.fromisoformat(mid), m
+        assert c._ssa_habil(sig, banco) == date.fromisoformat(eom), m
+    mil = _ben()["military-pay-dates"]["filas"]
+    for i, fila in enumerate(mil[1:], 1):
+        f = fila["fechas"]
+        assert c._ben_fecha(f["mid"]) == (c._ssa_habil(date(2027, i, 15), banco), True), fila["mes"]
+        assert c._ben_fecha(f["eom"])[0] == date.fromisoformat(f["ret"]), fila["mes"]  # coincide con la tabla oficial de retirados
+    va = _ben()["va-payment-dates"]["filas"]
+    assert [x["fechas"]["va"] for x in va] == [x["fechas"]["ret"] for x in mil]  # 38 U.S.C. 5120(e) = misma regla que DFAS retirados
+    meses = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    for x in va:
+        nombre, y = x["mes"].split()
+        m, y = meses.index(nombre) + 1, int(y)
+        assert c._ssa_habil(date(y + (m == 12), m % 12 + 1, 1), banco) == date.fromisoformat(x["fechas"]["va"]), x["mes"]
+
+def test_beneficios_genera_paginas():
+    with tempfile.TemporaryDirectory() as raiz:
+        subprocess.run([sys.executable, str(c.RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-12-09", "--idioma", "en",
+                        "--sitio", "https://ejemplo.test", "--sitio-en", "https://thecalendartoday.test", "--salida", raiz], check=True, capture_output=True)
+        r = Path(raiz)
+        aish = (r / "aish-payment-dates/index.html").read_text(encoding="utf-8")
+        assert "Next payment: <b>AISH and ADAP</b>, Friday, December 18, 2026" in aish
+        assert 'class="est"' in aish and "alberta.ca/aish-adap-and-income-support-payment-dates" in aish
+        ow = (r / "ontario-works-payment-dates/index.html").read_text(encoding="utf-8")
+        assert "Thursday, December 31, 2026" in ow and 'class="est"' not in ow
+        assert "Tuesday, December 22, 2026" in (r / "odsp-payment-dates/index.html").read_text(encoding="utf-8")
+        assert "Tuesday, December 15, 2026" in (r / "military-pay-dates/index.html").read_text(encoding="utf-8")
+        assert "DTSTART;VALUE=DATE:20261231" in (r / "va-payment-dates/payment-dates.ics").read_text(encoding="utf-8")
+        mapa = (r / "sitemap.xml").read_text(encoding="utf-8")
+        for s in ("aish", "odsp", "ontario-works"):
+            assert f"/{s}-payment-dates/" in mapa
+        assert "/military-pay-dates/" in mapa and "/va-payment-dates/" in mapa

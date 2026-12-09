@@ -39,3 +39,17 @@ Pendiente, en este orden:
 - Search Console: portada y Madrid indexadas el 20-11. La Pizarra del Campo: Google tiene la versión http antigua ("No hay nada aquí"); pedir indexación de https://pizarradelcampo.blogspot.com/ en cuanto haya cuota.
 
 Siguiente: comunidades con fiestas locales 2027 ya publicadas (revisar Euskadi por territorio, Baleares, Castilla y León por provincia, Extremadura, Navarra, Aragón, Asturias, Cantabria, La Rioja, C. Valenciana, Andalucía, Madrid en diciembre). Ojo con el tamaño del repo: cada página suma unos 300 KB entre PNG y PDF.
+
+
+## Beneficios en thecalendartoday.com (9-12-2026, chat "Beneficios")
+
+- Nuevas páginas: /aish-payment-dates/, /odsp-payment-dates/, /ontario-works-payment-dates/, /military-pay-dates/, /va-payment-dates/.
+- Datos: data/cuentas/en/beneficios.json; generador: generar_beneficios() en scripts/cuentas.py. Enlazadas desde la portada, About, How we verify dates, la página de Canadá y la del Seguro Social.
+- Oficiales: ODSP y Ontario Works 2027 (ontario.ca, actualizado 18-11-2026), DFAS retirados y anuitantes 2027 (actualizado 16-09-2026), AISH hasta el pago de enero 2027 (alberta.ca).
+- Calculadas con la regla oficial y marcadas como "expected" (cursiva y asterisco): AISH febrero-diciembre 2027 (4 días hábiles antes del 1; incluye 30-sep y Lunes de Pascua como no hábiles) y servicio activo 2027 (DFAS aún no publica su tabla). VA sale de 38 U.S.C. 5120(e) y coincide con DFAS retirados.
+- Pruebas: tests/test_cuentas.py comprueba que las reglas reproducen las tablas oficiales 2026 de Alberta y DFAS.
+
+Pendiente:
+1. Cuando Alberta publique su tabla 2027 y DFAS su "2027 Active Duty Paydays", cambiar las celdas {"f":..., "est": true} por la fecha oficial (y revisar si el 29-mar-2027, Lunes de Pascua, cuenta como hábil: el pago de abril sería el 25 y no el 24).
+2. ODSP diciembre 2027 está "TBC" en ontario.ca: añadirlo cuando salga.
+3. Posible error ajeno a esta tarea: la página del Seguro Social usa festivos federales observados; el SSI de enero 2028 (1-ene sábado) saldría el 30-dic-2027 en vez del 31. Revisar con la tabla SSA 2028 cuando se publique.
