@@ -71,6 +71,11 @@ def enlace_hoy(sitio):
     return f'<a href="{sitio}/hoy-es-festivo/">¿Hoy es festivo?</a>' if (DOCS / "hoy-es-festivo" / "index.html").exists() else ""
 
 
+def enlace_luna(sitio):
+    """Enlace del menu al calendario lunar, solo si scripts/luna.py lo genero."""
+    return f'<a href="{sitio}/calendario-lunar/">Calendario lunar</a>' if (DOCS / "calendario-lunar" / "index.html").exists() else ""
+
+
 def enlace_navidad(sitio):
     """Del 1 de diciembre al 6 de enero, el menu lleva a los festivos de Navidad (la portada es la pagina que Google rastrea mas)."""
     h = datetime.now(timezone.utc).date()
@@ -138,7 +143,7 @@ def franja_ciudades(urls, actual):
             f'<p>Con las dos fiestas locales de cada ayuntamiento, publicadas en el boletín de su comunidad.</p><ul>{"".join(grupos)}</ul></section>')
 
 
-def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, miga="", texto=False):
+def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, miga="", texto=False, extra_head=""):
     og = f'<meta property="og:image" content="{imagen}">' if imagen else ""
     es_portada = canonical.rstrip("/") == sitio.rstrip("/")
     if es_portada and "</section>" in cuerpo:  # en la portada, las fechas especiales van justo despues del resumen
@@ -151,8 +156,8 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
 <title>{html.escape(titulo)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canonical}"><meta name="theme-color" content="#1B3A9E">{ADSENSE_META}<link rel="preload" href="{sitio}/fuentes/youngserif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{sitio}/fuentes/firasans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="{sitio}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{sitio}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{sitio}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(titulo)}"><meta property="og:url" content="{canonical}">{og}
-<link rel="stylesheet" href="{css}"></head><body>
-<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav>{enlace_hoy(sitio)}{enlace_navidad(sitio)}<a href="{sitio}/">Festivos 2027</a>{enlace_cuentas(sitio)}</nav></div>
+<link rel="stylesheet" href="{css}">{extra_head}</head><body>
+<header class="top"><div class="w barra"><a class="marca" href="{sitio}/"><i aria-hidden="true"></i>calendariohoy</a><nav>{enlace_hoy(sitio)}{enlace_navidad(sitio)}<a href="{sitio}/">Festivos 2027</a>{enlace_luna(sitio)}{enlace_cuentas(sitio)}</nav></div>
 <div class="w cab">{miga}<h1>{html.escape(h1 or titulo)}</h1></div></header>
 <main class="w">
 {cuerpo}
@@ -214,7 +219,8 @@ def main():
     # Paginas que ya no estan en la cola: se retiran
     validas = {ruta_de(f["slug"]).parent for f in publicadas} | {DOCS / s for s in CONFIANZA}
     for d in DOCS.iterdir():
-        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "hoy-es-festivo", "festivos-navidad", "en", "fuentes") and d not in validas:
+        if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "hoy-es-festivo", "festivos-navidad", "en", "fuentes") \
+                and not d.name.startswith("calendario-lunar") and d not in validas:  # el calendario lunar lo escribe scripts/luna.py
             shutil.rmtree(d)
     # 404, sitemap y robots
     (DOCS / "404.html").write_text(pagina(css, sitio, "Página no encontrada | Calendario Hoy", "La página no existe.", f"{sitio}/404.html",
@@ -224,6 +230,9 @@ def main():
     cuentas = DOCS / "cuenta-regresiva" / "urls.json"  # lo escribe scripts/cuentas.py
     if cuentas.exists():
         entradas += [tuple(e) for e in json.loads(cuentas.read_text(encoding="utf-8"))]
+    luna = DOCS / "calendario-lunar" / "urls.json"  # lo escribe scripts/luna.py
+    if luna.exists():
+        entradas += [tuple(e) for e in json.loads(luna.read_text(encoding="utf-8"))]
     # Sitemap con imagenes: Google muestra imagenes de calendarios arriba en "calendario laboral 2027 <lugar>" (dic 2026)
     imgs = {urls[f["slug"]]: f"{sitio}/img/{f['slug']}.png" for f in publicadas if (DOCS / "img" / f"{f['slug']}.png").exists()}
     img_xml = lambda u: f"<image:image><image:loc>{imgs[u]}</image:loc></image:image>" if u in imgs else ""

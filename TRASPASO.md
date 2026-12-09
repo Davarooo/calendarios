@@ -53,3 +53,11 @@ Pendiente:
 1. Cuando Alberta publique su tabla 2027 y DFAS su "2027 Active Duty Paydays", cambiar las celdas {"f":..., "est": true} por la fecha oficial (y revisar si el 29-mar-2027, Lunes de Pascua, cuenta como hábil: el pago de abril sería el 25 y no el 24).
 2. ODSP diciembre 2027 está "TBC" en ontario.ca: añadirlo cuando salga.
 3. Posible error ajeno a esta tarea: la página del Seguro Social usa festivos federales observados; el SSI de enero 2028 (1-ene sábado) saldría el 30-dic-2027 en vez del 31. Revisar con la tabla SSA 2028 cuando se publique.
+
+## Calendario lunar (9-12-2026)
+
+- Nuevo: `scripts/luna.py` (páginas) y `scripts/luna_astro.py` (cálculo, Meeus cap. 48 y 49). El workflow "Publicar sitio" lo ejecuta antes de `sitio.py`; `sitio.py` añade sus URLs al sitemap (docs/calendario-lunar/urls.json), no borra sus carpetas y pone "Calendario lunar" en el menú.
+- 27 páginas para México: /calendario-lunar/ (fase de hoy, se actualiza en el navegador), /calendario-lunar-AAAA/ (año en curso y siguiente) y /calendario-lunar-AAAA/<mes>/. Horas en zona centro, con selector de zonas (Centro, Sureste, Pacífico, Noroeste, UTC).
+- Datos: instantes de fase del USNO en data/luna/usno-fases-AAAA.txt; iluminación diaria por cálculo, contrastada con data/luna/usno-iluminacion-2027.txt. tests/test_luna.py: 98/98 fases a menos de 60 s del USNO y 365/365 días de iluminación a menos de 0,01.
+- Pendiente: antes del 1-12-2027 guardar la tabla del USNO de 2028 (https://aa.usno.navy.mil/api/moon/phases/year?year=2028) como data/luna/usno-fases-2028.txt; si falta, las páginas usan el cálculo y lo dicen. El host del USNO está bloqueado en la red de Claude; se lee con el navegador.
+- Ideas sin hacer: eclipses (NASA), superlunas, enlace desde las páginas de cuentas regresivas.
