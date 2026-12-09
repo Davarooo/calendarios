@@ -1079,6 +1079,11 @@ def generar(lang, cfg, args, salida_raiz):
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
                      fila(f"{u["en_root"]}/canada-benefit-payment-dates/", "Canada benefit payment dates", "CPP, OAS, child benefit and the GST credit (CGEB)", ""),
+                     fila(f"{u["en_root"]}/aish-payment-dates/", "AISH payment dates", "AISH, ADAP and Alberta Income Support", ""),
+                     fila(f"{u["en_root"]}/odsp-payment-dates/", "ODSP payment dates", "Ontario Disability Support Program", ""),
+                     fila(f"{u["en_root"]}/ontario-works-payment-dates/", "Ontario Works payment dates", "Every Ontario Works payday by benefit month", ""),
+                     fila(f"{u["en_root"]}/military-pay-dates/", "Military pay dates", "Active duty, retired and annuitant paydays (DFAS)", ""),
+                     fila(f"{u["en_root"]}/va-payment-dates/", "VA payment dates", "Disability compensation and pension", ""),
                      fila(f"{u["en_root"]}/daylight-saving-time/", "Daylight saving time", "When the clocks change in the US and the UK", ""),
                      fila(f"{u["en_root"]}/us-state-holidays/", "US state holidays", "When state offices close in the 10 most populated states", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
@@ -1137,7 +1142,7 @@ def _info_en_html(slug, u):
              f'<ul><li><a href="{r}/is-today-a-holiday/">Is today a holiday?</a> answers for your own date, for US federal offices, US banks, ten states, every Canadian province and the UK.</li>'
              f'<li>Full holiday calendars: <a href="{r}/us-federal-holidays/">US federal holidays</a>, <a href="{r}/us-state-holidays/">US state holidays</a>, '
              f'<a href="{r}/statutory-holidays/">Canadian statutory holidays</a> and <a href="{r}/uk-bank-holidays/">UK bank holidays</a>, with the observed day when a holiday falls on a weekend.</li>'
-             f'<li>Payment calendars: <a href="{r}/social-security-payment-schedule/">Social Security and SSI</a> and <a href="{r}/canada-benefit-payment-dates/">Canada benefit payment dates</a>.</li>'
+             f'<li>Payment calendars: <a href="{r}/social-security-payment-schedule/">Social Security and SSI</a>, <a href="{r}/military-pay-dates/">military pay</a>, <a href="{r}/va-payment-dates/">VA benefits</a>, <a href="{r}/canada-benefit-payment-dates/">Canada benefit payment dates</a>, <a href="{r}/aish-payment-dates/">AISH</a>, <a href="{r}/odsp-payment-dates/">ODSP</a> and <a href="{r}/ontario-works-payment-dates/">Ontario Works</a>.</li>'
              f'<li><a href="{u["en_base"]}/">Countdowns</a> to nearly thirty holidays and events, from Christmas to the first day of spring, each with the dates for the next few years.</li>'
              f'<li>A <a href="{r}/days-until-calculator/">days until calculator</a> and a free <a href="{u["en_base"]}/embed/">countdown widget</a> for your own website.</li></ul>'),
             ("How the dates are worked out",
@@ -1165,6 +1170,8 @@ def _info_en_html(slug, u):
             ("Social Security and SSI", '<a href="https://www.ssa.gov/pubs/EN-05-10031-2027.pdf" rel="nofollow noopener">SSA schedule of payments</a>', "Payment days by birth date and the SSI first-of-month rule"),
             ("Canada", "The Canada Labour Code and the employment standards law of each province and territory, linked on each province page", "Statutory holidays for federally regulated workplaces and for each province"),
             ("Canada benefits", '<a href="https://www.canada.ca/en/services/benefits/calendar.html" rel="nofollow noopener">canada.ca benefit payment dates</a>', "CPP, OAS, Canada Child Benefit and the other federal payments"),
+            ("Alberta and Ontario benefits", '<a href="https://www.alberta.ca/aish-adap-and-income-support-payment-dates" rel="nofollow noopener">Alberta.ca payment dates</a> and Ontario.ca (<a href="https://www.ontario.ca/page/ontario-disability-support-program" rel="nofollow noopener">ODSP</a>, <a href="https://www.ontario.ca/page/ontario-works" rel="nofollow noopener">Ontario Works</a>)', "AISH, ADAP, Income Support, ODSP and Ontario Works; dates not yet published are calculated with the province’s rule and marked as expected"),
+            ("Military and VA pay", '<a href="https://www.dfas.mil/RetiredMilitary/manage/payschedule/" rel="nofollow noopener">DFAS pay schedules</a> and <a href="https://www.law.cornell.edu/uscode/text/38/5120" rel="nofollow noopener">38 U.S.C. 5120</a>', "Active duty, retired and annuitant paydays and VA compensation and pension dates"),
             ("United Kingdom", '<a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK bank holidays</a>', "Bank holidays for England and Wales, Scotland and Northern Ireland, including substitute days"),
             ("Easter and the seasons", '<a href="https://aa.usno.navy.mil/faq/easter" rel="nofollow noopener">US Naval Observatory</a>, cross-checked with the <a href="https://www.weather.gov/lmk/seasons" rel="nofollow noopener">National Weather Service</a>', "Easter and every holiday that depends on it, equinoxes and solstices"),
             ("Dates set each year", "The organizer or the official calendar, named on each page (for example the NFL for the Super Bowl and Royal Museums Greenwich for Lunar New Year)", "Events that do not follow a fixed rule"),
@@ -1902,7 +1909,8 @@ def generar_ssa(cfg, args, salida_raiz):
                '<li><a href="https://www.ecfr.gov/current/title-20/chapter-III/part-404/subpart-T/section-404.1807" rel="nofollow noopener">20 CFR 404.1807</a></li>')
     main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tablas}</div><div class="w cuerpo"><div>{buscador}</div><div>{faq_html(faq)}'
                  f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Dates follow SSA rules and its {ult} schedule, with weekends and federal holidays moved to the '
-                 f'business day before. Not affiliated with the Social Security Administration. Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div></div></div></div>')
+                 f'business day before. Not affiliated with the Social Security Administration. Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
+                 f'<p style="margin-top:10px">Other federal paydays: <a href="{u["en_root"]}/va-payment-dates/">VA payment dates</a> and <a href="{u["en_root"]}/military-pay-dates/">military pay dates</a>.</p></div></div></div></div>')
     miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Social Security payment schedule", f"{base}/")]
     desc = (f"Next Social Security payment: {nombre_g[p0[1]]}, {larga(p0[0])}. Every {ult} payment date by birthday, SSI and the 3rd-of-month group, "
             "with the dates moved by weekends and holidays.")
@@ -1980,7 +1988,8 @@ def generar_ca_pagos(cfg, args, salida_raiz):
     main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}</div><div class="w cuerpo"><div>{prov_html}</div><div>{faq_html(faq)}'
                  f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Dates copied from the Government of Canada payment calendar, checked on '
                  f'{larga(date.fromisoformat(datos["revisado"]))}. Not affiliated with the Government of Canada. Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
-                 f'<p style="margin-top:10px">Statutory holidays by province: <a href="{u["en_root"]}/statutory-holidays/">Canada statutory holidays</a>.</p></div></div></div></div>')
+                 f'<p style="margin-top:10px">Provincial programs: <a href="{u["en_root"]}/aish-payment-dates/">AISH payment dates</a>, <a href="{u["en_root"]}/odsp-payment-dates/">ODSP payment dates</a> and <a href="{u["en_root"]}/ontario-works-payment-dates/">Ontario Works payment dates</a>. '
+                 f'Statutory holidays by province: <a href="{u["en_root"]}/statutory-holidays/">Canada statutory holidays</a>.</p></div></div></div></div>')
     miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Canada benefit payment dates", f"{base}/")]
     desc = (f"Next payment: {p0[1]}, {larga(p0[0])}. Every {ult} date for CPP, OAS, the Canada child benefit, the Groceries and Essentials Benefit "
             "(formerly GST/HST credit), ACWB and the Canada Disability Benefit.")
@@ -1991,6 +2000,114 @@ def generar_ca_pagos(cfg, args, salida_raiz):
                                               p0[0], extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
     print("Canadá pagos: 1 página en canada-benefit-payment-dates")
     return [[f"{base}/", hoy.isoformat()]]
+
+
+# ---------- Fechas de pago de beneficios: AISH, ODSP, Ontario Works, pagas militares (DFAS) y VA ----------
+CSS_BEN = ('<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td,.ssa-tabla th{white-space:nowrap}'
+           '.ben-m{overflow-x:auto}.ben-t{font-size:14px}.ben-t.ben-ancha{min-width:600px}.ben-t th,.ben-t td{padding:8px 7px;border-bottom:1px solid var(--linea)}.ben-t thead th{font-size:12.5px}'
+           '.ben-t td.est{font-style:italic;color:var(--suave)}.ben-t td.est::after{content:"*";color:var(--acento);font-style:normal;margin-left:1px}'
+           '.ben-t tr.prox th,.ben-t tr.prox td{background:color-mix(in srgb,var(--acento) 9%,transparent)}.ben-t tr.prox th{box-shadow:inset 3px 0 0 var(--acento)}'
+           '.ben-t tr.pasado th,.ben-t tr.pasado td{color:var(--suave);opacity:.75}.ben-ley{margin-top:10px;font-size:14px;color:var(--suave);max-width:72ch}'
+           '.ben-reglas{list-style:none;margin:0;padding:0;counter-reset:r}.ben-reglas li{counter-increment:r;padding:14px 0 14px 44px;border-bottom:1px solid var(--linea);position:relative}'
+           '.ben-reglas li::before{content:counter(r);position:absolute;left:0;top:12px;width:30px;height:30px;border:2px solid var(--acento);color:var(--acento);'
+           'border-radius:50%;display:grid;place-items:center;font:700 14px/1 system-ui,sans-serif}.ben-reglas b{display:block;margin-bottom:2px}'
+           '@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>')
+
+
+def _ben_fecha(celda):
+    """Celda de beneficios.json: 'AAAA-MM-DD' (oficial) o {'f': 'AAAA-MM-DD', 'est': true} (calculada con la regla oficial)."""
+    if isinstance(celda, dict):
+        return date.fromisoformat(celda["f"]), bool(celda.get("est"))
+    return date.fromisoformat(celda), False
+
+
+def _ben_habiles_antes(d, n, fest):
+    """n-ésimo día hábil antes de d (sin contar d). Regla de Alberta: 4 días hábiles antes del día 1."""
+    k = 0
+    while k < n:
+        d -= timedelta(days=1)
+        if d.weekday() < 5 and d not in fest:
+            k += 1
+    return d
+
+
+def _us_festivos_banco(y0, y1):
+    """Festivos de la Reserva Federal (K.8): el domingo pasa al lunes; el sábado no se traslada (los bancos abren el viernes)."""
+    out = set()
+    for y in range(y0, y1 + 1):
+        for _, _, _, r, _ in US_FEDERALES:
+            f = fecha_de(r, y)
+            if f.weekday() == 6:
+                out.add(f + timedelta(days=1))
+            elif f.weekday() < 5:
+                out.add(f)
+    return out
+
+
+def generar_beneficios(cfg, args, salida_raiz):
+    set_idioma("en")
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    datos = json.loads((L["datos"] / "beneficios.json").read_text(encoding="utf-8"))
+    urls = []
+    for pg in datos["paginas"]:
+        base = f"{u['en_root']}/{pg['slug']}"
+        salida = raiz_en / pg["slug"]
+        if salida.exists():
+            shutil.rmtree(salida)
+        salida.mkdir(parents=True)
+        hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo(pg["zona"])).date()
+        cols = pg["columnas"]
+        filas = [(f["mes"], {c_["id"]: _ben_fecha(f["fechas"][c_["id"]]) for c_ in cols if c_["id"] in f["fechas"]}) for f in pg["filas"]]
+        futuras = sorted((d, est, c_["nombre"], mes) for mes, fs in filas for c_ in cols if c_["id"] in fs for d, est in [fs[c_["id"]]] if d >= hoy)
+        if not futuras:
+            print(f"Beneficios: {pg['slug']} sin fechas futuras; se omite")
+            continue
+        p0 = futuras[0]
+        dias = (p0[0] - hoy).days
+        corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}" + ("" if d.year == hoy.year else f", {d.year}")
+        nombre_p0 = p0[2] if len(cols) > 1 else pg["corto"]
+        prox_col = [(c_["nombre"] if len(cols) > 1 else pg["corto"], next((d for d, _, n, _ in futuras if n == c_["nombre"]), None)) for c_ in cols]
+        extras = hitos_html([(n, d) for n, d in prox_col if d], hoy)
+        hero = heroe(pg["h1"], dias, pg["respuesta"], extras, f"{base}/payment-dates.ics", taco_html(p0[0], pg["corto"]))
+        aviso_est = " (expected)" if p0[1] else ""
+        hero = hero.replace('<p class="num"', f'<p class="ca-sig">Next payment: <b>{esc(nombre_p0)}</b>, {esc(larga(p0[0]))}{aviso_est}</p><p class="num"', 1)
+        ics_ev = [(f"{pg['corto'] if len(cols) == 1 else c_['nombre']} payment" + (" (expected)" if fs[c_["id"]][1] else ""), fs[c_["id"]][0])
+                  for _, fs in filas for c_ in cols if c_["id"] in fs and fs[c_["id"]][0] >= hoy - timedelta(days=31)]
+        (salida / "payment-dates.ics").write_text(_ca_ics(pg["h1"].capitalize(), ics_ev, f"{base}/"), encoding="utf-8")
+        mes_prox = p0[3]
+        trs = []
+        for mes, fs in filas:
+            ult_f = max((d for d, _ in fs.values()), default=None)
+            clase = "prox" if mes == mes_prox else ("pasado" if ult_f and ult_f < hoy else "")
+            celdas = "".join(
+                (f'<td class="est"><time datetime="{fs[c_["id"]][0].isoformat()}">{esc(corta(fs[c_["id"]][0]))}</time></td>' if fs[c_["id"]][1]
+                 else f'<td><time datetime="{fs[c_["id"]][0].isoformat()}">{esc(corta(fs[c_["id"]][0]))}</time></td>') if c_["id"] in fs else "<td>TBC</td>"
+                for c_ in cols)
+            trs.append(f'<tr{f" class={chr(34)}{clase}{chr(34)}" if clase else ""}><th scope="row">{esc(mes)}</th>{celdas}</tr>')
+        hay_est = any(est for _, fs in filas for _, est in fs.values())
+        tabla = (f'<section class="ca-anio"><h2>Payment schedule</h2><div class="ben-m"><table class="ca-t ben-t{' ben-ancha' if len(cols) > 2 else ''}"><thead><tr><th>{esc(pg["col_mes"])}</th>'
+                 + "".join(f'<th>{esc(c_["nombre"])}</th>' for c_ in cols) + f'</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
+                 + f'<p class="ben-ley">{esc(pg["leyenda"])}' + (' <span style="color:var(--acento)">*</span> = expected date.' if hay_est else "") + '</p></section>')
+        reglas = ('<section><h2>How the payment date works</h2><ol class="ben-reglas">'
+                  + "".join(f"<li><b>{esc(t)}</b>{esc(x)}</li>" for t, x in pg["reglas"]) + "</ol></section>")
+        fuentes = "".join(f'<li><a href="{esc(url)}" rel="nofollow noopener">{esc(t)}</a></li>' for t, url in pg["fuentes"])
+        rel = " · ".join(f'<a href="{u["en_root"]}/{s}/">{esc(t)}</a>' for t, s in pg["relacionadas"])
+        main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}</div><div class="w cuerpo"><div>{reglas}</div><div>{faq_html(pg["faq"])}'
+                     f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>{esc(pg["nota_fuente"])} Checked on {larga(date.fromisoformat(pg["revisado"]))}. '
+                     f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
+                     f'<p style="margin-top:10px">Related: {rel}.</p></div></div></div></div>')
+        miga = [(L["marca_inicio"], f"{u['en_base']}/"), (pg["h1"].rsplit(" ", 1)[0].capitalize(), f"{base}/")]
+        desc = f"Next payment: {nombre_p0}, {larga(p0[0])}{aviso_est}. " + pg["desc"]
+        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": pg["titulo"], "url": f"{base}/", "inLanguage": pg["idioma"],
+                      "dateModified": hoy.isoformat(), "description": desc}
+        tema = dict(pg["tema"])
+        (salida / "index.html").write_text(pagina(ctx, tema, pg["titulo"], desc, f"{base}/", {"cielo": "", "main": main_html}, miga, pg["faq"],
+                                                  p0[0], extra_head=CSS_CA + CSS_BEN, pagina_web=pagina_web), encoding="utf-8")
+        urls.append([f"{base}/", hoy.isoformat()])
+    print(f"Beneficios: {len(urls)} páginas")
+    return urls
 
 
 # ---------- Cambio de hora: EE. UU. y Reino Unido (#30 de la lista) ----------
@@ -3345,7 +3462,7 @@ def main():
         todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz) + generar_navidad_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
