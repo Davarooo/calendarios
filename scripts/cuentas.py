@@ -3779,7 +3779,7 @@ def limpiar_raiz_en(raiz):
         if not (raiz / MARCA_EN).exists():
             raise SystemExit(f"{raiz} no está vacía y no la generó cuentas.py: no se borra nada. Usa una carpeta propia para el inglés.")
         for x in raiz.iterdir():
-            if x.name in (".git", ".nojekyll"):
+            if x.name in (".git", ".nojekyll", "huellas-paginas.json"):  # las huellas guardan la fecha real de cada página (scripts/fechas.py)
                 continue
             shutil.rmtree(x) if x.is_dir() else x.unlink()
     raiz.mkdir(parents=True, exist_ok=True)
@@ -3850,6 +3850,9 @@ def main():
     if "en" in idiomas:
         urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_luna_en(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
         if u["separado"]:
+            sys.path.insert(0, str(RAIZ / "scripts"))
+            from fechas import estabilizar  # lastmod y dateModified con la fecha del último cambio real, no la del build
+            urls_en = estabilizar(raiz, u["sitio_en"], urls_en, date.fromisoformat(args.hoy) if args.hoy else date.today())
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
             print(f"Inglés en su propio dominio ({u['sitio_en']}): {len(urls_en)} páginas en {raiz}")

@@ -251,6 +251,11 @@ def main():
     luna = DOCS / "calendario-lunar" / "urls.json"  # lo escribe scripts/luna.py
     if luna.exists():
         entradas += [tuple(e) for e in json.loads(luna.read_text(encoding="utf-8"))]
+    # Fecha real de cada pagina (scripts/fechas.py): sin esto, lastmod y dateModified cambiaban en cada build diario
+    import sys
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    from fechas import estabilizar
+    entradas = [tuple(e) for e in estabilizar(DOCS, sitio, [list(e) for e in entradas], datetime.fromisoformat(ahora).date())]
     # Sitemap con imagenes: Google muestra imagenes de calendarios arriba en "calendario laboral 2027 <lugar>" (dic 2026)
     imgs = {urls[f["slug"]]: f"{sitio}/img/{f['slug']}.png" for f in publicadas if (DOCS / "img" / f"{f['slug']}.png").exists()}
     img_xml = lambda u: f"<image:image><image:loc>{imgs[u]}</image:loc></image:image>" if u in imgs else ""
