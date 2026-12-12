@@ -455,7 +455,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     script = SCRIPT.replace("%ZONAS%", json.dumps(ctx["zonas"])).replace("%ALT%", json.dumps(alternativas or {}, ensure_ascii=False)).replace("%I18N%", i18n_js())
     u = ctx["rutas"]
     if LANG == "es":
-        menu = [(f"{u['sitio']}/hoy-es-festivo/", "¿Hoy es festivo?"), (f"{u['sitio']}/", "Calendario laboral"), (f"{u['es_base']}/", "Cuenta regresiva"), (f"{u['es_base']}/insertar/", "Ponla en tu web")]
+        menu = [(f"{u['sitio']}/hoy-es-festivo/", "¿Hoy es festivo?"), (f"{u['sitio']}/", "Calendario laboral"), (f"{u['sitio']}/calculadora-dias-habiles/", "Días hábiles"), (f"{u['es_base']}/", "Cuenta regresiva"), (f"{u['es_base']}/insertar/", "Ponla en tu web")]
         confianza = [(f"{u['sitio']}/{s}/", n) for s, n in L["confianza"]]
     else:
         menu = [(f"{u['en_root']}/is-today-a-holiday/", "Is today a holiday?"), (f"{u['en_base']}/", "Countdowns"), (f"{u['en_root']}/statutory-holidays/", "Canada stat holidays"), (f"{u['en_root']}/uk-bank-holidays/", "UK bank holidays"),
@@ -2835,9 +2835,9 @@ sel.value=(q&&D[q])?q:((g&&D[g])?g:porZona());if(!sel.value)sel.value='es';
 sel.addEventListener('change',pinta);pinta()})();</script>"""
 
 
-def _hoy_datos_es(sitio, hoy):
-    """Festivos por lugar en España, desde ayer hasta dentro de unos 400 días: {clave: {c, en, l, u, i?, d: {iso: [nombre, nota]}}}"""
-    desde, hasta = hoy - timedelta(days=1), hoy + timedelta(days=400)
+def _hoy_datos_es(sitio, hoy, atras=1):
+    """Festivos por lugar en España, desde `atras` días antes hasta dentro de unos 400 días: {clave: {c, en, l, u, i?, d: {iso: [nombre, nota]}}}"""
+    desde, hasta = hoy - timedelta(days=atras), hoy + timedelta(days=400)
     regiones = json.loads((RAIZ / "data/es/regiones.json").read_text(encoding="utf-8"))
     out = {"es": {"c": "toda España", "en": "en toda España", "n": "no es festivo nacional", "l": "Calendario laboral 2027 de España", "u": f"{sitio}/", "d": {}}}
     for clave, r in regiones.items():
@@ -2979,6 +2979,177 @@ def generar_hoy_es(cfg, args, salida_raiz):
                                               extra_head=CSS_HOY, pagina_web=pagina_web), encoding="utf-8")
     print(f"¿Hoy es festivo? (España): 1 página, {len(datos)} lugares")
     return [[f"{base}/", iso]]
+
+
+# ---------- Calculadora de días hábiles (dic 2026): plazos administrativos y judiciales con festivos por comunidad, isla y municipio ----------
+CSS_HAB = ('<style>[hidden]{display:none!important}'
+           '.hb{padding-top:30px;padding-bottom:40px}'
+           '.hb h1{margin:0;font:400 clamp(34px,5vw,58px)/1.05 var(--serif);letter-spacing:-.02em;max-width:18ch}'
+           '.hb-sub{margin:12px 0 26px;max-width:58ch;font-size:17px;line-height:1.6;color:var(--suave)}'
+           '.hb-modo{display:inline-flex;border:2px solid var(--texto);border-radius:4px;overflow:hidden;margin-bottom:18px}'
+           '.hb-modo button{font:600 15px/1 "Fira Sans",system-ui,sans-serif;padding:11px 16px;border:0;background:transparent;color:var(--texto);cursor:pointer}'
+           '.hb-modo button[aria-pressed="true"]{background:var(--texto);color:var(--fondo)}'
+           '.hb-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 18px;max-width:900px}'
+           '.hb-f label{display:flex;flex-direction:column;gap:6px;font:600 13.5px/1.2 "Fira Sans",system-ui,sans-serif;color:var(--suave)}'
+           '.hb-f input,.hb-f select{font:400 17px/1.3 "Fira Sans",system-ui,sans-serif;padding:11px 12px;border:1.5px solid #9AA79C;border-radius:4px;background:#fff;color:#17211B;min-height:46px}'
+           '.hb-f input:focus,.hb-f select:focus{outline:3px solid var(--acento);outline-offset:1px;border-color:var(--texto)}'
+           '.hb-tipo{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;font-size:15.5px}.hb-tipo label{display:flex;gap:8px;align-items:center;cursor:pointer}'
+           '.hb-res{margin-top:30px;padding:24px 26px 22px;background:#fff;border-left:6px solid var(--acento);max-width:900px;border-radius:0 4px 4px 0}'
+           '.hb-res p{margin:0}.hb-k{font:600 14px/1.2 "Fira Sans",sans-serif;color:var(--suave)}'
+           '.hb-v{font:400 clamp(30px,4.4vw,46px)/1.1 var(--serif);margin:8px 0 10px!important;color:#17211B}'
+           '.hb-d{font-size:15.5px;line-height:1.6;color:var(--suave)}.hb-d b{color:#17211B}'
+           '.hb-x{margin:14px 0 0;padding:0;list-style:none;font-size:15px;columns:2 260px;column-gap:28px}.hb-x li{padding:4px 0;break-inside:avoid;border-bottom:1px dashed #DCE2D8}'
+           '.hb-x time{font-family:var(--serif);margin-right:6px}'
+           '.hb-av{margin:12px 0 0!important;font-size:14px;color:var(--acento)}'
+           '.hx table.ht td:nth-child(2){font-family:var(--serif);font-size:17px}'
+           '@media (max-width:620px){.hb-res{padding:18px 16px}.hb-x{columns:1}}'
+           '</style>')
+
+HAB_JS = r"""<script>(function(){
+var D=%DATOS%,M=%MUNIS%,FIN='%FIN%';
+var MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function $(i){return document.getElementById(i)}
+function iso(d){return d.toISOString().slice(0,10)}
+function dt(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))}
+function larga(s){var d=dt(s);return DIA[d.getUTCDay()]+' '+d.getUTCDate()+' de '+MES[d.getUTCMonth()]+' de '+d.getUTCFullYear()}
+function corta(s){var d=dt(s);return d.getUTCDate()+' '+MES[d.getUTCMonth()].slice(0,3)+' '+String(d.getUTCFullYear()).slice(2)}
+function sig(s){var d=dt(s);d.setUTCDate(d.getUTCDate()+1);return iso(d)}
+function hoy(){var a=new Date();return a.getFullYear()+'-'+String(a.getMonth()+1).padStart(2,'0')+'-'+String(a.getDate()).padStart(2,'0')}
+var modo='sumar';
+function lugar(){var r=$('b-lugar').value,m=$('b-muni').value,loc=null;
+  if(m&&M[r]){var x=M[r][+m];loc={n:x[0],f:x[1]};if(x[2]&&D[x[2]])r=x[2]}
+  return {r:r,loc:loc,jud:$('b-jud').checked}}
+function motivo(s,L){var d=dt(s),w=d.getUTCDay();
+  if(w==0||w==6)return 'fin';
+  var x=(D[L.r]||D.es).d[s];if(x)return x[0];
+  if(L.loc&&L.loc.f.indexOf(s)>=0)return 'Fiesta local de '+L.loc.n;
+  if(L.jud){if(d.getUTCMonth()==7)return 'agosto';var md=s.slice(5);if(md=='12-24'||md=='12-31')return md=='12-24'?'24 de diciembre (inhábil en juzgados)':'31 de diciembre (inhábil en juzgados)'}
+  return ''}
+function pinta(t,v,det,lista,aviso){$('b-k').textContent=t;$('b-v').textContent=v;$('b-d').innerHTML=det;
+  $('b-x').innerHTML=lista.map(function(e){return '<li><time>'+corta(e[0])+'</time>'+e[1]+'</li>'}).join('');$('b-av').textContent=aviso||'';$('b-av').hidden=!aviso}
+function calcula(){var L=lugar(),a=$('b-ini').value;if(!a)return;
+  var fines=0,ago=0,fest=[],aviso='';
+  function cuenta(s){var m=motivo(s,L);if(m=='fin'){fines++;return false}if(m=='agosto'){ago++;return false}if(m){fest.push([s,m]);return false}return true}
+  if(modo=='sumar'){var n=Math.max(1,Math.min(400,parseInt($('b-n').value,10)||1)),s=a,k=0,g=0;
+    while(k<n&&g<1200){s=sig(s);g++;if(cuenta(s))k++}
+    if(s>FIN)aviso='El plazo pasa del '+larga(FIN).replace(/^\S+ /,'')+': después de esa fecha aún no hay festivos publicados y solo se descuentan los fines de semana.';
+    else if(L.loc&&a<'2027-01-01')aviso='Las fiestas locales de '+L.loc.n+' están incluidas solo para 2027.';
+    pinta('Vence el',larga(s),'Contando <b>'+n+' días hábiles</b> desde el día siguiente al '+larga(a).replace(/^\S+ /,'')+'. Se saltan <b>'+fines+'</b> días de sábado y domingo'+(fest.length?', <b>'+fest.length+'</b> festivo'+(fest.length>1?'s':''):'')+(ago?' y <b>'+ago+'</b> días de agosto':'')+'.',fest,aviso)}
+  else{var b=$('b-fin').value;if(!b)return;var x=a,y=b;if(y<x){x=b;y=a}var k=0,s=x,g=0;
+    while(s<=y&&g<1500){if(cuenta(s))k++;s=sig(s);g++}
+    if(y>FIN)aviso='Después del '+larga(FIN).replace(/^\S+ /,'')+' aún no hay festivos publicados: solo se descuentan los fines de semana.';
+    pinta('Días hábiles entre las dos fechas',k+(k==1?' día hábil':' días hábiles'),'Del '+larga(x).replace(/^\S+ /,'')+' al '+larga(y).replace(/^\S+ /,'')+', las dos fechas incluidas. Se descuentan <b>'+fines+'</b> días de sábado y domingo'+(fest.length?', <b>'+fest.length+'</b> festivo'+(fest.length>1?'s':''):'')+(ago?' y <b>'+ago+'</b> días de agosto':'')+'.',fest,aviso)}}
+function munis(){var r=$('b-lugar').value,s=$('b-muni'),l=M[r];s.innerHTML='<option value="">'+(l?'Sin elegir (solo festivos de la comunidad)':'Sin datos de fiestas locales')+'</option>';
+  s.disabled=!l;if(l)l.forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x[0];s.appendChild(o)})}
+$('b-ini').value=hoy();
+document.querySelectorAll('.hb-modo button').forEach(function(b){b.addEventListener('click',function(){modo=b.dataset.m;
+  document.querySelectorAll('.hb-modo button').forEach(function(c){c.setAttribute('aria-pressed',c==b)});
+  $('b-cn').hidden=modo!='sumar';$('b-cf').hidden=modo=='sumar';$('b-li').textContent=modo=='sumar'?'Fecha de la notificación':'Fecha inicial';calcula()})});
+$('b-lugar').addEventListener('change',function(){munis();calcula()});
+['b-ini','b-n','b-fin','b-muni','b-jud','b-adm'].forEach(function(i){$(i).addEventListener('input',calcula);$(i).addEventListener('change',calcula)});
+munis();calcula();
+})();</script>"""
+
+
+def generar_habiles_es(cfg, args, salida_raiz):
+    set_idioma("es")
+    u = rutas(cfg, args)
+    sitio = u["sitio"]
+    base = f"{sitio}/calculadora-dias-habiles"
+    salida = salida_raiz / "calculadora-dias-habiles"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": sitio, "base": u["es_base"], "base_es": u["es_base"], "rutas": u, "assets": u["es_base"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/Madrid")).date()
+    datos = _hoy_datos_es(sitio, hoy, atras=400)
+    datos = {k: {"c": v["c"], "i": v.get("i", 0), "d": v["d"]} for k, v in datos.items()}
+    fin = max(i for v in datos.values() for i in v["d"])[:4] + "-12-31"
+    # Fiestas locales: solo hay boletín transcrito para algunas comunidades (2027)
+    islas = {k: v["c"] for k, v in datos.items() if v["i"]}
+    munis = {}
+    for ruta in sorted((RAIZ / "data/es").glob("locales-2027-*.json")):
+        loc = json.loads(ruta.read_text(encoding="utf-8"))
+        filas = []
+        for m in sorted(loc["municipios"], key=lambda m: slug_de(m["nombre"])):
+            isla = next((k for k, n in islas.items() if m.get("isla") and slug_de(n).startswith(slug_de(m["isla"]))), "")
+            filas.append([m["nombre"], m["fechas"]] + ([isla] if isla else []))
+        munis[loc["region_slug"]] = filas
+    M, Dn = L["meses"], L["dias"]
+    larga_c = lambda d: f"{Dn[d.weekday()]} {d.day} de {M[d.month - 1]} de {d.year}"
+
+    def vence(n, clave="es", judicial=False):
+        s, k = hoy, 0
+        while k < n:
+            s += timedelta(days=1)
+            si = s.isoformat()
+            if s.weekday() >= 5 or si in datos[clave]["d"] or (judicial and (s.month == 8 or si[5:] in ("12-24", "12-31"))):
+                continue
+            k += 1
+        return s
+
+    opciones = (f'<option value="es">Solo festivos nacionales</option><optgroup label="Comunidades y ciudades autónomas">'
+                + "".join(f'<option value="{k}"{" selected" if k == "madrid" else ""}>{esc(v["c"])}</option>' for k, v in datos.items() if k != "es" and not v["i"]) + "</optgroup>")
+    if islas:
+        opciones += '<optgroup label="Islas Canarias">' + "".join(f'<option value="{k}">{esc(n)}</option>' for k, n in islas.items()) + "</optgroup>"
+    v10 = vence(10, "madrid")
+    hero = (f'<section class="w hb"><h1>Calculadora de días hábiles</h1>'
+            f'<p class="hb-sub">Pon la fecha en que te notificaron y el plazo en días hábiles: te decimos qué día vence, sin sábados, domingos ni los festivos de tu comunidad y tu municipio. También cuenta los días hábiles entre dos fechas.</p>'
+            f'<div class="hb-modo" role="group" aria-label="Qué quieres calcular"><button type="button" data-m="sumar" aria-pressed="true">Cuándo vence un plazo</button>'
+            f'<button type="button" data-m="contar" aria-pressed="false">Días hábiles entre dos fechas</button></div>'
+            f'<form class="hb-f" action="#" onsubmit="return false">'
+            f'<label><span id="b-li">Fecha de la notificación</span><input type="date" id="b-ini" value="{hoy.isoformat()}"></label>'
+            f'<label id="b-cn">Plazo en días hábiles<input type="number" id="b-n" value="10" min="1" max="400" inputmode="numeric"></label>'
+            f'<label id="b-cf" hidden>Fecha final<input type="date" id="b-fin" value="{(hoy + timedelta(days=30)).isoformat()}"></label>'
+            f'<label>Comunidad o isla<select id="b-lugar">{opciones}</select></label>'
+            f'<label>Municipio<select id="b-muni"></select></label></form>'
+            f'<div class="hb-tipo" role="radiogroup" aria-label="Tipo de plazo"><label><input type="radio" name="b-t" id="b-adm" checked> Administrativo (Ley 39/2015)</label>'
+            f'<label><input type="radio" name="b-t" id="b-jud"> Judicial (agosto y 24 y 31 de diciembre inhábiles)</label></div>'
+            f'<div class="hb-res" aria-live="polite"><p class="hb-k" id="b-k">Vence el</p><p class="hb-v" id="b-v">{esc(larga_c(v10))}</p>'
+            f'<p class="hb-d" id="b-d">Contando <b>10 días hábiles</b> desde el día siguiente a hoy, con los festivos de la Comunidad de Madrid.</p>'
+            f'<ul class="hb-x" id="b-x"></ul><p class="hb-av" id="b-av" hidden></p></div></section>')
+    filas = ""
+    for n in (3, 5, 10, 15, 20, 30):
+        filas += f'<tr><td>{n} días hábiles</td><td>{esc(larga_c(vence(n)))}</td><td>{esc(larga_c(vence(n, judicial=True)))}</td></tr>'
+    tabla = (f'<section><h2>Si te notifican hoy, ¿cuándo vence el plazo?</h2><p>Contando desde mañana, con los festivos nacionales. '
+             f'Si tu comunidad o tu municipio tienen festivos en esas fechas, el plazo se alarga: elige tu lugar en la calculadora.</p>'
+             f'<table class="ht"><thead><tr><th>Plazo</th><th>Administrativo</th><th>Judicial</th></tr></thead><tbody>{filas}</tbody></table></section>')
+    con_locales = ", ".join(datos[k]["c"] for k in munis if k in datos)
+    faq = [("¿Qué son los días hábiles?",
+            "Son los días que cuentan para un plazo. En los trámites con la Administración, desde octubre de 2016 (Ley 39/2015, artículo 30) "
+            "no cuentan los sábados, los domingos ni los festivos nacionales, de la comunidad o del municipio."),
+           ("¿El sábado es día hábil?", "No para los plazos administrativos ni judiciales. Antes de la Ley 39/2015 el sábado sí contaba en los trámites administrativos."),
+           ("¿Desde qué día se empieza a contar?",
+            "Desde el día siguiente a la notificación o publicación. Si el último día del plazo es inhábil, el plazo termina el siguiente día hábil."),
+           ("¿Agosto es hábil?",
+            "Para la Administración, sí. En los juzgados, agosto es inhábil salvo para actuaciones urgentes, y también lo son el 24 y el 31 de diciembre "
+            "(Ley Orgánica del Poder Judicial, artículos 182 y 183). En lo social hay excepciones, como los despidos (Ley de la Jurisdicción Social, artículo 43)."),
+           ("¿Qué festivos cuentan?",
+            "Los del lugar del órgano ante el que haces el trámite, no los de donde vives. La calculadora usa los festivos oficiales de 2026 y 2027 de cada comunidad e isla "
+            f"y las fiestas locales de 2027 de los municipios de {con_locales}."),
+           ("¿Los días naturales son lo mismo?", "No. Los días naturales son todos los del calendario, incluidos fines de semana y festivos. "
+            "Un plazo en meses o años se cuenta de fecha a fecha, no con esta calculadora.")]
+    fuentes = (f'<div class="fuentes"><h2>Fuentes</h2><ul>'
+               f'<li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565" rel="nofollow noopener">Ley 39/2015, artículo 30: cómputo de plazos</a></li>'
+               f'<li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666" rel="nofollow noopener">Ley Orgánica del Poder Judicial, artículos 182 a 185</a></li>'
+               f'<li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="nofollow noopener">BOE: fiestas laborales de 2027</a></li>'
+               f'<li>Fiestas locales: boletines oficiales de cada comunidad (enlazados en su <a href="{sitio}/">calendario laboral</a>).</li></ul>'
+               f'<p>El resultado es orientativo. Para un plazo con consecuencias, confírmalo con el órgano que te notificó o con un profesional.</p>'
+               f'<p>Página actualizada el <time datetime="{hoy.isoformat()}">{larga_c(hoy)}</time>.</p></div>')
+    js = (HAB_JS.replace("%DATOS%", json.dumps(datos, ensure_ascii=False, separators=(",", ":")))
+          .replace("%MUNIS%", json.dumps(munis, ensure_ascii=False, separators=(",", ":"))).replace("%FIN%", fin))
+    main_html = hero + f'<div class="papel"><div class="w hx">{tabla}</div><div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}</div></div></div>' + js
+    titulo = "Calculadora de días hábiles: plazos con los festivos de tu comunidad y municipio"
+    desc = (f"Calcula cuándo vence un plazo en días hábiles o cuántos días hábiles hay entre dos fechas. Sin sábados, domingos ni festivos de 2026 y 2027. "
+            f"Administrativo y judicial.")
+    miga = [(L["marca_inicio"], f"{sitio}/"), ("Calculadora de días hábiles", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de días hábiles", "url": f"{base}/", "inLanguage": "es",
+                  "applicationCategory": "UtilitiesApplication", "operatingSystem": "Cualquiera", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+                  "dateModified": hoy.isoformat(), "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_HOY, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq, None,
+                                              extra_head=CSS_HOY + CSS_HAB, pagina_web=pagina_web), encoding="utf-8")
+    print(f"Calculadora de días hábiles: 1 página, {len(datos)} lugares, {sum(len(v) for v in munis.values())} municipios con fiestas locales")
+    return [[f"{base}/", hoy.isoformat()]]
 
 
 # ---------- Navidad y Año Nuevo día por día (dic 2026): qué es festivo y qué abre ----------
@@ -3459,7 +3630,7 @@ def main():
 
     todas = []
     if "es" in idiomas:
-        todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz) + generar_navidad_es(cfg, args, raiz)
+        todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz) + generar_habiles_es(cfg, args, raiz) + generar_navidad_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
         urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
