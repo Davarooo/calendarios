@@ -82,6 +82,7 @@ class TestPaginas(unittest.TestCase):
                 self.assertIn('rel="canonical"', html, p)
                 self.assertNotRegex(html, r"@gmail\.com", p)
                 self.assertNotIn("@@", html, p)
+                self.assertNotIn("BOE", html, p)
                 self.assertIsNone(re.search(r"\{[a-z_]+\}", html), p)
             self.assertTrue((Path(tmp) / "calendario-lunar" / "urls.json").exists())
 
