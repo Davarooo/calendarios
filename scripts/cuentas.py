@@ -3574,6 +3574,7 @@ TEMA_LUNA = {"fondo": "#121A3D", "texto": "#F2EEE2", "suave": "#AEB8DA", "acento
 _LUNA_NOMBRES = ["Wolf Moon", "Snow Moon", "Worm Moon", "Pink Moon", "Flower Moon", "Strawberry Moon",
                  "Buck Moon", "Sturgeon Moon", "Corn Moon", "Hunter's Moon", "Beaver Moon", "Cold Moon"]
 _LUNA_FASES = ["New moon", "First quarter", "Full moon", "Last quarter"]
+_LUNA_DIAS_CORTOS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
 _LUNA_ZONAS = [("ET", "America/New_York"), ("CT", "America/Chicago"), ("MT", "America/Denver"), ("PT", "America/Los_Angeles"), ("UK", "Europe/London")]
 
 
@@ -3637,7 +3638,62 @@ def generar_luna_en(cfg, args, salida_raiz):
     respuesta = (f"The next full moon is the {nombres[p0]} on {larga(f0)}, at {hora(p0, ET)} ET ({uk_txt}). "
                  f"The one after is the {nombres[sig]} on {M[sig.astimezone(ET).month - 1]} {sig.astimezone(ET).day}.")
     hitos = hitos_html([(nombres[d], d.astimezone(ET).date()) for d in proximas[:4]], hoy)
-    hero = heroe("When is the next full moon?", dias, respuesta, hitos, f"{base}/full-moons.ics", taco_html(f0, nombres[p0]))
+    # luna de hoy (mediodía ET), con los mismos dibujos que el calendario lunar en español
+    def dia_et(d):
+        return LN.A.iluminacion(datetime(d.year, d.month, d.day, 12, tzinfo=ET).astimezone(ZoneInfo("UTC")))
+
+    por_dia = {}
+    for dt, f in eventos:
+        por_dia.setdefault(dt.astimezone(ET).date(), []).append(f)
+
+    def nombre_fase(d):
+        k, crece = dia_et(d)
+        if por_dia.get(d):
+            return _LUNA_FASES[por_dia[d][0]], k, crece
+        if k < 0.02:
+            return "New moon", k, crece
+        if k > 0.98:
+            return "Full moon", k, crece
+        return ("Waxing " if crece else "Waning ") + ("crescent" if k < 0.5 else "gibbous"), k, crece
+
+    hoy_nombre, hoy_k, hoy_crece = nombre_fase(hoy)
+    gran = (f'<div class="lunag" aria-hidden="true">{LN.luna_svg(hoy_k, hoy_crece, 210, "lu")}'
+            f'<p><b>Tonight</b>{esc(hoy_nombre)}, {round(hoy_k * 100)}% lit</p></div>')
+    hero = heroe("When is the next full moon?", dias, respuesta, hitos, f"{base}/full-moons.ics", gran)
+    hero = hero.replace('<p class="reloj">', f'<p class="ln-hoy">Today, {esc(larga(hoy))}: <b>{esc(hoy_nombre.lower())}</b>, {round(hoy_k * 100)}% of the Moon lit '
+                        f'({"growing" if hoy_crece else "shrinking"} each night).</p><p class="reloj">', 1)
+
+    # rejilla del mes en curso, día a día
+    p_mes = date(hoy.year, hoy.month, 1)
+    n_dias = (date(hoy.year + (hoy.month == 12), hoy.month % 12 + 1, 1) - p_mes).days
+    celdas = "".join(f'<li class="cab7" aria-hidden="true">{d}</li>' for d in _LUNA_DIAS_CORTOS)
+    celdas += "".join('<li class="v" aria-hidden="true"></li>' for _ in range((p_mes.weekday() + 1) % 7))
+    for i in range(n_dias):
+        d = p_mes + timedelta(days=i)
+        nom, k, cr = nombre_fase(d)
+        ev = por_dia.get(d)
+        clase = "d" + (" ev" if ev else "") + (" hoy" if d == hoy else "")
+        celdas += (f'<li class="{clase}" title="{M[d.month - 1]} {d.day}: {esc(nom)}, {round(k * 100)}% lit"><b>{d.day}</b>'
+                   f'{LN.luna_svg(k, cr)}<small>{round(k * 100)}%</small><em>{esc(_LUNA_FASES[ev[0]]) if ev else ""}</em></li>')
+    rejilla = (f'<section class="ca-anio"><h2>Moon phases this month: {M[hoy.month - 1]} {hoy.year}</h2><div class="ln-mes"><ol>{celdas}</ol></div>'
+               '<p class="ln-nota">Each moon shows the lit part at noon US Eastern time. Highlighted days have a main phase.</p></section>')
+
+    # almanaque del año: 12 filas x 31 días (el script dibuja cada luna, como en la versión en español)
+    filas_a = []
+    for m in range(1, 13):
+        tds = []
+        for d_ in range(1, 32):
+            try:
+                fd = date(y_tabla, m, d_)
+            except ValueError:
+                tds.append("<td></td>")
+                continue
+            nom, k, cr = nombre_fase(fd)
+            tds.append(f'<td{" class=ev" if por_dia.get(fd) else ""} title="{M[m - 1]} {d_}: {esc(nom)}" data-k="{LN.cod(k, cr)}"></td>')
+        filas_a.append(f'<tr><th scope="row">{M[m - 1][:3]}</th>{"".join(tds)}</tr>')
+    almanaque = (f'<section class="ca-anio"><h2>{y_tabla} at a glance</h2><p class="ln-nota" style="margin:0 0 10px">One row per month, one moon per day. The glowing ones are new moon, quarters and full moon.</p>'
+                 f'<div class="ln-anio" role="region" aria-label="Moon phases {y_tabla}, day by day" tabindex="0"><table><thead><tr><th></th>'
+                 + "".join(f"<th>{d_}</th>" for d_ in range(1, 32)) + f'</tr></thead><tbody>{"".join(filas_a)}</tbody></table></div></section>')
     ics_ev = [(f"Full moon ({nombres[d]})", d.astimezone(ET).date()) for d in proximas[:15]]
     (salida / "full-moons.ics").write_text(_ca_ics("Full moons (US Eastern time)", ics_ev, f"{base}/"), encoding="utf-8")
 
@@ -3645,7 +3701,7 @@ def generar_luna_en(cfg, args, salida_raiz):
     filas_ll = [d for d in llenas if d.astimezone(ET).date() >= date(hoy.year, hoy.month, 1) and d.astimezone(ET).year <= y_tabla]
     cab = "".join(f"<th>{z}</th>" for z, _ in _LUNA_ZONAS)
     filas = "".join(
-        f'<tr{" class=pasada" if d.astimezone(ET).date() < hoy else ""}><th scope="row">{esc(nombres[d])}</th><td>{esc(corta(d.astimezone(ET).date()))}, {d.astimezone(ET).year}</td>'
+        f'<tr{" class=pasada" if d.astimezone(ET).date() < hoy else ""}><th scope="row">{LN.luna_svg(1, True)} {esc(nombres[d])}</th><td>{esc(corta(d.astimezone(ET).date()))}, {d.astimezone(ET).year}</td>'
         + "".join(f"<td>{esc(hora(d, ZoneInfo(tz)))}" + (f" <small>({esc(corta(d.astimezone(ZoneInfo(tz)).date()))})</small>" if d.astimezone(ZoneInfo(tz)).date() != d.astimezone(ET).date() else "") + "</td>" for _, tz in _LUNA_ZONAS)
         + "</tr>" for d in filas_ll)
     del_anio = [d for d in llenas if d.astimezone(ET).year == y_tabla]
@@ -3684,7 +3740,7 @@ def generar_luna_en(cfg, args, salida_raiz):
     fuentes += ('<li><a href="https://science.nasa.gov/moon/moon-phases/" rel="nofollow noopener">NASA: Moon phases</a></li>'
                 '<li><a href="https://www.almanac.com/full-moon-names" rel="nofollow noopener">The Old Farmer’s Almanac: full moon names</a></li>')
     aviso_calc = (f"<p>{', '.join(map(str, calc))}: calculated with Jean Meeus’s algorithms until the USNO table is added.</p>" if calc else "")
-    main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}{fases}</div><div class="w cuerpo"><div>{nombres_html}</div><div>{faq_html(faq)}'
+    main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{rejilla}{tabla}{almanaque}{fases}</div><div class="w cuerpo"><div>{nombres_html}</div><div>{faq_html(faq)}'
                  f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul>{aviso_calc}<p>Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
                  f'<p style="margin-top:10px">Season dates: <a href="{u["en_root"]}/first-day-of-winter/">first day of winter</a> and '
                  f'<a href="{u["en_root"]}/first-day-of-spring/">first day of spring</a>.</p></div></div></div></div>')
@@ -3695,9 +3751,24 @@ def generar_luna_en(cfg, args, salida_raiz):
                   "dateModified": hoy.isoformat(), "description": desc}
     estilo = ('<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td,.ssa-tabla th{white-space:nowrap}.ssa-tabla small{color:var(--suave)}'
               '.ssa-tabla tr.pasada{opacity:.55}.ln-nota{margin-top:8px;font-size:14px;color:var(--suave)}'
+              'svg.lu .o{fill:#2E386B}svg.lu .l{fill:#F2E8C9}.ca-t svg.lu{width:16px;height:16px;vertical-align:-3px;margin-right:4px}.ca-t svg.lu .o{fill:#D6DCEC}.ca-t svg.lu .l{fill:#F2C36B;stroke:#1C2654;stroke-width:.8}'
+              '.lunag{flex:0 0 230px;text-align:center;margin-top:12px}.lunag svg{width:210px;height:210px;filter:drop-shadow(0 0 28px rgba(242,232,201,.3))}'
+              '.lunag p{margin:10px 0 0;color:var(--suave);font-size:15px}.lunag b{display:block;color:var(--acento);font-size:12px;letter-spacing:.12em;text-transform:uppercase}'
+              '.ln-hoy{color:var(--suave);font-size:16px;margin:0}.ln-hoy b{color:var(--texto)}'
+              '.ln-mes{background:#121A3D;border-radius:4px;padding:18px;color:#E6EAF7}.ln-mes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}'
+              '.ln-mes .cab7{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#AEB8DA;text-align:center;padding-bottom:4px}'
+              '.ln-mes li.d{background:#1C2654;border-radius:3px;padding:6px 4px 8px;text-align:center;min-height:86px;display:flex;flex-direction:column;align-items:center;gap:3px}'
+              '.ln-mes li.d>b{font-size:.85rem;align-self:flex-start;color:#C9D2F0;padding-left:2px}.ln-mes li.d svg{width:34px;height:34px}'
+              '.ln-mes li.d small{font-size:.72rem;color:#AEB8DA}.ln-mes li.d em{font-style:normal;font-size:.68rem;line-height:1.15;color:#F2E8C9;font-weight:600}'
+              '.ln-mes li.ev{background:#2B3670;box-shadow:inset 0 0 0 1px #F2E8C955}.ln-mes li.hoy{outline:2px solid #F2C36B;outline-offset:1px}.ln-mes li.v{background:transparent}'
+              '.ln-anio{overflow-x:auto;background:#121A3D;border-radius:4px;padding:14px 14px 10px;color:#C9D2F0}.ln-anio table{border-collapse:collapse;min-width:820px;width:100%;table-layout:fixed}'
+              '.ln-anio th{font-size:.78rem;font-weight:600;text-align:left;padding:0 8px 0 0;white-space:nowrap;width:40px}.ln-anio thead th{text-align:center;color:#AEB8DA;font-weight:400;padding:0 0 4px;width:auto}'
+              '.ln-anio td{padding:1px;text-align:center;height:24px}.ln-anio td svg{width:22px;height:22px;display:block;margin:auto}.ln-anio td.ev svg{filter:drop-shadow(0 0 4px #F2E8C9aa)}'
+              '@media (max-width:719px){.lunag{flex-basis:auto;align-self:center}.lunag svg{width:150px;height:150px}.ln-mes{padding:8px}.ln-mes ol{gap:2px}'
+              '.ln-mes li.d{min-height:70px;padding:4px 1px}.ln-mes li.d svg{width:24px;height:24px}.ln-mes li.d em{font-size:.6rem}}'
               '@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>')
     (salida / "index.html").write_text(pagina(ctx, TEMA_LUNA, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
-                                              f0, extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
+                                              f0, extra_head=CSS_CA + estilo, pagina_web=pagina_web).replace("</body>", LN.JS_ALMANAQUE + "</body>", 1), encoding="utf-8")
     print(f"Luna llena: 1 página en {slug}")
     return [[f"{base}/", hoy.isoformat()]]
 

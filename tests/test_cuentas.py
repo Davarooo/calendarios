@@ -355,6 +355,7 @@ def test_luna_llena_genera_pagina():
         assert "Cold Moon on Wednesday, December 23, 2026, at 8:28 p.m. ET" in p
         assert "1:28 a.m. GMT on Thu, Dec 24" in p and "aa.usno.navy.mil/api/moon/phases/year?year=2027" in p
         assert "Full moon calendar 2027" in p and "Hunter&#x27;s Moon" in p
+        assert 'class="lunag"' in p and "Moon phases this month: December 2026" in p and "2027 at a glance" in p and "data-k=" in p
         assert "DTSTART;VALUE=DATE:20261223" in (r / "full-moon-calendar/full-moons.ics").read_text(encoding="utf-8")
         assert "/full-moon-calendar/" in (r / "sitemap.xml").read_text(encoding="utf-8")
 
