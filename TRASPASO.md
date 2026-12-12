@@ -1,3 +1,30 @@
+# Traspaso (12 dic 2026)
+
+Fuente de verdad: la hoja TODO (https://claude.ai/artifact/2wGonX21dAtQw4JALefZVh) y el Plan de acción del portafolio
+(https://claude.ai/artifact/FGJwm4t8dfDDK7jmc7vyJ4, sección "Ajuste del 12 dic 2026: orden por fechas").
+Antes de proponer algo, cruzarlo con la hoja: si ya existe, citar su número.
+
+## Hecho el 12 dic
+- Estadísticas al 10-dic en la pestaña Estadísticas. calendariohoy: 1.154 / 2.242 / 1.655 impresiones (8 al 10-dic), 14 clics, posición ~9. TCT: ~1.500 diarias, posición ~23.
+- Spam update de Google (desde el 8-dic): sin efecto. La core update de diciembre aún no empieza.
+- Recorte municipal (#55): página propia solo para municipios grandes (Andalucía 35, Galicia 28, Canarias 31, Murcia 19; listas `con_pagina` en data/es/locales-2027-*.json). 260 URLs antiguas redirigen (out/retirados.json + scripts/sitio.py). Cola: 140 URLs.
+- Arreglos de CSS: buscador de municipios ([hidden] anulado por display:flex) y números invisibles de .ch-num.
+- AdSense calendariohoy: revisión pedida por Juanda tras el recorte (rechazo del 10-dic era "El sitio no funciona", técnico).
+- Calculadora de días hábiles (#57): /calculadora-dias-habiles/, generar_habiles_es en scripts/cuentas.py.
+- Hubs de calculadoras (#58): investigados y descartados por criterios.
+- Indexación pedida hoy: calculadora, provincias de Ourense, Pontevedra y A Coruña. Lugo quedó a medias: revisar antes de pedirla.
+
+## Siguiente (por fechas)
+- 14 a 20 dic: #46 títulos (first day of spring, Super Bowl), #60 fechas de pago restantes, #59 verificar fuentes de lagos (en el chat "Lagos" de Dani Proyects).
+- Lunes 14: decidir #52 (50 estados), #22 (Australia), #54 (ideas de uso diario); revisar boletines de Madrid, Cataluña y Valencia (#38).
+- 21 dic a 3 ene: #23 half term del Reino Unido; #10 AdSense de TCT; #18 estadísticas.
+
+## Organización
+- Trabajo de calendarios: chat "Calendarios" de Dani Proyects. Ideas nuevas: chat "Ideas y nichos". Lagos: chat "Lagos".
+- Indexación diaria: lista en indexar.txt (240 líneas); ~10 URLs al día entre las dos webs.
+
+---
+
 # Traspaso (19 nov 2026, segunda sesión)
 
 Todo el estado, la instalación y el plan de medición están en README.md.
