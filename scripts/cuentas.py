@@ -2261,7 +2261,7 @@ def generar_estados(cfg, args, salida_raiz):
         dir_e = salida / e["slug"]
         dir_e.mkdir()
         url = f"{base}/{e['slug']}/"
-        titulo = f"{e['nombre']} State Holidays {anio}: When State Offices Close"
+        titulo = f"{e['nombre']} State Holidays {anio}: State Employee Holiday Schedule"
         h1 = f"{e['nombre']} state holidays {anio}"
         propios = []
         for x in filas_y:
