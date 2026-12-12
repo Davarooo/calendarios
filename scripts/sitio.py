@@ -216,8 +216,21 @@ def main():
         cuerpo = re.sub(r"<!--.*?-->\n?", "", (RAIZ / "blogger/paginas" / f"{slug}.html").read_text(encoding="utf-8"), flags=re.S)
         (DOCS / slug).mkdir(parents=True, exist_ok=True)
         (DOCS / slug / "index.html").write_text(pagina(css, sitio, f"{titulo} | Calendario Hoy", desc, urls[slug], resolver(cuerpo, urls), h1=titulo, texto=True), encoding="utf-8")
+    # Municipios que ya no tienen pagina propia (dic 2026): la URL antigua redirige a la pagina con sus mismas fechas o al listado de su provincia
+    redirigidas = set()
+    ruta_ret = RAIZ / "out" / "retirados.json"
+    for viejo, nuevo in (json.loads(ruta_ret.read_text(encoding="utf-8")).items() if ruta_ret.exists() else []):
+        if (DOCS / viejo).is_dir() and nuevo in urls and viejo not in urls:
+            dest = urls[nuevo]
+            (DOCS / viejo / "index.html").write_text(
+                '<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8">'
+                f'<title>Calendario laboral: página trasladada</title><link rel="canonical" href="{dest}">'
+                f'<meta http-equiv="refresh" content="0; url={dest}"><meta name="viewport" content="width=device-width, initial-scale=1"></head>'
+                f'<body><p>Las fiestas locales de este municipio están ahora en <a href="{dest}">{html.escape(dest)}</a>.</p></body></html>\n',
+                encoding="utf-8")
+            redirigidas.add(DOCS / viejo)
     # Paginas que ya no estan en la cola: se retiran
-    validas = {ruta_de(f["slug"]).parent for f in publicadas} | {DOCS / s for s in CONFIANZA}
+    validas = {ruta_de(f["slug"]).parent for f in publicadas} | {DOCS / s for s in CONFIANZA} | redirigidas
     for d in DOCS.iterdir():
         if d.is_dir() and d.name not in ("img", "cuenta-regresiva", "hoy-es-festivo", "festivos-navidad", "en", "fuentes") \
                 and not d.name.startswith("calendario-lunar") and d not in validas:  # el calendario lunar lo escribe scripts/luna.py

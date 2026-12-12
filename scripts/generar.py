@@ -922,12 +922,15 @@ def main():
         d["titulo"], d["meta_descripcion"] = titulo(d), meta_desc(d)
         guardar(d, slug, render(plantilla, valores_pagina(d, cfg, regiones, clave)))
         cola.append(fila_cola(d, slug, "pagina_indice" if clave == "ES" else "entrada", 100 - prioridad if clave == "ES" else 50))
+    retirados = {}
     for loc in locs:
         datos_mu, vistos, sin_pagina, igual = [], {}, set(), {}
         solo_lista = {m["slug"] for m in loc["municipios"]} - set(loc["con_pagina"]) if loc.get("con_pagina") else set()
         for m in loc["municipios"]:
             if m["slug"] in solo_lista:  # comunidades muy grandes: pagina propia solo para las ciudades con busquedas; el resto va en el listado
                 sin_pagina.add(m["slug"])
+                if loc.get("agrupar", {}).get(m["slug"]) in loc["con_pagina"]:  # mismas fechas que una ciudad con pagina: se enlaza a ella
+                    igual[m["slug"]] = loc["agrupar"][m["slug"]]
                 continue
             if m["slug"] in loc.get("agrupar", {}):  # mismas fechas e isla que otro: se enlaza a la pagina elegida
                 sin_pagina.add(m["slug"])
@@ -950,6 +953,11 @@ def main():
             guardar(d, slug, render(plantilla, valores_pagina(d, cfg, regiones, loc["region_clave"])))
             cola.append(fila_cola(d, slug, "municipio", 40))
             datos_mu.append(d)
+        for m in loc["municipios"]:  # URLs de municipios sin pagina propia: sitio.py las redirige (si ya existian) a la pagina igual o al listado
+            if m["slug"] in sin_pagina:
+                dest = igual.get(m["slug"])
+                retirados[f"calendario-laboral-{loc['anio']}-{m['slug']}"] = (f"calendario-laboral-{loc['anio']}-{dest}" if dest and dest not in sin_pagina
+                                                                               else hub_slug(loc, m.get("zona")) if zonas_hub(loc) else hub_slug(loc))
         partes = [(None, loc)]
         if zonas_hub(loc):
             rank = {s_: i for i, s_ in enumerate(loc.get("orden_paginas", []))}
@@ -970,6 +978,7 @@ def main():
                 d["miga"] = [[f"calendario-laboral-{anio}-{loc['region_slug']}", loc["region_nombre"]], [None, f"Fiestas locales {anio}, {z}"]]
             guardar(d, d["slug"], render(p_hub, valores_hub(d, cfg)))
             cola.append(fila_cola(d, d["slug"], "listado_locales", 45))
+    (OUT / "retirados.json").write_text(json.dumps(retirados, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     ruta_cola = RAIZ / "queue.csv"
     previa = {}
     if ruta_cola.exists():

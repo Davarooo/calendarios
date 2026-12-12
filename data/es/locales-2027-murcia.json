@@ -11,6 +11,28 @@
   "pdf": "https://www.borm.es/services/anuncio/844400/pdf"
  },
  "transcrito": "2026-11-19: tabla del anexo b) copiada del PDF oficial; día de la semana de cada fecha comprobado contra el calendario (0 discrepancias). Los 12 festivos regionales del apartado a) coinciden con BOE-A-2026-21254.",
+ "con_pagina": [
+  "murcia-capital",
+  "cartagena",
+  "lorca",
+  "molina-de-segura",
+  "alcantarilla",
+  "mazarron",
+  "cieza",
+  "yecla",
+  "aguilas",
+  "san-javier",
+  "torre-pacheco",
+  "totana",
+  "caravaca-de-la-cruz",
+  "san-pedro-del-pinatar",
+  "jumilla",
+  "las-torres-de-cotillas",
+  "alhama-de-murcia",
+  "archena",
+  "los-alcazares"
+ ],
+ "con_pagina_motivo": "2026-12-12: página propia solo para municipios de unos 18.000 habitantes o más y capitales insulares (como Andalucía). El resto sale con sus fechas en el listado de su provincia o isla; sus URLs antiguas redirigen allí.",
  "municipios": [
   {
    "nombre": "Abanilla",
