@@ -148,7 +148,7 @@ def franja_ciudades(urls, actual):
             f'<p>Con las dos fiestas locales de cada ayuntamiento, publicadas en el boletín de su comunidad.</p><ul>{"".join(grupos)}</ul></section>')
 
 
-def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, miga="", texto=False, extra_head=""):
+def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, miga="", texto=False, extra_head="", pie="Datos oficiales del BOE y de los boletines autonómicos."):
     og = f'<meta property="og:image" content="{imagen}">' if imagen else ""
     es_portada = canonical.rstrip("/") == sitio.rstrip("/")
     if es_portada and "</section>" in cuerpo:  # en la portada, las fechas especiales van justo despues del resumen
@@ -168,7 +168,7 @@ def pagina(css, sitio, titulo, desc, canonical, cuerpo, imagen=None, h1=None, mi
 {cuerpo}
 {"" if texto or es_portada else franja_cuentas(sitio)}
 </main>
-<footer class="pie"><div class="w"><a href="{sitio}/acerca/">Acerca de</a><a href="{sitio}/metodologia/">Metodología</a><a href="{sitio}/privacidad/">Privacidad</a><a href="{sitio}/contacto/">Contacto</a><a href="{sitio}/aviso-legal/">Aviso legal</a><span>Datos oficiales del BOE y de los boletines autonómicos.</span></div></footer>
+<footer class="pie"><div class="w"><a href="{sitio}/acerca/">Acerca de</a><a href="{sitio}/metodologia/">Metodología</a><a href="{sitio}/privacidad/">Privacidad</a><a href="{sitio}/contacto/">Contacto</a><a href="{sitio}/aviso-legal/">Aviso legal</a><span>{pie}</span></div></footer>
 {ADSENSE_JS}
 {CF_JS}
 </body></html>
