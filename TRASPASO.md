@@ -14,6 +14,11 @@ Antes de proponer algo, cruzarlo con la hoja: si ya existe, citar su número.
 - Hubs de calculadoras (#58): investigados y descartados por criterios.
 - Indexación pedida hoy: calculadora, provincias de Ourense, Pontevedra y A Coruña. Lugo quedó a medias: revisar antes de pedirla.
 
+## Luna llena en inglés (12 dic, chat "Mejorar CTR y escalar páginas en inglés")
+- Nueva página thecalendartoday.com/full-moon-calendar/: próxima luna llena con cuenta atrás, las lunas llenas del año con nombre y hora ET/CT/MT/PT/UK, fases del año y .ics. Datos: data/luna/usno-fases-AAAA.txt (los mismos de México). Función generar_luna_en en scripts/cuentas.py; pruebas en tests/test_cuentas.py.
+- Una sola página a propósito (sin páginas por mes) para no parecer contenido escalado. Falta: superlunas (requiere distancia Tierra-Luna, no calculada).
+- Plan de CTR y escalado: https://claude.ai/artifact/4VoH5zJtVwpRBrWdUY7MjK
+
 ## Siguiente (por fechas)
 - 14 a 20 dic: #46 títulos (first day of spring, Super Bowl), #60 fechas de pago restantes, #59 verificar fuentes de lagos (en el chat "Lagos" de Dani Proyects).
 - Lunes 14: decidir #52 (50 estados), #22 (Australia), #54 (ideas de uso diario); revisar boletines de Madrid, Cataluña y Valencia (#38).

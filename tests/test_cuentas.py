@@ -332,6 +332,33 @@ def test_beneficios_genera_paginas():
         assert "/military-pay-dates/" in mapa and "/va-payment-dates/" in mapa
 
 
+def test_luna_llena_nombres_2027():
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    import luna as LN
+    ev, origen = LN.fases_rango(2027, 2027)
+    assert origen[2027] == "usno"
+    llenas = [d for d, f in ev if f == 2]
+    n = c._luna_nombres(llenas, ZoneInfo("America/New_York"))
+    assert len(llenas) == 12 and "Blue Moon" not in n.values()
+    sep = next(d for d in llenas if d.month == 9)
+    assert n[sep] == "Harvest Moon" and sep == datetime(2027, 9, 15, 23, 3, tzinfo=timezone.utc)
+    assert n[next(d for d in llenas if d.month == 10)] == "Hunter's Moon"
+
+
+def test_luna_llena_genera_pagina():
+    with tempfile.TemporaryDirectory() as raiz:
+        subprocess.run([sys.executable, str(c.RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-12-12", "--idioma", "en",
+                        "--sitio", "https://ejemplo.test", "--sitio-en", "https://thecalendartoday.test", "--salida", raiz], check=True, capture_output=True)
+        r = Path(raiz)
+        p = (r / "full-moon-calendar/index.html").read_text(encoding="utf-8")
+        assert "Cold Moon on Wednesday, December 23, 2026, at 8:28 p.m. ET" in p
+        assert "1:28 a.m. GMT on Thu, Dec 24" in p and "aa.usno.navy.mil/api/moon/phases/year?year=2027" in p
+        assert "Full moon calendar 2027" in p and "Hunter&#x27;s Moon" in p
+        assert "DTSTART;VALUE=DATE:20261223" in (r / "full-moon-calendar/full-moons.ics").read_text(encoding="utf-8")
+        assert "/full-moon-calendar/" in (r / "sitemap.xml").read_text(encoding="utf-8")
+
+
 def test_beneficios_montos():
     pags = _ben()
     va = pags["va-payment-dates"]["montos"]
