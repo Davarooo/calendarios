@@ -1085,6 +1085,7 @@ def generar(lang, cfg, args, salida_raiz):
                      fila(f"{u["en_root"]}/military-pay-dates/", "Military pay dates", "Active duty, retired and annuitant paydays (DFAS)", ""),
                      fila(f"{u["en_root"]}/va-payment-dates/", "VA payment dates", "Disability compensation and pension", ""),
                      fila(f"{u["en_root"]}/daylight-saving-time/", "Daylight saving time", "When the clocks change in the US and the UK", ""),
+                     fila(f"{u["en_root"]}/full-moon-calendar/", "Full moon calendar", "The next full moon and every full moon of the year, with names", ""),
                      fila(f"{u["en_root"]}/us-state-holidays/", "US state holidays", "When state offices close in the 10 most populated states", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
@@ -3558,6 +3559,139 @@ def generar_uk(cfg, args, salida_raiz):
 MARCA_EN = ".sitio-en-generado"
 
 
+# ---------- Luna llena en inglés (12 dic 2026): /full-moon-calendar/ ----------
+TEMA_LUNA = {"fondo": "#121A3D", "texto": "#F2EEE2", "suave": "#AEB8DA", "acento": "#F2C36B", "suelo": "#1C2654", "fuente": "serif"}
+_LUNA_NOMBRES = ["Wolf Moon", "Snow Moon", "Worm Moon", "Pink Moon", "Flower Moon", "Strawberry Moon",
+                 "Buck Moon", "Sturgeon Moon", "Corn Moon", "Hunter's Moon", "Beaver Moon", "Cold Moon"]
+_LUNA_FASES = ["New moon", "First quarter", "Full moon", "Last quarter"]
+_LUNA_ZONAS = [("ET", "America/New_York"), ("CT", "America/Chicago"), ("MT", "America/Denver"), ("PT", "America/Los_Angeles"), ("UK", "Europe/London")]
+
+
+def _luna_nombres(llenas, tz):
+    """Nombre tradicional de cada luna llena (instante UTC -> nombre), por el mes en la hora de tz.
+    Harvest Moon: la llena más cercana al equinoccio de septiembre; si cae en octubre, la de septiembre es Corn Moon
+    y la de octubre Harvest Moon, y Hunter's Moon pasa a la siguiente. Segunda llena de un mes: Blue Moon."""
+    out, vistos = {}, {}
+    for dt in llenas:
+        loc = dt.astimezone(tz)
+        clave = (loc.year, loc.month)
+        vistos[clave] = vistos.get(clave, 0) + 1
+        out[dt] = "Blue Moon" if vistos[clave] > 1 else _LUNA_NOMBRES[loc.month - 1]
+    for y in sorted({d.astimezone(tz).year for d in llenas}):
+        equinoccio = datetime(y, 9, 22, 18, tzinfo=ZoneInfo("UTC"))  # suficiente para decidir la más cercana
+        candidatas = [d for d in llenas if abs((d - equinoccio).total_seconds()) < 20 * 86400]
+        if not candidatas:
+            continue
+        harvest = min(candidatas, key=lambda d: abs((d - equinoccio).total_seconds()))
+        siguiente = next((d for d in llenas if d > harvest), None)
+        out[harvest] = "Harvest Moon"
+        if siguiente is not None:
+            out[siguiente] = "Hunter's Moon"
+    return out
+
+
+def generar_luna_en(cfg, args, salida_raiz):
+    set_idioma("en")
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import luna as LN  # fases del USNO guardadas en data/luna/ (las mismas del calendario lunar de México)
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    slug = "full-moon-calendar"
+    base = f"{u['en_root']}/{slug}"
+    salida = raiz_en / slug
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    ET = ZoneInfo("America/New_York")
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ET).date()
+    y_tabla = hoy.year + (1 if hoy.month == 12 else 0)  # en diciembre la tabla ya es la del año siguiente
+    eventos, origen = LN.fases_rango(hoy.year - 1, y_tabla + 1)
+    llenas = [dt for dt, f in eventos if f == 2]
+    nombres = _luna_nombres(llenas, ET)
+    M, D = L["meses"], L["dias"]
+    corta = lambda d: f"{D[d.weekday()][:3]}, {M[d.month - 1][:3]} {d.day}"
+
+    def hora(dt, tz):
+        t = dt.astimezone(tz)
+        return f"{t.hour % 12 or 12}:{t.minute:02d} {'a.m.' if t.hour < 12 else 'p.m.'}"
+
+    proximas = [dt for dt in llenas if dt.astimezone(ET).date() >= hoy]
+    p0 = proximas[0]
+    f0 = p0.astimezone(ET).date()
+    f0_uk = p0.astimezone(ZoneInfo("Europe/London"))
+    dias = (f0 - hoy).days
+    uk_txt = (f"{hora(p0, ZoneInfo('Europe/London'))} {f0_uk.strftime('%Z')} on {corta(f0_uk.date())}" if f0_uk.date() != f0
+              else f"{hora(p0, ZoneInfo('Europe/London'))} in the UK")
+    sig = proximas[1]
+    respuesta = (f"The next full moon is the {nombres[p0]} on {larga(f0)}, at {hora(p0, ET)} ET ({uk_txt}). "
+                 f"The one after is the {nombres[sig]} on {M[sig.astimezone(ET).month - 1]} {sig.astimezone(ET).day}.")
+    hitos = hitos_html([(nombres[d], d.astimezone(ET).date()) for d in proximas[:4]], hoy)
+    hero = heroe("When is the next full moon?", dias, respuesta, hitos, f"{base}/full-moons.ics", taco_html(f0, nombres[p0]))
+    ics_ev = [(f"Full moon ({nombres[d]})", d.astimezone(ET).date()) for d in proximas[:15]]
+    (salida / "full-moons.ics").write_text(_ca_ics("Full moons (US Eastern time)", ics_ev, f"{base}/"), encoding="utf-8")
+
+    # tabla de lunas llenas: lo que queda del año en curso (en diciembre) más el año de la tabla
+    filas_ll = [d for d in llenas if d.astimezone(ET).date() >= date(hoy.year, hoy.month, 1) and d.astimezone(ET).year <= y_tabla]
+    cab = "".join(f"<th>{z}</th>" for z, _ in _LUNA_ZONAS)
+    filas = "".join(
+        f'<tr{" class=pasada" if d.astimezone(ET).date() < hoy else ""}><th scope="row">{esc(nombres[d])}</th><td>{esc(corta(d.astimezone(ET).date()))}, {d.astimezone(ET).year}</td>'
+        + "".join(f"<td>{esc(hora(d, ZoneInfo(tz)))}" + (f" <small>({esc(corta(d.astimezone(ZoneInfo(tz)).date()))})</small>" if d.astimezone(ZoneInfo(tz)).date() != d.astimezone(ET).date() else "") + "</td>" for _, tz in _LUNA_ZONAS)
+        + "</tr>" for d in filas_ll)
+    del_anio = [d for d in llenas if d.astimezone(ET).year == y_tabla]
+    azules = [d for d in del_anio if nombres[d] == "Blue Moon"]
+    tabla = (f'<section class="ca-anio"><h2>Full moon calendar {y_tabla}</h2><div class="ca-m"><table class="ca-t"><thead><tr><th>Name</th><th>Date (ET)</th>{cab}</tr></thead>'
+             f'<tbody>{filas}</tbody></table></div><p class="ln-nota">Times are the exact instant of full moon from the US Naval Observatory. A date in brackets means it falls on a different calendar day in that time zone.</p></section>')
+
+    # fases del año, mes a mes
+    fx = {}
+    for dt, f in eventos:
+        loc = dt.astimezone(ET)
+        if loc.year == y_tabla:
+            fx.setdefault(loc.month, {}).setdefault(f, []).append(loc.date())
+    filas_f = "".join(f'<tr><th scope="row">{M[m - 1]}</th>' + "".join(
+        "<td>" + ", ".join(str(x.day) for x in fx.get(m, {}).get(q, [])) + "</td>" for q in range(4)) + "</tr>" for m in range(1, 13))
+    fases = (f'<section class="ca-anio"><h2>Moon phases {y_tabla}, month by month</h2><div class="ca-m"><table class="ca-t"><thead><tr><th>Month</th>'
+             + "".join(f"<th>{n}</th>" for n in _LUNA_FASES) + f'</tr></thead><tbody>{filas_f}</tbody></table></div>'
+             '<p class="ln-nota">Day of the month in US Eastern time.</p></section>')
+
+    nombres_html = ('<section><h2>Why each full moon has a name</h2><p>The names come from North American and Old English traditions popularized by farmers’ almanacs: '
+                    'Wolf Moon in January, Snow Moon in February, Worm Moon in March, Pink Moon in April, Flower Moon in May, Strawberry Moon in June, Buck Moon in July, '
+                    'Sturgeon Moon in August, Corn Moon in September, Hunter’s Moon in October, Beaver Moon in November and Cold Moon in December.</p>'
+                    '<p>The Harvest Moon is the full moon closest to the September equinox, so in some years it falls in October. A Blue Moon is the second full moon in one calendar month.</p></section>')
+    n_ll = len(del_anio)
+    azul_txt = (f"Yes: the Blue Moon on {larga(azules[0].astimezone(ET).date())}." if azules else f"No. {y_tabla} has one full moon in each month, so there is no monthly Blue Moon.")
+    faq = [("When is the next full moon?", respuesta),
+           (f"How many full moons are there in {y_tabla}?", f"{n_ll}, from the {nombres[del_anio[0]]} on {M[del_anio[0].astimezone(ET).month - 1]} {del_anio[0].astimezone(ET).day} to the {nombres[del_anio[-1]]} on {M[del_anio[-1].astimezone(ET).month - 1]} {del_anio[-1].astimezone(ET).day} (US Eastern time)."),
+           (f"Is there a Blue Moon in {y_tabla}?", azul_txt),
+           ("Why do some calendars show a different date?",
+            "Full moon is a single instant for the whole planet. When it happens late in the evening in the US, it is already the next day in the UK and Europe, so calendars made for different time zones can be one day apart."),
+           ("Does the full moon look full the night before and after?",
+            "Yes. The Moon is more than 97% lit for about a day on each side of full moon, so it looks full to the eye on the nights around the exact date.")]
+    anios = sorted({d.astimezone(ET).year for d in filas_ll})
+    calc = [y for y in anios if origen.get(y) != "usno"]
+    fuentes = "".join(f'<li><a href="https://aa.usno.navy.mil/api/moon/phases/year?year={y}" rel="nofollow noopener">US Naval Observatory: moon phases {y}</a></li>' for y in anios if origen.get(y) == "usno")
+    fuentes += ('<li><a href="https://science.nasa.gov/moon/moon-phases/" rel="nofollow noopener">NASA: Moon phases</a></li>'
+                '<li><a href="https://www.almanac.com/full-moon-names" rel="nofollow noopener">The Old Farmer’s Almanac: full moon names</a></li>')
+    aviso_calc = (f"<p>{', '.join(map(str, calc))}: calculated with Jean Meeus’s algorithms until the USNO table is added.</p>" if calc else "")
+    main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}{fases}</div><div class="w cuerpo"><div>{nombres_html}</div><div>{faq_html(faq)}'
+                 f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul>{aviso_calc}<p>Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
+                 f'<p style="margin-top:10px">Season dates: <a href="{u["en_root"]}/first-day-of-winter/">first day of winter</a> and '
+                 f'<a href="{u["en_root"]}/first-day-of-spring/">first day of spring</a>.</p></div></div></div></div>')
+    titulo = f"Next Full Moon: {corta(f0)} ({nombres[p0]}) | Full Moon Calendar {y_tabla}"
+    desc = (f"Next full moon: {nombres[p0]}, {M[f0.month - 1]} {f0.day} at {hora(p0, ET)} ET. All {n_ll} full moons of {y_tabla} with names and times for ET, PT and the UK.")
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Full moon calendar", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
+                  "dateModified": hoy.isoformat(), "description": desc}
+    estilo = ('<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td,.ssa-tabla th{white-space:nowrap}.ssa-tabla small{color:var(--suave)}'
+              '.ssa-tabla tr.pasada{opacity:.55}.ln-nota{margin-top:8px;font-size:14px;color:var(--suave)}'
+              '@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>')
+    (salida / "index.html").write_text(pagina(ctx, TEMA_LUNA, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              f0, extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
+    print(f"Luna llena: 1 página en {slug}")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 def limpiar_raiz_en(raiz):
     """La raíz del sitio en inglés se regenera entera. Por seguridad solo se vacía si la creó este script."""
     if raiz.exists() and any(raiz.iterdir()):
@@ -3633,7 +3767,7 @@ def main():
         todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz) + generar_habiles_es(cfg, args, raiz) + generar_navidad_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_luna_en(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
         if u["separado"]:
             sitio_propio_en(raiz, u, urls_en, cfg)
             recursos(raiz)
