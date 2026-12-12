@@ -88,3 +88,8 @@ Pendiente:
 - Datos: instantes de fase del USNO en data/luna/usno-fases-AAAA.txt; iluminación diaria por cálculo, contrastada con data/luna/usno-iluminacion-2027.txt. tests/test_luna.py: 98/98 fases a menos de 60 s del USNO y 365/365 días de iluminación a menos de 0,01.
 - Pendiente: antes del 1-12-2027 guardar la tabla del USNO de 2028 (https://aa.usno.navy.mil/api/moon/phases/year?year=2028) como data/luna/usno-fases-2028.txt; si falta, las páginas usan el cálculo y lo dicen. El host del USNO está bloqueado en la red de Claude; se lee con el navegador.
 - Ideas sin hacer: eclipses (NASA), superlunas, enlace desde las páginas de cuentas regresivas.
+
+## Montos en beneficios (12-12-2026)
+- VA: tabla de compensación 10-100% (solo y con cónyuge) de va.gov, vigente desde el 1-dic-2026. Revisar cada diciembre.
+- ODSP ($1,436) y Ontario Works ($733): máximo para una persona sola, de ontario.ca. ODSP se ajusta cada julio.
+- Sin montos todavía: AISH/ADAP (la tabla oficial está en un PDF de manuals.alberta.ca que no se pudo leer) y sueldo militar 2027 (DFAS aún no publica la tabla de enero 2027).

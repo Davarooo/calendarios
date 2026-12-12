@@ -374,6 +374,10 @@
      "On Friday, January 29, 2027, the last business day of the month."
     ],
     [
+     "How much is ODSP for a single person?",
+     "Up to $1,436 a month for basic needs and shelter since July 1, 2026. The amount depends on your rent, family and other income."
+    ],
+    [
      "Why is the September 2027 payment on the 29th?",
      "Ontario lists Wednesday, September 29, 2027, not Thursday the 30th. September 30 is the National Day for Truth and Reconciliation."
     ],
@@ -406,7 +410,19 @@
      "Ontario statutory holidays",
      "statutory-holidays/ontario"
     ]
-   ]
+   ],
+   "montos": {
+    "titulo": "How much ODSP pays",
+    "intro": "A single person can receive up to $1,436 a month for basic needs and shelter, after the 1.9% increase of July 1, 2026. Families, extra benefits and other income change the amount.",
+    "columnas": [],
+    "filas": [],
+    "nota": "ODSP rates are tied to inflation and adjusted every July.",
+    "fuente": [
+     "Ontario.ca: Ontario Disability Support Program",
+     "https://www.ontario.ca/page/ontario-disability-support-program"
+    ],
+    "revisado": "2026-12-12"
+   }
   },
   {
    "slug": "ontario-works-payment-dates",
@@ -539,6 +555,10 @@
      "On Friday, January 29, 2027."
     ],
     [
+     "How much is Ontario Works for a single person?",
+     "Up to $733 a month for basic needs and shelter. Families and people with extra costs can receive more."
+    ],
+    [
      "Is Ontario Works paid on the same day as ODSP?",
      "Usually both arrive at the end of the month, but not always: in December 2026 ODSP is paid on December 22 and Ontario Works on December 31."
     ],
@@ -571,7 +591,19 @@
      "Ontario statutory holidays",
      "statutory-holidays/ontario"
     ]
-   ]
+   ],
+   "montos": {
+    "titulo": "How much Ontario Works pays",
+    "intro": "A single person can receive up to $733 a month for basic needs and shelter. Families, extra benefits and other income change the amount.",
+    "columnas": [],
+    "filas": [],
+    "nota": "The amount you get depends on your situation; your caseworker confirms it.",
+    "fuente": [
+     "Ontario.ca: Ontario Works",
+     "https://www.ontario.ca/page/ontario-works"
+    ],
+    "revisado": "2026-12-12"
+   }
   },
   {
    "slug": "military-pay-dates",
@@ -1000,6 +1032,10 @@
      "On Friday, April 30, 2027, because May 1 is a Saturday."
     ],
     [
+     "How much is VA disability at 100% in 2027?",
+     "$4,080.37 a month for a veteran alone and $4,307.87 with a spouse, from December 1, 2026. The first payment at the new rate arrives on December 31, 2026."
+    ],
+    [
      "Is the 2027 COLA in the January payment?",
      "The cost-of-living increase that starts in December 2026 is in the payment you get on December 31, 2026."
     ],
@@ -1040,7 +1076,74 @@
      "US federal holidays",
      "us-federal-holidays"
     ]
-   ]
+   ],
+   "montos": {
+    "titulo": "How much VA pays in 2027",
+    "intro": "Monthly disability compensation from December 1, 2026, which you receive in the payment of December 31, 2026. With children or other dependents the amount is higher; VA lists every case.",
+    "columnas": [
+     "Disability rating",
+     "Veteran alone",
+     "With spouse"
+    ],
+    "filas": [
+     [
+      "10%",
+      "$186.92",
+      "$186.92"
+     ],
+     [
+      "20%",
+      "$369.50",
+      "$369.50"
+     ],
+     [
+      "30%",
+      "$572.36",
+      "$640.36"
+     ],
+     [
+      "40%",
+      "$824.49",
+      "$915.49"
+     ],
+     [
+      "50%",
+      "$1,173.68",
+      "$1,286.68"
+     ],
+     [
+      "60%",
+      "$1,486.68",
+      "$1,622.68"
+     ],
+     [
+      "70%",
+      "$1,873.55",
+      "$2,032.55"
+     ],
+     [
+      "80%",
+      "$2,177.83",
+      "$2,359.83"
+     ],
+     [
+      "90%",
+      "$2,447.34",
+      "$2,651.34"
+     ],
+     [
+      "100%",
+      "$4,080.37",
+      "$4,307.87"
+     ]
+    ],
+    "nota": "At 10% and 20% the rate is the same with or without dependents.",
+    "fuente": [
+     "VA.gov: Current Veterans disability compensation rates",
+     "https://www.va.gov/disability/compensation-rates/veteran-rates/"
+    ],
+    "revisado": "2026-12-12"
+   }
   }
  ]
 }
