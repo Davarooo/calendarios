@@ -330,3 +330,15 @@ def test_beneficios_genera_paginas():
         for s in ("aish", "odsp", "ontario-works"):
             assert f"/{s}-payment-dates/" in mapa
         assert "/military-pay-dates/" in mapa and "/va-payment-dates/" in mapa
+
+
+def test_beneficios_montos():
+    pags = _ben()
+    va = pags["va-payment-dates"]["montos"]
+    assert va["fuente"][1].startswith("https://www.va.gov/")
+    solo = [float(f[1].strip("$").replace(",", "")) for f in va["filas"]]
+    pareja = [float(f[2].strip("$").replace(",", "")) for f in va["filas"]]
+    assert solo == sorted(solo) and len(solo) == 10 and all(p >= s for s, p in zip(solo, pareja))
+    assert solo[-1] == 4080.37  # va.gov, vigente desde el 1-dic-2026
+    for slug in ("odsp-payment-dates", "ontario-works-payment-dates"):
+        assert pags[slug]["montos"]["fuente"][1].startswith("https://www.ontario.ca/")
