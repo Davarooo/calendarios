@@ -2005,7 +2005,7 @@ def generar_ca_pagos(cfg, args, salida_raiz):
 
 # ---------- Fechas de pago de beneficios: AISH, ODSP, Ontario Works, pagas militares (DFAS) y VA ----------
 CSS_BEN = ('<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td,.ssa-tabla th{white-space:nowrap}'
-           '.ben-m{overflow-x:auto}.ben-t{font-size:14px}.ben-t.ben-ancha{min-width:600px}.ben-t th,.ben-t td{padding:8px 7px;border-bottom:1px solid var(--linea)}.ben-t thead th{font-size:12.5px}'
+           '.ben-montos{margin-top:32px}.ben-montos .ca-t{margin-top:10px}.ben-m{overflow-x:auto}.ben-t{font-size:14px}.ben-t.ben-ancha{min-width:600px}.ben-t th,.ben-t td{padding:8px 7px;border-bottom:1px solid var(--linea)}.ben-t thead th{font-size:12.5px}'
            '.ben-t td.est{font-style:italic;color:var(--suave)}.ben-t td.est::after{content:"*";color:var(--acento);font-style:normal;margin-left:1px}'
            '.ben-t tr.prox th,.ben-t tr.prox td{background:color-mix(in srgb,var(--acento) 9%,transparent)}.ben-t tr.prox th{box-shadow:inset 3px 0 0 var(--acento)}'
            '.ben-t tr.pasado th,.ben-t tr.pasado td{color:var(--suave);opacity:.75}.ben-ley{margin-top:10px;font-size:14px;color:var(--suave);max-width:72ch}'
@@ -2093,6 +2093,16 @@ def generar_beneficios(cfg, args, salida_raiz):
                  + f'<p class="ben-ley">{esc(pg["leyenda"])}' + (' <span style="color:var(--acento)">*</span> = expected date.' if hay_est else "") + '</p></section>')
         reglas = ('<section><h2>How the payment date works</h2><ol class="ben-reglas">'
                   + "".join(f"<li><b>{esc(t)}</b>{esc(x)}</li>" for t, x in pg["reglas"]) + "</ol></section>")
+        mo = pg.get("montos")
+        if mo:
+            tabla_mo = ""
+            if mo["filas"]:
+                tabla_mo = ('<table class="ca-t ben-t"><thead><tr>' + "".join(f"<th>{esc(x)}</th>" for x in mo["columnas"]) + "</tr></thead><tbody>"
+                            + "".join("<tr><th scope=\"row\">" + esc(f[0]) + "</th>" + "".join(f"<td>{esc(x)}</td>" for x in f[1:]) + "</tr>" for f in mo["filas"])
+                            + "</tbody></table>")
+            reglas += (f'<section class="ben-montos"><h2>{esc(mo["titulo"])}</h2><p>{esc(mo["intro"])}</p>{tabla_mo}'
+                       f'<p class="ben-ley">{esc(mo["nota"])} Source: <a href="{esc(mo["fuente"][1])}" rel="nofollow noopener">{esc(mo["fuente"][0])}</a>, '
+                       f'checked on {larga(date.fromisoformat(mo["revisado"]))}.</p></section>')
         fuentes = "".join(f'<li><a href="{esc(url)}" rel="nofollow noopener">{esc(t)}</a></li>' for t, url in pg["fuentes"])
         rel = " · ".join(f'<a href="{u["en_root"]}/{s}/">{esc(t)}</a>' for t, s in pg["relacionadas"])
         main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}</div><div class="w cuerpo"><div>{reglas}</div><div>{faq_html(pg["faq"])}'

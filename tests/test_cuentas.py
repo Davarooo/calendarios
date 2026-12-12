@@ -357,3 +357,15 @@ def test_luna_llena_genera_pagina():
         assert "Full moon calendar 2027" in p and "Hunter&#x27;s Moon" in p
         assert "DTSTART;VALUE=DATE:20261223" in (r / "full-moon-calendar/full-moons.ics").read_text(encoding="utf-8")
         assert "/full-moon-calendar/" in (r / "sitemap.xml").read_text(encoding="utf-8")
+
+
+def test_beneficios_montos():
+    pags = _ben()
+    va = pags["va-payment-dates"]["montos"]
+    assert va["fuente"][1].startswith("https://www.va.gov/")
+    solo = [float(f[1].strip("$").replace(",", "")) for f in va["filas"]]
+    pareja = [float(f[2].strip("$").replace(",", "")) for f in va["filas"]]
+    assert solo == sorted(solo) and len(solo) == 10 and all(p >= s for s, p in zip(solo, pareja))
+    assert solo[-1] == 4080.37  # va.gov, vigente desde el 1-dic-2026
+    for slug in ("odsp-payment-dates", "ontario-works-payment-dates"):
+        assert pags[slug]["montos"]["fuente"][1].startswith("https://www.ontario.ca/")

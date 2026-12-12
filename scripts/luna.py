@@ -280,7 +280,8 @@ def pagina(ctx, slug, titulo, desc, h1, miga, cuerpo, faq=None):
     url = f"{sitio}/{slug}/"
     miga_html = '<p class="miga">' + " / ".join(f'<a href="{u}">{html.escape(n)}</a>' for n, u in miga[:-1]) + "</p>" if len(miga) > 1 else ""
     extra = f"<style>{ctx['css']}</style>" + jsonld(miga, faq)
-    doc = S.pagina(ctx["hoja"], sitio, titulo, desc, url, f'<div class="ln">{cuerpo}</div>', h1=h1, miga=miga_html, extra_head=extra)
+    doc = S.pagina(ctx["hoja"], sitio, titulo, desc, url, f'<div class="ln">{cuerpo}</div>', h1=h1, miga=miga_html, extra_head=extra,
+                   pie="Fases de la Luna: Observatorio Naval de EE. UU. (USNO); iluminación: cálculo astronómico.")
     destino = DOCS / slug / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(doc, encoding="utf-8")
