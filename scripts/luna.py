@@ -275,17 +275,20 @@ def fuentes_html(anios, origen):
     return f'<aside class="ln-fuentes"><strong>De dónde salen los datos</strong><ul>{li}</ul></aside>'
 
 
-def pagina(ctx, slug, titulo, desc, h1, miga, cuerpo, faq=None):
+def pagina(ctx, slug, titulo, desc, h1, miga, cuerpo, faq=None, indexable=True):
     sitio = ctx["sitio"]
     url = f"{sitio}/{slug}/"
     miga_html = '<p class="miga">' + " / ".join(f'<a href="{u}">{html.escape(n)}</a>' for n, u in miga[:-1]) + "</p>" if len(miga) > 1 else ""
     extra = f"<style>{ctx['css']}</style>" + jsonld(miga, faq)
+    if not indexable:  # meses ya pasados: siguen visibles para quien llega, pero fuera del índice y del sitemap
+        extra = '<meta name="robots" content="noindex, follow">' + extra
     doc = S.pagina(ctx["hoja"], sitio, titulo, desc, url, f'<div class="ln">{cuerpo}</div>', h1=h1, miga=miga_html, extra_head=extra,
                    pie="Fases de la Luna: Observatorio Naval de EE. UU. (USNO); iluminación: cálculo astronómico.")
     destino = DOCS / slug / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(doc, encoding="utf-8")
-    ctx["urls"].append([url, ctx["hoy"].isoformat()])
+    if indexable:
+        ctx["urls"].append([url, ctx["hoy"].isoformat()])
     return url
 
 
@@ -372,7 +375,9 @@ def pagina_mes(ctx, y, m, eventos):
     titulo = f"Calendario lunar {mes} {y}: fases de la Luna en México"
     desc = f"Luna llena el {ll.day} de {mes} de {y}. Fases de la Luna de {mes} {y} con hora exacta de México, porcentaje iluminado de cada día y calendario."
     miga = [("Calendario lunar", f"{sitio}/{HUB}/"), (str(y), ctx["anios"][y]), (mes.capitalize(), ctx["meses"][(y, m)])]
-    return pagina(ctx, f"calendario-lunar-{y}/{mes}", titulo, desc, f"Calendario lunar de {mes} {y}", miga, cuerpo, faq)
+    # Dic 2026: los meses ya pasados eran casi iguales a los del año siguiente (similitud 0,80) y casi nadie los busca
+    pasado = (y, m) < (ctx["hoy"].year, ctx["hoy"].month)
+    return pagina(ctx, f"calendario-lunar-{y}/{mes}", titulo, desc, f"Calendario lunar de {mes} {y}", miga, cuerpo, faq, indexable=not pasado)
 
 
 def pagina_anio(ctx, y, eventos):

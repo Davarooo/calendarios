@@ -1,3 +1,12 @@
+# Traspaso (12 dic 2026, noche): preparación para el core update de diciembre
+
+Chat "Blindar las webs ante el core update" (rama blindaje-core-update).
+- Fecha real de modificación: scripts/fechas.py. lastmod del sitemap, dateModified y "Página actualizada el" ya no cambian en cada build; solo cuando cambia el contenido (huella del HTML sin cuentas de días ni la fecha del día). Huellas en docs/huellas-paginas.json (ambos repos). Medido en TCT con 3 días simulados: 62-64 de 83 páginas conservan la fecha; cambian a diario las que responden "¿hoy es festivo?", luna de hoy y pagas próximas (cambio real).
+- Calendario lunar: los meses ya pasados del año en curso llevan noindex, follow y salen del sitemap (similitud 0,80 con el mismo mes del año siguiente).
+- Acerca y Metodología de calendariohoy reescritas: quitaban/afirmaban calendarios escolares que no están publicados; ahora citan los 5 boletines de 2027 con número y fecha.
+- Auditoría de similitud (5-gramas, Jaccard con la vecina más parecida): municipales 0,59 de mediana (125 páginas: 19 comunidades + 106 municipios, tras el recorte #55); lunares mensuales 0,80; cuentas regresivas por país con la misma fecha 0,78-0,85 (Día del Hombre, Día del Padre, estaciones). TCT: máximo 0,63, sin grupos problemáticos.
+- Pendiente: diferenciar o fusionar las cuentas regresivas por país con la misma fecha; las 6 URL de TCT "rastreada, sin indexar" (lista del usuario); páginas de TCT más cortas (fathers-day 254 palabras, halloween 270, mothers-day 283, valentines-day 300).
+
 # Traspaso (12 dic 2026)
 
 Fuente de verdad: la hoja TODO (https://claude.ai/artifact/2wGonX21dAtQw4JALefZVh) y el Plan de acción del portafolio
