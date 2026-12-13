@@ -1,3 +1,8 @@
+# Traspaso (13 dic 2026): Ramadán y Eid 2027
+
+- Nueva página thecalendartoday.com/ramadan/ (generar_ramadan en scripts/cuentas.py, PR 10). Datos en el dict RAMADAN: Ramadán 8 feb 2027, Eid 9 mar (10 mar si no se ve la luna). Previsión del Centro Internacional de Astronomía de los EAU (Khaleej Times) + conjunciones USNO de data/luna/usno-fases-2027.txt.
+- Pendiente: actualizar RAMADAN cuando se anuncie la fecha oficial (tarde del 7 feb y del 8 mar 2027) y añadir 2028 antes de dic 2027.
+
 # Traspaso (12 dic 2026, noche): preparación para el core update de diciembre
 
 Chat "Blindar las webs ante el core update" (rama blindaje-core-update).
