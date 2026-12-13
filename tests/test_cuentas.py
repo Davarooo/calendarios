@@ -370,3 +370,17 @@ def test_beneficios_montos():
     assert solo[-1] == 4080.37  # va.gov, vigente desde el 1-dic-2026
     for slug in ("odsp-payment-dates", "ontario-works-payment-dates"):
         assert pags[slug]["montos"]["fuente"][1].startswith("https://www.ontario.ca/")
+
+
+def test_ramadan_genera_pagina():
+    with tempfile.TemporaryDirectory() as raiz:
+        subprocess.run([sys.executable, str(c.RAIZ / "scripts/cuentas.py"), "--forzar", "--hoy", "2026-12-13", "--idioma", "en",
+                        "--sitio", "https://ejemplo.test", "--sitio-en", "https://thecalendartoday.test", "--salida", raiz], check=True, capture_output=True)
+        r = Path(raiz)
+        p = (r / "ramadan/index.html").read_text(encoding="utf-8")
+        assert "expected to begin on Monday, February 8, 2027" in p and "Tuesday, March 9, 2027" in p and "Wednesday, March 10, 2027" in p
+        assert "Sat, Feb 6, 3:56 p.m." in p and "Mon, Mar 8, 9:29 a.m." in p  # conjunciones USNO (UTC)
+        assert "depend on the sighting of the moon" in p and "khaleejtimes.com" in p
+        ics = (r / "ramadan/ramadan-2027.ics").read_text(encoding="utf-8")
+        assert "DTSTART;VALUE=DATE:20270208" in ics and "DTSTART;VALUE=DATE:20270309" in ics
+        assert "/ramadan/" in (r / "sitemap.xml").read_text(encoding="utf-8")

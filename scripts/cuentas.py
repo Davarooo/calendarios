@@ -1109,6 +1109,7 @@ def generar(lang, cfg, args, salida_raiz):
                      fila(f"{u["en_root"]}/va-payment-dates/", "VA payment dates", "Disability compensation and pension", ""),
                      fila(f"{u["en_root"]}/daylight-saving-time/", "Daylight saving time", "When the clocks change in the US and the UK", ""),
                      fila(f"{u["en_root"]}/full-moon-calendar/", "Full moon calendar", "The next full moon and every full moon of the year, with names", ""),
+                     fila(f"{u["en_root"]}/ramadan/", "Ramadan and Eid al-Fitr", "Expected start, Eid and key nights, with a countdown", ""),
                      fila(f"{u["en_root"]}/us-state-holidays/", "US state holidays", "When state offices close in the 10 most populated states", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
@@ -3797,6 +3798,118 @@ def generar_luna_en(cfg, args, salida_raiz):
     return [[f"{base}/", hoy.isoformat()]]
 
 
+# ---------- Ramadán y Eid al-Fitr 2027 (13 dic 2026): /ramadan/ ----------
+# Fechas esperadas, no oficiales: dependen del avistamiento de la luna creciente. Fuentes: conjunciones del USNO
+# (data/luna/usno-fases-2027.txt) y previsión del Centro Internacional de Astronomía de los EAU (Khaleej Times, 2026).
+# Cada año: actualizar RAMADAN con la previsión nueva y, al anunciarse, la fecha confirmada.
+RAMADAN = {
+    2027: {"hijri": 1448, "inicio": date(2027, 2, 8), "eid": date(2027, 3, 9), "eid_alt": date(2027, 3, 10),
+           "fuente": ("Khaleej Times: likely dates for Ramadan and Eid 2027 (International Astronomy Centre, UAE)",
+                      "https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates")},
+}
+TEMA_RAMADAN = {"fondo": "#0F2E2A", "texto": "#F3EEDF", "suave": "#B5C9C2", "acento": "#E8B95A", "suelo": "#173F39", "fuente": "serif"}
+
+
+def generar_ramadan(cfg, args, salida_raiz):
+    set_idioma("en")
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import luna as LN
+    u = rutas(cfg, args)
+    raiz_en = salida_raiz if u["separado"] else salida_raiz / "en"
+    slug = "ramadan"
+    base = f"{u['en_root']}/{slug}"
+    salida = raiz_en / slug
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    ET, UTC = ZoneInfo("America/New_York"), ZoneInfo("UTC")
+    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ET).date()
+    y = next((k for k in sorted(RAMADAN) if RAMADAN[k]["eid_alt"] >= hoy), max(RAMADAN))
+    R = RAMADAN[y]
+    ini, eid, eid2 = R["inicio"], R["eid"], R["eid_alt"]
+    M, D = L["meses"], L["dias"]
+    corta = lambda d: f"{D[d.weekday()][:3]}, {M[d.month - 1][:3]} {d.day}"
+    md = lambda d: f"{M[d.month - 1]} {d.day}"
+
+    def hora(dt, tz):
+        t = dt.astimezone(tz)
+        return f"{t.hour % 12 or 12}:{t.minute:02d} {'a.m.' if t.hour < 12 else 'p.m.'}"
+
+    eventos, origen = LN.fases_rango(y, y)
+    nuevas = [dt for dt, f in eventos if f == 0]
+    c_ram = max(dt for dt in nuevas if dt.date() < ini)  # conjunción que abre Ramadán
+    c_shw = min(dt for dt in nuevas if dt.date() > ini + timedelta(days=20))  # conjunción que abre Shawwal
+    dias_r = (eid - ini).days
+    vispera = ini - timedelta(days=1)
+    q27 = ini + timedelta(days=25)  # noche 27: tarde del día 26 de Ramadán
+    en_curso = ini <= hoy < eid
+    if hoy < ini:
+        h1, objetivo, dias = f"When is Ramadan {y}?", ini, (ini - hoy).days
+    elif en_curso:
+        h1, objetivo, dias = f"Ramadan {y}: when is Eid al-Fitr?", eid, (eid - hoy).days
+    else:
+        h1, objetivo, dias = f"Eid al-Fitr {y}", eid, 0
+    respuesta = (f"Ramadan {y} ({R['hijri']} AH) is expected to begin on {larga(ini)}, with the first night prayers (tarawih) on the evening of {md(vispera)}. "
+                 f"Eid al-Fitr is expected on {larga(eid)}, or on {larga(eid2)} if the new crescent is not seen on the evening of {md(eid - timedelta(days=1))}. "
+                 "Both dates depend on the sighting of the moon.")
+    hitos = hitos_html([("Ramadan begins", ini), ("Laylat al-Qadr (27th night, evening)", q27), ("Eid al-Fitr (expected)", eid)], hoy)
+    aviso = ('<p class="rm-aviso"><b>Expected dates.</b> The Islamic month begins when the new crescent moon is seen after sunset. '
+             'Your mosque or national authority confirms the date on the evening before, so it can move by one day.</p>')
+    hero = heroe(h1, dias, respuesta, hitos + aviso, f"{base}/ramadan-{y}.ics")
+
+    filas = [
+        ("Crescent watch for Ramadan", f"Evening of {corta(vispera - timedelta(days=1))} or {corta(vispera)}", "If the crescent is not seen, Sha'ban completes 30 days"),
+        ("First tarawih prayer", f"Evening of {corta(vispera)}", "Night prayers start the evening before the first fast"),
+        ("First day of fasting (1 Ramadan)", f"{corta(ini)}, {y}", "Expected start"),
+        ("Last ten nights begin", f"Evening of {corta(ini + timedelta(days=19))}", "Nights 21 to 29 or 30"),
+        ("Laylat al-Qadr (27th night)", f"Evening of {corta(q27)}", "Many communities observe the 27th night; it is sought in all the odd nights"),
+        ("Crescent watch for Shawwal", f"Evening of {corta(eid - timedelta(days=1))}", "Decides whether Ramadan lasts 29 or 30 days"),
+        ("Eid al-Fitr (1 Shawwal)", f"{corta(eid)} or {corta(eid2)}, {y}", f"{dias_r} or {dias_r + 1} days of fasting"),
+    ]
+    tabla = (f'<section class="ca-anio"><h2>Ramadan {y} calendar</h2><div class="ca-m"><table class="ca-t"><thead><tr><th>Moment</th><th>Date</th><th>Note</th></tr></thead><tbody>'
+             + "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td><td>{esc(c_)}</td></tr>' for a, b, c_ in filas)
+             + '</tbody></table></div><p class="ln-nota">In the Islamic calendar the day begins at sunset, so each date starts on the evening before.</p></section>')
+    luna_t = (f'<section class="ca-anio"><h2>The new moons behind the dates</h2><div class="ca-m"><table class="ca-t"><thead><tr><th>Month</th><th>New moon (UTC)</th><th>US Eastern</th><th>What it means</th></tr></thead><tbody>'
+              f'<tr><th scope="row">Ramadan {R["hijri"]}</th><td>{esc(corta(c_ram.astimezone(UTC).date()))}, {esc(hora(c_ram, UTC))}</td><td>{esc(corta(c_ram.astimezone(ET).date()))}, {esc(hora(c_ram, ET))}</td>'
+              f'<td>Too young to see on the evening of {esc(md(c_ram.astimezone(UTC).date()))} in most places; widely visible the next evening</td></tr>'
+              f'<tr><th scope="row">Shawwal {R["hijri"]}</th><td>{esc(corta(c_shw.astimezone(UTC).date()))}, {esc(hora(c_shw, UTC))}</td><td>{esc(corta(c_shw.astimezone(ET).date()))}, {esc(hora(c_shw, ET))}</td>'
+              f'<td>Hard to see on the evening of {esc(md(c_shw.astimezone(UTC).date()))}: Eid is {esc(md(eid))} if it is sighted, {esc(md(eid2))} if not</td></tr>'
+              '</tbody></table></div><p class="ln-nota">New moon (conjunction) times from the US Naval Observatory. The crescent becomes visible some hours after the conjunction, depending on place and weather.</p></section>')
+    explica = ('<section><h2>Why the date of Ramadan is not fixed</h2>'
+               f'<p>Ramadan is the ninth month of the Islamic lunar calendar. Lunar months last 29 or 30 days, so the Islamic year is about 11 days shorter than the solar year '
+               f'and Ramadan moves about 11 days earlier every year: it began in mid-February in 2026 and is expected on {md(ini)} in {y}.</p>'
+               '<p>Each month starts when the thin crescent is seen in the western sky after sunset. Some countries and organizations follow a local sighting, '
+               'some follow Saudi Arabia, and some use an astronomical calculation fixed in advance. That is why two mosques in the same city can start a day apart.</p></section>')
+    faq = [(f"When does Ramadan {y} start?", f"It is expected to start on {larga(ini)}, the first day of fasting. The first tarawih prayer is on the evening of {larga(vispera)}. The date is confirmed by moon sighting the evening before."),
+           (f"When is Eid al-Fitr {y}?", f"Eid al-Fitr is expected on {larga(eid)} if the crescent is seen on the evening of {md(eid - timedelta(days=1))}, and on {larga(eid2)} if it is not."),
+           (f"How many days is Ramadan {y}?", f"{dias_r} or 30 days. A lunar month never has more than 30 days, so if the crescent is not seen after the 29th fast, Ramadan completes 30 days and Eid is the next day."),
+           ("Why do countries start Ramadan on different days?", "Because they use different methods: a local sighting of the crescent, the announcement from Saudi Arabia, or an astronomical calculation. When the crescent is hard to see, these methods can differ by one day."),
+           (f"When is Laylat al-Qadr {y}?", f"It is sought in the odd nights of the last ten. Many communities observe the 27th night, which is expected on the evening of {larga(q27)}."),
+           ("Is Eid al-Fitr a public holiday in the US?", "It is not a federal holiday. Some school districts, including New York City public schools, close for Eid; check your district's calendar.")]
+    fuentes = (f'<li><a href="{R["fuente"][1]}" rel="nofollow noopener">{esc(R["fuente"][0])}</a></li>'
+               + (f'<li><a href="https://aa.usno.navy.mil/api/moon/phases/year?year={y}" rel="nofollow noopener">US Naval Observatory: moon phases {y}</a></li>' if origen.get(y) == "usno" else ""))
+    main_html = (hero + f'<div class="papel"><div class="w ssa-tabla">{tabla}{luna_t}</div><div class="w cuerpo"><div>{explica}</div><div>{faq_html(faq)}'
+                 f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>The dates are a forecast and will be updated when they are announced. '
+                 f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
+                 f'<p style="margin-top:10px">Also: <a href="{u["en_root"]}/full-moon-calendar/">full moon calendar</a>.</p></div></div></div></div>')
+    ics_ev = [(f"Ramadan {y} begins (expected, moon sighting)", ini), (f"Eid al-Fitr {y} (expected, moon sighting)", eid)]
+    (salida / f"ramadan-{y}.ics").write_text(_ca_ics(f"Ramadan and Eid al-Fitr {y}", ics_ev, f"{base}/"), encoding="utf-8")
+    titulo = f"Ramadan {y}: Starts {M[ini.month - 1][:3]} {ini.day}, Eid al-Fitr {M[eid.month - 1][:3]} {eid.day} (Countdown)"
+    desc = (f"Ramadan {y} is expected to begin on {D[ini.weekday()]}, {md(ini)}, and Eid al-Fitr on {md(eid)} or {md(eid2)}, subject to moon sighting. "
+            "Countdown, key nights and calendar file.")
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), (f"Ramadan {y}", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
+                  "dateModified": hoy.isoformat(), "description": desc}
+    estilo = ('<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td{white-space:normal}.ln-nota{margin-top:8px;font-size:14px;color:var(--suave)}'
+              '.rm-aviso{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--acento);font-size:15px;line-height:1.45;color:var(--suave);max-width:640px}.rm-aviso b{color:var(--texto)}'
+              '@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>')
+    (salida / "index.html").write_text(pagina(ctx, TEMA_RAMADAN, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+                                              objetivo, extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
+    print(f"Ramadán: 1 página en {slug}")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 def limpiar_raiz_en(raiz):
     """La raíz del sitio en inglés se regenera entera. Por seguridad solo se vacía si la creó este script."""
     if raiz.exists() and any(raiz.iterdir()):
@@ -3872,7 +3985,7 @@ def main():
         todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz) + generar_habiles_es(cfg, args, raiz) + generar_navidad_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_luna_en(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_luna_en(cfg, args, raiz) + generar_ramadan(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
         if u["separado"]:
             sys.path.insert(0, str(RAIZ / "scripts"))
             from fechas import estabilizar  # lastmod y dateModified con la fecha del último cambio real, no la del build
