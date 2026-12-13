@@ -446,6 +446,27 @@ def buscador_anio_html(regla, nombre, en_pais, anio, uk=False):
             "document.getElementById('anio-b').addEventListener('click',go);i.addEventListener('input',go);go()})();</script>")
 
 
+META_MAX = 158
+
+
+def recortar_meta(desc, maximo=META_MAX):
+    """Deja la meta description en frases completas que quepan en el snippet (~155-160 car.).
+    Quita frases del final; si lo que queda es corto (<100), corta por palabra con puntos suspensivos."""
+    desc = " ".join(desc.split())
+    if len(desc) <= maximo:
+        return desc
+    frases = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9¿¡])", desc)
+    out = ""
+    for fr in frases:
+        cand = f"{out} {fr}".strip()
+        if len(cand) > maximo:
+            break
+        out = cand
+    if len(out) >= 100:
+        return out
+    return desc[:maximo - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pais="", alternativas=None, extra_head="", pagina_web=None):
     sitio, base = ctx["sitio"], ctx["base"]
     fuente = "f-serif"  # dic 2026: todas las fechas con Young Serif (Anton se veía a plantilla)
@@ -472,6 +493,8 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     nav = f'<nav aria-label="{T("Secciones", "Sections")}">{"".join(enlaces)}</nav>'
     pie = "".join(f'<a href="{h}">{n}</a>' for h, n in confianza)
     datos_fecha = f' data-fecha="{fecha.isoformat()}"' if fecha else ""
+    if LANG == "en":
+        desc = recortar_meta(desc)
     marca_url = f"{sitio}/" if LANG == "es" else f"{base}/"
     marca_txt = "calendariohoy" if LANG == "es" else "calendar today"
     return _gramatica(f"""<!DOCTYPE html>
@@ -1095,9 +1118,10 @@ def generar(lang, cfg, args, salida_raiz):
                  + '</p></section></div></div></div>')
     miga = [(L["marca_inicio"], f"{sitio}/" if LANG == "es" else f"{base}/")] + ([(L["marca_seccion"], f"{base}/")] if f"{base}/" != (f"{sitio}/" if LANG == "es" else f"{base}/") else [])
     titulo = T("Cuenta regresiva: cuándo es y cuántos días faltan para Navidad, el Día del Padre y más",
-               "Countdown: how many days until Christmas, Thanksgiving, Mother’s Day and more")
+               f"How Many Days Until? Countdowns to Christmas and Every Holiday {hoy_general.year}-{hoy_general.year + 1}")
+    sig_txt = ", ".join(pg["corto"] for pg in proximas[:3])
     desc = T(f"Días que faltan para {primero['corto']} y las próximas fechas, calculados cada día.",
-             f"Days until {primero['corto']} and the next dates, recalculated every day.")
+             f"Live countdowns: days until {sig_txt} and every holiday ahead, plus stat holidays and benefit pay dates. Updated daily.")
     (salida / "index.html").write_text(pagina(ctx, tema, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, None, extra_head=alterno), encoding="utf-8")
     urls.insert(0, [f"{base}/", hoy_general.isoformat()])
 
