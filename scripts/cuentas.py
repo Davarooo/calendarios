@@ -3810,6 +3810,27 @@ RAMADAN = {
 TEMA_RAMADAN = {"fondo": "#0F2E2A", "texto": "#F3EEDF", "suave": "#B5C9C2", "acento": "#E8B95A", "suelo": "#173F39", "fuente": "serif"}
 
 
+def _ramadan_decor():
+    """Cielo nocturno: estrellas fijas (semilla fija, mismo HTML en cada build), media luna y farol."""
+    import random
+    rnd = random.Random(1448)
+    pts = [(rnd.uniform(0, 1440), rnd.uniform(0, 620)) for _ in range(160)]
+    pts = [(x, y) for x, y in pts if not (x < 900 and y > 170)][:90]  # sin estrellas detrás del texto de la cuenta atrás
+    est = "".join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice((0.7, 0.9, 1.1, 1.4, 1.8))}" opacity="{rnd.uniform(0.35, 0.95):.2f}"/>' for x, y in pts)
+    brillo = "".join(f'<path d="M{x} {y - 7}L{x + 1.6} {y - 1.6}L{x + 7} {y}L{x + 1.6} {y + 1.6}L{x} {y + 7}L{x - 1.6} {y + 1.6}L{x - 7} {y}L{x - 1.6} {y - 1.6}Z"/>'
+                     for x, y in ((180, 90), (620, 60), (980, 210), (1320, 120), (1060, 470), (1180, 420)))
+    cielo = (f'<div class="rm-cielo" aria-hidden="true"><svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMin slice"><g fill="#FFF6DA">{est}</g>'
+             f'<g fill="#E8B95A" opacity=".85">{brillo}</g></svg></div>')
+    luna = ('<div class="rm-luna" aria-hidden="true"><svg viewBox="0 0 220 260"><defs><mask id="rm-m"><rect width="220" height="260" fill="#fff"/>'
+            '<circle cx="138" cy="96" r="78" fill="#000"/></mask><radialGradient id="rm-g" cx=".4" cy=".4"><stop offset="0" stop-color="#FFF3C4"/>'
+            '<stop offset="1" stop-color="#E8B95A"/></radialGradient></defs><circle cx="104" cy="116" r="86" fill="url(#rm-g)" mask="url(#rm-m)"/>'
+            '<path d="M176 150l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z" fill="#FFF3C4"/>'
+            '<g transform="translate(150 182)"><path d="M0 0v18" stroke="#E8B95A" stroke-width="1.5"/><path d="M-9 18h18l-3 6h-12z" fill="#E8B95A"/>'
+            '<path d="M-10 24h20l-3 30h-14z" fill="#2A5A50" stroke="#E8B95A" stroke-width="2"/><ellipse cx="0" cy="39" rx="4.5" ry="8" fill="#FFD98A"/>'
+            '<path d="M-7 54h14l-2 5h-10z" fill="#E8B95A"/></g></svg></div>')
+    return cielo, luna
+
+
 def generar_ramadan(cfg, args, salida_raiz):
     set_idioma("en")
     sys.path.insert(0, str(RAIZ / "scripts"))
@@ -3856,7 +3877,8 @@ def generar_ramadan(cfg, args, salida_raiz):
     hitos = hitos_html([("Ramadan begins", ini), ("Laylat al-Qadr (27th night, evening)", q27), ("Eid al-Fitr (expected)", eid)], hoy)
     aviso = ('<p class="rm-aviso"><b>Expected dates.</b> The Islamic month begins when the new crescent moon is seen after sunset. '
              'Your mosque or national authority confirms the date on the evening before, so it can move by one day.</p>')
-    hero = heroe(h1, dias, respuesta, hitos + aviso, f"{base}/ramadan-{y}.ics")
+    cielo, luna = _ramadan_decor()
+    hero = heroe(h1, dias, respuesta, hitos + aviso, f"{base}/ramadan-{y}.ics", luna)
 
     filas = [
         ("Crescent watch for Ramadan", f"Evening of {corta(vispera - timedelta(days=1))} or {corta(vispera)}", "If the crescent is not seen, Sha'ban completes 30 days"),
@@ -3901,10 +3923,16 @@ def generar_ramadan(cfg, args, salida_raiz):
     miga = [(L["marca_inicio"], f"{u['en_base']}/"), (f"Ramadan {y}", f"{base}/")]
     pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
                   "dateModified": hoy.isoformat(), "description": desc}
-    estilo = ('<style>.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td{white-space:normal}.ln-nota{margin-top:8px;font-size:14px;color:var(--suave)}'
+    estilo = ('<style>body{background:linear-gradient(180deg,#081B2E 0,#0F2E2A 560px,#0F2E2A 100%)}'
+              '.rm-cielo{position:absolute;top:0;left:0;right:0;height:620px;overflow:hidden;pointer-events:none;z-index:0}.rm-cielo svg{width:100%;height:100%}'
+              '.rm-luna{flex:0 0 230px;margin-top:8px}.rm-luna svg{width:230px;height:272px;filter:drop-shadow(0 0 30px rgba(232,185,90,.35))}'
+              '.heroe .hitos li{background:#15403A;border-color:rgba(232,185,90,.45)}'
+              '.papel{border-top:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2728%27 height=%2714%27%3E%3Crect width=%2728%27 height=%2714%27 fill=%27%230F2E2A%27/%3E%3Cpath d=%27M14 1l3 3h4v4l3 3-3 3h-4l-3 3-3-3H7v-4l-3-3 3-3V4h4z%27 fill=%27%23E8B95A%27 opacity=%27.8%27/%3E%3C/svg%3E") 14 round}'
+              '@media (max-width:899px){.rm-luna{flex-basis:auto;position:absolute;top:22px;right:10px;margin:0}.rm-luna svg{width:64px;height:76px}}'
+              '.ssa-tabla{padding-top:48px}.ssa-tabla .ca-t{width:100%}.ssa-tabla td{white-space:normal}.ln-nota{margin-top:8px;font-size:14px;color:var(--suave)}'
               '.rm-aviso{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--acento);font-size:15px;line-height:1.45;color:var(--suave);max-width:640px}.rm-aviso b{color:var(--texto)}'
               '@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>')
-    (salida / "index.html").write_text(pagina(ctx, TEMA_RAMADAN, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
+    (salida / "index.html").write_text(pagina(ctx, TEMA_RAMADAN, titulo, desc, f"{base}/", {"cielo": cielo, "main": main_html}, miga, faq,
                                               objetivo, extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
     print(f"Ramadán: 1 página en {slug}")
     return [[f"{base}/", hoy.isoformat()]]
