@@ -232,22 +232,22 @@ def es_mu(d):
 
 def titulo(d):
     if es_mu(d):
-        return f"Calendario laboral {d['anio']} {d['region']}: fiestas locales y festivos"
+        return f"Calendario laboral {d['anio']} {d['region']} (PDF): fiestas locales y festivos"
     if d["clave"] == "ES":
         return f"Calendario laboral {d['anio']} en España: festivos nacionales y por comunidad"
-    return f"Calendario laboral {d['anio']} {d['region']}: festivos y puentes"
+    return f"Calendario laboral {d['anio']} {d['region']} (PDF): festivos y puentes"
 
 
 def meta_desc(d):
     if es_mu(d):
         fx = " y el ".join(fecha_larga(x) for x in d["locales"])
         return (f"{d['region']} tiene {d['total']} festivos en {d['anio']}: {d['comunes_txt']}{',' if d.get('isla') else ''} y sus fiestas locales del "
-                f"{fx}. Calendario para imprimir y puentes.")
+                f"{fx}. Calendario en PDF para imprimir y puentes.")
     if d["clave"] == "ES":
         return (f"Los {d['total']} festivos nacionales comunes de {d['anio']} y los de cada comunidad, "
                 f"con calendario para imprimir en PNG y PDF y calculadora de días laborables.")
     return (f"{d['region']} tiene {d['total']} festivos en {d['anio']} sin contar los locales. "
-            f"Calendario para imprimir, puentes y calculadora de días laborables.")
+            f"Calendario en PDF para imprimir, puentes y calculadora de días laborables.")
 
 
 def texto_respuesta(d):
