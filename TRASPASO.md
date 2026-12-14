@@ -1,6 +1,6 @@
 # Traspaso (14 dic 2026): verificación de Pinterest
 
-- thecalendartoday.com lleva `<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>` en el `<head>` de todas sus páginas (PINTEREST_META en scripts/cuentas.py, solo con --idioma en; PR 12). calendariohoy.com no la lleva. Si Pinterest cambia el código, se edita esa constante.
+- thecalendartoday.com lleva `<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>` en el `<head>` de todas sus páginas (PINTEREST_META en scripts/cuentas.py, solo con --idioma en; PR 12). Desde el PR 13 también calendariohoy.com (PINTEREST_META en scripts/sitio.py, páginas y redirecciones; cuentas.py ya la pone en ambos idiomas). Si Pinterest cambia el código, se editan esas dos constantes.
 
 # Traspaso (13 dic 2026): Ramadán y Eid 2027
 

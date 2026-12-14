@@ -21,3 +21,10 @@ class TestPuentes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPinterest(unittest.TestCase):
+    def test_meta_de_pinterest_en_el_head(self):
+        import sitio
+        doc = sitio.pagina("/estilo.css", "https://ejemplo.test", "Título", "Descripción", "https://ejemplo.test/x/", "<p>hola</p>")
+        self.assertIn('<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>', doc.split("</head>")[0])
