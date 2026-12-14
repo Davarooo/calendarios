@@ -37,12 +37,20 @@ def tipo(marca):
     return "autonómica" if marca == "***" else "nacional"
 
 
+def es_comun(f, base):
+    """Festivo en toda España: lo celebran las 17 comunidades, Ceuta y Melilla.
+
+    Cuenta las fiestas no sustituibles (*) y las sustituibles que ninguna comunidad cambio (**),
+    como Reyes en 2027: en el BOE las dos son fiesta nacional en todas las columnas.
+    """
+    return len(f["marcas"]) == len(base["regiones"]) and set(f["marcas"].values()) <= {"*", "**"}
+
+
 def datos_region(base, clave, cfg, regiones):
     """Ficha de datos de una URL: todo lo que la pagina puede afirmar."""
     anio = base["anio"]
     if clave == "ES":
-        comunes = [f for f in base["fiestas"] if len(f["marcas"]) == len(base["regiones"])
-                   and set(f["marcas"].values()) == {"*"}]
+        comunes = [f for f in base["fiestas"] if es_comun(f, base)]
         fiestas = [{"fecha": f["fecha"], "nombre": f["nombre"], "tipo": "nacional"} for f in comunes]
         meta = {"nombre": "España", "slug": "espana", "vecinos": [r["slug"] for r in regiones.values()]}
     else:
@@ -64,7 +72,7 @@ def datos_region(base, clave, cfg, regiones):
                                 "solo_alli": sorted((f, suyas[f]) for f in set(suyas) - set(mias))})
     totales = {r["slug"]: sum(1 for f in base["fiestas"] if k in f["marcas"]) for k, r in regiones.items()}
     propias_slug = {r["slug"]: [[f["fecha"], f["nombre"]] for f in base["fiestas"] if f["marcas"].get(k) == "***"] for k, r in regiones.items()}
-    totales_es = sum(1 for f in base["fiestas"] if len(f["marcas"]) == len(base["regiones"]) and set(f["marcas"].values()) == {"*"})
+    totales_es = sum(1 for f in base["fiestas"] if es_comun(f, base))
     por_comunidad = {}
     if clave == "ES":
         por_comunidad = {r["nombre"]: [[f["fecha"], f["nombre"]] for f in base["fiestas"] if f["marcas"].get(k) == "***"]
@@ -84,6 +92,7 @@ def datos_region(base, clave, cfg, regiones):
         "en_sabado": [f["fecha"] for f in fiestas if date.fromisoformat(f["fecha"]).weekday() == 5],
         "meses": meses, "laborables_anio": sum(m["laborables"] for m in meses),
         "puentes": puentes, "nota": extras, "fuente": fuente,
+        "con_islas": [regiones[k]["nombre"] for k, n in (base.get("notas") or {}).items() if n.get("islas") and k in regiones],
         "diferencias": diferencias, "por_comunidad": por_comunidad, "totales": totales, "totales_es": totales_es, "propias_slug": propias_slug,
         "sitio": cfg["sitio"], "assets": cfg["assets"],
     }
@@ -459,6 +468,10 @@ def faq(d):
     sab = d["en_sabado"]
     qs = [
         (f"¿Cuántos festivos hay en {reg} en {a}?",
+         (f"{d['total']} comunes a toda España. Con las fiestas propias de cada comunidad suman entre {min(d['totales'].values())} "
+          f"y {max(d['totales'].values())}" + "".join(f" ({r}, además, una fiesta insular en cada isla)" for r in d["con_islas"])
+          + f", más {d['locales_por_municipio']} fiestas locales que fija cada municipio.")
+         if d["clave"] == "ES" else
          f"{d['total']} entre nacionales y autonómicos, más {d['locales_por_municipio']} fiestas locales que fija cada municipio."),
         (f"¿Cuántos días laborables tiene {a} en {reg}?",
          f"{d['laborables_anio']} días de lunes a viernes, descontados los {d['entre_semana']} festivos que caen entre semana. Resta además los locales de tu municipio."),

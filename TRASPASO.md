@@ -1,3 +1,9 @@
+# Traspaso (14 dic 2026, noche): Reyes 2027 cuenta como festivo común
+
+- El BOE-A-2026-21254 marca el 6 de enero con ** (fiesta nacional que ninguna comunidad sustituyó) en las 19 columnas. La página de España solo contaba las fiestas con * y decía "8 festivos"; ahora son 9 y 254 laborables. Regla en `es_comun()` de scripts/generar.py: festivo en las 19 regiones con * o **. Pruebas en tests/test_generar.py (TestFestivosComunes).
+- Cambian al publicar: portada (cifra, meta description, FAQ, laborables, meses), PNG/PDF de España y la tarjeta "Toda España" de las 19 páginas de comunidad. Publicar con publicar-sitio.yml y cantidad 0.
+- Kit de Pinterest de calendariohoy en los archivos del proyecto (/pinterest/).
+
 # Traspaso (14 dic 2026): verificación de Pinterest
 
 - thecalendartoday.com lleva `<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>` en el `<head>` de todas sus páginas (PINTEREST_META en scripts/cuentas.py, solo con --idioma en; PR 12). Desde el PR 13 también calendariohoy.com (PINTEREST_META en scripts/sitio.py, páginas y redirecciones; cuentas.py ya la pone en ambos idiomas). Si Pinterest cambia el código, se editan esas dos constantes.
