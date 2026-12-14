@@ -28,3 +28,33 @@ class TestPinterest(unittest.TestCase):
         import sitio
         doc = sitio.pagina("/estilo.css", "https://ejemplo.test", "Título", "Descripción", "https://ejemplo.test/x/", "<p>hola</p>")
         self.assertIn('<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>', doc.split("</head>")[0])
+
+
+class TestFestivosComunes(unittest.TestCase):
+    """Festivos de toda España: los que el BOE marca en las 19 columnas, con * o con ** (Reyes 2027)."""
+
+    def setUp(self):
+        import json
+        raiz = Path(__file__).resolve().parent.parent
+        self.base = json.loads((raiz / "data/es/festivos-2027.json").read_text())
+        self.cfg = json.loads((raiz / "config.json").read_text())
+
+    def test_2027_tiene_9_comunes_con_reyes(self):
+        comunes = [f["fecha"] for f in self.base["fiestas"] if g.es_comun(f, self.base)]
+        self.assertEqual(comunes, ["2027-01-01", "2027-01-06", "2027-03-26", "2027-05-01", "2027-10-12",
+                                   "2027-11-01", "2027-12-06", "2027-12-08", "2027-12-25"])
+
+    def test_jueves_santo_no_es_comun(self):
+        jueves = next(f for f in self.base["fiestas"] if f["fecha"] == "2027-03-25")
+        self.assertFalse(g.es_comun(jueves, self.base))  # no lo tienen Cataluña ni la Comunitat Valenciana
+
+    def test_pagina_espana_cuenta_reyes_y_254_laborables(self):
+        import json
+        raiz = Path(__file__).resolve().parent.parent
+        regiones = json.loads((raiz / "data/es/regiones.json").read_text(encoding="utf-8"))
+        d = g.datos_region(self.base, "ES", self.cfg, regiones)
+        self.assertEqual(d["total"], 9)
+        self.assertEqual(d["totales_es"], 9)
+        self.assertIn("2027-01-06", [f["fecha"] for f in d["fiestas"]])
+        self.assertEqual(d["laborables_anio"], 254)
+        self.assertEqual(d["con_islas"], ["Canarias"])
