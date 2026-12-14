@@ -83,6 +83,7 @@ class TestGenerador(unittest.TestCase):
             datos = json.loads((tmp / "datos.json").read_text(encoding="utf-8"))
             self.assertEqual(datos["eventos"]["navidad"]["fecha"], "2026-12-25")
             self.assertTrue((tmp / "contador.js").exists())
+            self.assertNotIn("p:domain_verify", nav)  # Pinterest solo en thecalendartoday.com
             self.assertIn('class="calendariohoy-contador"', (tmp / "insertar/index.html").read_text(encoding="utf-8"))
 
     def test_ingles(self):
@@ -108,6 +109,13 @@ class TestGenerador(unittest.TestCase):
             for slug in ("about", "privacy", "contact"):
                 self.assertTrue((en / slug / "index.html").exists())
             self.assertEqual((en / "CNAME").read_text(encoding="utf-8").strip(), "thecalendartoday.test")
+            # Verificación de Pinterest en el <head> de todas las páginas en inglés
+            meta_p = '<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>'
+            htmls = list(en.rglob("index.html"))
+            self.assertTrue(htmls)
+            for h in htmls:
+                cab = h.read_text(encoding="utf-8").split("</head>")[0]
+                self.assertIn(meta_p, cab, h)
 
 
 class TestFechasNuevas(unittest.TestCase):
