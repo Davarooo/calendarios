@@ -1,3 +1,7 @@
+# Traspaso (14 dic 2026): verificación de Pinterest
+
+- thecalendartoday.com lleva `<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>` en el `<head>` de todas sus páginas (PINTEREST_META en scripts/cuentas.py, solo con --idioma en; PR 12). calendariohoy.com no la lleva. Si Pinterest cambia el código, se edita esa constante.
+
 # Traspaso (13 dic 2026): Ramadán y Eid 2027
 
 - Nueva página thecalendartoday.com/ramadan/ (generar_ramadan en scripts/cuentas.py, PR 10). Datos en el dict RAMADAN: Ramadán 8 feb 2027, Eid 9 mar (10 mar si no se ve la luna). Previsión del Centro Internacional de Astronomía de los EAU (Khaleej Times) + conjunciones USNO de data/luna/usno-fases-2027.txt.
