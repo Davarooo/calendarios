@@ -1,3 +1,12 @@
+# Traspaso (15 dic 2026): calendarios imprimibles en thecalendartoday.com (Google Imágenes)
+
+- Motivo: en GSC (tipo Imagen, 28 días) calendariohoy sacó 74 clics y 10,1 mil impresiones, todo en páginas laborales con PNG+PDF; TCT tenía 0 imágenes y 0 impresiones en Imágenes.
+- scripts/imprimible_en.py dibuja una hoja carta (1275x1650, PNG + PDF) por página-lista: 10 estados, federales EE. UU., 14 de Canadá (13 + federal), 3 naciones del Reino Unido y luna llena (29). Estilo por familia (us/ca/uk/luna) con los colores de cada TEMA_*; el Reino Unido empieza la semana en lunes.
+- Año de la hoja: anio_imprimible() = el siguiente desde octubre. Luna: y_tabla. Los archivos van en la carpeta de cada página (/us-state-holidays/ohio/ohio-state-holidays-2027-calendar.png).
+- Cada página: figura con img (alt con el número de días), enlace al PDF, og:image, primaryImageOfPage ImageObject en el WebPage y image:image en el sitemap (IMP.IMAGENES).
+- Salida determinista (PDF con fechas fijas): test_hojas_imprimibles construye dos veces y compara bytes. El build en inglés tarda ~17 s.
+- Medir: GSC de TCT, tipo de búsqueda Imagen, a partir de 2-3 semanas tras publicar.
+
 # Traspaso (14 dic 2026, noche): Reyes 2027 cuenta como festivo común
 
 - El BOE-A-2026-21254 marca el 6 de enero con ** (fiesta nacional que ninguna comunidad sustituyó) en las 19 columnas. La página de España solo contaba las fiestas con * y decía "8 festivos"; ahora son 9 y 254 laborables. Regla en `es_comun()` de scripts/generar.py: festivo en las 19 regiones con * o **. Pruebas en tests/test_generar.py (TestFestivosComunes).

@@ -159,6 +159,41 @@ class TestInglesDominioPropio(unittest.TestCase):
                             "--sitio", "https://calendariohoy.test", "--sitio-en", "https://thecalendartoday.test", "--salida", str(en)],
                            check=True, capture_output=True)
 
+    def test_hojas_imprimibles(self):
+        """Dic 2026: cada página-lista lleva su calendario 2027 en PNG y PDF, con alt, og:image, ImageObject y sitemap de imágenes."""
+        import hashlib
+        import re
+        from PIL import Image
+        paginas = (["us-federal-holidays", "full-moon-calendar"]
+                   + [f"us-state-holidays/{e['slug']}" for e in json.loads((RAIZ / "data/cuentas/en/estados-us.json").read_text())["estados"]]
+                   + [f"statutory-holidays/{j['slug']}" for j in json.loads((RAIZ / "data/cuentas/en/canada.json").read_text())["jurisdicciones"]]
+                   + [f"uk-bank-holidays/{n}" for n in ("england-and-wales", "scotland", "northern-ireland")])
+        with tempfile.TemporaryDirectory() as raiz:
+            huellas = []
+            for k in range(2):
+                en = Path(raiz) / f"en{k}"
+                subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--idioma", "en", "--hoy", "2026-12-15",
+                                "--sitio-en", "https://thecalendartoday.test", "--salida", str(en)], check=True, capture_output=True)
+                huellas.append({p.relative_to(en).as_posix(): hashlib.sha1(p.read_bytes()).hexdigest() for p in en.rglob("*-calendar*.p*")})
+            self.assertEqual(huellas[0], huellas[1], "misma entrada, mismos bytes: si no, git sube imágenes nuevas cada día")
+            mapa = (en / "sitemap.xml").read_text(encoding="utf-8")
+            for pg in paginas:
+                html_ = (en / pg / "index.html").read_text(encoding="utf-8")
+                img = re.search(r'<img src="(https://thecalendartoday.test/[^"]+-2027(?:-calendar)?\.png)" alt="([^"]{40,})"', html_)
+                self.assertIsNotNone(img, pg)
+                nombre = img.group(1).rsplit("/", 1)[1]
+                self.assertIn("2027", img.group(2), pg)
+                png = en / pg / nombre
+                self.assertEqual(Image.open(png).size, (1275, 1650), pg)
+                self.assertTrue(png.with_suffix(".pdf").exists(), pg)
+                self.assertIn(f'<meta property="og:image" content="{img.group(1)}">', html_)
+                self.assertIn('"primaryImageOfPage": {"@type": "ImageObject"', html_)
+                self.assertIn(f"<image:loc>{img.group(1)}</image:loc>", mapa)
+            fed = (en / "us-federal-holidays/index.html").read_text(encoding="utf-8")
+            self.assertIn("with the 12 federal days off marked", fed)  # 11 + viernes 31 dic 2027 (Año Nuevo 2028 cae en sábado)
+            ont = (en / "statutory-holidays/ontario/index.html").read_text(encoding="utf-8")
+            self.assertIn("with all 9 stat holidays marked", ont)
+
     def test_no_borra_carpeta_ajena(self):
         with tempfile.TemporaryDirectory() as raiz:
             (Path(raiz) / "importante.txt").write_text("no borrar")

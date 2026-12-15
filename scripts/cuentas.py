@@ -450,6 +450,21 @@ def buscador_anio_html(regla, nombre, en_pais, anio, uk=False):
 META_MAX = 158
 
 
+import imprimible_en as IMP  # noqa: E402  hojas PNG/PDF imprimibles del sitio en inglés (dic 2026)
+
+
+def anio_imprimible(hoy):
+    """Año de la hoja imprimible: el siguiente desde octubre (es cuando se busca 'X 2027 printable')."""
+    return hoy.year + 1 if hoy.month >= 10 else hoy.year
+
+
+def con_imagen(pagina_web, objeto):
+    """Añade la hoja imprimible al WebPage del schema."""
+    pagina_web["primaryImageOfPage"] = objeto
+    pagina_web["image"] = objeto
+    return pagina_web
+
+
 def recortar_meta(desc, maximo=META_MAX):
     """Deja la meta description en frases completas que quepan en el snippet (~155-160 car.).
     Quita frases del final; si lo que queda es corto (<100), corta por palabra con puntos suspensivos."""
@@ -1527,6 +1542,16 @@ def generar_canada(cfg, args, salida_raiz):
                              f'</td><td>{esc(fecha_txt(f, fa))}</td></tr>')
             tablas += (f'<section class="ca-anio"><h2>{esc("Federal" if es_fed else j["nombre"])} statutory holidays {y}</h2>'
                        f'<table class="ca-t"><thead><tr><th>Holiday</th><th>Date</th></tr></thead><tbody>{"".join(filas)}</tbody></table></section>')
+        y_img = anio_imprimible(hoy) if anio_imprimible(hoy) in anios else anios[-1]
+        marcas = [{"fecha": f, "nombre": nombre + (f" (or {L['meses'][fa.month - 1][:3]} {fa.day})" if fa else "")} for nombre, f, fa, fid in fechas_j(j, y_img)]
+        nombre_img = f"canada-federal-statutory-holidays-{y_img}-calendar" if es_fed else f"{j['slug']}-statutory-holidays-{y_img}-calendar"
+        lugar_img = "Canada, federal" if es_fed else j["nombre"]
+        fig, head_img, obj_img = IMP.hoja(
+            destino, url_j(j), nombre_img, familia="ca", anio=y_img, etiqueta="Statutory holidays", lugar=lugar_img,
+            marcas=marcas, cifra=len(marcas), cifra_txt="stat holidays", fuente=f"Based on {_ca_ley(j)}.",
+            alt=f"{lugar_img} statutory holidays {y_img} calendar to print, with all {len(marcas)} stat holidays marked",
+            titulo_fig=f"Printable {lugar_img} statutory holidays {y_img} calendar")
+        tablas += fig
         hasta = hoy + timedelta(days=365)
         fest_f = [(r[0], r[1]) for y in (hoy.year, hoy.year + 1) for r in fechas_j(j, y)]
         puentes = _ca_puentes(fest_f, hoy, hasta)
@@ -1579,10 +1604,10 @@ def generar_canada(cfg, args, salida_raiz):
                      f'<section><h2>Other provinces and territories</h2>{otras}</section></div></div></div>')
         miga = [inicio, ("Canada statutory holidays", f"{base}/"), (nom if not es_fed else "Federal", url_j(j))]
         desc = f"{sig}. {respuesta} Full list with dates, long weekends, what is not a stat holiday, and a calendar file."
-        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url_j(j), "inLanguage": "en",
-                      "dateModified": hoy.isoformat(), "description": desc}
+        pagina_web = con_imagen({"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url_j(j), "inLanguage": "en",
+                                 "dateModified": hoy.isoformat(), "description": desc}, obj_img)
         (destino / "index.html").write_text(pagina(ctx, TEMA_CA, titulo, desc, url_j(j), {"cielo": "", "main": main_html}, miga, faq,
-                                                   prox[1], extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+                                                   prox[1], extra_head=CSS_CA + head_img, pagina_web=pagina_web), encoding="utf-8")
         urls.append([url_j(j), hoy_general.isoformat()])
 
     # Portada: Canadá entero
@@ -1770,6 +1795,16 @@ def generar_us(cfg, args, salida_raiz):
                f'but <b>Federal Reserve banks stay open</b> that Friday and the <b>Postal Service delivers mail as normal</b>. '
                + (f"In these dates that happens with {esc(sab_txt)}. " if sabados else "")
                + 'When a holiday falls on a Sunday, federal offices and Federal Reserve banks close on the Monday after.</p></section>')
+    y_img = anio_imprimible(hoy) if anio_imprimible(hoy) in anios else anios[-1]
+    marcas = [{"fecha": x[3], "nombre": x[0] + (f" {x[2].year}" if x[2].year != y_img else "") + (" (observed)" if x[3] != x[2] else ""), "real": x[2]}
+              for y in (y_img, y_img + 1) for x in lista(y) if x[3].year == y_img]
+    fig, head_img, obj_img = IMP.hoja(
+        salida, f"{base}/", f"us-federal-holidays-{y_img}-calendar", familia="us", anio=y_img, etiqueta="Federal holidays", lugar="United States",
+        marcas=marcas, cifra=len(marcas), cifra_txt="days off", fuente="Days off for federal employees. Based on 5 U.S.C. 6103 and the OPM schedule.",
+        notas="Ringed dates: the holiday itself, when the day off moves to Friday or Monday." if any(m_["real"] != m_["fecha"] for m_ in marcas) else None,
+        alt=f"US federal holidays {y_img} calendar to print, with the {len(marcas)} federal days off marked",
+        titulo_fig=f"Printable US federal holidays {y_img} calendar")
+    tablas += fig
     hasta = hoy + timedelta(days=365)
     puentes = _ca_puentes([(x[0], x[3]) for x in todas], hoy, hasta)
     filas_p = "".join(f'<tr><td>{esc(nm)}<small>{esc(corta(a))} to {esc(corta(b))}</small></td><td>{tot} days</td>'
@@ -1816,10 +1851,10 @@ def generar_us(cfg, args, salida_raiz):
     inicio = (L["marca_inicio"], f"{u['en_base']}/")
     miga = [inicio, ("US federal holidays", f"{base}/")]
     desc = f"Next: {sig}, {larga(prox[3])}. All 11 US federal holidays for {anios_txt} with the days off when they fall on a weekend, long weekends and a calendar file."
-    pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
-                  "dateModified": hoy.isoformat(), "description": desc}
+    pagina_web = con_imagen({"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-US",
+                             "dateModified": hoy.isoformat(), "description": desc}, obj_img)
     (salida / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
-                                              prox[3], extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+                                              prox[3], extra_head=CSS_CA + head_img, pagina_web=pagina_web), encoding="utf-8")
     print("US: 1 página en us-federal-holidays")
     return [[f"{base}/", hoy.isoformat()]]
 
@@ -2325,6 +2360,15 @@ def generar_estados(cfg, args, salida_raiz):
             return (f'<section class="ca-anio"><h2>{e["nombre"]} state holidays {y}</h2><table class="ca-t est-t"><thead><tr><th>Holiday</th><th>Date</th>'
                     f'<th>State offices</th></tr></thead><tbody>{"".join(fs)}</tbody></table></section>')
         tablas = tabla(anio)
+        marcas = [{"fecha": x["cierre"], "nombre": x["n"], "real": x["f"]} for x in cierres if x["cierre"].year == anio]
+        movidos = any(m_["real"] != m_["fecha"] for m_ in marcas)
+        fig, head_img, obj_img = IMP.hoja(
+            dir_e, url, f"{e['slug']}-state-holidays-{anio}-calendar", familia="us", anio=anio, etiqueta="State holidays", lugar=e["nombre"],
+            marcas=marcas, cifra=len(marcas), cifra_txt="days off", fuente=f"Days state offices close. Based on {e['ley']}.",
+            notas="Ringed dates: the holiday itself, when the day off moves to another day." if movidos else None,
+            alt=f"{e['nombre']} state holidays {anio} calendar to print, with the {len(marcas)} days state offices close marked",
+            titulo_fig=f"Printable {e['nombre']} state holidays {anio} calendar")
+        tablas += fig
         reglas_html = (f'<section><h2>Rules in {e["nombre"]}</h2><p>{esc(e["regla_txt"])}</p><p style="margin-top:10px">{esc(e["opcionales"])}</p>'
                        + (f'<p style="margin-top:10px">{esc(e["nota_fiscal"])}</p>' if e.get("nota_fiscal") else "")
                        + '<p style="margin-top:10px">These are the days state government offices close. Private employers in the United States do not have to give paid holidays, '
@@ -2346,9 +2390,9 @@ def generar_estados(cfg, args, salida_raiz):
         miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/"), (e["nombre"], url)]
         desc = (f"{e['nombre']} state offices close on {len(cierres)} days in {anio}. Next: {prox['n']}, {larga(prox['cierre'])}. "
                 "Full list with weekend rules and the days that differ from federal holidays.")
-        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url, "inLanguage": "en-US", "dateModified": hoy.isoformat(), "description": desc}
+        pagina_web = con_imagen({"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url, "inLanguage": "en-US", "dateModified": hoy.isoformat(), "description": desc}, obj_img)
         (dir_e / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, url, {"cielo": "", "main": main_html}, miga, faq,
-                                                 prox["cierre"], extra_head=CSS_CA + estilo, pagina_web=pagina_web), encoding="utf-8")
+                                                 prox["cierre"], extra_head=CSS_CA + estilo + head_img, pagina_web=pagina_web), encoding="utf-8")
         salidas.append([url, hoy.isoformat()])
         resumen.append((e, len(cierres), propios, prox))
     # Índice
@@ -3507,6 +3551,14 @@ def generar_uk(cfg, args, salida_raiz):
                             for nm, f in por_anio[y])
             tablas += (f'<section class="ca-anio"><h2>Bank holidays {esc(n["en"])} {y}</h2><table class="ca-t"><thead><tr><th>Bank holiday</th><th>Date</th></tr></thead>'
                        f'<tbody>{filas}</tbody></table></section>')
+        y_img = anio_imprimible(hoy) if anio_imprimible(hoy) in anios else anios[-1]
+        marcas = [{"fecha": f, "nombre": nm} for nm, f in por_anio[y_img]]
+        fig, head_img, obj_img = IMP.hoja(
+            destino, url_n(n), f"bank-holidays-{n['slug']}-{y_img}-calendar", familia="uk", anio=y_img, etiqueta="Bank holidays", lugar=n["nombre"],
+            marcas=marcas, cifra=len(marcas), cifra_txt="bank holidays", fuente="Source: GOV.UK bank holidays data (Open Government Licence).",
+            alt=f"Bank holidays {n['en']} {y_img} calendar to print, with all {len(marcas)} bank holidays marked",
+            titulo_fig=f"Printable bank holidays calendar {y_img}, {n['nombre']}")
+        tablas += fig
         hasta = hoy + timedelta(days=365)
         puentes = _ca_puentes([(nm, f) for nm, f, _ in evs], hoy, hasta)
         filas_p = "".join(f'<tr><td>{esc(nm)}<small>{esc(corta(a))} to {esc(corta(b))}</small></td><td>{tot} days</td>'
@@ -3541,10 +3593,10 @@ def generar_uk(cfg, args, salida_raiz):
                      f'<section><h2>Other UK nations</h2>{otras}</section></div></div></div>')
         miga = [inicio, ("UK bank holidays", f"{base}/"), (n["nombre"], url_n(n))]
         desc = f"Next: {prox[0]}, {_uk_larga(prox[1])}. {respuesta} Full list, substitute days, long weekends and a calendar file."
-        pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url_n(n), "inLanguage": "en-GB",
-                      "dateModified": hoy.isoformat(), "description": desc}
+        pagina_web = con_imagen({"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url_n(n), "inLanguage": "en-GB",
+                                 "dateModified": hoy.isoformat(), "description": desc}, obj_img)
         (destino / "index.html").write_text(pagina(ctx, TEMA_UK, titulo, desc, url_n(n), {"cielo": "", "main": main_html}, miga, faq,
-                                                   prox[1], extra_head=CSS_CA, pagina_web=pagina_web), encoding="utf-8")
+                                                   prox[1], extra_head=CSS_CA + head_img, pagina_web=pagina_web), encoding="utf-8")
         urls.append([url_n(n), hoy.isoformat()])
 
     # Portada: Reino Unido entero
@@ -3762,6 +3814,15 @@ def generar_luna_en(cfg, args, salida_raiz):
             "Yes. The Moon is more than 97% lit for about a day on each side of full moon, so it looks full to the eye on the nights around the exact date.")]
     anios = sorted({d.astimezone(ET).year for d in filas_ll})
     calc = [y for y in anios if origen.get(y) != "usno"]
+    marcas = [{"fecha": d.astimezone(ET).date(), "nombre": f"{nombres[d]}, {hora(d, ET)} ET"} for d in del_anio]
+    fig, head_img, obj_img = IMP.hoja(
+        salida, f"{base}/", f"full-moon-calendar-{y_tabla}", familia="luna", anio=y_tabla, etiqueta="Full moon calendar", lugar="Dates and times in Eastern Time",
+        marcas=marcas, cifra=len(marcas), cifra_txt="full moons",
+        fuente=("Source: US Naval Observatory moon phases." if origen.get(y_tabla) == "usno" else "Calculated with Meeus’ astronomical algorithms."),
+        notas="Late-evening full moons fall on the next day in the UK and Europe.",
+        alt=f"Full moon calendar {y_tabla} to print, with the {len(marcas)} full moons, their names and times marked",
+        titulo_fig=f"Printable full moon calendar {y_tabla}")
+    tabla += fig
     fuentes = "".join(f'<li><a href="https://aa.usno.navy.mil/api/moon/phases/year?year={y}" rel="nofollow noopener">US Naval Observatory: moon phases {y}</a></li>' for y in anios if origen.get(y) == "usno")
     fuentes += ('<li><a href="https://science.nasa.gov/moon/moon-phases/" rel="nofollow noopener">NASA: Moon phases</a></li>'
                 '<li><a href="https://www.almanac.com/full-moon-names" rel="nofollow noopener">The Old Farmer’s Almanac: full moon names</a></li>')
@@ -3794,7 +3855,7 @@ def generar_luna_en(cfg, args, salida_raiz):
               '.ln-mes li.d{min-height:70px;padding:4px 1px}.ln-mes li.d svg{width:24px;height:24px}.ln-mes li.d em{font-size:.6rem}}'
               '@media (max-width:640px){.ssa-tabla td,.ssa-tabla th{padding:8px 5px;font-size:12.5px}}</style>')
     (salida / "index.html").write_text(pagina(ctx, TEMA_LUNA, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq,
-                                              f0, extra_head=CSS_CA + estilo, pagina_web=pagina_web).replace("</body>", LN.JS_ALMANAQUE + "</body>", 1), encoding="utf-8")
+                                              f0, extra_head=CSS_CA + estilo + head_img, pagina_web=con_imagen(pagina_web, obj_img)).replace("</body>", LN.JS_ALMANAQUE + "</body>", 1), encoding="utf-8")
     print(f"Luna llena: 1 página en {slug}")
     return [[f"{base}/", hoy.isoformat()]]
 
@@ -3958,9 +4019,10 @@ def sitio_propio_en(raiz, u, urls, cfg):
     if not dominio.startswith(("localhost", "127.0.0.1")):
         (raiz / "CNAME").write_text(dominio + "\n", encoding="utf-8")
     (raiz / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {u['sitio_en']}/sitemap.xml\n", encoding="utf-8")
-    filas = "".join(f"<url><loc>{esc(x)}</loc><lastmod>{m}</lastmod></url>" for x, m in urls)
+    filas = "".join(f"<url><loc>{esc(x)}</loc><lastmod>{m}</lastmod>{IMP.sitemap_imagen(x)}</url>" for x, m in urls)
     (raiz / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{filas}</urlset>\n', encoding="utf-8")
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+                                      f'{filas}</urlset>\n', encoding="utf-8")
     if cfg.get("adsense_pub"):
         (raiz / "ads.txt").write_text(f"google.com, {cfg['adsense_pub']}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (raiz / ".nojekyll").write_text("", encoding="utf-8")
