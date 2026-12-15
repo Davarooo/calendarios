@@ -516,7 +516,7 @@ def pagina(ctx, tema, titulo, desc, canonical, cuerpo, miga, faq, fecha=None, pa
     return _gramatica(f"""<!DOCTYPE html>
 <html lang="{L['html_lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">{ADSENSE_META}{PINTEREST_META}<link rel="preload" href="{ctx['assets']}/fuentes/firasans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="{ctx['assets']}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{ctx['assets']}/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="{ctx['assets']}/apple-touch-icon.png">
+<link rel="canonical" href="{canonical}"><meta name="theme-color" content="{tema['fondo']}">{ADSENSE_META}{PINTEREST_META}<link rel="preload" href="{ctx['assets']}/fuentes/firasans-400.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="{ctx['assets']}/favicon.svg" type="image/svg+xml"><link rel="icon" href="{ctx['assets']}/favicon-48.png" sizes="48x48"><link rel="icon" href="{ctx['assets']}/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="{ctx['assets']}/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(titulo)}"><meta property="og:url" content="{canonical}">
 {pre}<link rel="stylesheet" href="{css}">{extra_head}{jsonld(miga, faq, pagina_web)}</head>
 <body class="{fuente}" style="{estilo_tema(tema)}"{datos_fecha} data-pais="{pais}">
@@ -4063,11 +4063,11 @@ def main():
     hoja = (PLANT / "cuentas.css").read_text(encoding="utf-8")
     cfg["_css_v"] = hashlib.sha1(hoja.encode()).hexdigest()[:8]
 
-    def recursos(carpeta):
+    def recursos(carpeta, favicon="favicon"):
         (carpeta / "cuentas.css").write_text(hoja, encoding="utf-8")
         shutil.copy(PLANT / "anton.woff2", carpeta / "anton.woff2")
         shutil.copytree(RAIZ / "plantillas/fuentes", carpeta / "fuentes", dirs_exist_ok=True)
-        for f in (RAIZ / "plantillas/favicon").iterdir():
+        for f in (RAIZ / "plantillas" / favicon).iterdir():  # favicon-en = variante roja de thecalendartoday.com
             shutil.copy(f, carpeta / f.name)
         (carpeta / "contador.js").write_text(CONTADOR_JS, encoding="utf-8")
 
@@ -4082,7 +4082,7 @@ def main():
             from fechas import estabilizar  # lastmod y dateModified con la fecha del último cambio real, no la del build
             urls_en = estabilizar(raiz, u["sitio_en"], urls_en, date.fromisoformat(args.hoy) if args.hoy else date.today())
             sitio_propio_en(raiz, u, urls_en, cfg)
-            recursos(raiz)
+            recursos(raiz, "favicon-en")
             print(f"Inglés en su propio dominio ({u['sitio_en']}): {len(urls_en)} páginas en {raiz}")
         else:
             todas += urls_en
