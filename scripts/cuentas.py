@@ -32,6 +32,15 @@ ADSENSE_META = f'<meta name="google-adsense-account" content="ca-{_PUB}">' if _P
 PINTEREST_META = '<meta name="p:domain_verify" content="0340618c513fd910e8429e32921cc6ff"/>'  # verificación en Pinterest (misma cuenta para thecalendartoday.com y calendariohoy.com)
 ADSENSE_JS = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-{_PUB}" crossorigin="anonymous"></script>' if _PUB else ""  # tambien muestra el mensaje de consentimiento de Google
 
+
+def _hoy(args, zona):
+    """Fecha de hoy en una zona. --hoy fija la fecha; --ahora fija el instante (pruebas de zonas horarias)."""
+    if getattr(args, "hoy", None):
+        return date.fromisoformat(args.hoy)
+    if getattr(args, "ahora", None):
+        return datetime.fromisoformat(args.ahora).astimezone(ZoneInfo(zona)).date()
+    return datetime.now(ZoneInfo(zona)).date()
+
 def cf_beacon(token):
     """Cloudflare Web Analytics: sin cookies ni almacenamiento local (dic 2026)."""
     return ("<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
@@ -349,7 +358,7 @@ def tacos_html(items, n=8):
     """Próximas fechas como hojas de taco; 'faltan N días' se recalcula en el navegador."""
     M = L["meses"]
     hojas = "".join(f'<li><a href="{it["url"]}"><i>{M[it["fecha"].month - 1][:3]}</i><b>{it["fecha"].day}</b>'
-                    f'<span>{esc(it["corto"])}</span><em data-f="{it["fecha"].isoformat()}">{dias_txt(it["dias"])}</em></a></li>'
+                    f'<span>{esc(it["corto"])}</span><em data-f="{it["fecha"].isoformat()}">{dias_txt(it.get("dias_ref", it["dias"]))}</em></a></li>'
                     for it in items[:n])
     hoy_t, man_t = T("Es hoy", "Today"), T("Mañana", "Tomorrow")
     js = ("<script>(function(){var a=new Date(),h=new Date(a.getFullYear(),a.getMonth(),a.getDate());"
@@ -544,7 +553,7 @@ def fila(url, titulo, sub, derecha, pais_fila="", actual=False):
 
 
 def lista_proximas(items, actual_url):
-    return lista_html([fila(it["url"], it["corto"], larga(it["fecha"]), dias_txt(it["dias"]), actual=it["url"] == actual_url) for it in items])
+    return lista_html([fila(it["url"], it["corto"], larga(it["fecha"]), dias_txt(it.get("dias_ref", it["dias"])), actual=it["url"] == actual_url) for it in items])
 
 
 def relacionadas_html(ev_id, pais, por_ev, base):
@@ -555,7 +564,7 @@ def relacionadas_html(ev_id, pais, por_ev, base):
         if not pg:
             continue
         sub = (larga(pg["fecha"]) if not pg.get("resumen") else T("Fecha según el país", "Date by country"))
-        der = "" if pg.get("estado") or pg.get("resumen") else dias_txt(pg["dias"])
+        der = "" if pg.get("estado") or pg.get("resumen") else dias_txt(pg.get("dias_ref", pg["dias"]))
         filas.append(fila(pg["url"], pg["corto"], sub, der))
     return f'<section><h2>{T("Fechas relacionadas", "Related dates")}</h2>{lista_html(filas)}</section>' if filas else ""
 
@@ -833,7 +842,12 @@ def generar(lang, cfg, args, salida_raiz):
     salida = salida_raiz if separado else salida_raiz / L["seccion"]
     paises = json.loads((L["datos"] / "paises.json").read_text(encoding="utf-8"))
     eventos = json.loads((L["datos"] / "eventos.json").read_text(encoding="utf-8"))["eventos"]
-    hoy_de = lambda zona: date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo(zona)).date()
+    def hoy_de(zona):
+        if args.hoy:
+            return date.fromisoformat(args.hoy)
+        if getattr(args, "ahora", None):
+            return datetime.fromisoformat(args.ahora).astimezone(ZoneInfo(zona)).date()
+        return datetime.now(ZoneInfo(zona)).date()
     hoy_general = hoy_de(L["zona"])
     ctx = {"sitio": sitio, "base": base, "base_es": base_es, "rutas": u, "assets": u["es_base"] if lang == "es" else u["en_assets"],
            "css_v": cfg["_css_v"], "zonas": {k: v["zonas_js"] for k, v in paises.items()}}
@@ -881,9 +895,12 @@ def generar(lang, cfg, args, salida_raiz):
             fin_pg = fin_para(ev, pg["fecha"]) or pg["fecha"]
             pg["estado"] = "pasado" if fin_pg < hoy else ("curso" if pg["fecha"] < hoy else "")
         pg["dias"] = (pg["fecha"] - hoy).days
+        # En listas que mezclan países, todos cuentan desde el mismo "hoy" (zona del sitio):
+        # así dos fechas iguales (Pancake Day en Reino Unido y Mardi Gras en EE. UU.) muestran los mismos días.
+        pg["dias_ref"] = (pg["fecha"] - hoy_general).days
         pg["hoy"] = hoy
         pg["corto"] = local(ev, p)["corto"] + (f" ({nombre_p(p)})" if p and not pg.get("unico") else "")
-    proximas = sorted([pg for pg in pags if not pg.get("resumen") and not pg.get("estado")], key=lambda x: (x["dias"], x["corto"]))
+    proximas = sorted([pg for pg in pags if not pg.get("resumen") and not pg.get("estado")], key=lambda x: (x["dias_ref"], x["corto"]))
     por_ev = {(pg["ev"]["id"], pg["pais"]): pg for pg in pags}
     por_ev.update({(pg["ev"]["id"], "*"): pg for pg in pags if pg["url"] == f"{base}/{pg['ev']['slug']}/"})  # página principal de cada fecha
 
@@ -912,7 +929,7 @@ def generar(lang, cfg, args, salida_raiz):
             respuesta = T(f"{nombre_cap} {anio} cambia según el país. La fecha más cercana es la de {etiqueta(ev, q1)}, {larga(f1)}.",
                           f"{nombre_cap} {anio} depends on the country. The nearest date is in {nombre_p(q1)}: {larga(f1)}.")
             filas = [fila(f"{base}/{ev['slug']}/{paises[q]['slug']}/", etiqueta(ev, q), larga(fq),
-                          dias_txt((fq - hoy_de(paises[q]["zona"])).days), q) for q, fq in orden]
+                          dias_txt((fq - hoy_general).days), q) for q, fq in orden]
             extra_sec = hitos_html([(etiqueta(ev, q), fq, f"{base}/{ev['slug']}/{paises[q]['slug']}/") for q, fq in orden] +
                                    [(s_.get("corto", s_["nombre"]), proxima(s_["regla"], hoy)) for s_ in secundarias_para(ev, None)], hoy)
             desc = T(f"{nombre_cap} cambia según el país. ", f"{nombre_cap} depends on the country. ") + "; ".join(f"{nombre_p(q)}: {larga(fq)}" for q, fq in orden[:3]) + "."
@@ -1100,7 +1117,7 @@ def generar(lang, cfg, args, salida_raiz):
                f'<link rel="alternate" hreflang="x-default" href="{base_es}/">')
     h1 = T("Cuenta regresiva: cuándo son y cuántos días faltan para las fechas que esperas",
            "Countdowns: when is it and how many days until the dates you’re waiting for")
-    num = T(f'{esc(primero["corto"])} en <b>{dias_txt(primero["dias"])}</b>', f'{esc(primero["corto"])} in <b>{dias_txt(primero["dias"])}</b>')
+    num = T(f'{esc(primero["corto"])} en <b>{dias_txt(primero["dias_ref"])}</b>', f'{esc(primero["corto"])} in <b>{dias_txt(primero["dias_ref"])}</b>')
     intro = T("Cada fecha se calcula con su regla: día fijo, domingo concreto del mes o Pascua. Cuando cambia según el país, tiene una página para cada uno.",
               "Every date is calculated from its rule: a fixed day, a set weekday of the month or Easter. When it differs by country, each country has its own page.")
     main_html = (f'<section class="w heroe con-taco"><div class="heroe-t"><h1>{h1}</h1><p class="num">{num}</p><p class="detalle respuesta">{intro}</p><p class="aviso" id="aviso"></p></div>'
@@ -1424,7 +1441,12 @@ def generar_canada(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy_de = lambda zona: date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo(zona)).date()
+    def hoy_de(zona):
+        if args.hoy:
+            return date.fromisoformat(args.hoy)
+        if getattr(args, "ahora", None):
+            return datetime.fromisoformat(args.ahora).astimezone(ZoneInfo(zona)).date()
+        return datetime.now(ZoneInfo(zona)).date()
     hoy_general = hoy_de("America/Toronto")
     anios = [hoy_general.year, hoy_general.year + 1] if hoy_general.month >= 9 else [hoy_general.year]
     anios_txt = " and ".join(str(a) for a in anios)
@@ -1749,7 +1771,7 @@ def generar_us(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    hoy = _hoy(args, "America/New_York")
     anios = [hoy.year, hoy.year + 1] if hoy.month >= 9 else [hoy.year]
     anios_txt = " and ".join(str(a) for a in anios)
     corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
@@ -1896,7 +1918,7 @@ def generar_ssa(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    hoy = _hoy(args, "America/New_York")
     fest = _us_festivos_obs(hoy.year - 1, hoy.year + 2)
     anios = [hoy.year + 1] if hoy.month >= 10 else [hoy.year]
     ult = anios[-1]
@@ -1995,7 +2017,7 @@ def generar_ca_pagos(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/Toronto")).date()
+    hoy = _hoy(args, "America/Toronto")
     datos = json.loads((L["datos"] / "canada-pagos.json").read_text(encoding="utf-8"))
     progs = [dict(p_, fechas=[date.fromisoformat(x) for x in p_["fechas"]]) for p_ in datos["programas"]]
     ult = max(f.year for p_ in progs for f in p_["fechas"])
@@ -2119,7 +2141,7 @@ def generar_beneficios(cfg, args, salida_raiz):
         if salida.exists():
             shutil.rmtree(salida)
         salida.mkdir(parents=True)
-        hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo(pg["zona"])).date()
+        hoy = _hoy(args, pg["zona"])
         cols = pg["columnas"]
         filas = [(f["mes"], {c_["id"]: _ben_fecha(f["fechas"][c_["id"]]) for c_ in cols if c_["id"] in f["fechas"]}) for f in pg["filas"]]
         futuras = sorted((d, est, c_["nombre"], mes) for mes, fs in filas for c_ in cols if c_["id"] in fs for d, est in [fs[c_["id"]]] if d >= hoy)
@@ -2200,7 +2222,7 @@ def generar_dst(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    hoy = _hoy(args, "America/New_York")
     f_ = lambda k, y: fecha_de(_DST_REGLAS[k], y)
     etiquetas = {"us_ini": "US: clocks go forward", "us_fin": "US: clocks go back", "uk_ini": "UK: clocks go forward", "uk_fin": "UK: clocks go back"}
     cambios = sorted((f_(k, y), k) for y in (hoy.year, hoy.year + 1) for k in _DST_REGLAS if f_(k, y) >= hoy)
@@ -2289,7 +2311,7 @@ def generar_estados(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    hoy = _hoy(args, "America/New_York")
     datos = json.loads((L["datos"] / "estados-us.json").read_text(encoding="utf-8"))
     anio = hoy.year + 1 if hoy.month >= 10 else hoy.year
     corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
@@ -2551,7 +2573,7 @@ def generar_calculadora(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    hoy = _hoy(args, "America/New_York")
     datos = json.loads((L["datos"] / "eventos.json").read_text(encoding="utf-8"))
     eventos = datos["eventos"] if isinstance(datos, dict) else datos
     proximas = []
@@ -2793,7 +2815,7 @@ def generar_hoy(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    hoy = _hoy(args, "America/New_York")
     datos = _hoy_datos(u, hoy)
     M, Dn = L["meses"], L["dias"]
     larga_c = lambda d: f"{Dn[d.weekday()]}, {M[d.month - 1]} {d.day}"
@@ -2975,7 +2997,7 @@ def generar_hoy_es(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": sitio, "base": u["es_base"], "base_es": u["es_base"], "rutas": u, "assets": u["es_base"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/Madrid")).date()
+    hoy = _hoy(args, "Europe/Madrid")
     datos = _hoy_datos_es(sitio, hoy)
     M, Dn = L["meses"], L["dias"]
     larga_c = lambda d: f"{Dn[d.weekday()]} {d.day} de {M[d.month - 1]}"
@@ -3142,7 +3164,7 @@ def generar_habiles_es(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": sitio, "base": u["es_base"], "base_es": u["es_base"], "rutas": u, "assets": u["es_base"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/Madrid")).date()
+    hoy = _hoy(args, "Europe/Madrid")
     datos = _hoy_datos_es(sitio, hoy, atras=400)
     datos = {k: {"c": v["c"], "i": v.get("i", 0), "d": v["d"]} for k, v in datos.items()}
     fin = max(i for v in datos.values() for i in v["d"])[:4] + "-12-31"
@@ -3248,7 +3270,7 @@ def generar_navidad(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("America/New_York")).date()
+    hoy = _hoy(args, "America/New_York")
     y = hoy.year if hoy >= date(hoy.year, 1, 8) else hoy.year - 1
     dias = [date(y, 12, 24) + timedelta(days=k) for k in range(12)]
     datos = _hoy_datos(u, min(hoy, date(y, 12, 23)))
@@ -3375,7 +3397,7 @@ def generar_navidad_es(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": sitio, "base": u["es_base"], "base_es": u["es_base"], "rutas": u, "assets": u["es_base"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/Madrid")).date()
+    hoy = _hoy(args, "Europe/Madrid")
     y = hoy.year if hoy >= date(hoy.year, 1, 8) else hoy.year - 1
     dias = [date(y, 12, 24) + timedelta(days=k) for k in range(14)]
     datos = _hoy_datos_es(sitio, min(hoy, date(y, 12, 23)))
@@ -3514,7 +3536,7 @@ def generar_uk(cfg, args, salida_raiz):
         shutil.rmtree(salida)
     salida.mkdir(parents=True)
     ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
-    hoy = date.fromisoformat(args.hoy) if args.hoy else datetime.now(ZoneInfo("Europe/London")).date()
+    hoy = _hoy(args, "Europe/London")
     inicio = (L["marca_inicio"], f"{u['en_base']}/")
     url_n = lambda n: f"{base}/{n['slug']}/"
     eventos = {n["clave"]: sorted(((_uk_nombre(e), date.fromisoformat(e["date"]), e["title"]) for e in datos[n["clave"]]["events"]), key=lambda r: r[1])
@@ -4043,6 +4065,7 @@ def main():
     ap.add_argument("--forzar", action="store_true", help="generar aunque config.json tenga cuentas_activas=false")
     ap.add_argument("--sitio", help="URL base (vista previa local)")
     ap.add_argument("--hoy", help="AAAA-MM-DD (pruebas)")
+    ap.add_argument("--ahora", help="Instante ISO con zona, p. ej. 2026-12-16T02:00:00+00:00 (pruebas de zonas horarias)")
     ap.add_argument("--salida", default=str(RAIZ / "docs"), help="carpeta raíz del sitio (por defecto docs/)")
     ap.add_argument("--sitio-en", dest="sitio_en", help="dominio propio del inglés (vista previa); por defecto config.json sitio_en")
     ap.add_argument("--idioma", choices=["es", "en"], help="generar solo un idioma (el repositorio del sitio en inglés usa --idioma en)")

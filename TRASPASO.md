@@ -131,3 +131,8 @@ Pendiente:
 - VA: tabla de compensación 10-100% (solo y con cónyuge) de va.gov, vigente desde el 1-dic-2026. Revisar cada diciembre.
 - ODSP ($1,436) y Ontario Works ($733): máximo para una persona sola, de ontario.ca. ODSP se ajusta cada julio.
 - Sin montos todavía: AISH/ADAP (la tabla oficial está en un PDF de manuals.alberta.ca que no se pudo leer) y sueldo militar 2027 (DFAS aún no publica la tabla de enero 2027).
+
+## 16 dic 2026: días iguales para fechas iguales
+- Las listas que mezclan países (portada, "Upcoming countdowns", "Date by country", relacionadas) cuentan los días desde el mismo hoy: la zona del sitio (America/New_York en inglés, America/Bogota en español). Antes cada fila usaba la zona de su país y, de madrugada en UTC, Pancake Day (Reino Unido) mostraba un día menos que Mardi Gras (EE. UU.) aunque ambos son el 9 feb 2027. La página propia de cada país sigue contando en su zona.
+- Todas las funciones toman el hoy de `_hoy(args, zona)`. Opción nueva `--ahora 2026-12-16T02:00:00+00:00` para probar zonas; prueba `test_misma_fecha_mismos_dias_aunque_cambie_la_zona`.
+
