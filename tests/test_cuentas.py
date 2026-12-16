@@ -119,6 +119,22 @@ class TestGenerador(unittest.TestCase):
 
 
 class TestFechasNuevas(unittest.TestCase):
+    def test_misma_fecha_mismos_dias_aunque_cambie_la_zona(self):
+        # 02:00 UTC: en Londres ya es 16 dic y en EE. UU. todavía 15 dic. Pancake Day (Reino Unido) y
+        # Mardi Gras (EE. UU.) caen el mismo día, así que las listas deben mostrar los mismos días.
+        import re
+        with tempfile.TemporaryDirectory() as raiz:
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--ahora", "2026-12-16T02:00:00+00:00",
+                            "--idioma", "en", "--sitio", "https://ejemplo.test", "--sitio-en", "https://thecalendartoday.test",
+                            "--salida", raiz], check=True, capture_output=True)
+            cuentas = {}
+            for h in Path(raiz).rglob("index.html"):
+                for f, txt in re.findall(r'<em data-f="(\d{4}-\d{2}-\d{2})">([^<]*)</em>', h.read_text(encoding="utf-8")):
+                    cuentas.setdefault(f, set()).add(txt)
+            self.assertIn("2027-02-09", cuentas)
+            for f, textos in cuentas.items():
+                self.assertEqual(len(textos), 1, (f, textos))
+
     def test_traslado_y_lista(self):
         from cuentas import fecha_de, proxima
         self.assertEqual(fecha_de({"tipo": "fija", "mes": 1, "dia": 6, "traslado": "lunes"}, 2027), date(2027, 1, 11))
