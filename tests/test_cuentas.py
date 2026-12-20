@@ -443,3 +443,24 @@ def test_ramadan_genera_pagina():
         ics = (r / "ramadan/ramadan-2027.ics").read_text(encoding="utf-8")
         assert "DTSTART;VALUE=DATE:20270208" in ics and "DTSTART;VALUE=DATE:20270309" in ics
         assert "/ramadan/" in (r / "sitemap.xml").read_text(encoding="utf-8")
+
+
+class TestSeoPropio(unittest.TestCase):
+    """Títulos y descripciones propios (dic 2026): que quepan sin que recortar_meta los corte."""
+    def test_largos(self):
+        ev = json.loads((RAIZ / "data/cuentas/en/eventos.json").read_text(encoding="utf-8"))
+        es = json.loads((RAIZ / "data/cuentas/en/estados-us.json").read_text(encoding="utf-8"))
+        lista = ev["eventos"] if isinstance(ev, dict) else ev
+        for x in lista + es["estados"]:
+            for anio, v in x.get("seo", {}).items():
+                if int(anio) < 2027:  # first-day-of-winter 2026 (200 car.) caduca el 21 dic 2026
+                    continue
+                self.assertLessEqual(len(v["desc"]), c.META_MAX, (x["slug"], anio))
+                self.assertLessEqual(len(v["titulo"]), 75, (x["slug"], anio))
+
+    def test_enlaces_extra_validos(self):
+        ids = {x["id"] for x in (lambda d: d["eventos"] if isinstance(d, dict) else d)(json.loads((RAIZ / "data/cuentas/en/eventos.json").read_text(encoding="utf-8")))}
+        for ev_id, claves in c.ENLACES_EXTRA_EN.items():
+            self.assertIn(ev_id, ids)
+            for k in claves:
+                self.assertIn(k, c.PAGINAS_EXTRA_EN)

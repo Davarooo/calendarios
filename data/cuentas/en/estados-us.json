@@ -655,7 +655,13 @@
      "CalHR: State holidays",
      "https://www.calhr.ca.gov/about-calhr/divisions-programs/personnel-management/leave-benefits/state-holidays/"
     ]
-   ]
+   ],
+   "seo": {
+    "2027": {
+     "titulo": "California State Holidays 2027 (CalHR) + Printable PDF",
+     "desc": "The 10 days California state offices close in 2027, including Cesar Chavez Day, how they differ from federal holidays, weekend rules and a printable PDF."
+    }
+   }
   },
   {
    "slug": "colorado",
@@ -1704,7 +1710,13 @@
      "Illinois State Treasurer: State holiday calendar",
      "https://illinoistreasurer.gov/Office_of_the_Treasurer/Contact_the_Treasurer's_Office/State_Holidays"
     ]
-   ]
+   ],
+   "seo": {
+    "2027": {
+     "titulo": "Illinois State Holidays 2027: State Employee Schedule + PDF",
+     "desc": "The 13 days Illinois state offices close in 2027, which ones differ from federal holidays (Lincoln's Birthday), weekend rules and a printable PDF."
+    }
+   }
   },
   {
    "slug": "indiana",
@@ -4445,7 +4457,13 @@
      "NC Office of State Human Resources: 2027 holiday schedule",
      "https://oshr.nc.gov/documents/2027-holiday-schedule/open"
     ]
-   ]
+   ],
+   "seo": {
+    "2027": {
+     "titulo": "North Carolina State Holidays 2027: OSHR Schedule + Printable PDF",
+     "desc": "All 12 days North Carolina state offices close in 2027, including three Christmas days (Dec 23, 24 and 27), weekend observed dates and a printable PDF."
+    }
+   }
   },
   {
    "slug": "north-dakota",

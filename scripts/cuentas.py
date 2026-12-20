@@ -556,8 +556,9 @@ def lista_proximas(items, actual_url):
     return lista_html([fila(it["url"], it["corto"], larga(it["fecha"]), dias_txt(it.get("dias_ref", it["dias"])), actual=it["url"] == actual_url) for it in items])
 
 
-def relacionadas_html(ev_id, pais, por_ev, base):
-    """'Fechas relacionadas': enlaza a la versión del mismo país si existe; si no, a la página general."""
+def relacionadas_html(ev_id, pais, por_ev, base, root=""):
+    """'Fechas relacionadas': enlaza a la versión del mismo país si existe; si no, a la página general.
+    En inglés añade al final las páginas fuera de los eventos que tienen relación (ENLACES_EXTRA_EN)."""
     filas = []
     for rid in RELACIONADAS.get(ev_id, []):
         pg = por_ev.get((rid, pais)) or por_ev.get((rid, None)) or por_ev.get((rid, "*"))
@@ -566,6 +567,10 @@ def relacionadas_html(ev_id, pais, por_ev, base):
         sub = (larga(pg["fecha"]) if not pg.get("resumen") else T("Fecha según el país", "Date by country"))
         der = "" if pg.get("estado") or pg.get("resumen") else dias_txt(pg.get("dias_ref", pg["dias"]))
         filas.append(fila(pg["url"], pg["corto"], sub, der))
+    if LANG == "en" and root:
+        for clave in ENLACES_EXTRA_EN.get(ev_id, []):
+            slug, nombre, sub = PAGINAS_EXTRA_EN[clave]
+            filas.append(fila(f"{root}/{slug}/", nombre, sub, ""))
     return f'<section><h2>{T("Fechas relacionadas", "Related dates")}</h2>{lista_html(filas)}</section>' if filas else ""
 
 
@@ -651,9 +656,9 @@ RELACIONADAS = {
     "valentines": ["super-bowl", "presidents-day", "mardi-gras"], "mardi-gras": ["pancake-day", "easter", "st-patricks-day"],
     "pancake-day": ["mardi-gras", "easter", "mothers-day"], "st-patricks-day": ["mardi-gras", "easter", "valentines"],
     "easter": ["mardi-gras", "pancake-day", "mothers-day"], "mothers-day": ["fathers-day", "easter", "memorial-day"],
-    "memorial-day": ["fourth-of-july", "labor-day", "mothers-day"], "fathers-day": ["mothers-day", "juneteenth", "fourth-of-july"],
+    "memorial-day": ["fourth-of-july", "labor-day", "mothers-day"], "fathers-day": ["mothers-day", "juneteenth", "fourth-of-july", "first-day-of-summer"],
     "juneteenth": ["fourth-of-july", "fathers-day"], "fourth-of-july": ["juneteenth", "memorial-day", "labor-day"],
-    "labor-day": ["memorial-day", "fourth-of-july", "columbus-day"], "columbus-day": ["veterans-day", "halloween"],
+    "labor-day": ["memorial-day", "fourth-of-july", "columbus-day", "first-day-of-fall"], "columbus-day": ["veterans-day", "halloween"],
     "halloween": ["bonfire-night", "thanksgiving", "christmas"], "bonfire-night": ["halloween", "christmas"],
     "veterans-day": ["columbus-day", "thanksgiving"], "super-bowl": ["valentines", "presidents-day", "mardi-gras"],
     "chinese-new-year": ["valentines", "super-bowl", "groundhog-day"], "groundhog-day": ["super-bowl", "valentines", "chinese-new-year"],
@@ -671,6 +676,27 @@ RELACIONADAS = {
     "dia-hombre": ["dia-mujer", "dia-padre"], "amor-amistad": ["san-valentin", "halloween", "navidad"],
 }
 
+
+# Enlaces del cuerpo a páginas que no son eventos y casi no reciben enlaces internos (diagnóstico SEO 19 dic 2026:
+# daylight-saving-time y ramadan con 1, calculadora y luna llena con 2). Solo desde eventos con relación real de fecha o tema.
+PAGINAS_EXTRA_EN = {
+    "dst": ("daylight-saving-time", "Daylight saving time", "When the clocks change in the US and the UK"),
+    "ramadan": ("ramadan", "Ramadan 2027", "Start date, Eid al-Fitr and countdown"),
+    "luna": ("full-moon-calendar", "Full moon calendar", "Every full moon of the year, with US times"),
+    "calc": ("days-until-calculator", "Days until calculator", "Count the days to any other date"),
+    "hoy": ("is-today-a-holiday", "Is today a holiday?", "Live answer for the US, Canada and the UK"),
+}
+ENLACES_EXTRA_EN = {
+    # Cambio de hora: EE. UU. en marzo y noviembre; Reino Unido el último domingo de marzo y de octubre
+    "first-day-of-spring": ["dst", "luna"], "st-patricks-day": ["dst"], "easter": ["dst", "luna"],
+    "first-day-of-fall": ["dst", "luna"], "halloween": ["dst", "calc"], "bonfire-night": ["dst"], "veterans-day": ["dst"],
+    "first-day-of-summer": ["luna"], "first-day-of-winter": ["luna"],
+    # Ramadán 2027 empieza el 8 feb: coincide con Mardi Gras, Pancake Day y el Año Nuevo chino (calendario lunar)
+    "mardi-gras": ["ramadan"], "pancake-day": ["ramadan"], "chinese-new-year": ["ramadan", "luna"],
+    # Cuentas regresivas con más búsquedas: llevan a la calculadora para cualquier otra fecha
+    "christmas": ["calc", "hoy"], "new-year": ["calc", "hoy"], "thanksgiving": ["calc"], "fourth-of-july": ["calc"],
+    "valentines": ["calc"], "mothers-day": ["calc"], "fathers-day": ["calc"],
+}
 
 
 _US_CSS = ('<style>.res-t{overflow-x:auto;margin:10px 0 4px}.res-t table{border-collapse:collapse;font-size:15px;min-width:460px;width:100%}'
@@ -1092,7 +1118,7 @@ def generar(lang, cfg, args, salida_raiz):
                             if LANG == "es" and ev["slug"] in ("navidad", "ano-nuevo", "dia-de-reyes") and p in (None, "es") else "")
                          + an_html
                          + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
-                         + otras + relacionadas_html(ev["id"], p, por_ev, base) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
+                         + otras + relacionadas_html(ev["id"], p, por_ev, base, u["en_root"]) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None if estado else f
             wid = ev["slug"] + (f"-{paises[p]['slug']}" if p and not pg.get("unico") else "")
@@ -2347,7 +2373,8 @@ def generar_estados(cfg, args, salida_raiz):
         dir_e = salida / e["slug"]
         dir_e.mkdir()
         url = f"{base}/{e['slug']}/"
-        titulo = f"{e['nombre']} State Holidays {anio}: State Employee Holiday Schedule"
+        seo = e.get("seo", {}).get(str(anio))  # título y descripción propios (dic 2026); si no hay, la plantilla
+        titulo = seo["titulo"] if seo else f"{e['nombre']} State Holidays {anio}: State Employee Holiday Schedule"
         h1 = f"{e['nombre']} state holidays {anio}"
         propios = []
         for x in filas_y:
@@ -2415,6 +2442,8 @@ def generar_estados(cfg, args, salida_raiz):
         miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/"), (e["nombre"], url)]
         desc = (f"{e['nombre']} state offices close on {len(cierres)} days in {anio}. Next: {prox['n']}, {larga(prox['cierre'])}. "
                 "Full list with weekend rules and the days that differ from federal holidays.")
+        if seo:
+            desc = seo["desc"]
         pagina_web = con_imagen({"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": url, "inLanguage": "en-US", "dateModified": hoy.isoformat(), "description": desc}, obj_img)
         (dir_e / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, url, {"cielo": "", "main": main_html}, miga, faq,
                                                  prox["cierre"], extra_head=CSS_CA + estilo + head_img, pagina_web=pagina_web), encoding="utf-8")
@@ -2601,7 +2630,7 @@ def generar_calculadora(cfg, args, salida_raiz):
     fest.setdefault(destino.isoformat(), "New Year's Day")
     M, D = L["meses"], L["dias"]
     corta = lambda d: f"{M[d.month - 1]} {d.day}, {d.year}"
-    titulo = "Days Until Calculator: Count the Days to Any Date or Between Two Dates"
+    titulo = "Days Until Calculator: Days, Weeks and Business Days to Any Date"
     atajos = "".join(f'<button type="button" data-f="{it["fecha"].isoformat()}">{esc(it["corto"].replace(" (US)", ""))}</button>'
                      for it in proximas[:5])
     sem, r = divmod(d0, 7)
@@ -2654,8 +2683,8 @@ def generar_calculadora(cfg, args, salida_raiz):
     js = CALC_JS.replace("%FEST%", json.dumps(fest, ensure_ascii=False))
     main_html = (hero + f'<div class="papel">{herramientas}{vacaciones}<div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}</div></div></div>' + js)
     miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Days until calculator", f"{base}/")]
-    desc = ("Pick any date and see how many days are left, in weeks, months and business days. Also counts the days between two dates "
-            "and adds or subtracts days, like 90 days from today.")
+    desc = ("Count down to any date in days, weeks and business days, find the days between two dates, or add 30, 60 or 90 days. "
+            "Free, no sign-up.")
     pagina_web = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Days until calculator", "url": f"{base}/",
                   "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en-US",
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": desc}

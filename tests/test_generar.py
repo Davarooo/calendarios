@@ -19,6 +19,28 @@ class TestPuentes(unittest.TestCase):
         self.assertEqual(g.calcular_puentes(2027, {"2027-05-01": "Fiesta del Trabajo"}), [])
 
 
+class TestExperimentoPDF(unittest.TestCase):
+    """Prueba del '(PDF)' en el título (dic 2026): grupos sin solaparse y equilibrados."""
+    def test_grupos_disjuntos_y_equilibrados(self):
+        e = g._EXP
+        for grupo in ("comunidades", "municipios"):
+            sin, con = set(e[grupo]["sin_pdf"]), set(e[grupo]["con_pdf"])
+            self.assertFalse(sin & con, grupo)
+            self.assertLessEqual(abs(len(sin) - len(con)), 1, grupo)
+        nuevos = set(e["comunidades"]["titulo_nuevo"])
+        self.assertEqual(nuevos, set(g.TITULOS_SEO))
+        self.assertFalse(nuevos & g.SIN_PDF)
+
+    def test_titulo_segun_grupo(self):
+        base = {"anio": 2027, "clave": "X", "total": 12}
+        self.assertNotIn("(PDF)", g.titulo(dict(base, slug="castilla-la-mancha", region="Castilla-La Mancha")))
+        self.assertIn("(PDF)", g.titulo(dict(base, slug="navarra", region="Navarra")))
+        self.assertIn("(PDF)", g.titulo(dict(base, slug="municipio-nuevo", region="Nuevo")))  # fuera de la prueba: como siempre
+        t, dsc = g.titulo(dict(base, slug="madrid", region="Comunidad de Madrid")), g.meta_desc(dict(base, slug="madrid", region="Comunidad de Madrid"))
+        self.assertTrue(t.startswith("Calendario laboral Madrid 2027"))
+        self.assertIn("Los 12 festivos", dsc)
+
+
 if __name__ == "__main__":
     unittest.main()
 

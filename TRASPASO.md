@@ -5,6 +5,14 @@
 - Los datos y títulos de llms.txt se leen de las páginas generadas. Para añadir un dato: SITIOS[...]["datos"] (página y comienzo de la pregunta). Pruebas en tests/test_geo.py.
 - FAQPage, Dataset y WebApplication ya existían en las páginas. Sin sameAs a propósito.
 - Bloques de respuesta citables en estos dos sitios: no se han tocado; esperar a que responda AdSense.
+# Traspaso (20 dic 2026): cambios SEO preparados para después de AdSense (rama seo-tras-adsense, SIN publicar)
+
+calendariohoy y TCT están en revisión de AdSense desde el 19 dic: esta rama no se sube ni se fusiona hasta que AdSense apruebe y Juanda dé el sí. Base: diagnóstico del 19 dic (https://claude.ai/artifact/QqcLzDCqNyeRMHmqwDeeLR).
+- Títulos y descripciones propios (10 URL). TCT: eventos.json -> "seo" de first-day-of-spring, super-bowl y christmas (2026 y 2027); estados-us.json -> "seo" de north-carolina, illinois y california (generar_estados lo lee); título y descripción de /days-until-calculator/ en generar_calculadora. calendariohoy: TITULOS_SEO en generar.py (Castilla y León, Madrid, Andalucía). Cada promesa se comprobó contra la página; donde faltaba se añadió contenido (equinoccio en las 7 zonas de EE. UU.; rondas de playoffs de la NFL con fuente) o se quitó del snippet (hora de kickoff sin anunciar, "locales de las capitales", "school days").
+- Enlaces internos: PAGINAS_EXTRA_EN / ENLACES_EXTRA_EN en cuentas.py añaden a "Related dates" el cambio de hora, Ramadán, luna llena, calculadora y "Is today a holiday?" desde eventos con relación real. Enlaces del cuerpo: DST 1 -> 8, Ramadán 1 -> 4, calculadora 2 -> 12, luna llena 2 -> 8. calendariohoy: la tarjeta de días laborables de las 125 páginas laborales enlaza a /calculadora-dias-habiles/ (0 -> 126) y /hoy-es-festivo/ (1 -> 127).
+- Prueba del "(PDF)": data/es/experimento-pdf-2027.json. 61 URL sin "(PDF)" (8 comunidades + 53 municipios), 61 de control con "(PDF)", 3 fuera (títulos nuevos). Afecta también al h1 (sale del mismo titulo()). Al publicar, poner la fecha en "publicado" y medir los dos grupos 7 y 28 días.
+- Corregido: la nota de provincias decía "concellos" también en Andalucía; ahora solo en Galicia.
+- Fuente de Super Bowl: el enlace de NFL Football Operations es edge-operations.nfl.com (operations.nfl.com no se pudo abrir desde aquí); cambiarlo si la canónica responde. Kickoff y halftime: añadir cuando la NFL los anuncie.
 
 # Traspaso (15 dic 2026): calendarios imprimibles en thecalendartoday.com (Google Imágenes)
 
