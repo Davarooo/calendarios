@@ -3,11 +3,13 @@
   "slug": "calendario-laboral-2027-espana",
   "http": 200,
   "enlaces": 74,
-  "rotos": [],
+  "rotos": [
+   "https://calendariohoy.com/calendario-laboral-2027-asturias/"
+  ],
   "metadatos_visibles": [],
   "lcp_s": null,
   "cls": null,
-  "ok": true
+  "ok": false
  },
  {
   "slug": "calendario-laboral-2027-andalucia",
@@ -223,11 +225,13 @@
   "slug": "calendario-laboral-2027-nijar",
   "http": 200,
   "enlaces": 24,
-  "rotos": [],
+  "rotos": [
+   "https://www.juntadeandalucia.es/boja/2026/210/25"
+  ],
   "metadatos_visibles": [],
   "lcp_s": null,
   "cls": null,
-  "ok": true
+  "ok": false
  },
  {
   "slug": "calendario-laboral-2027-roquetas-de-mar",
