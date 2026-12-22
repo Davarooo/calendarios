@@ -1143,7 +1143,7 @@ def generar(lang, cfg, args, salida_raiz):
                      fila(f"{u["en_root"]}/daylight-saving-time/", "Daylight saving time", "When the clocks change in the US and the UK", ""),
                      fila(f"{u["en_root"]}/full-moon-calendar/", "Full moon calendar", "The next full moon and every full moon of the year, with names", ""),
                      fila(f"{u["en_root"]}/ramadan/", "Ramadan and Eid al-Fitr", "Expected start, Eid and key nights, with a countdown", ""),
-                     fila(f"{u["en_root"]}/us-state-holidays/", "US state holidays", "When state offices close in the 10 most populated states", ""),
+                     fila(f"{u["en_root"]}/us-state-holidays/", "US state holidays", "When state offices close in all 50 states", ""),
                      fila(f"{u["en_root"]}/statutory-holidays/", "Canada statutory holidays", "Every province and territory", ""),
                      fila(f"{u["en_root"]}/uk-bank-holidays/", "UK bank holidays", "England and Wales, Scotland, Northern Ireland", "")]))
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
@@ -1198,7 +1198,7 @@ def _info_en_html(slug, u):
     if slug == "about":
         secciones = [
             ("What you will find here",
-             f'<ul><li><a href="{r}/is-today-a-holiday/">Is today a holiday?</a> answers for your own date, for US federal offices, US banks, ten states, every Canadian province and the UK.</li>'
+             f'<ul><li><a href="{r}/is-today-a-holiday/">Is today a holiday?</a> answers for your own date, for US federal offices, US banks, all 50 states, every Canadian province and the UK.</li>'
              f'<li>Full holiday calendars: <a href="{r}/us-federal-holidays/">US federal holidays</a>, <a href="{r}/us-state-holidays/">US state holidays</a>, '
              f'<a href="{r}/statutory-holidays/">Canadian statutory holidays</a> and <a href="{r}/uk-bank-holidays/">UK bank holidays</a>, with the observed day when a holiday falls on a weekend.</li>'
              f'<li>Payment calendars: <a href="{r}/social-security-payment-schedule/">Social Security and SSI</a>, <a href="{r}/military-pay-dates/">military pay</a>, <a href="{r}/va-payment-dates/">VA benefits</a>, <a href="{r}/canada-benefit-payment-dates/">Canada benefit payment dates</a>, <a href="{r}/aish-payment-dates/">AISH</a>, <a href="{r}/odsp-payment-dates/">ODSP</a> and <a href="{r}/ontario-works-payment-dates/">Ontario Works</a>.</li>'
@@ -2232,7 +2232,10 @@ def generar_dst(cfg, args, salida_raiz):
     dias = (p0 - hoy).days
     corta = lambda d: f"{L['meses'][d.month - 1][:3]} {d.day}"
     us_i, us_f, uk_i, uk_f = f_("us_ini", anio), f_("us_fin", anio), f_("uk_ini", anio), f_("uk_fin", anio)
-    titulo = f"When Is Daylight Saving Time {anio}? Clock Change Dates (US and UK)"
+    if k0.endswith("_ini"):  # próximo cambio en primavera: la búsqueda es "cuándo se adelanta la hora"
+        titulo = f"Daylight Saving Time {anio}: Clocks Go Forward {corta(us_i)} (US) and {corta(uk_i)} (UK)"
+    else:
+        titulo = f"Daylight Saving Time {anio} Ends: Clocks Go Back {corta(us_f)} (US) and {corta(uk_f)} (UK)"
     h1 = f"When is daylight saving time {anio}?"
     respuesta = (f"In the US, daylight saving time {anio} starts on Sunday, {L['meses'][us_i.month - 1]} {us_i.day}, at 2:00 a.m., when clocks go forward one hour, "
                  f"and ends on Sunday, {L['meses'][us_f.month - 1]} {us_f.day}, when they go back. In the UK the clocks go forward on {corta(uk_i)} and back on {corta(uk_f)}.")
@@ -2426,10 +2429,12 @@ def generar_estados(cfg, args, salida_raiz):
                  "and each state has its own rule for holidays that fall on a weekend.")
     main_html = (f'<section class="w heroe"><div class="heroe-t"><h1>{esc(h1)}</h1><p class="detalle respuesta">{esc(respuesta)}</p></div></section>'
                  f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose a state</h2>{lista_html(filas)}</section></div>'
-                 f'<div><section><h2>How these lists are made</h2><p>Each state is checked against its own law or the official schedule its government publishes. More states will follow. '
+                 f'<div><section><h2>How these lists are made</h2><p>Each state is checked against its own law or the official schedule its government publishes. When a state has not published its 2027 schedule yet, the page says so and follows the law. '
                  f'For federal holidays, see <a href="{u["en_root"]}/us-federal-holidays/">US federal holidays</a>.</p></section></div></div></div>')
     miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/")]
-    desc = f"State holidays {anio} for state employees in " + _y_lista([e["nombre"] for e, *_ in resumen]) + ", with weekend rules and days that differ from the federal calendar."
+    desc = (f"State holidays {anio} for state employees in all {len(resumen)} states: days state offices close, weekend rules and the days that differ from the federal calendar."
+            if len(resumen) > 12 else
+            f"State holidays {anio} for state employees in " + _y_lista([e["nombre"] for e, *_ in resumen]) + ", with weekend rules and days that differ from the federal calendar.")
     (salida / "index.html").write_text(pagina(ctx, TEMA_US, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, [], None,
                                               extra_head=CSS_CA + estilo), encoding="utf-8")
     salidas.append([f"{base}/", hoy.isoformat()])
