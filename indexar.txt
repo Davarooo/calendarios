@@ -1,5 +1,47 @@
 # Cola de indexación manual en Google (Search Console), en orden de prioridad. La tarea diaria pide las siguientes 10 que no estén en la pestaña Indexación de la hoja TODO.
 # Reordenada el 2026-12-08: comunidades 2027 sin indexar primero; quitadas las ya indexadas; las 6 de TCT rechazadas por Google (Rastreada: actualmente sin indexar) al final.
+# 2026-12-22: los 40 estados nuevos de TCT (#52) arriba, por población, para llegar antes de MLK (18 ene).
+https://thecalendartoday.com/us-state-holidays/
+https://thecalendartoday.com/us-state-holidays/new-jersey/
+https://thecalendartoday.com/us-state-holidays/virginia/
+https://thecalendartoday.com/us-state-holidays/washington/
+https://thecalendartoday.com/us-state-holidays/arizona/
+https://thecalendartoday.com/us-state-holidays/tennessee/
+https://thecalendartoday.com/us-state-holidays/massachusetts/
+https://thecalendartoday.com/us-state-holidays/indiana/
+https://thecalendartoday.com/us-state-holidays/maryland/
+https://thecalendartoday.com/us-state-holidays/missouri/
+https://thecalendartoday.com/us-state-holidays/colorado/
+https://thecalendartoday.com/us-state-holidays/wisconsin/
+https://thecalendartoday.com/us-state-holidays/minnesota/
+https://thecalendartoday.com/us-state-holidays/south-carolina/
+https://thecalendartoday.com/us-state-holidays/alabama/
+https://thecalendartoday.com/us-state-holidays/louisiana/
+https://thecalendartoday.com/us-state-holidays/kentucky/
+https://thecalendartoday.com/us-state-holidays/oregon/
+https://thecalendartoday.com/us-state-holidays/oklahoma/
+https://thecalendartoday.com/us-state-holidays/connecticut/
+https://thecalendartoday.com/us-state-holidays/utah/
+https://thecalendartoday.com/us-state-holidays/iowa/
+https://thecalendartoday.com/us-state-holidays/nevada/
+https://thecalendartoday.com/us-state-holidays/arkansas/
+https://thecalendartoday.com/us-state-holidays/mississippi/
+https://thecalendartoday.com/us-state-holidays/kansas/
+https://thecalendartoday.com/us-state-holidays/new-mexico/
+https://thecalendartoday.com/us-state-holidays/nebraska/
+https://thecalendartoday.com/us-state-holidays/idaho/
+https://thecalendartoday.com/us-state-holidays/west-virginia/
+https://thecalendartoday.com/us-state-holidays/hawaii/
+https://thecalendartoday.com/us-state-holidays/new-hampshire/
+https://thecalendartoday.com/us-state-holidays/maine/
+https://thecalendartoday.com/us-state-holidays/montana/
+https://thecalendartoday.com/us-state-holidays/rhode-island/
+https://thecalendartoday.com/us-state-holidays/delaware/
+https://thecalendartoday.com/us-state-holidays/south-dakota/
+https://thecalendartoday.com/us-state-holidays/north-dakota/
+https://thecalendartoday.com/us-state-holidays/alaska/
+https://thecalendartoday.com/us-state-holidays/vermont/
+https://thecalendartoday.com/us-state-holidays/wyoming/
 https://calendariohoy.com/calendario-laboral-2027-cataluna/
 https://calendariohoy.com/calendario-laboral-2027-castilla-la-mancha/
 https://calendariohoy.com/calendario-laboral-2027-murcia/
@@ -68,7 +110,6 @@ https://thecalendartoday.com/us-state-holidays/ohio/
 https://thecalendartoday.com/us-state-holidays/georgia/
 https://thecalendartoday.com/us-state-holidays/north-carolina/
 https://thecalendartoday.com/us-state-holidays/michigan/
-https://thecalendartoday.com/us-state-holidays/
 https://thecalendartoday.com/days-until-calculator/
 https://calendariohoy.com/cuenta-regresiva/san-valentin/
 https://calendariohoy.com/cuenta-regresiva/semana-santa/
