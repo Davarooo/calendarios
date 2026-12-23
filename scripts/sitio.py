@@ -263,7 +263,8 @@ def main():
     (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                       'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
                                       + "".join(f"<url><loc>{u}</loc><lastmod>{d}</lastmod>{img_xml(u)}</url>\n" for u, d in entradas) + "</urlset>\n", encoding="utf-8")
-    (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {sitio}/sitemap.xml\n", encoding="utf-8")
+    import geo  # robots.txt, llms.txt y JSON-LD de la portada
+    geo.escribir(DOCS, sitio, "es", [u for u, _ in entradas])
     with COLA.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(filas[0]))
         w.writeheader()

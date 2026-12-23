@@ -1,3 +1,11 @@
+# Traspaso (23 dic 2026): archivos para buscadores e IA (GEO)
+
+- scripts/geo.py escribe al final del build llms.txt, robots.txt (permite a todos y nombra a los rastreadores de IA y a Mediapartners-Google) y un JSON-LD Organization + WebSite en la portada. Sirve a los dos sitios: lo llaman scripts/sitio.py y sitio_propio_en() de scripts/cuentas.py.
+- Se hizo con los dos sitios en revisión de AdSense: no cambia el texto visible, el diseño, las URL ni los scripts de AdSense. Comprobado comparando el build completo antes y después: solo cambian index.html (head), robots.txt y llms.txt.
+- Los datos y títulos de llms.txt se leen de las páginas generadas. Para añadir un dato: SITIOS[...]["datos"] (página y comienzo de la pregunta). Pruebas en tests/test_geo.py.
+- FAQPage, Dataset y WebApplication ya existían en las páginas. Sin sameAs a propósito.
+- Bloques de respuesta citables en estos dos sitios: no se han tocado; esperar a que responda AdSense.
+
 # Traspaso (15 dic 2026): calendarios imprimibles en thecalendartoday.com (Google Imágenes)
 
 - Motivo: en GSC (tipo Imagen, 28 días) calendariohoy sacó 74 clics y 10,1 mil impresiones, todo en páginas laborales con PNG+PDF; TCT tenía 0 imágenes y 0 impresiones en Imágenes.

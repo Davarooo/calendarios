@@ -4045,7 +4045,6 @@ def sitio_propio_en(raiz, u, urls, cfg):
     dominio = u["sitio_en"].split("://", 1)[-1]
     if not dominio.startswith(("localhost", "127.0.0.1")):
         (raiz / "CNAME").write_text(dominio + "\n", encoding="utf-8")
-    (raiz / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {u['sitio_en']}/sitemap.xml\n", encoding="utf-8")
     filas = "".join(f"<url><loc>{esc(x)}</loc><lastmod>{m}</lastmod>{IMP.sitemap_imagen(x)}</url>" for x, m in urls)
     (raiz / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
@@ -4056,6 +4055,9 @@ def sitio_propio_en(raiz, u, urls, cfg):
     pag404 = re.sub(r'<link rel="canonical"[^>]*>', '<meta name="robots" content="noindex">', (raiz / "index.html").read_text(encoding="utf-8"), count=1)
     (raiz / "404.html").write_text(pag404.replace("<title>", "<title>Page not found | ", 1), encoding="utf-8")
     (raiz / "urls.json").write_text(json.dumps(urls, ensure_ascii=False, indent=0), encoding="utf-8")
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    import geo  # robots.txt, llms.txt y JSON-LD de la portada
+    geo.escribir(raiz, u["sitio_en"].rstrip("/"), "en", [x for x, _ in urls])
     if cfg.get("indexnow_key_en") or cfg.get("indexnow_key"):  # clave propia de TCT: con la compartida IndexNow devolvía 403
         k = cfg.get("indexnow_key_en") or cfg["indexnow_key"]
         (raiz / f"{k}.txt").write_text(k, encoding="utf-8")
