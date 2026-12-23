@@ -5,6 +5,13 @@
 - Los datos y títulos de llms.txt se leen de las páginas generadas. Para añadir un dato: SITIOS[...]["datos"] (página y comienzo de la pregunta). Pruebas en tests/test_geo.py.
 - FAQPage, Dataset y WebApplication ya existían en las páginas. Sin sameAs a propósito.
 - Bloques de respuesta citables en estos dos sitios: no se han tocado; esperar a que responda AdSense.
+# Traspaso (23 dic 2026): la rama seo-tras-adsense, al día con main y con 3 arreglos más (SIN publicar)
+
+- Rebase sobre main del 23 dic (que ya trae los 50 estados y los títulos nuevos de primavera, verano, Super Bowl y cambio de hora, publicados el 22 dic). Para no reiniciar su medición, la rama conserva esos títulos y solo añade contenido a primavera (hora por zona) y Super Bowl (playoffs). Las descripciones de primavera y verano se dejan en lo que ya se veía (recortar_meta las cortaba a la primera frase). Navidad: solo título 2027 (rota tras el 25 dic).
+- lastmod (scripts/fechas.py, VERSION 2): la huella ya no cuenta la tira "Upcoming countdowns"/"Coming up", ni singular/plural ("1 day"/"2 days", "tomorrow"), ni "There are N Sundays", ni "Is <fecha> a holiday?". La fecha de hoy escrita a mano solo se quita tras "counting from", "days from", "checked on" (minúscula, GOV.UK), "Today,", "contando desde"... Simulado con los builds reales de TCT del 19 al 23 dic: páginas que cambiaban de fecha sin cambio real, 37/55/58 al día -> 3/6/7 (calculadora, ¿hoy es festivo?, luna llena y pagos que pasan al siguiente). Las huellas viejas (sin "v") se comparan con huella_v1 para que el paso a la v2 no ponga la fecha de hoy a todo el sitio.
+- IndexNow: TCT avisa solo de las URL con lastmod de hoy (sitio_propio_en); calendariohoy usa `indexnow.py --avisar --hoy` (lastmod del sitemap) en vez de git diff, que marcaba casi todo cada día.
+- Prueba del BOE: boe_festivos.py ya no falla si solo cambian mayúsculas en algún nombre (BOE dic 2026: "Aid al Adha", "Día de la Rioja", "instituciones de Cantabria"); conserva los nombres publicados. Hasta que esto llegue a main, la prueba de los lunes seguirá fallando (no afecta a las webs).
+
 # Traspaso (20 dic 2026): cambios SEO preparados para después de AdSense (rama seo-tras-adsense, SIN publicar)
 
 calendariohoy y TCT están en revisión de AdSense desde el 19 dic: esta rama no se sube ni se fusiona hasta que AdSense apruebe y Juanda dé el sí. Base: diagnóstico del 19 dic (https://claude.ai/artifact/QqcLzDCqNyeRMHmqwDeeLR).

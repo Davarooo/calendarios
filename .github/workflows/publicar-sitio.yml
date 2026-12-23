@@ -48,4 +48,4 @@ jobs:
         if: env.AVISAR == '1'
         run: |
           sleep 90
-          python scripts/indexnow.py --avisar --desde HEAD~1
+          python scripts/indexnow.py --avisar --hoy

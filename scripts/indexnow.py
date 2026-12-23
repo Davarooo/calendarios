@@ -5,6 +5,7 @@ Uso:
   python scripts/indexnow.py --avisar --desde HEAD~1 [--salida docs] [--sitio URL]
                                                                avisa de las páginas que cambiaron entre ese commit y HEAD
   python scripts/indexnow.py --avisar --urls urls.json --sitio URL   avisa de una lista [[url, fecha], ...]
+  python scripts/indexnow.py --avisar --hoy [AAAA-MM-DD]          avisa de las URLs del sitemap con lastmod de ese día (por defecto hoy, UTC)
 
 Nunca hace fallar la publicación: si el servicio no responde, lo informa y sale con 0.
 """
@@ -36,6 +37,14 @@ def cambiadas(desde, salida, sitio):
     return urls
 
 
+def cambiadas_hoy(salida, dia):
+    """URLs del sitemap con lastmod = dia. lastmod sale de scripts/fechas.py, que solo lo mueve con un cambio real;
+    git diff, en cambio, marca casi todas las páginas cada día por las cuentas de días."""
+    import re
+    xml = (Path(salida) / "sitemap.xml").read_text(encoding="utf-8")
+    return [loc for loc, mod in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", xml) if mod[:10] == dia]
+
+
 def avisar(sitio, k, urls):
     urls = [u for u in dict.fromkeys(urls) if u.startswith(sitio)]
     if not urls:
@@ -59,6 +68,7 @@ def main():
     ap.add_argument("--avisar", action="store_true")
     ap.add_argument("--desde")
     ap.add_argument("--urls")
+    ap.add_argument("--hoy", nargs="?", const="", help="avisa de las URLs del sitemap con lastmod de hoy (o de la fecha dada)")
     ap.add_argument("--salida", default="docs")
     ap.add_argument("--sitio")
     a = ap.parse_args()
@@ -71,7 +81,13 @@ def main():
     if a.clave:
         escribir_clave(a.salida, k)
     if a.avisar:
-        urls = [u for u, _ in json.loads(Path(a.urls).read_text(encoding="utf-8"))] if a.urls else cambiadas(a.desde or "HEAD~1", a.salida, sitio)
+        if a.hoy is not None:
+            from datetime import datetime, timezone
+            urls = cambiadas_hoy(a.salida, a.hoy or datetime.now(timezone.utc).date().isoformat())
+        elif a.urls:
+            urls = [u for u, _ in json.loads(Path(a.urls).read_text(encoding="utf-8"))]
+        else:
+            urls = cambiadas(a.desde or "HEAD~1", a.salida, sitio)
         avisar(sitio, k, urls)
 
 

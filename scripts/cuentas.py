@@ -4069,7 +4069,7 @@ def limpiar_raiz_en(raiz):
     (raiz / MARCA_EN).write_text("Carpeta generada por scripts/cuentas.py --idioma en. Se vacía en cada ejecución.\n", encoding="utf-8")
 
 
-def sitio_propio_en(raiz, u, urls, cfg):
+def sitio_propio_en(raiz, u, urls, cfg, hoy=None):
     """Archivos de un sitio independiente: CNAME, robots.txt, sitemap.xml, ads.txt, 404 y urls.json."""
     dominio = u["sitio_en"].split("://", 1)[-1]
     if not dominio.startswith(("localhost", "127.0.0.1")):
@@ -4093,7 +4093,10 @@ def sitio_propio_en(raiz, u, urls, cfg):
         if os.environ.get("GITHUB_ACTIONS") == "true" and not dominio.startswith(("localhost", "127.0.0.1")):
             sys.path.insert(0, str(RAIZ / "scripts"))
             from indexnow import avisar
-            avisar(u["sitio_en"].rstrip("/"), k, [x for x, _ in urls])
+            # Solo las URL que cambiaron hoy según scripts/fechas.py. Mandar las 120 cada día es el "batch mode"
+            # del que avisa Bing, y le enseña que nuestros avisos no significan nada (dic 2026).
+            dia = (hoy or date.today()).isoformat()
+            avisar(u["sitio_en"].rstrip("/"), k, [x for x, m in urls if m[:10] == dia])
 
 
 def main():
@@ -4139,8 +4142,9 @@ def main():
         if u["separado"]:
             sys.path.insert(0, str(RAIZ / "scripts"))
             from fechas import estabilizar  # lastmod y dateModified con la fecha del último cambio real, no la del build
-            urls_en = estabilizar(raiz, u["sitio_en"], urls_en, date.fromisoformat(args.hoy) if args.hoy else date.today())
-            sitio_propio_en(raiz, u, urls_en, cfg)
+            dia_build = date.fromisoformat(args.hoy) if args.hoy else date.today()
+            urls_en = estabilizar(raiz, u["sitio_en"], urls_en, dia_build)
+            sitio_propio_en(raiz, u, urls_en, cfg, dia_build)
             recursos(raiz, "favicon-en")
             print(f"Inglés en su propio dominio ({u['sitio_en']}): {len(urls_en)} páginas en {raiz}")
         else:
