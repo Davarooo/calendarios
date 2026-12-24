@@ -1,0 +1,983 @@
+{
+ "_nota": "Textos propios de las páginas de festivos de Canadá y del Reino Unido (dic 2026). Una sección con \"anio\" solo sale si la página incluye ese año. Formato: **negrita**, *cursiva*, [enlace](/ruta/). comparar_pago: tabla de /statutory-holidays/.",
+ "revisado": "2026-12-24",
+ "canada": {
+  "ontario": {
+   "secciones": [
+    {
+     "h2": "What Ontario pays for a public holiday",
+     "bloques": [
+      "Ontario works out the day's pay with a sum, not with your usual shift. Add the regular wages you earned in the four work weeks before the week of the holiday and the vacation pay payable for those weeks, then divide by 20.",
+      {
+       "tabla": [
+        [
+         "Four weeks before the holiday",
+         "Public holiday pay"
+        ],
+        [
+         "Full time, $1,000 a week",
+         "$4,000 ÷ 20 = $200"
+        ],
+        [
+         "Three shifts a week, $480 a week",
+         "$1,920 ÷ 20 = $96"
+        ],
+        [
+         "Only two weeks worked, $480 a week",
+         "$960 ÷ 20 = $48"
+        ]
+       ]
+      },
+      "That is why a part-time worker in Ontario is paid something for almost every holiday, but less than for a full shift."
+     ]
+    },
+    {
+     "h2": "The last and first rule",
+     "bloques": [
+      "There is no minimum time in the job. What can cost you the pay is missing, without reasonable cause, your last scheduled shift before the holiday or your first one after it. Those shifts do not have to be the day before and the day after: if you only work Saturdays, they are the Saturdays on each side.",
+      "If you do work the holiday, there are two outcomes. Either you get public holiday pay plus premium pay of one and a half times your rate, or you get your normal rate and a substitute day off with public holiday pay. The substitute day has to be scheduled within three months, or within twelve if you agree in writing."
+     ]
+    },
+    {
+     "h2": "Two dates that confuse people in Ontario",
+     "bloques": [
+      "The first Monday in August closes city halls and many offices, but the law does not list it, so an employer can open without paying a premium. Remembrance Day is the other one: schools and shops are open, and only federally regulated workplaces treat it as a holiday. Boxing Day goes the opposite way. Ontario is the only province whose list includes it."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Does a new employee get public holiday pay in Ontario?",
+     "Yes. There is no waiting period. The amount depends on what you earned in the four work weeks before the holiday, so it is small if you have just started."
+    ]
+   ],
+   "fuentes": []
+  },
+  "british-columbia": {
+   "secciones": [
+    {
+     "h2": "Who qualifies: the 30 and 15 test",
+     "bloques": [
+      "British Columbia asks two questions. Have you been employed for at least 30 calendar days? And did you work, or earn wages, on at least 15 of the 30 days before the holiday? Paid vacation days and other paid holidays count toward the 15.",
+      "Somebody with three shifts a week usually has 12 or 13 days in that window and does not qualify. With four shifts a week the total is about 17, and they do. Working the day before and the day after makes no difference here, although it does in other provinces."
+     ]
+    },
+    {
+     "h2": "A shift on B.C. Day, in dollars",
+     "bloques": [
+      "Take a person who earns $20 an hour, works eight-hour days and qualifies. The average day's pay is total wages in the 30 calendar days before the holiday, without overtime, divided by the days worked: $160.",
+      {
+       "tabla": [
+        [
+         "What happens on the holiday",
+         "Pay for the day"
+        ],
+        [
+         "Day off",
+         "$160"
+        ],
+        [
+         "Works 8 hours",
+         "$160 + 8 hours at $30 = $400"
+        ],
+        [
+         "Works 13 hours",
+         "$160 + 12 hours at $30 + 1 hour at $40 = $560"
+        ]
+       ]
+      },
+      "The double rate starts after 12 hours. A worker who does not qualify gets the ordinary rate for the same shift."
+     ]
+    },
+    {
+     "h2": "How the list grew",
+     "bloques": [
+      "B.C. reached 11 holidays in recent years. Family Day arrived in 2013 on the second Monday in February, a week before the other provinces, and moved to the third Monday in 2019. September 30 is on the list too, which is not the case in Alberta, the province next door."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Do managers get statutory holiday pay in B.C.?",
+     "Not under the Employment Standards Act. Managers, farm workers, fishers and some commission workers are excluded or have special rules, so their contract decides."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Government of B.C.: Qualify for statutory holiday pay",
+     "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays/qualify-for-statutory-holiday-pay"
+    ],
+    [
+     "Government of B.C.: Calculate statutory holiday pay",
+     "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays/calculate-statutory-holiday-pay"
+    ]
+   ]
+  },
+  "alberta": {
+   "secciones": [
+    {
+     "h2": "Is it a regular workday for you?",
+     "bloques": [
+      "In Alberta everything starts with that question. When a schedule changes from week to week, the province uses a \"5 of 9\" rule: a Monday is a regular workday if you worked at least five of the last nine Mondays.",
+      {
+       "tabla": [
+        [
+         "The holiday falls on",
+         "You do not work",
+         "You work"
+        ],
+        [
+         "Your regular workday",
+         "Average daily wage",
+         "1.5 times your rate plus the average daily wage, or your normal pay and another day off with pay"
+        ],
+        [
+         "Any other day",
+         "No pay",
+         "1.5 times your rate for the hours worked"
+        ]
+       ]
+      },
+      "So two people in the same shop can be treated differently on the same Family Day. The one who always works Mondays is paid for staying home. The one who works Thursday to Sunday is not."
+     ]
+    },
+    {
+     "h2": "Before you count on the pay",
+     "bloques": [
+      "You need 30 workdays with the employer in the previous 12 months. You also lose the pay if you miss the shift before or after without permission. The average daily wage comes from a four-week period and leaves out overtime."
+     ]
+    },
+    {
+     "h2": "Nine holidays, and some that are up to the boss",
+     "bloques": [
+      "The province names nine general holidays and then mentions others that an employer may add: Easter Monday, Heritage Day in August, September 30 and Boxing Day. Once a company chooses to recognize one of them, the same pay rules apply to it. It is worth asking which ones are in your company's policy.",
+      "Alberta was also the first province with a February holiday. Family Day was first celebrated there in 1990, 17 years before Saskatchewan followed."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Heritage Day a day off in Alberta?",
+     "Only if your employer recognizes it. The first Monday in August is an optional general holiday, not one of the nine that the law requires."
+    ]
+   ],
+   "fuentes": [
+    [
+     "CBC Archives: Alberta's first Family Day",
+     "https://www.cbc.ca/archives/a-february-day-just-for-family-alberta-did-it-first-1.5458606"
+    ]
+   ]
+  },
+  "quebec": {
+   "secciones": [
+    {
+     "h2": "One twentieth of four weeks",
+     "bloques": [
+      "Quebec pays an indemnity equal to 1/20 of the wages earned in the four complete weeks of pay before the week of the holiday, without overtime. For someone paid only by commission it is 1/60 of the previous 12 weeks. Tips count as wages in this sum.",
+      "A server who earned $2,600 in those four weeks, tips included, gets $130 for the day. Full time, part time, on call or temporary, the formula is the same, and a few days in the job are enough."
+     ]
+    },
+    {
+     "h2": "June 24 has its own law",
+     "bloques": [
+      "The Fête nationale does not come from the labour standards act. It has a separate National Holiday Act, and its rules are more generous:",
+      {
+       "lista": [
+        "An absence the day before or after does not take the pay away. You only have to be employed on June 24.",
+        "If you are normally off that day, you get a compensatory day on the working day before or after it.",
+        "If June 24 is a Sunday, the day off moves to June 25 for people who do not usually work on Sundays.",
+        "If it falls during your vacation, you and your employer choose another date."
+       ]
+      },
+      "For the other seven holidays, an absence without a valid reason on the workday before or after can cost you the indemnity. If you work one of them, you are paid for the shift and your employer chooses between the indemnity and a paid day off within three weeks before or after."
+     ]
+    },
+    {
+     "h2": "Good Friday or Easter Monday",
+     "bloques": [
+      "No other province leaves this choice open. The employer picks one of the two, so a store and the office above it can close on different days of the same weekend. The third Monday of February is an ordinary working day, and the Monday before May 25 is called National Patriots' Day."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Family Day a holiday in Quebec?",
+     "No. Quebec has no statutory holiday in February."
+    ]
+   ],
+   "fuentes": [
+    [
+     "CNESST: National Holiday Act, calculation of the indemnity",
+     "https://www.cnesst.gouv.qc.ca/en/node/5946/chapitre-f-11/section-4"
+    ],
+    [
+     "Éducaloi: A paid holiday, even on a Saturday",
+     "https://educaloi.qc.ca/en/legal-news/july-1-paid-holiday-even-on-a-saturday"
+    ]
+   ]
+  },
+  "saskatchewan": {
+   "secciones": [
+    {
+     "h2": "Five percent of the last 28 days",
+     "bloques": [
+      "There is no averaging of hours or days here. Public holiday pay is 5% of the wages you earned in the 28 days before the holiday, with vacation pay included and overtime left out. The province's own example is $3,400 in four weeks, which gives $170.",
+      "It is paid to everyone who is still employed on the day, whatever their hours. There is no waiting period.",
+      {
+       "tabla": [
+        [
+         "Situation",
+         "What you receive"
+        ],
+        [
+         "Day off",
+         "5% of 28 days' wages"
+        ],
+        [
+         "Shift on the holiday",
+         "The same 5%, plus 1.5 times your rate for every hour"
+        ],
+        [
+         "Construction, paid by the hour",
+         "4% of the year's wages, due by December 31"
+        ]
+       ]
+      },
+      "Managers and professionals are covered by the premium as well. In British Columbia, by contrast, managers are left out of the holiday rules."
+     ]
+    },
+    {
+     "h2": "Moving a holiday",
+     "bloques": [
+      "An employer and staff can agree in writing to swap a public holiday for another day within four weeks of it. Remembrance Day is the exception: that one cannot be swapped without a permit."
+     ]
+    },
+    {
+     "h2": "Where Saskatchewan differs from its neighbours",
+     "bloques": [
+      "The August holiday separates it from the provinces on both sides. Saskatchewan Day is a public holiday with pay, while Alberta makes that Monday optional and Manitoba does not count it. November 11 is a full public holiday here and in Alberta, but not in Manitoba. September 30 is on Manitoba's list and not on Saskatchewan's."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Christmas Eve a stat holiday in Saskatchewan?",
+     "No. The province lists ten public holidays, and Christmas Eve, Easter Monday and Boxing Day are not among them."
+    ]
+   ],
+   "fuentes": []
+  },
+  "manitoba": {
+   "secciones": [
+    {
+     "h2": "A holiday on your day off is not lost",
+     "bloques": [
+      "Manitoba looks after people whose week does not run from Monday to Friday. If a general holiday falls on a Saturday or Sunday that you do not normally work, your next regular workday becomes the day off. If it falls on a weekday that you do not normally work, you get another paid day before your next vacation or on a date you agree.",
+      "The pay is one regular day's wages when your hours are fixed. When they vary, it is 5% of gross wages in the four weeks before the holiday, without overtime. A person who earned $1,900 in that time gets $95. There is no minimum length of service, but an unauthorized absence on the scheduled shift before or after takes the pay away."
+     ]
+    },
+    {
+     "h2": "Working on the day",
+     "bloques": [
+      "The general rule is holiday pay plus one and a half times the regular rate. Restaurants, hotels, gas stations, hospitals, places of amusement and businesses that never close can choose a different system: regular wages for the shift and another paid day off within 30 days."
+     ]
+    },
+    {
+     "h2": "November 11 stands on its own",
+     "bloques": [
+      "Remembrance Day is not one of the nine general holidays, yet it is not an ordinary day either. Retail businesses have to stay closed from 9 a.m. to 1 p.m., and special pay rules apply to those who work."
+     ]
+    },
+    {
+     "h2": "Names you will only see here",
+     "bloques": [
+      "The February Monday is Louis Riel Day. A contest among Manitoba students chose the name in 2007, in honour of the Métis leader, and the first one was held in 2008. The September holiday is officially Orange Shirt Day, and it is the only general holiday that an employer cannot replace with another date."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Terry Fox Day a stat holiday in Manitoba?",
+     "No. The first Monday in August is not a general holiday, so employers do not have to pay for it if you do not work."
+    ]
+   ],
+   "fuentes": [
+    [
+     "CBC Archives: Family Day and its other names",
+     "https://www.cbc.ca/archives/a-february-day-just-for-family-alberta-did-it-first-1.5458606"
+    ]
+   ]
+  },
+  "nova-scotia": {
+   "secciones": [
+    {
+     "h2": "Six paid holidays, and a different list for shops",
+     "bloques": [
+      "In Nova Scotia the days when stores close and the days when you are paid are two separate lists. This is where most mistakes come from.",
+      {
+       "tabla": [
+        [
+         "Day",
+         "Paid holiday",
+         "Shops must close"
+        ],
+        [
+         "New Year's Day, Heritage Day, Good Friday, Canada Day, Labour Day, Christmas",
+         "Yes",
+         "Yes"
+        ],
+        [
+         "Easter Sunday",
+         "No",
+         "Yes"
+        ],
+        [
+         "Thanksgiving",
+         "No",
+         "Yes"
+        ],
+        [
+         "Boxing Day",
+         "No",
+         "Some of them"
+        ],
+        [
+         "Victoria Day, Easter Monday",
+         "No",
+         "No"
+        ],
+        [
+         "Remembrance Day",
+         "Its own law",
+         "Yes, with its own exceptions"
+        ]
+       ]
+      },
+      "A supermarket cashier can be sent home on Thanksgiving because the store is closed and still have no right to be paid for it, unless the employer agrees."
+     ]
+    },
+    {
+     "h2": "The 15 in 30 test",
+     "bloques": [
+      "To be paid for one of the six, you must have been entitled to pay on at least 15 of the 30 calendar days before it, and work your scheduled shifts on each side. If the employer cancels one of those shifts, that does not count against you.",
+      "If you work the holiday you get a regular day's pay plus one and a half times your rate. If it falls on your day off, you get a different paid day."
+     ]
+    },
+    {
+     "h2": "How November 11 works",
+     "bloques": [
+      "The Remembrance Day Act closes most stores and malls. Drug stores, gas stations, restaurants and shops with up to three people on the job can open. Staff who work that day and meet the 15-day test earn another day off with pay, and people who stay home do not. Most businesses that open must pause for three minutes from 10:59 a.m."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Natal Day a paid holiday in Nova Scotia?",
+     "No. The first Monday in August is widely observed but it is not one of the six paid holidays in the Labour Standards Code."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Nova Scotia: Summary of holidays",
+     "https://novascotia.ca/lae/employmentrights/SummaryofHolidays.asp"
+    ],
+    [
+     "Nova Scotia: Remembrance Day Act",
+     "https://novascotia.ca/lwd/employmentrights/remembrance.asp"
+    ]
+   ]
+  },
+  "new-brunswick": {
+   "secciones": [
+    {
+     "h2": "Ninety days first",
+     "bloques": [
+      "New Brunswick has a long waiting period. The holiday rules do not cover you until you have been employed for 90 days in the previous 12 months. Somebody hired in the middle of October is not covered at Christmas, whereas in Ontario or Quebec they would already be paid.",
+      "After that, you need to work your scheduled days before and after the holiday, unless you have reasonable cause. On-call workers who can turn shifts down are left out."
+     ]
+    },
+    {
+     "h2": "What the day is worth",
+     "bloques": [
+      "With a steady wage, you receive your regular pay. If your pay goes up and down, the employer takes your average daily earnings over the 30 days before the holiday, without overtime. For someone who earned $1,980 on 18 working days, that is $110.",
+      "Work on the holiday is paid at one and a half times the rate, on top of the regular day. Hotels, restaurants, taverns and operations that never stop may pay the normal rate and give the holiday later instead."
+     ]
+    },
+    {
+     "h2": "Eight days, with gaps in May and October",
+     "bloques": [
+      "New Brunswick Day, on the first Monday in August, is a paid public holiday. Victoria Day and Thanksgiving are not, although provincial offices close on both, because the public service has a longer list than the law for everyone else. That difference explains why a government worker and a shop assistant in Fredericton have different long weekends.",
+      "Family Day is the newest one: it was first observed on February 19, 2018."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Thanksgiving a stat holiday in New Brunswick?",
+     "Not under the Employment Standards Act. Provincial government staff have it off, but private employers do not have to give it."
+    ]
+   ],
+   "fuentes": [
+    [
+     "New Brunswick: Employment Standards Act, current text",
+     "https://laws.gnb.ca/en/document/cs/E-7.2"
+    ],
+    [
+     "Government of New Brunswick: Holidays of the public service",
+     "https://www.gnb.ca/en/topic/your-gov/work/policies-guidelines/statutory-public-holidays.html"
+    ]
+   ]
+  },
+  "prince-edward-island": {
+   "secciones": [
+    {
+     "h2": "If the holiday is your day off",
+     "bloques": [
+      "Prince Edward Island makes up for it. When one of the eight paid holidays falls on a day that you do not work, the employer has to give you another paid day: your next scheduled workday, the first day after your vacation or another date you both agree on before that vacation.",
+      "The amount is 5% of your regular wages in the four weeks before the holiday, without overtime. Seasonal work makes this easy to see: with $2,800 in four busy weeks of July you would get $140, and with $900 in a slow February, $45."
+     ]
+    },
+    {
+     "h2": "If you have to work",
+     "bloques": [
+      "There are two choices, and the employer makes them:",
+      {
+       "lista": [
+        "One and a half times your regular rate, plus holiday pay.",
+        "Your normal wage for the shift, and the holiday pay on another day."
+       ]
+      },
+      "You lose the holiday pay if you skip both the shift before and the shift after without a good reason. You may also lose it if you were asked to work the holiday and said no."
+     ]
+    },
+    {
+     "h2": "A short list with one recent addition",
+     "bloques": [
+      "The Island has no paid holiday between Good Friday and July 1, nor in August or October. Victoria Day, the first Monday in August and Thanksgiving are ordinary working days in law. On the other hand, September 30 is a paid holiday here and is not in the other three Atlantic provinces.",
+      "Islander Day, in February, was first held in 2009 on the second Monday of the month. Today it shares the third Monday with Family Day in other provinces."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Gold Cup Parade day a stat holiday in PEI?",
+     "No. It is not one of the eight paid holidays in the Employment Standards Act, so any time off depends on the employer."
+    ]
+   ],
+   "fuentes": []
+  },
+  "newfoundland-and-labrador": {
+   "secciones": [
+    {
+     "h2": "You choose how to be paid",
+     "bloques": [
+      "In this province nobody can be made to work on a public holiday, except in public utilities, essential services and operations that never stop. If you agree to work, the choice is yours, not the employer's:",
+      {
+       "lista": [
+        "Double your rate for the hours worked.",
+        "A full day off with holiday pay within the next 30 days.",
+        "One more day added to your annual vacation."
+       ]
+      },
+      "For a person on $20 an hour with an eight-hour shift, the first option is $320 for the day."
+     ]
+    },
+    {
+     "h2": "When you stay home",
+     "bloques": [
+      "The pay is your hourly rate multiplied by the average hours a day that you worked in the three weeks before. Someone who averaged six hours a day at $18 gets $108. You are not covered if the holiday falls in your first 30 days in the job, or if you miss the scheduled day before or after without cause."
+     ]
+    },
+    {
+     "h2": "July 1 is Memorial Day first",
+     "bloques": [
+      "The labour law does not call it Canada Day. On July 1, 1916, the Newfoundland Regiment went into battle at Beaumont-Hamel, in France. Of 801 men, 68 answered the roll call the next morning. Newfoundland was not yet part of Canada, and the date was already a day of mourning when it joined in 1949. The National War Memorial in St. John's was unveiled on a July 1 too, in 1924."
+     ]
+    },
+    {
+     "h2": "Six holidays, and other days on government calendars",
+     "bloques": [
+      "St. Patrick's Day, St. George's Day and similar dates appear in many lists online. They belong to provincial government staff. For everyone else the law names six days, the same number as Nova Scotia and the lowest in Canada."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Can my employer make me work on Christmas Day in Newfoundland and Labrador?",
+     "Not in most jobs. Utilities, essential services and businesses that operate without stopping are the exceptions, and they must give double pay or a paid day off within 30 days."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Newfoundland and Labrador: Labour Standards Act",
+     "https://assembly.nl.ca/Legislation/sr/statutes/l02.htm"
+    ],
+    [
+     "Memorial University: Memorial Day",
+     "https://www.mun.ca/main/history/a-living-memorial/memorial-day"
+    ]
+   ]
+  },
+  "yukon": {
+   "secciones": [
+    {
+     "h2": "What Yukon pays",
+     "bloques": [
+      "There are two calculations. If you work standard hours, you get your normal day: the full salary, or a day's earnings if you are paid by the hour. If your hours are irregular or fewer than standard, you get at least 10% of the wages from the two weeks before the holiday week. A summer guide who earned $1,500 in those two weeks receives $150.",
+      "To qualify you need 30 calendar days in the job, some work or wages in the previous two weeks, and your scheduled shifts on both sides of the holiday. People who work on the holiday itself do not need to pass that test. They are paid the overtime rate, or their normal rate and a paid day off in proportion to the hours they worked.",
+      "If the holiday is a day you would not work anyway, the next working day becomes the day off.",
+      "The holiday also shortens the week. Overtime starts after 32 hours instead of 40."
+     ]
+    },
+    {
+     "h2": "Discovery Day",
+     "bloques": [
+      "Yukon is the only place in Canada with a statutory holiday on the third Monday in August. It recalls August 16, 1896, when George Carmack, Kate Carmack, Skookum Jim and Tagish Charlie found gold on Rabbit Creek, later renamed Bonanza Creek. The Klondike gold rush followed. The Yukon Order of Pioneers asked for the holiday, and the territorial council created it in 1911. It was kept on August 17 before it moved to a Monday."
+     ]
+    },
+    {
+     "h2": "In 2027 the holiday falls on the anniversary",
+     "bloques": [
+      "The third Monday in August 2027 is August 16, exactly 131 years after the find. National Indigenous Peoples Day is a Monday as well, June 21, so both give a three-day weekend with no leave."
+     ],
+     "anio": 2027
+    }
+   ],
+   "faq": [
+    [
+     "Is Discovery Day the same as the Civic Holiday?",
+     "No. The Civic Holiday is the first Monday in August and Yukon does not have it. Discovery Day comes two weeks later."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Government of Yukon: General holiday pay fact sheet",
+     "https://yukon.ca/sites/yukon.ca/files/cs-general-holiday-pay-fact-sheet.pdf"
+    ],
+    [
+     "The Canadian Encyclopedia: Discovery Day",
+     "https://www.thecanadianencyclopedia.ca/en/article/discovery-day"
+    ]
+   ]
+  },
+  "northwest-territories": {
+   "secciones": [
+    {
+     "h2": "A normal day's pay, even on a day off",
+     "bloques": [
+      "The Employment Standards Act gives the holiday whether or not it falls on a working day. If your pay is based on time, you get what you would have earned in your normal hours. On piecework or commission, it is the average daily wage of the four weeks before.",
+      "Three things can take it away: fewer than 30 days of work in the past 12 months, not turning up when you were called in for the holiday, or missing the last or next scheduled day without consent. If you are on call at the employer's request, you count as an employee even if the phone never rings."
+     ]
+    },
+    {
+     "h2": "Working through it",
+     "bloques": [
+      "Someone who works eight hours at $25 gets the usual $200 plus eight hours at time and a half, $300, for a total of $500. The employer can offer a different paid day off instead of the premium, no later than your next vacation.",
+      "There is a less known protection too. If you had the holiday off, you cannot be told to work another of your free days in the same week unless you are paid at least double."
+     ]
+    },
+    {
+     "h2": "June 21",
+     "bloques": [
+      "The Northwest Territories passed a law for this day in 2001, with the name National Aboriginal Day. A new act in 2021 changed it to National Indigenous Peoples Day. Yukon is the only other place in Canada where private employers have to give it as a holiday. In most of the country June 21 is a working day."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is the first Monday in August a holiday in Yellowknife?",
+     "Yes. It is one of the 11 statutory holidays in the Northwest Territories, although the law gives it no special name."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Northwest Territories: Employment Standards Act",
+     "https://www.justice.gov.nt.ca/en/files/legislation/employment-standards/employment-standards.a.pdf"
+    ],
+    [
+     "Northwest Territories: National Indigenous Peoples Day Act",
+     "https://www.justice.gov.nt.ca/en/files/legislation/national-indigenous-peoples-day/national-indigenous-peoples-day.a.pdf"
+    ]
+   ]
+  },
+  "nunavut": {
+   "secciones": [
+    {
+     "h2": "July 9, the newest summer holiday",
+     "bloques": [
+      "Nunavut Day marks July 9, 1993, when the Nunavut Land Claims Agreement Act was passed. For years only territorial government staff had it off. Since 2020 it has been a general holiday for everyone under territorial labour law, including shops, construction and Nunavut-owned businesses. Bank, airline and federal employees are not covered."
+     ]
+    },
+    {
+     "h2": "Canada Day and Nunavut Day are eight days apart",
+     "bloques": [
+      "In 2027 July 1 is a Thursday and July 9 is a Friday. With leave on July 2 and from July 5 to 8, five days in total, you would be off from July 1 to July 11: eleven days in a row."
+     ],
+     "anio": 2027
+    },
+    {
+     "h2": "What the Labour Standards Act gives you",
+     "bloques": [
+      {
+       "lista": [
+        "**Day off:** your normal pay for a workday. If you are not paid by the hour or day, the average of the four weeks before.",
+        "**Day worked:** that pay plus at least one and a half times your rate for the hours you put in, or another paid day off later.",
+        "**Holiday on a free day:** the employer pays it anyway or gives you another date before your next vacation."
+       ]
+      },
+      "At $30 an hour, an eight-hour shift on Nunavut Day comes to $240 plus $360, or $600.",
+      "You need 30 days of work for the employer in the past 12 months. Being absent without consent on the regular day before or after, or not reporting when called in, cancels the pay."
+     ]
+    },
+    {
+     "h2": "What Nunavut does not have",
+     "bloques": [
+      "National Indigenous Peoples Day is a statutory holiday in the other two territories but not here. There is no February holiday either, so the stretch from New Year's Day to Good Friday has no day off."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Do federal employees in Iqaluit get Nunavut Day off?",
+     "Not by law. Federal employees and people in federally regulated jobs such as banks and airlines follow the Canada Labour Code or federal rules, which do not include July 9."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Government of Nunavut: Nunavut Day becomes a general holiday (2020)",
+     "https://www.gov.nu.ca/sites/default/files/media/imp/2020-06_psa_jus_nunavut_day_general_holiday_-_eng.pdf"
+    ],
+    [
+     "CBC News: Nunavut Day now a stat holiday",
+     "https://amp.cbc.ca/lite/story/1.5614346"
+    ]
+   ]
+  },
+  "federal": {
+   "secciones": [
+    {
+     "h2": "Does this list apply to you?",
+     "bloques": [
+      "The Canada Labour Code depends on the industry, not on the address. A bank teller in Halifax and one in Vancouver have the same ten days, while the café between them follows the province.",
+      {
+       "tabla": [
+        [
+         "Usually federal",
+         "Usually provincial or territorial"
+        ],
+        [
+         "Banks",
+         "Shops, restaurants, hair salons"
+        ],
+        [
+         "Airlines and airports",
+         "Hotels and travel agencies"
+        ],
+        [
+         "Railways and trucking between provinces",
+         "Local delivery and taxis"
+        ],
+        [
+         "Phone companies, radio and TV broadcasting",
+         "Software companies and advertising agencies"
+        ]
+       ]
+      },
+      "If your payslip or contract mentions the Canada Labour Code, this is your list."
+     ]
+    },
+    {
+     "h2": "Pay on a general holiday",
+     "bloques": [
+      "The basic amount is 1/20 of the wages, without overtime, from the four weeks before the week of the holiday. With $4,600 in four weeks, that is $230. For employees on commission with at least 12 weeks in the job it is 1/60 of the last 12 weeks. If you work the day, you get at least one and a half times your rate on top. Managers and some professionals get their regular pay and another day off instead."
+     ]
+    },
+    {
+     "h2": "Weekends are treated in two ways",
+     "bloques": [
+      "New Year's Day, Canada Day, September 30, Remembrance Day, Christmas and Boxing Day have fixed dates. When one falls on a weekend that you do not work, you get a paid day on the scheduled workday before or after it. The other holidays are always on a Monday or a Friday. If that is your day off, the paid day can be added to your vacation or set by agreement."
+     ]
+    },
+    {
+     "h2": "Christmas 2027",
+     "bloques": [
+      "December 25 is a Saturday and December 26 a Sunday, so a Monday to Friday employee is owed two weekdays. The law allows them to go before or after the weekend, so ask your employer early which ones they will be."
+     ],
+     "anio": 2027
+    }
+   ],
+   "faq": [
+    [
+     "Do federal employees get Family Day off?",
+     "Not by law. The third Monday in February is not in the Canada Labour Code. Some employers give it through a contract or a collective agreement."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Government of Canada: List of federally regulated industries",
+     "https://www.canada.ca/en/services/jobs/workplace/federally-regulated-industries.html"
+    ]
+   ]
+  }
+ },
+ "uk": {
+  "england-and-wales": {
+   "secciones": [
+    {
+     "h2": "Which days are in the law",
+     "bloques": [
+      "The 1971 Banking and Financial Dealings Act names only some of the eight. Easter Monday, the last Mondays in May and August, and Boxing Day are in its schedule. Good Friday and Christmas Day are not, because they were already holidays by custom. New Year's Day (since 1974) and the early May holiday (since 1978) are added each year by royal proclamation.",
+      "The first list, from 1871, was the work of the banker and MP Sir John Lubbock. It had Easter Monday, Whit Monday, the first Monday in August and Boxing Day. A century later the August holiday had moved to the end of the month and Whit Monday had become the late May one."
+     ]
+    },
+    {
+     "h2": "What a bank holiday changes at work",
+     "bloques": [
+      "By itself, nothing. The law gives 5.6 weeks of paid leave, which is 28 days for a five-day week, and lets the employer count bank holidays inside it.",
+      {
+       "tabla": [
+        [
+         "Your week",
+         "Legal minimum leave",
+         "Left if all eight bank holidays are taken from it"
+        ],
+        [
+         "Five days",
+         "28 days",
+         "20 days"
+        ],
+        [
+         "Four days",
+         "22.4 days",
+         "14.4 days"
+        ],
+        [
+         "Three days",
+         "16.8 days",
+         "8.8 days"
+        ]
+       ]
+      },
+      "Part-timers should check the last column. Four of the eight always fall on a Monday, so what you lose or gain depends on whether Monday is one of your working days."
+     ]
+    },
+    {
+     "h2": "Getting more from 2027",
+     "bloques": [
+      "Good Friday is March 26 and Easter Monday March 29. Four days of leave from March 30 to April 2 turn them into ten days off. At the end of the year Christmas falls on a Saturday, and the substitute days are Monday 27 and Tuesday 28 December. Three more days of leave take you to New Year's Day."
+     ],
+     "anio": 2027
+    }
+   ],
+   "faq": [
+    [
+     "Are bank holidays the same in Wales and England?",
+     "Yes, all eight. St David's Day, on 1 March, is not a bank holiday in Wales."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Banking and Financial Dealings Act 1971, schedule 1",
+     "https://legislation.gov.uk/ukpga/1971/80/schedule/1/data.html"
+    ],
+    [
+     "GOV.UK: Holiday entitlement",
+     "https://www.gov.uk/holiday-entitlement-rights/entitlement"
+    ]
+   ]
+  },
+  "scotland": {
+   "secciones": [
+    {
+     "h2": "A bank holiday that may not close the bank",
+     "bloques": [
+      "In Scotland the national list and real life do not always match. The government's own notes to the St Andrew's Day act say that a bank holiday does not oblige banks or other employers to close, and that staff have no legal right to extra pay or time off for working on one. It depends on the contract.",
+      "Councils also set local public holidays. All 32 publish their own dates, so two offices of the same company in different council areas can shut on different days. Check your council's list before booking a day."
+     ]
+    },
+    {
+     "h2": "The days that only Scotland has",
+     "bloques": [
+      {
+       "lista": [
+        "**2 January.** It has been a bank holiday since 1973, which makes New Year a two-day affair.",
+        "**The first Monday in August.** The rest of the UK moved its summer holiday to the end of the month. Scotland did not.",
+        "**30 November, St Andrew's Day.** The Scottish Parliament added it in 2007. If it falls on a weekend, the holiday is the Monday after."
+       ]
+      },
+      "In exchange, Easter Monday is not on the list. Many councils take it as a local holiday."
+     ]
+    },
+    {
+     "h2": "2027 in Scotland",
+     "bloques": [
+      "The year opens with four days in a row: New Year's Day is a Friday, and 2 January is a Saturday, so its substitute is Monday 4 January. St Andrew's Day falls on a Tuesday. One day of leave on Monday 29 November gives another four-day break.",
+      "There are nine dates in 2027 and ten in 2026, because of an extra one: Monday 15 June 2026, for the World Cup."
+     ],
+     "anio": 2027
+    }
+   ],
+   "faq": [
+    [
+     "Is 26 December a bank holiday in Scotland?",
+     "Yes. It is not in the original 1971 list for Scotland and is added each year by proclamation, with a substitute weekday when it falls on a weekend."
+    ]
+   ],
+   "fuentes": [
+    [
+     "mygov.scot: Public and bank holidays",
+     "https://www.mygov.scot/scotland-bank-holidays"
+    ],
+    [
+     "St Andrew's Day Bank Holiday (Scotland) Act 2007, notes",
+     "https://www.legislation.gov.uk/asp/2007/2/notes/division/2"
+    ],
+    [
+     "Banking and Financial Dealings Act 1971, section 1",
+     "https://www.legislation.gov.uk/ukpga/1971/80/section/1"
+    ]
+   ]
+  },
+  "northern-ireland": {
+   "secciones": [
+    {
+     "h2": "Two holidays with a longer story",
+     "bloques": [
+      "**17 March.** St Patrick's Day has been a bank holiday since an act of 1903, when the whole island was under the same parliament. In Great Britain it is a normal working day.",
+      "**12 July.** The Battle of the Boyne was fought on 1 July 1690. The change from the Julian to the Gregorian calendar explains why it is remembered on the 12th. This one is not written in the 1971 act. The Secretary of State for Northern Ireland declares it with an order each time and the Belfast Gazette publishes it.",
+      "With these two, Northern Ireland has ten bank holidays in a normal year. England and Wales have eight."
+     ]
+    },
+    {
+     "h2": "Leave and pay",
+     "bloques": [
+      "Ten bank holidays do not mean ten more days off. The minimum is 5.6 weeks of paid leave, 28 days for a five-day week, and the employer can count the bank holidays in it. If all ten come out of that total, 18 are left to choose. For somebody who works two days a week, the minimum is 11.2 days. There is no automatic extra pay for working on the day."
+     ]
+    },
+    {
+     "h2": "Crossing the border",
+     "bloques": [
+      "People who live in one jurisdiction and work in the other should keep both lists. St Patrick's Day and Easter Monday are public holidays on both sides. The Twelfth and the last Monday in August are not holidays in the Republic, which has its own Mondays in June, August and October."
+     ]
+    },
+    {
+     "h2": "March and July 2027",
+     "bloques": [
+      "St Patrick's Day is a Wednesday and the Twelfth a Monday. In March, leave on Thursday 18 and Friday 19 gives five days off in a row. In July the long weekend comes without asking for anything."
+     ],
+     "anio": 2027
+    }
+   ],
+   "faq": [
+    [
+     "Does everything close on 12 July in Northern Ireland?",
+     "No. It is a bank holiday, but the law does not make shops or employers close. Check opening times, and road closures if you are near a parade."
+    ]
+   ],
+   "fuentes": [
+    [
+     "nidirect: Holiday entitlements",
+     "https://www.nidirect.gov.uk/articles/holiday-entitlements"
+    ],
+    [
+     "Belfast Gazette: order for the 12 July bank holiday",
+     "https://www.thegazette.co.uk/notice/B-7164-1101-24"
+    ],
+    [
+     "Forces News: The Battle of the Boyne",
+     "https://www.forcesnews.com/heritage/history/why-battle-boyne-my-calendar"
+    ],
+    [
+     "Workplace Relations Commission: public holidays in Ireland",
+     "https://www.workplacerelations.ie/en/what_you_should_know/public-holidays"
+    ]
+   ]
+  }
+ },
+ "comparar_pago": [
+  [
+   "federal",
+   "1/20 of wages in the 4 weeks before",
+   "No minimum",
+   "1.5 times the rate plus holiday pay"
+  ],
+  [
+   "ontario",
+   "Wages and vacation pay of 4 work weeks ÷ 20",
+   "No minimum",
+   "1.5 times plus holiday pay, or normal rate and another day off"
+  ],
+  [
+   "british-columbia",
+   "Average day's pay over 30 calendar days",
+   "30 calendar days, with 15 days worked or paid",
+   "1.5 times (double after 12 hours) plus average day's pay"
+  ],
+  [
+   "alberta",
+   "Average daily wage over 4 weeks",
+   "30 workdays in 12 months",
+   "1.5 times plus average daily wage, or normal pay and another day off"
+  ],
+  [
+   "quebec",
+   "1/20 of wages in 4 complete weeks",
+   "No minimum",
+   "Normal pay plus the indemnity or a paid day off"
+  ],
+  [
+   "saskatchewan",
+   "5% of wages in 28 days",
+   "No minimum",
+   "1.5 times plus holiday pay"
+  ],
+  [
+   "manitoba",
+   "Normal day, or 5% of 4 weeks if hours vary",
+   "No minimum",
+   "1.5 times plus holiday pay"
+  ],
+  [
+   "nova-scotia",
+   "Normal or average day",
+   "Paid on 15 of the last 30 days",
+   "1.5 times plus a day's pay"
+  ],
+  [
+   "new-brunswick",
+   "Normal day, or average of 30 days",
+   "90 days in 12 months",
+   "1.5 times plus the normal day"
+  ],
+  [
+   "prince-edward-island",
+   "5% of wages in 4 weeks",
+   "See the official page",
+   "1.5 times plus holiday pay, or normal pay and holiday pay on another day"
+  ],
+  [
+   "newfoundland-and-labrador",
+   "Rate × average daily hours of 3 weeks",
+   "30 days",
+   "Double pay, a day off within 30 days or an extra vacation day"
+  ],
+  [
+   "yukon",
+   "Normal day, or 10% of 2 weeks if hours are irregular",
+   "30 calendar days",
+   "Overtime rate, or normal rate and a paid day off"
+  ],
+  [
+   "northwest-territories",
+   "Normal day, or average of 4 weeks",
+   "30 days in 12 months",
+   "1.5 times plus holiday pay, or another day off"
+  ],
+  [
+   "nunavut",
+   "Normal day, or average of 4 weeks",
+   "30 days in 12 months",
+   "1.5 times plus holiday pay, or another day off"
+  ]
+ ]
+}

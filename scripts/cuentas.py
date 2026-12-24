@@ -602,6 +602,12 @@ def contenido_en(clave, grupo="eventos"):
     return _CONTENIDO_EN[grupo].get(clave, {})
 
 
+def contenido_lugar(grupo, slug, anios):
+    """Texto propio de una provincia de Canadá o nación del Reino Unido (contenido-lugares.json), sin las secciones de otros años."""
+    cont = json.loads((RAIZ / "data/cuentas/en/contenido-lugares.json").read_text(encoding="utf-8"))[grupo][slug]
+    return {**cont, "secciones": [s for s in cont["secciones"] if s.get("anio", anios[0]) in anios]}
+
+
 def _rico(t, root):
     """**negrita**, *cursiva* y [enlace](/ruta/) a HTML, con el texto escapado."""
     t = esc(t)
@@ -1608,14 +1614,11 @@ def generar_canada(cfg, args, salida_raiz):
         fed_ids = ids_de(fed_j)
         solo_fed = [festivos[f_]["nombre"] for f_ in festivos if f_ in fed_ids and f_ not in mios]
         solo_prov = [nm(f_) for f_ in festivos if f_ in mios and f_ not in fed_ids]
-        fed_txt = ("Federally regulated employees in " + j["nombre"] + ", such as those of banks, airlines, telecom companies and interprovincial "
-                   "transport, follow the Canada Labour Code list instead of the provincial one.")
+        fed_txt = f"Bank, airline and other federally regulated staff in {j['nombre']} have a different list."
         if solo_fed:
-            fed_txt += f" They get {y_(solo_fed)}, which the provincial list does not include."
+            fed_txt += f" It adds {y_(solo_fed)}."
         if solo_prov:
-            fed_txt += f" {y_(solo_prov)} {'is' if len(solo_prov) == 1 else 'are'} not on the federal list."
-        if not solo_fed and not solo_prov:
-            fed_txt += " Both lists have the same holidays."
+            fed_txt += f" It leaves out {y_(solo_prov)}."
         frases.append(fed_txt)
         return (f'<section><h2>How {esc(j["nombre"])} compares with the rest of Canada</h2>'
                 + "".join(f'<p style="margin:0 0 12px">{esc(x)}</p>' for x in frases)
@@ -1652,6 +1655,7 @@ def generar_canada(cfg, args, salida_raiz):
         hoy = hoy_de(j["zona"])
         n = len(j["festivos"])
         nom = nombre_j(j)
+        cont = contenido_lugar("canada", j["slug"], anios)
         es_fed = j["slug"] == "federal"
         lugar = "for federally regulated workplaces" if es_fed else f"in {j['nombre']}"
         prox = proximo_j(j, hoy)
@@ -1738,12 +1742,10 @@ def generar_canada(cfg, args, salida_raiz):
                          "; ".join(f"{nm} ({corta(a)} to {corta(b)})" for nm, a, b, _, _ in naturales) + "." if naturales else "") +
                         (f" Taking one or two vacation days turns {len(puentes) - len(naturales)} more holidays into a 4 or 5 day break."
                          if len(puentes) > len(naturales) else "")))
-        faq.append(("What happens when a statutory holiday falls on a weekend?",
-                    f"Canada Day moves to July 2 when July 1 is a Sunday. For other holidays, {_ca_ley(j)} sets whether an eligible employee "
-                    "gets another day off with pay; the official source below explains the rules."))
+        faq += [tuple(x) for x in cont["faq"]]
         otras = lista_html([fila(url_j(k), nombre_j(k), f"{len(k['festivos'])} holidays", "") for k in jurs if k is not j])
-        fuentes = "".join(f'<li><a href="{x}" rel="nofollow noopener">{esc(t)}</a></li>' for t, x in j["fuentes"])
-        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{pronto_html}{tablas}{puentes_html}{no_html}{comparar_html(j)}</div><div>{faq_html(faq)}'
+        fuentes = "".join(f'<li><a href="{x}" rel="nofollow noopener">{esc(t)}</a></li>' for t, x in con_fuentes(j, cont)["fuentes"])
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{pronto_html}{tablas}{puentes_html}{no_html}</div><div>{secciones_html(cont, u["en_root"])}{comparar_html(j)}{faq_html(faq)}'
                      f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>List checked against the official source on {larga(revisado)}. '
                      f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>. Dates are calculated from each holiday’s legal rule.</p></div>'
                      f'<section><h2>Other provinces and territories</h2>{otras}</section></div></div></div>')
@@ -1788,6 +1790,16 @@ def generar_canada(cfg, args, salida_raiz):
               f'<tbody>{cuerpo_m}</tbody></table></div><p style="margin-top:10px;font-size:14px;color:var(--suave)">Quebec gives Good Friday or Easter Monday, '
               f'at the employer’s choice, and calls Victoria Day National Patriots’ Day. Names change by province: Family Day is Louis Riel Day in Manitoba, '
               f'Heritage Day in Nova Scotia and Islander Day in Prince Edward Island.</p></section>')
+    pago = json.loads((L["datos"] / "contenido-lugares.json").read_text(encoding="utf-8"))["comparar_pago"]
+    por_slug = {r[0]["slug"]: r[0] for r in resumen}
+    filas_pg = "".join(f'<tr><th scope="row"><a href="{url_j(por_slug[s])}">{esc("Federal" if s == "federal" else por_slug[s]["nombre"])}</a></th><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>'
+                       for s, a, b, c in pago)
+    matriz += (CSS_TXT + '<section class="txt"><h2>Holiday pay, province by province</h2>'
+               '<p>Having the same holiday does not mean being paid the same for it. We read the employment standards rules of all 14 jurisdictions and put the three things that change side by side: '
+               'how the day is paid if you stay home, how long you must have worked, and what you get if you work it.</p>'
+               f'<div class="txt-t"><table><thead><tr><th scope="col">Where</th><th scope="col">Pay for the day off</th><th scope="col">Time in the job</th><th scope="col">If you work that day</th></tr></thead><tbody>{filas_pg}</tbody></table></div>'
+               '<p>This is a summary. Most places also require you to work your scheduled shifts before and after the holiday, and unions, managers and some trades have rules of their own. '
+               'Open your province for examples in dollars and the official source.</p></section>')
     boxing = [r[0] for r in resumen if "boxing-day" in {x if isinstance(x, str) else x[0] for x in r[0]["festivos"]}]
     faq = [("How many statutory holidays are there in Canada?",
             f"It depends on where you work. Provinces and territories have between {minimo} and {maximo}, and federally regulated employers give {fed[1]}."),
@@ -3742,6 +3754,20 @@ def _uk_nombre(e):
     return e["title"] + (" (substitute day)" if "substitute" in (e.get("notes") or "").lower() else "")
 
 
+def _uk_comparar_html(n, eventos, anio, url_n, corta):
+    """En qué fechas del año no coincide esta nación con cada una de las otras dos."""
+    aqui = {f: nm for nm, f, _ in eventos[n["clave"]] if f.year == anio}
+    txt = lambda ds: "; ".join(f"{nm.replace(' (substitute day)', '')}, {corta(f)}" for f, nm in sorted(ds.items())) or "None"
+    filas = ""
+    for k in UK_NACIONES:
+        if k is not n:
+            alla = {f: nm for nm, f, _ in eventos[k["clave"]] if f.year == anio}
+            filas += (f'<tr><th scope="row"><a href="{url_n(k)}">{esc(k["nombre"])}</a></th><td>{esc(txt({f: x for f, x in aqui.items() if f not in alla}))}</td>'
+                      f'<td>{esc(txt({f: x for f, x in alla.items() if f not in aqui}))}</td></tr>')
+    return (CSS_TXT + f'<section class="txt"><h2>Where {esc(n["nombre"])} and the rest differ in {anio}</h2><div class="txt-t"><table><thead><tr><th scope="col">Compared with</th>'
+            f'<th scope="col">Holiday only here</th><th scope="col">Holiday only there</th></tr></thead><tbody>{filas}</tbody></table></div></section>')
+
+
 def generar_uk(cfg, args, salida_raiz):
     """Páginas 'UK bank holidays': portada y una por nación (sitio en inglés)."""
     global _ESTILO_FECHA
@@ -3774,7 +3800,7 @@ def generar_uk(cfg, args, salida_raiz):
         dias = (prox[1] - hoy).days
         por_anio = {y: [(nm, f) for nm, f, _ in evs if f.year == y] for y in anios}
         resumen.append((n, prox, por_anio))
-        cuenta = "; ".join(f"{len(por_anio[y])} in {y}" for y in anios)
+        cont = contenido_lugar("uk", n["slug"], anios)
         cc = lambda d: f"{L['dias'][d.weekday()][:3]} {d.day} {L['meses'][d.month - 1][:3]}"
         titulo = f"Bank Holidays {n['nombre']} {anios_txt}: Next Is {prox[0].replace(' (substitute day)', '')}, {cc(prox[1])}"
         h1 = f"Bank holidays {n['en']} {anios_txt}"
@@ -3815,12 +3841,9 @@ def generar_uk(cfg, args, salida_raiz):
                 f"There are {len(por_anio[ultimo])}: " + "; ".join(f"{nm} ({corta(f)})" for nm, f in por_anio[ultimo]) + "."),
                (f"When is the next bank holiday {n['en']}?",
                 f"{prox[0]}, on {_uk_larga(prox[1])}" + ("." if dias <= 0 else f", {dias_txt(dias)} from {_uk_larga(hoy)}.")),
-               ("What is a substitute day?",
-                "When a bank holiday falls on a Saturday or Sunday, a weekday, usually the following Monday, becomes the bank holiday instead."
-                + (" Substitute days in these dates: " + "; ".join(f"{nm.replace(' (substitute day)', '')} on {corta(f)} {f.year}" for nm, f in subs) + "." if subs else "")),
-               ("Do I get paid for bank holidays?",
-                "There is no legal right to paid leave on bank holidays. Employers can count them as part of the 5.6 weeks of statutory annual leave; "
-                "your contract says whether you get them off.")]
+               *([(f"Which bank holidays {n['en']} move to a substitute day?",
+                   "; ".join(f"{nm.replace(' (substitute day)', '')} moves to {corta(f)} {f.year}" for nm, f in subs) + ".")] if subs else []),
+               *[tuple(x) for x in cont["faq"]]]
         if n["slug"] == "scotland":
             faq.insert(2, ("Is Easter Monday a bank holiday in Scotland?",
                            "No. Scotland has Good Friday but not Easter Monday, and its summer bank holiday is the first Monday in August, not the last."))
@@ -3828,9 +3851,10 @@ def generar_uk(cfg, args, salida_raiz):
             faq.insert(2, ("Which bank holidays are only in Northern Ireland?",
                            "St Patrick’s Day (17 March) and the Battle of the Boyne, also called Orangemen’s Day (12 July, or the next weekday when it falls on a weekend)."))
         otras = lista_html([fila(url_n(k), k["nombre"], "Bank holidays", "") for k in UK_NACIONES if k is not n])
-        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}{puentes_html}</div><div>{faq_html(faq)}'
+        fuentes_n = "".join(f'<li><a href="{x}" rel="nofollow noopener">{esc(t)}</a></li>' for t, x in cont["fuentes"])
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}{puentes_html}</div><div>{secciones_html(cont, u["en_root"])}{_uk_comparar_html(n, eventos, anios[-1], url_n, corta)}{faq_html(faq)}'
                      f'<div class="fuentes"><h2>Sources and updates</h2><ul><li><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK: UK bank holidays</a></li>'
-                     f'<li><a href="https://www.gov.uk/holiday-entitlement-rights/bank-holidays" rel="nofollow noopener">GOV.UK: Holiday entitlement, bank holidays</a></li></ul>'
+                     f'<li><a href="https://www.gov.uk/holiday-entitlement-rights/bank-holidays" rel="nofollow noopener">GOV.UK: Holiday entitlement, bank holidays</a></li>{fuentes_n}</ul>'
                      f'<p>Dates from the official GOV.UK bank holidays data (Open Government Licence), checked on {_uk_larga(revisado)}. '
                      f'Page updated on <time datetime="{hoy.isoformat()}">{_uk_larga(hoy)}</time>.</p></div>'
                      f'<section><h2>Other UK nations</h2>{otras}</section></div></div></div>')
