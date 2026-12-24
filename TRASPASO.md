@@ -1,10 +1,18 @@
+# Traspaso (24 dic 2026): Canadá, Reino Unido, planificador de puentes y About en thecalendartoday.com (rama adsense-refuerzo)
+
+- Textos de las 14 páginas de Canadá y las 3 del Reino Unido en `data/cuentas/en/contenido-lugares.json` (`"anio"`: solo si la página incluye ese año). `comparar_pago` es la tabla de pago de /statutory-holidays/.
+- /long-weekends/ (`generar_puentes`): elige lugar y días de permiso, y calcula el mejor reparto. `puentes_candidatos`/`puentes_plan` están repetidos en `PUENTES_JS`: si se cambia uno, cambiar el otro.
+- Pasa al año siguiente en octubre solo si hay al menos 60 calendarios con datos: faltan las listas de 2028 en estados-us.json.
+- About: firma "Calendars team" (nombre dado por Vanegas). How we verify dates lleva un registro de correcciones: añadir una fila cuando se corrija un dato publicado.
+- `FED_ORDEN` en cuentas.py: días que el Presidente da libres por orden ejecutiva. Revisar cada diciembre el Federal Register (PR 21).
+
 # Traspaso (24 dic 2026): texto propio en las 50 páginas de estados de thecalendartoday.com (rama estados-tct)
 
 - Textos en `data/cuentas/en/contenido-estados.json` (clave: slug; una sección con `"anio"` solo sale ese año). `estados-us.json` guarda fechas y reglas.
 - `lista_estado()`, `VECINOS_US` y `vecinos_html()` en `scripts/cuentas.py`: tabla con los estados fronterizos en lugar de la lista de 49 enlaces.
 - Correcciones: Farmworkers Day en California (AB 2156, 26 mar 2026), 31 dic 2027 en Florida, Ohio e Illinois, nombre doble de octubre en Montana.
 - Prueba nueva: ningún par de estados supera 0,4 de similitud (antes, hasta 0,66).
-- Pendiente antes de nov 2027: añadir las listas de 2028 y revisar las secciones con `"anio": 2027`. Confirmar los calendarios oficiales de 2027 de Illinois y Tennessee.
+- Publicado el 24 dic (PR 20). Pendiente antes de nov 2027: añadir las listas de 2028 y revisar las secciones con `"anio": 2027`. Confirmar los calendarios oficiales de 2027 de Illinois y Tennessee.
 
 # Traspaso (24 dic 2026): textos propios en thecalendartoday.com tras el rechazo de AdSense (PR 19, publicado el 24 dic)
 

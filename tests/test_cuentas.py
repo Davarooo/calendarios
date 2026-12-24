@@ -508,6 +508,44 @@ class TestContenidoPropio(unittest.TestCase):
         for a, b in itertools.combinations(huellas, 2):  # antes del texto propio llegaban a 0,66
             self.assertLess(len(huellas[a] & huellas[b]) / len(huellas[a] | huellas[b]), 0.4, (a, b))
 
+    def test_provincias_y_naciones_con_texto_propio(self):
+        cont = json.loads((RAIZ / "data/cuentas/en/contenido-lugares.json").read_text(encoding="utf-8"))
+        ca = {j["slug"] for j in json.loads((RAIZ / "data/cuentas/en/canada.json").read_text(encoding="utf-8"))["jurisdicciones"]}
+        self.assertEqual(set(cont["canada"]), ca)
+        self.assertEqual({f[0] for f in cont["comparar_pago"]}, ca)
+        self.assertEqual(set(cont["uk"]), {n["slug"] for n in c.UK_NACIONES})
+        for grupo, carpeta in (("canada", "statutory-holidays"), ("uk", "uk-bank-holidays")):
+            huellas = {}
+            for slug, x in cont[grupo].items():
+                h = (self.en / carpeta / slug / "index.html").read_text(encoding="utf-8")
+                self.assertIn(html.escape(x["secciones"][0]["h2"], quote=False), html.unescape(h).replace("&", "&amp;"), slug)
+                self.assertIn(html.escape(x["faq"][0][0], quote=False), html.unescape(h).replace("&", "&amp;"), slug)
+                principal = re.sub(r"<(script|style|svg).*?</\1>", " ", h[h.index("<main"):h.index("</main>")], flags=re.S)
+                self.assertNotIn("**", principal, slug)
+                pal = re.findall(r"\w+", re.sub(r"\d+", "#", re.sub(r"<[^>]+>", " ", principal).lower()))
+                huellas[slug] = {tuple(pal[i:i + 5]) for i in range(len(pal) - 4)}
+            for a, b in itertools.combinations(huellas, 2):  # antes llegaban a 0,64
+                self.assertLess(len(huellas[a] & huellas[b]) / len(huellas[a] | huellas[b]), 0.42, (a, b))
+
+    def test_planificador_de_puentes(self):
+        fest = {date(2027, 11, 11): "x", date(2027, 11, 25): "y", date(2027, 12, 24): "z", date(2027, 12, 31): "w"}
+        cands = c.puentes_candidatos(fest, date(2027, 11, 1), date(2027, 12, 31))
+        self.assertIn((date(2027, 11, 11), date(2027, 11, 14), 4, 1), cands)     # jueves festivo + viernes pedido
+        self.assertIn((date(2027, 12, 24), date(2028, 1, 2), 10, 4), cands)      # une Navidad y Año Nuevo
+        self.assertNotIn((date(2027, 11, 6), date(2027, 11, 7), 2, 0), cands)    # un fin de semana normal no cuenta
+        for n in (0, 1, 2, 5, 10):
+            plan = c.puentes_plan(cands, n)
+            self.assertLessEqual(sum(x[3] for x in plan), n)
+            for a, b in zip(plan, plan[1:]):
+                self.assertLess(a[1], b[0])
+            if n <= 2:  # contra todas las combinaciones posibles
+                buenas = max(sum(x[2] for x in combo) for k in range(len(cands) + 1 if len(cands) < 9 else 5) for combo in itertools.combinations([x for x in cands if x[3] <= n], k)
+                             if sum(x[3] for x in combo) <= n and all(p[1] < q[0] for p, q in zip(sorted(combo), sorted(combo)[1:])))
+                self.assertEqual(sum(x[2] for x in plan), buenas)
+        h = (self.en / "long-weekends" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Long weekend planner", h)
+        self.assertNotIn("%DATOS%", h)
+
     def test_vecinos_reciprocos_y_uno_de_enero_en_sabado(self):
         for a, vs in c.VECINOS_US.items():
             for b in vs:
