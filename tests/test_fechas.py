@@ -55,43 +55,6 @@ class Fechas(unittest.TestCase):
         self.assertEqual(F.texto_fecha("Monday, December 14, 2026", d, hoy), "Tuesday, December 1, 2026")
         self.assertEqual(F.texto_fecha("Monday 14 December 2026", d, hoy), "Tuesday 1 December 2026")
 
-    def test_fecha_fija_igual_a_hoy_no_cambia_al_dia_siguiente(self):
-        d1, d2 = date(2026, 12, 22), date(2026, 12, 23)
-        pag = lambda hoy, n: (f'<p>Checked on Tuesday, December 22, 2026.</p><p>{n} {"day" if n == 1 else "days"} to go</p>'
-                              f'<p>{"tomorrow" if n == 1 else f"in {n} days"}</p>')
-        self.assertEqual(F.huella(pag(d1, 2), d1), F.huella(pag(d2, 1), d2))
-
-    def test_cuenta_desde_hoy_si_se_normaliza(self):
-        d1, d2 = date(2026, 12, 22), date(2026, 12, 23)
-        pag = lambda hoy, n: f"<p>{n} days, counting from {F.formas_largas(hoy)[0]}.</p>"
-        self.assertEqual(F.huella(pag(d1, 40), d1), F.huella(pag(d2, 39), d2))
-
-    def test_tira_de_proximas_no_cuenta(self):
-        d = date(2026, 12, 22)
-        a = '<main>X</main><section class="w proximas"><h2>Upcoming</h2><em data-f="2026-12-23">1 day</em></section>'
-        b = '<main>X</main><section class="w proximas"><h2>Upcoming</h2><em data-f="2026-12-25">3 days</em></section>'
-        self.assertEqual(F.huella(a, d), F.huella(b, d))
-
-    def test_paso_a_v2_conserva_la_fecha(self):
-        with tempfile.TemporaryDirectory() as t:
-            raiz = Path(t)
-            d1, d2 = date(2026, 12, 13), date(2026, 12, 14)
-            escribir(raiz, d1, 12)
-            txt = (raiz / "x" / "index.html").read_text(encoding="utf-8")
-            (raiz / F.ARCHIVO).write_text(json.dumps({"https://e.com/x/": {"huella": F.huella_v1(txt, d1), "fecha": "2026-12-01"}}))
-            escribir(raiz, d2, 11)
-            self.assertEqual(F.estabilizar(raiz, "https://e.com", [["https://e.com/x/", d2.isoformat()]], d2)[0][1], "2026-12-01")
-            self.assertEqual(json.loads((raiz / F.ARCHIVO).read_text())["https://e.com/x/"]["v"], F.VERSION)
-
-
-class IndexNow(unittest.TestCase):
-    def test_solo_urls_con_lastmod_de_hoy(self):
-        import indexnow
-        with tempfile.TemporaryDirectory() as t:
-            Path(t, "sitemap.xml").write_text('<urlset><url><loc>https://e.com/a/</loc><lastmod>2026-12-23</lastmod></url>'
-                                              '<url><loc>https://e.com/b/</loc><lastmod>2026-12-01</lastmod></url></urlset>')
-            self.assertEqual(indexnow.cambiadas_hoy(t, "2026-12-23"), ["https://e.com/a/"])
-
 
 if __name__ == "__main__":
     unittest.main()

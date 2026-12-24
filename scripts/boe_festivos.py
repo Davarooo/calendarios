@@ -79,12 +79,6 @@ def parsear(xml_bytes, anio):
     return {"anio": anio, "regiones": regiones, "leyenda": leyenda, "fiestas": fiestas}
 
 
-def sin_mayusculas(fiestas):
-    """Fiestas con el nombre en minúsculas: el BOE a veces cambia solo las mayúsculas (dic 2026: "Aid al Adha",
-    "Día de la Rioja", "instituciones de Cantabria") y eso no debe contar como cambio de datos."""
-    return [dict(f, nombre=f.get("nombre", "").casefold()) for f in fiestas]
-
-
 def main():
     anio = int(sys.argv[1]) if len(sys.argv) > 1 else 2027
     doc = DOCS[anio]
@@ -96,9 +90,6 @@ def main():
     if salida.exists():
         previo = json.loads(salida.read_text(encoding="utf-8"))
         cambios = [k for k in ("regiones", "fiestas", "leyenda") if previo.get(k) != datos[k]]
-        if cambios == ["fiestas"] and sin_mayusculas(previo["fiestas"]) == sin_mayusculas(datos["fiestas"]):
-            print("OK: solo cambian mayúsculas en algún nombre; se conservan los nombres publicados")
-            return
         if not cambios:
             print("OK: los datos publicados coinciden con el BOE")
             return

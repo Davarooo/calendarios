@@ -1,4 +1,4 @@
-# Traspaso (24 dic 2026): textos propios en thecalendartoday.com tras el rechazo de AdSense (rama contenido-tct-adsense, SIN publicar)
+# Traspaso (24 dic 2026): textos propios en thecalendartoday.com tras el rechazo de AdSense (rama tct-textos-adsense, SIN publicar)
 
 - Motivo: AdSense rechazó TCT el 23 dic por "Contenido de bajo valor". Las 31 páginas de fechas pasan de una mediana de 101 a 331 palabras propias.
 - Textos en data/cuentas/en/contenido.json: "eventos" (clave = id, o slug/país si hay página por país) y "portadas" (portada, uk-bank-holidays). Cada uno con secciones, faq y fuentes abiertas al escribirlo. Los pinta secciones_html() de cuentas.py, solo en inglés: la salida en español es idéntica byte a byte (comparado).
@@ -8,6 +8,7 @@
 - /embed/ con noindex y fuera del sitemap; la página sigue.
 - Revisar en 2027: Super Bowl (después del 14 feb), Thanksgiving y Black Friday (horarios de tiendas de 2026), portada del Reino Unido (ejemplo de Navidad 2027).
 - Aviso previo a esta rama: estados-us.json no llega a 2028 en los estados con lista fija; el build del inglés falla con fecha 26 nov 2027. Añadir 2028 antes de noviembre de 2027.
+- Esta rama solo lleva la parte en inglés de seo-tras-adsense (títulos, enlaces internos, IndexNow con las URL del día). Lo de calendariohoy (prueba del "(PDF)", títulos), fechas.py v2 y el BOE siguen en seo-tras-adsense, sin publicar: comprobado que la salida en español es idéntica a la de main.
 - Pendiente: decidir si About dice quién hace el sitio; segunda tanda, los 40 estados.
 
 # Traspaso (23 dic 2026): archivos para buscadores e IA (GEO)

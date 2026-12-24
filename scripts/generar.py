@@ -239,40 +239,15 @@ def es_mu(d):
     return d["clave"].startswith("MU:")
 
 
-# Títulos y descripciones propios (dic 2026, diagnóstico SEO del 19 dic). Solo prometen lo que la página tiene:
-# festivos, puentes, días laborables por mes y PNG/PDF. Claves: slug de la URL; {total} y {anio} salen de los datos.
-TITULOS_SEO = {
-    "calendario-laboral-2027-castilla-y-leon": (
-        "Calendario laboral {anio} Castilla y León: festivos, puentes y PDF para imprimir",
-        "Los {total} festivos de Castilla y León en {anio}, con el 23 de abril, los puentes que salen, los días laborables de cada mes y el calendario en PNG y PDF."),
-    "calendario-laboral-2027-madrid": (
-        "Calendario laboral Madrid {anio}: festivos, puentes y calendario para imprimir",
-        "Los {total} festivos de la Comunidad de Madrid en {anio}, qué puentes salen, los días laborables de cada mes y el calendario en PDF y PNG para imprimir."),
-    "calendario-laboral-2027-andalucia": (
-        "Calendario laboral Andalucía {anio}: festivos por provincia, puentes y PDF",
-        "Los {total} festivos de Andalucía en {anio}, las fiestas locales de cada municipio por provincia, los puentes del año y el calendario en PDF y PNG."),
-}
-# Prueba con grupo de control: estas URL pierden "(PDF)" en el título; el resto lo conserva (data/es/experimento-pdf-2027.json)
-_EXP = json.loads((RAIZ / "data/es/experimento-pdf-2027.json").read_text(encoding="utf-8"))
-SIN_PDF = set(_EXP["comunidades"]["sin_pdf"] + _EXP["municipios"]["sin_pdf"])
-
-
 def titulo(d):
-    propio = TITULOS_SEO.get(slug_url(d))
-    if propio:
-        return propio[0].format(**d)
-    pdf = "" if slug_url(d) in SIN_PDF else " (PDF)"
     if es_mu(d):
-        return f"Calendario laboral {d['anio']} {d['region']}{pdf}: fiestas locales y festivos"
+        return f"Calendario laboral {d['anio']} {d['region']} (PDF): fiestas locales y festivos"
     if d["clave"] == "ES":
         return f"Calendario laboral {d['anio']} en España: festivos nacionales y por comunidad"
-    return f"Calendario laboral {d['anio']} {d['region']}{pdf}: festivos y puentes"
+    return f"Calendario laboral {d['anio']} {d['region']} (PDF): festivos y puentes"
 
 
 def meta_desc(d):
-    propio = TITULOS_SEO.get(slug_url(d))
-    if propio:
-        return propio[1].format(**d)
     if es_mu(d):
         fx = " y el ".join(fecha_larga(x) for x in d["locales"])
         return (f"{d['region']} tiene {d['total']} festivos en {d['anio']}: {d['comunes_txt']}{',' if d.get('isla') else ''} y sus fiestas locales del "
@@ -382,7 +357,7 @@ def nota_region(d, base, regiones):
     txt = _nota_region(d)
     if d.get("hubs") and not es_mu(d):
         links = ", ".join(f"<a href=\"@@URL:{h['slug']}@@\">{html.escape(h['titulo'])}</a> ({h['n']})" for h in d["hubs"])
-        return txt + (f"<p class=\"ch-nota\">Las {d['locales_por_municipio']} fiestas locales de cada uno de los {d['hub']['n']} {'concellos' if d['clave'] == 'Galicia' else 'municipios'}, por provincia: {links}.</p>")
+        return txt + (f"<p class=\"ch-nota\">Las {d['locales_por_municipio']} fiestas locales de cada uno de los {d['hub']['n']} concellos, por provincia: {links}.</p>")
     if d.get("hub") and not es_mu(d):
         txt += (f"<p class=\"ch-nota\">Las {d['locales_por_municipio']} fiestas locales de cada uno de los {d['hub']['n']} municipios están en "
                 f"<a href=\"@@URL:{d['hub']['slug']}@@\">{html.escape(d['hub']['titulo'])}</a>.</p>")
