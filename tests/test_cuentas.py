@@ -1,4 +1,4 @@
-import json, subprocess, sys, tempfile, unittest
+import json, re, subprocess, sys, tempfile, unittest
 from datetime import date, timedelta
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
@@ -443,3 +443,76 @@ def test_ramadan_genera_pagina():
         ics = (r / "ramadan/ramadan-2027.ics").read_text(encoding="utf-8")
         assert "DTSTART;VALUE=DATE:20270208" in ics and "DTSTART;VALUE=DATE:20270309" in ics
         assert "/ramadan/" in (r / "sitemap.xml").read_text(encoding="utf-8")
+
+
+class TestContenidoPropio(unittest.TestCase):
+    """Textos propios en inglés (dic 2026, tras el rechazo de AdSense por contenido de bajo valor)."""
+    @classmethod
+    def setUpClass(cls):
+        cls.cont = json.loads((RAIZ / "data/cuentas/en/contenido.json").read_text(encoding="utf-8"))
+        cls.eventos = json.loads((RAIZ / "data/cuentas/en/eventos.json").read_text(encoding="utf-8"))["eventos"]
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.en = Path(cls.tmp.name)
+        subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--idioma", "en", "--hoy", "2026-12-24",
+                        "--sitio", "https://calendariohoy.test", "--sitio-en", "https://thecalendartoday.test", "--salida", str(cls.en)],
+                       check=True, capture_output=True)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_cada_evento_tiene_texto_y_fuente(self):
+        claves = {e["id"] for e in self.eventos} | {f"{e['slug']}/{p}" for e in self.eventos if len(e["reglas"]) > 1 for p in e["reglas"]}
+        self.assertEqual(set(self.cont["eventos"]), claves)
+        for k, x in self.cont["eventos"].items():
+            self.assertGreaterEqual(len(json.dumps(x["secciones"], ensure_ascii=False).split()), 150, k)
+            self.assertTrue(x["fuentes"], k)
+            for s in x["secciones"]:
+                for b in s["bloques"]:
+                    if isinstance(b, dict) and "tabla" in b:
+                        self.assertEqual(len({len(f) for f in b["tabla"]}), 1, (k, s["h2"]))
+
+    def test_enlaces_del_texto_existen(self):
+        for ruta in set(re.findall(r"\]\((/[^)]*)\)", json.dumps([self.cont["eventos"], self.cont["portadas"]]))):
+            self.assertTrue((self.en / ruta.strip("/") / "index.html").exists(), ruta)
+
+    def test_se_pinta_y_no_deja_marcas(self):
+        for f in (self.en / "easter/index.html", self.en / "mothers-day/uk/index.html", self.en / "index.html", self.en / "us-state-holidays/index.html"):
+            h = f.read_text(encoding="utf-8")
+            self.assertIn('<section class="txt">', h, f)
+            self.assertNotIn("**", re.sub(r"<script.*?</script>", "", h, flags=re.S), f)
+
+    def test_father_fusionada_y_embed_fuera_de_google(self):
+        mapa = (self.en / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://thecalendartoday.test/fathers-day/</loc>", mapa)
+        for v in ("us", "uk"):
+            self.assertNotIn(f"/fathers-day/{v}/", mapa)
+            h = (self.en / f"fathers-day/{v}/index.html").read_text(encoding="utf-8")
+            self.assertIn('url=https://thecalendartoday.test/fathers-day/"', h)
+        self.assertNotIn("/embed/", mapa)
+        self.assertIn('content="noindex, follow"', (self.en / "embed/index.html").read_text(encoding="utf-8"))
+        # los contadores ya insertados en otras webs siguen funcionando
+        d = json.loads((self.en / "datos.json").read_text(encoding="utf-8"))["eventos"]
+        self.assertEqual(d["fathers-day-us"]["fecha"], d["fathers-day"]["fecha"])
+        self.assertEqual(d["fathers-day-uk"]["url"], "https://thecalendartoday.test/fathers-day/")
+
+
+class TestSeoPropio(unittest.TestCase):
+    """Títulos y descripciones propios (dic 2026): que quepan sin que recortar_meta los corte."""
+    def test_largos(self):
+        ev = json.loads((RAIZ / "data/cuentas/en/eventos.json").read_text(encoding="utf-8"))
+        es = json.loads((RAIZ / "data/cuentas/en/estados-us.json").read_text(encoding="utf-8"))
+        lista = ev["eventos"] if isinstance(ev, dict) else ev
+        for x in lista + es["estados"]:
+            for anio, v in x.get("seo", {}).items():
+                if int(anio) < 2027:  # first-day-of-winter 2026 (200 car.) caduca el 21 dic 2026
+                    continue
+                self.assertLessEqual(len(v["desc"]), c.META_MAX, (x["slug"], anio))
+                self.assertLessEqual(len(v["titulo"]), 75, (x["slug"], anio))
+
+    def test_enlaces_extra_validos(self):
+        ids = {x["id"] for x in (lambda d: d["eventos"] if isinstance(d, dict) else d)(json.loads((RAIZ / "data/cuentas/en/eventos.json").read_text(encoding="utf-8")))}
+        for ev_id, claves in c.ENLACES_EXTRA_EN.items():
+            self.assertIn(ev_id, ids)
+            for k in claves:
+                self.assertIn(k, c.PAGINAS_EXTRA_EN)

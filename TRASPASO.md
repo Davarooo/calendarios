@@ -1,3 +1,16 @@
+# Traspaso (24 dic 2026): textos propios en thecalendartoday.com tras el rechazo de AdSense (rama tct-textos-adsense, SIN publicar)
+
+- Motivo: AdSense rechazó TCT el 23 dic por "Contenido de bajo valor". Las 31 páginas de fechas pasan de una mediana de 101 a 331 palabras propias.
+- Textos en data/cuentas/en/contenido.json: "eventos" (clave = id, o slug/país si hay página por país) y "portadas" (portada, uk-bank-holidays). Cada uno con secciones, faq y fuentes abiertas al escribirlo. Los pinta secciones_html() de cuentas.py, solo en inglés: la salida en español es idéntica byte a byte (comparado).
+- Con texto propio se quitan las preguntas repetidas "What day is" y "How is the date worked out" (Pascua conserva la primera: la usa llms.txt).
+- /us-state-holidays/: comparación de los 50 estados calculada con estados-us.json (_estados_comparados_html).
+- Father's Day: /fathers-day/us/ y /uk/ redirigen a /fathers-day/ (FUSIONADAS_EN). Los contadores ya insertados con los nombres antiguos siguen funcionando (alias en datos.json).
+- /embed/ con noindex y fuera del sitemap; la página sigue.
+- Revisar en 2027: Super Bowl (después del 14 feb), Thanksgiving y Black Friday (horarios de tiendas de 2026), portada del Reino Unido (ejemplo de Navidad 2027).
+- Aviso previo a esta rama: estados-us.json no llega a 2028 en los estados con lista fija; el build del inglés falla con fecha 26 nov 2027. Añadir 2028 antes de noviembre de 2027.
+- Esta rama solo lleva la parte en inglés de seo-tras-adsense (títulos, enlaces internos, IndexNow con las URL del día). Lo de calendariohoy (prueba del "(PDF)", títulos), fechas.py v2 y el BOE siguen en seo-tras-adsense, sin publicar: comprobado que la salida en español es idéntica a la de main.
+- Pendiente: decidir si About dice quién hace el sitio; segunda tanda, los 40 estados.
+
 # Traspaso (23 dic 2026): archivos para buscadores e IA (GEO)
 
 - scripts/geo.py escribe al final del build llms.txt, robots.txt (permite a todos y nombra a los rastreadores de IA y a Mediapartners-Google) y un JSON-LD Organization + WebSite en la portada. Sirve a los dos sitios: lo llaman scripts/sitio.py y sitio_propio_en() de scripts/cuentas.py.
@@ -5,6 +18,21 @@
 - Los datos y títulos de llms.txt se leen de las páginas generadas. Para añadir un dato: SITIOS[...]["datos"] (página y comienzo de la pregunta). Pruebas en tests/test_geo.py.
 - FAQPage, Dataset y WebApplication ya existían en las páginas. Sin sameAs a propósito.
 - Bloques de respuesta citables en estos dos sitios: no se han tocado; esperar a que responda AdSense.
+# Traspaso (23 dic 2026): la rama seo-tras-adsense, al día con main y con 3 arreglos más (SIN publicar)
+
+- Rebase sobre main del 23 dic (que ya trae los 50 estados y los títulos nuevos de primavera, verano, Super Bowl y cambio de hora, publicados el 22 dic). Para no reiniciar su medición, la rama conserva esos títulos y solo añade contenido a primavera (hora por zona) y Super Bowl (playoffs). Las descripciones de primavera y verano se dejan en lo que ya se veía (recortar_meta las cortaba a la primera frase). Navidad: solo título 2027 (rota tras el 25 dic).
+- lastmod (scripts/fechas.py, VERSION 2): la huella ya no cuenta la tira "Upcoming countdowns"/"Coming up", ni singular/plural ("1 day"/"2 days", "tomorrow"), ni "There are N Sundays", ni "Is <fecha> a holiday?". La fecha de hoy escrita a mano solo se quita tras "counting from", "days from", "checked on" (minúscula, GOV.UK), "Today,", "contando desde"... Simulado con los builds reales de TCT del 19 al 23 dic: páginas que cambiaban de fecha sin cambio real, 37/55/58 al día -> 3/6/7 (calculadora, ¿hoy es festivo?, luna llena y pagos que pasan al siguiente). Las huellas viejas (sin "v") se comparan con huella_v1 para que el paso a la v2 no ponga la fecha de hoy a todo el sitio.
+- IndexNow: TCT avisa solo de las URL con lastmod de hoy (sitio_propio_en); calendariohoy usa `indexnow.py --avisar --hoy` (lastmod del sitemap) en vez de git diff, que marcaba casi todo cada día.
+- Prueba del BOE: boe_festivos.py ya no falla si solo cambian mayúsculas en algún nombre (BOE dic 2026: "Aid al Adha", "Día de la Rioja", "instituciones de Cantabria"); conserva los nombres publicados. Hasta que esto llegue a main, la prueba de los lunes seguirá fallando (no afecta a las webs).
+
+# Traspaso (20 dic 2026): cambios SEO preparados para después de AdSense (rama seo-tras-adsense, SIN publicar)
+
+calendariohoy y TCT están en revisión de AdSense desde el 19 dic: esta rama no se sube ni se fusiona hasta que AdSense apruebe y Juanda dé el sí. Base: diagnóstico del 19 dic (https://claude.ai/artifact/QqcLzDCqNyeRMHmqwDeeLR).
+- Títulos y descripciones propios (10 URL). TCT: eventos.json -> "seo" de first-day-of-spring, super-bowl y christmas (2026 y 2027); estados-us.json -> "seo" de north-carolina, illinois y california (generar_estados lo lee); título y descripción de /days-until-calculator/ en generar_calculadora. calendariohoy: TITULOS_SEO en generar.py (Castilla y León, Madrid, Andalucía). Cada promesa se comprobó contra la página; donde faltaba se añadió contenido (equinoccio en las 7 zonas de EE. UU.; rondas de playoffs de la NFL con fuente) o se quitó del snippet (hora de kickoff sin anunciar, "locales de las capitales", "school days").
+- Enlaces internos: PAGINAS_EXTRA_EN / ENLACES_EXTRA_EN en cuentas.py añaden a "Related dates" el cambio de hora, Ramadán, luna llena, calculadora y "Is today a holiday?" desde eventos con relación real. Enlaces del cuerpo: DST 1 -> 8, Ramadán 1 -> 4, calculadora 2 -> 12, luna llena 2 -> 8. calendariohoy: la tarjeta de días laborables de las 125 páginas laborales enlaza a /calculadora-dias-habiles/ (0 -> 126) y /hoy-es-festivo/ (1 -> 127).
+- Prueba del "(PDF)": data/es/experimento-pdf-2027.json. 61 URL sin "(PDF)" (8 comunidades + 53 municipios), 61 de control con "(PDF)", 3 fuera (títulos nuevos). Afecta también al h1 (sale del mismo titulo()). Al publicar, poner la fecha en "publicado" y medir los dos grupos 7 y 28 días.
+- Corregido: la nota de provincias decía "concellos" también en Andalucía; ahora solo en Galicia.
+- Fuente de Super Bowl: el enlace de NFL Football Operations es edge-operations.nfl.com (operations.nfl.com no se pudo abrir desde aquí); cambiarlo si la canónica responde. Kickoff y halftime: añadir cuando la NFL los anuncie.
 
 # Traspaso (15 dic 2026): calendarios imprimibles en thecalendartoday.com (Google Imágenes)
 

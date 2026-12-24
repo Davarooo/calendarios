@@ -1,0 +1,1692 @@
+{
+ "_nota": "Textos propios de las páginas de fecha en inglés (dic 2026, tras el rechazo de AdSense). Clave: id del evento, o id/país si hay página por país. Formato: **negrita**, *cursiva*, [enlace](/ruta/).",
+ "revisado": "2026-12-24",
+ "eventos": {
+  "christmas": {
+   "secciones": [
+    {
+     "h2": "Why December 25?",
+     "bloques": [
+      "The Bible gives no date for the birth of Jesus. The choice of December 25 goes back to the 4th century: Rome was already marking the day by the year 336. Churches that still follow the Julian calendar, as some Orthodox churches do, keep the same feast 13 days later, on January 7 of the calendar used in daily life.",
+      "The day has not always been welcome. England's Puritan government banned Christmas in 1644, and Massachusetts fined people for celebrating it between 1659 and 1681. In the US it only became a federal holiday in 1870, in the same law that created the first four, and at first it covered federal workers in Washington, D.C., alone."
+     ]
+    },
+    {
+     "h2": "Where the customs come from",
+     "bloques": [
+      {
+       "lista": [
+        "**The tree** came from Germany and spread to Britain and the US after the royal family was seen with one in the 1840s.",
+        "**Electric lights** date from 1882, when Edward Johnson, a colleague of Thomas Edison, wired a tree at his New York home.",
+        "**The store Santa** is usually traced to 1890, when James Edgar put on the suit in his department store in Brockton, Massachusetts."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "What the weekday changes",
+     "bloques": [
+      "Because the date is fixed, the weekday decides how long the break is. A Monday or Friday Christmas gives a three-day weekend by itself. When it falls on a Saturday, as in 2027 and 2032, US federal offices close on Friday, December 24, while the UK moves the days off to Monday and Tuesday, because Boxing Day needs a substitute too. When it falls on a Sunday, as in 2033, the US day off is Monday the 26th. The [Christmas holidays page](/christmas-holidays/) lists what opens on December 24, 26 and 31."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "Congressional Research Service: Federal holidays, evolution and current practices",
+     "https://www.everycrsreport.com/reports/R45000.html"
+    ],
+    [
+     "National Geographic: How Christmas has evolved over centuries",
+     "https://www.nationalgeographic.com/history/article/how-christmas-has-evolved-over-centuries"
+    ]
+   ]
+  },
+  "new-year": {
+   "secciones": [
+    {
+     "h2": "Why the year starts on January 1",
+     "bloques": [
+      "The start of the year is a convention, and it has moved. Julius Caesar fixed it on January 1 with his calendar reform of 46 B.C., partly to honor Janus, the Roman god of beginnings, usually shown with two faces. In medieval Europe other dates took over, and Pope Gregory XIII restored January 1 in 1582 with the calendar we still use. Not every New Year follows it: the [Lunar New Year](/chinese-new-year/) falls between late January and February."
+     ]
+    },
+    {
+     "h2": "Food for luck around the world",
+     "bloques": [
+      {
+       "lista": [
+        "**Spain and much of Latin America:** twelve grapes, eaten around midnight.",
+        "**Italy:** lentils, which stand for money.",
+        "**Southern United States:** black-eyed peas, for the same reason.",
+        "**Netherlands, Mexico and Greece:** ring-shaped cakes and pastries, a sign that the year has come full circle.",
+        "**Sweden and Norway:** rice pudding with an almond hidden inside."
+       ]
+      },
+      "In New York, the Times Square ball has marked midnight almost every year since 1907."
+     ]
+    },
+    {
+     "h2": "The day off is not always January 1",
+     "bloques": [
+      "Banks and government offices follow the weekday. When January 1 is a Saturday, as in 2028, US federal employees get the Friday before, so that holiday is actually taken on December 31, 2027. In the UK the substitute day goes the other way, to Monday, January 3, 2028. Scotland adds a second bank holiday on January 2. In both countries the next New Year's Day on a Monday, with a three-day weekend and no rule needed, is 2029."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "History.com: New Year's",
+     "https://www.history.com/articles/new-years"
+    ],
+    [
+     "GOV.UK: UK bank holidays",
+     "https://www.gov.uk/bank-holidays"
+    ]
+   ]
+  },
+  "valentines": {
+   "secciones": [
+    {
+     "h2": "How a saint's day became about love",
+     "bloques": [
+      "February 14 was a church feast long before it was romantic. The first known link with love is in a poem: Geoffrey Chaucer's *Parliament of Fowls*, from the late 14th century, in which birds gather on Saint Valentine's Day to choose their mates. Popular stories about the saint himself, such as secret weddings, are legend and not documented history.",
+      "The commercial card came much later. In 1847 Esther Howland, a young graduate from Worcester, Massachusetts, made a sample valentine with lace and colored paper and hoped for $200 in orders. Her brother came back from his sales trip with about $5,000. She hired friends, set up an assembly line at home and sold cards from five cents to around a dollar. She sold the business in 1880."
+     ]
+    },
+    {
+     "h2": "Planning around the weekday",
+     "bloques": [
+      "Restaurants fill up on the nearest Friday and Saturday as well as on the day itself, so the weekday matters more than the date:",
+      {
+       "tabla": [
+        [
+         "Year",
+         "February 14 falls on",
+         "Worth knowing"
+        ],
+        [
+         "2027",
+         "Sunday",
+         "Same day as the Super Bowl, and Presidents' Day is the next morning in the US"
+        ],
+        [
+         "2028",
+         "Monday",
+         "The weekend before is the easier night out"
+        ],
+        [
+         "2029",
+         "Wednesday",
+         "Also Ash Wednesday, a fasting day for many Christians"
+        ],
+        [
+         "2030",
+         "Thursday",
+         "An ordinary working evening"
+        ],
+        [
+         "2031",
+         "Friday",
+         "The next one that starts a weekend"
+        ]
+       ]
+      },
+      "Valentine's Day and Ash Wednesday also met in 2018 and 2024. After 2029 it will not happen again before 2060."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is anything closed on Valentine's Day?",
+     "Not because of the day itself. It is not a federal holiday in the US or a bank holiday in the UK, so banks, schools, shops and the mail follow the normal schedule for that weekday."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Shippensburg University Library: Origins and history of Valentine's Day",
+     "https://library.ship.edu/blog/Origins-and-History-of-Valentines-Day"
+    ],
+    [
+     "Library of Congress: Esther Howland and the business of love",
+     "https://blogs.loc.gov/inside_adams/2016/03/esther-howland-and-the-business-of-love/"
+    ]
+   ]
+  },
+  "pancake-day": {
+   "secciones": [
+    {
+     "h2": "Why pancakes, and why a Tuesday",
+     "bloques": [
+      "Lent, the 40 days before Easter, was a time of fasting. Eggs, butter and fat were off the table, so households used them up the day before, and pancakes were an easy way to do it. \"Shrove\" comes from *shrive*, to confess: a church bell called people to confession that morning and later became known as the pancake bell. The Monday before had its own name, Collop Monday, when the last of the meat was eaten."
+     ]
+    },
+    {
+     "h2": "Races, scrambles and street football",
+     "bloques": [
+      {
+       "lista": [
+        "**Olney, Buckinghamshire,** has the best-known pancake race. By tradition it dates from 1445, and runners toss the pancake three times along the way.",
+        "**Westminster School** in London holds the \"greaze\", in which pupils scramble for a pancake thrown over a high bar.",
+        "**Shrovetide football** survives in towns such as Ashbourne, Alnwick, Atherstone and Sedgefield, with teams of hundreds and very few rules."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "A Victorian batter",
+     "bloques": [
+      "Avis Crocombe, cook at Audley End House in the 1880s, used three eggs, three tablespoons of flour and 142 ml of milk. That is a far eggier batter than most modern recipes. English Heritage publishes her full method, linked below."
+     ]
+    },
+    {
+     "h2": "How early or late can it be?",
+     "bloques": [
+      "Pancake Day is always 47 days before Easter Sunday, so it can fall anywhere from 3 February to 9 March. In this century it falls in February three years out of four. The latest date possible comes up in 2038, and in 2028 it lands on 29 February, the leap day."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Pancake Day a school or bank holiday?",
+     "No. It is a normal working and school day across the UK, although some schools have their half-term break that week."
+    ]
+   ],
+   "fuentes": [
+    [
+     "English Heritage: Pancakes and Shrove Tuesday",
+     "https://www.english-heritage.org.uk/members-area/kids/kids-rule-makes-and-bakes/pancakes-shrove-tuesday/"
+    ],
+    [
+     "Historic UK: Pancake Day",
+     "https://www.historic-uk.com/CultureUK/Pancake-Day/"
+    ]
+   ]
+  },
+  "mothers-day": {
+   "secciones": [
+    {
+     "h2": "Two holidays with one name",
+     "bloques": [
+      "They share a name and little else. The British day grew out of the church calendar: Mothering Sunday is the fourth Sunday of Lent, when people went back to their \"mother\" church, and domestic servants were later given the day to visit their families. The American one was a personal campaign. Anna Jarvis organized the first official celebration in 1908, in Grafton, West Virginia, three years after her own mother died, and President Wilson made it national in 1914."
+     ]
+    },
+    {
+     "h2": "Which date do you need?",
+     "bloques": [
+      "Go by the country your mother lives in. The gap is large: over the next ten years the British date comes between six and ten weeks before the American one, so a card timed for the US date always reaches the UK too late.",
+      {
+       "lista": [
+        "**Sending to the UK or Ireland:** look at March, or the very first days of April when Easter is late.",
+        "**Sending to the US, Canada or Australia:** it is the second Sunday in May.",
+        "**Sending to Mexico:** always May 10, whatever the weekday."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Why the UK date moves so much",
+     "bloques": [
+      "It is tied to Easter, exactly three weeks before it. This century the earliest is 2 March and the latest 4 April. The American date can only move within one week, from May 8 to May 14."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "Library of Congress: The mother of Mother's Day",
+     "https://blogs.loc.gov/loc/2016/05/lcm-trending-the-mother-of-mothers-day/"
+    ],
+    [
+     "British Library: The medieval origins of Mothering Sunday",
+     "https://www.bl.uk/stories/blogs/posts/the-medieval-origins-of-mothering-sunday"
+    ]
+   ]
+  },
+  "mothers-day/us": {
+   "secciones": [
+    {
+     "h2": "The woman who started it, and then fought it",
+     "bloques": [
+      "Anna Jarvis lost her mother on May 9, 1905. Three years later she arranged the first official Mother's Day service at the Andrews Methodist Episcopal Church in Grafton, West Virginia, and began writing to politicians and business owners to get the day recognized. President Woodrow Wilson signed the proclamation on May 9, 1914, and the first national Mother's Day was held the next day.",
+      "Jarvis wanted a day for letters and visits. When florists, card makers and confectioners took it over she spent years campaigning against them. She died in 1948 without having made money from the holiday she created."
+     ]
+    },
+    {
+     "h2": "What a second Sunday means in practice",
+     "bloques": [
+      "The date can only fall between May 8 and May 14. The earliest Mother's Day comes in years when May starts on a Sunday, next in 2033. The latest, May 14, comes next in 2028.",
+      "It is a Sunday and not a federal holiday, so there is no day off on Monday, and there is no regular mail on the day itself. A card sent by post should be planned to arrive by Saturday. Restaurants are the other bottleneck: brunch tables go first, and booking for the Saturday is the usual way out."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Mother's Day on the same date in Canada?",
+     "Yes. Canada and Australia also use the second Sunday in May. The UK and Ireland do not: they keep Mothering Sunday, in March or early April."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Library of Congress: The mother of Mother's Day",
+     "https://blogs.loc.gov/loc/2016/05/lcm-trending-the-mother-of-mothers-day/"
+    ]
+   ]
+  },
+  "mothers-day/uk": {
+   "secciones": [
+    {
+     "h2": "From mother church to mothers",
+     "bloques": [
+      "Mothering Sunday is older than the American holiday and began as something else. On the fourth Sunday of Lent, medieval parishes walked in procession to the main church of the area, the \"mother church\". By later centuries servants and farm workers were given the day to go home, and the visit to the church became a visit to the family.",
+      "By the early 20th century the custom was fading. Constance Adelaide Smith, who had read about Anna Jarvis's campaign in America, set out to save the British version and published *The Revival of Mothering Sunday* in 1921. That is why the UK kept its own date when the American name took over."
+     ]
+    },
+    {
+     "h2": "Simnel cake and church posies",
+     "bloques": [
+      "Lent was a fast, but it was relaxed on this Sunday, which is also called Refreshment Sunday. The cake that goes with it is the simnel: a fruit cake with a layer of marzipan in the middle, another on top and eleven marzipan balls, one for each apostle except Judas. Many churches still bless small bunches of flowers and hand them out during the service."
+     ]
+    },
+    {
+     "h2": "When it falls",
+     "bloques": [
+      "It is always three weeks before Easter Sunday. This century it lands in March 93 times and in April only 7. Shops usually change their displays straight after Valentine's Day, and in a year with an early Easter, such as 2027, that leaves only three weeks between the two."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Mothering Sunday a bank holiday?",
+     "No. It is always a Sunday and there is no day off on the Monday. Large shops in England and Wales keep their normal Sunday hours."
+    ]
+   ],
+   "fuentes": [
+    [
+     "British Library: The medieval origins of Mothering Sunday",
+     "https://www.bl.uk/stories/blogs/posts/the-medieval-origins-of-mothering-sunday"
+    ],
+    [
+     "Church of England: Mothering Sunday, what are its origins?",
+     "https://www.churchofengland.org/media/stories-and-features/mothering-sunday-what-are-its-origins-church"
+    ]
+   ]
+  },
+  "easter": {
+   "secciones": [
+    {
+     "h2": "How the date is worked out",
+     "bloques": [
+      "Easter is the Sunday after the first full moon on or after March 21. The catch is that the Church does not look at the sky. It uses a table of \"ecclesiastical\" full moons and treats March 21 as the equinox every year, even though the real one can fall on March 19 or 20. In some years the table and the sky disagree by a day or so, and Easter lands on a different Sunday from the one an astronomer would choose.",
+      "The result is a window of 35 days, from March 22 to April 25. We ran the calculation for every year from 2000 to 2099:",
+      {
+       "lista": [
+        "Easter falls in **April 78 times** and in **March only 22**.",
+        "The earliest was **March 23, 2008**. The latest will be **April 25, 2038**, the last day possible.",
+        "After 2027, the next Easters in March are 2032 and 2035."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "The dates that move with it",
+     "bloques": [
+      "Pancake Day and Mardi Gras are 47 days before Easter, Ash Wednesday 46 days before, Mothering Sunday in the UK three weeks before, and Good Friday two days before. An early Easter pulls all of them forward, which is why Mardi Gras can come in the first week of February."
+     ]
+    },
+    {
+     "h2": "Orthodox Easter",
+     "bloques": [
+      "Most Orthodox churches use the same rule with the older Julian calendar and its own moon tables. Some years both dates match, and in others the Orthodox one comes up to five weeks later."
+     ]
+    },
+    {
+     "h2": "Who gets time off",
+     "bloques": [
+      "In the US neither Good Friday nor Easter Monday is a federal holiday, although about a dozen states close their offices for all or part of Good Friday. In Scotland Good Friday is a bank holiday but Easter Monday is not. The [state](/us-state-holidays/) and [UK](/uk-bank-holidays/) pages give the exact lists."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Why isn't Easter a federal holiday?",
+     "It is always on a Sunday, when federal offices are already closed, and Congress has never added Good Friday or Easter Monday to the list."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Congressional Research Service: Federal holidays, evolution and current practices",
+     "https://www.everycrsreport.com/reports/R45000.html"
+    ]
+   ]
+  },
+  "memorial-day": {
+   "secciones": [
+    {
+     "h2": "From Decoration Day to a long weekend",
+     "bloques": [
+      "After the Civil War, families decorated the graves of dead soldiers with spring flowers. On May 5, 1868, John A. Logan, head of the Union veterans' organization, asked for it to be done across the country on May 30. The first national Decoration Day was held that year at Arlington National Cemetery. Many towns claim to have started earlier. In 1966 the federal government gave the title of birthplace to Waterloo, New York.",
+      "The holiday stayed on May 30 for a century. It moved to the last Monday in May in 1971, when the Uniform Monday Holiday Act took effect."
+     ]
+    },
+    {
+     "h2": "How to observe it",
+     "bloques": [
+      {
+       "lista": [
+        "**The flag** flies at half-staff only until noon, then goes to the top of the staff for the rest of the day. That is set in the US Flag Code.",
+        "**At 3 p.m. local time** there is a National Moment of Remembrance, a minute of silence backed by a law passed in 2000.",
+        "**The greeting:** the day honors people who died in service, so many families of the fallen prefer not to hear \"Happy Memorial Day\". Thanking living veterans belongs to [Veterans Day](/veterans-day/) in November."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "An early or a late one",
+     "bloques": [
+      "The date runs from May 25 to May 31. In 2027 it is on May 31, the latest possible, and that will not happen again until 2032. From Memorial Day to [Labor Day](/labor-day/) there are usually 14 weeks. Only when it falls on May 25, as in 2026, does the summer season stretch to 15."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "National Cemetery Administration: Memorial Day history",
+     "https://www.cem.va.gov/history/Memorial-Day-History.asp"
+    ],
+    [
+     "US Code, title 4, section 7: position and manner of display of the flag",
+     "https://www.law.cornell.edu/uscode/text/4/7"
+    ]
+   ]
+  },
+  "fathers-day": {
+   "secciones": [
+    {
+     "h2": "Sixty years from the first one to the law",
+     "bloques": [
+      "Sonora Smart Dodd was listening to a Mother's Day sermon in Spokane, Washington, in 1909 when she thought of her own father, a widower who had raised six children. She asked local ministers for a service on June 5, his birthday. They needed more time to prepare, so the first Father's Day was held on June 19, 1910, the third Sunday of the month. That accident is why the date is what it is.",
+      "Mother's Day became national within six years. Fathers waited much longer: President Lyndon Johnson issued the first proclamation in 1966, and only in 1972 did Richard Nixon sign the law that made it permanent."
+     ]
+    },
+    {
+     "h2": "One date for the US and the UK",
+     "bloques": [
+      "Unlike Mother's Day, this date is shared. The US, the UK, Canada, Ireland, India, Mexico and South Africa all use the third Sunday in June. Some big exceptions:",
+      {
+       "tabla": [
+        [
+         "Country",
+         "Father's Day"
+        ],
+        [
+         "Spain, Italy, Portugal",
+         "March 19, Saint Joseph's Day"
+        ],
+        [
+         "Germany",
+         "Ascension Day, a Thursday in May or June"
+        ],
+        [
+         "Brazil",
+         "Second Sunday in August"
+        ],
+        [
+         "Australia, New Zealand",
+         "First Sunday in September"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "How the calendar treats it",
+     "bloques": [
+      "The third Sunday can only fall between June 15 and June 21. In the US it is always within a few days of [Juneteenth](/juneteenth/), and in 2033 the two are on the same day, as they were in 2022. It is also often the weekend closest to the [first day of summer](/first-day-of-summer/)."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Father's Day the same day in the US and the UK?",
+     "Yes. Both countries use the third Sunday in June, so the date is identical every year. It is Mother's Day that differs between them."
+    ],
+    [
+     "Is Father's Day a public holiday?",
+     "No. It is always a Sunday, and neither the US nor the UK gives a day off for it."
+    ]
+   ],
+   "fuentes": [
+    [
+     "HistoryLink: Father's Day is celebrated for the first time in Spokane",
+     "https://www.historylink.org/file/9458"
+    ]
+   ]
+  },
+  "fourth-of-july": {
+   "secciones": [
+    {
+     "h2": "What actually happened on July 4",
+     "bloques": [
+      "Congress voted for independence on July 2, 1776, with twelve colonies in favor and New York abstaining. Two days later it approved the final text of the Declaration, and John Dunlap printed copies of it that night with the date at the top. That is the date people remembered. Most delegates did not sign on July 4 either: the parchment copy was signed from August 2.",
+      "Philadelphia marked the first anniversary in 1777. It took until June 28, 1870, for Congress to make it a federal holiday, in the same law as Christmas and New Year's Day."
+     ]
+    },
+    {
+     "h2": "When July 4 falls on a weekend",
+     "bloques": [
+      "The celebrations stay on the 4th and only the day off moves.",
+      {
+       "tabla": [
+        [
+         "Year",
+         "July 4",
+         "Federal day off"
+        ],
+        [
+         "2027",
+         "Sunday",
+         "Monday, July 5"
+        ],
+        [
+         "2028",
+         "Tuesday",
+         "The same day"
+        ],
+        [
+         "2029",
+         "Wednesday",
+         "The same day"
+        ],
+        [
+         "2030",
+         "Thursday",
+         "The same day"
+        ],
+        [
+         "2031",
+         "Friday",
+         "The same day, a three-day weekend"
+        ],
+        [
+         "2032",
+         "Sunday",
+         "Monday, July 5"
+        ]
+       ]
+      },
+      "Private employers can choose. Towns also vary: some move the parade or the fireworks to the Saturday, so check the local program when the 4th is a Sunday."
+     ]
+    },
+    {
+     "h2": "Before you buy fireworks",
+     "bloques": [
+      "State law decides what is allowed, and a city or county can be stricter than its state. Check both, along with any fire restrictions in a dry summer. Dogs and cats need a closed room and a collar with an up-to-date tag before dark."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is it Independence Day or the Fourth of July?",
+     "Both are used. Independence Day is the name in federal law and the Fourth of July is what most people say."
+    ]
+   ],
+   "fuentes": [
+    [
+     "National Archives: The Declaration of Independence, a history",
+     "https://www.archives.gov/founding-docs/declaration-history"
+    ],
+    [
+     "Library of Congress: Today in history, July 4",
+     "https://www.loc.gov/item/today-in-history/july-04/"
+    ]
+   ]
+  },
+  "labor-day": {
+   "secciones": [
+    {
+     "h2": "A parade that became a law",
+     "bloques": [
+      "The first Labor Day was a Tuesday. On September 5, 1882, the Central Labor Union organized a parade in New York City, and workers took an unpaid day to join it. Oregon was the first state to make it a holiday, in February 1887, and Congress followed on June 28, 1894, with an act signed by President Grover Cleveland.",
+      "Nobody is sure whose idea it was. Two men with almost the same surname have a claim: Peter McGuire, a carpenters' union leader, and Matthew Maguire, a machinist who was secretary of the union that organized the parade. The Department of Labor tells both stories."
+     ]
+    },
+    {
+     "h2": "Why it is not on May 1",
+     "bloques": [
+      "Most of the world honors workers on May 1. The American holiday already had its place in September, so the United States and Canada kept the first Monday of that month."
+     ]
+    },
+    {
+     "h2": "What the date means for your calendar",
+     "bloques": [
+      "Labor Day falls between September 1 and September 7. When it is early, as on September 1, 2031, many schools have already been open for weeks. When it is late, as on September 7, 2026, summer programs and pools get an extra week. It is the last federal three-day weekend before [Columbus Day](/columbus-day/) in October, five or six weeks later.",
+      "Summer by the calendar goes on after it: the [first day of fall](/first-day-of-fall/) is two to three weeks away."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Labor Day the last day of summer?",
+     "Only by custom. Astronomical summer ends with the September equinox, on September 22 or 23 in US time."
+    ],
+    [
+     "Is there a rule about not wearing white after Labor Day?",
+     "No. It is an old fashion custom, not a rule of any kind."
+    ]
+   ],
+   "fuentes": [
+    [
+     "US Department of Labor: History of Labor Day",
+     "https://www.dol.gov/general/laborday/history"
+    ]
+   ]
+  },
+  "halloween": {
+   "secciones": [
+    {
+     "h2": "From Samhain to trick-or-treat",
+     "bloques": [
+      "Halloween is usually traced to Samhain, the festival that marked the start of the Celtic year on November 1. The night before was thought to be when the living and the dead came closest. The church later placed All Saints' Day, or All Hallows, on the same November 1, and the evening before became All Hallows' Eve.",
+      "Irish and other immigrants took their customs to the United States from the middle of the 19th century, and it took a while to catch on. American newspapers of the time show it: a Pennsylvania paper wrote in 1863 that the old superstitions were nearly finished, Philadelphia reported door-knob pranks in 1866, and a Hawaii newspaper said in 1895 that the day was hardly celebrated in the country. Parties, games to guess a future husband and costumes came first. Children going from door to door for candy is a 20th-century habit."
+     ]
+    },
+    {
+     "h2": "Which night do children go out?",
+     "bloques": [
+      "In most places it is October 31 itself, even on a school night. Some US towns set their own evening and hours, often the nearest Friday or Saturday, so check the town website in years like 2027, when the 31st is a Sunday. The next Halloween on a Saturday is not until 2037."
+     ]
+    },
+    {
+     "h2": "Will it be dark?",
+     "bloques": [
+      "In the US the clocks go back on the first Sunday in November, so Halloween is always still on daylight saving time and sunset comes an hour later than it will a week afterwards. In the UK they have already gone back, on the last Sunday in October, and it is dark well before 6 p.m. in most of the country. The [clock change page](/daylight-saving-time/) has the exact dates."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Halloween a public holiday?",
+     "No. It is a normal working and school day in the US and the UK."
+    ]
+   ],
+   "fuentes": [
+    [
+     "US Census Bureau: Halloween, facts for features",
+     "https://www.census.gov/newsroom/facts-for-features/2026/halloween.html"
+    ],
+    [
+     "National Endowment for the Humanities: Halloween history in old newspapers",
+     "https://www.neh.gov/divisions/preservation/featured-project/superstitions-and-celebrations-halloween-history-in-chronicl"
+    ],
+    [
+     "National Women's History Museum: The history of Halloween",
+     "https://womenshistory.org/articles/boo-history-halloween"
+    ]
+   ]
+  },
+  "bonfire-night": {
+   "secciones": [
+    {
+     "h2": "What was meant to happen in 1605",
+     "bloques": [
+      "Robert Catesby and a group of Catholic conspirators rented a cellar under the House of Lords and filled it with gunpowder, 36 barrels by the official count, to kill King James I at the State Opening of Parliament. An anonymous letter to Lord Monteagle on 26 October gave them away. The cellars were searched, and in the early hours of 5 November Guy Fawkes was arrested there with fuses and matches. He was not the leader, only the man guarding the powder.",
+      "Catesby died while on the run. Fawkes and seven others were tried and executed in January 1606. Parliament then passed an act ordering a yearly thanksgiving on 5 November, and the bonfires and fireworks grew out of it. Before each State Opening, the Yeomen of the Guard still search the cellars."
+     ]
+    },
+    {
+     "h2": "The fireworks rules",
+     "bloques": [
+      {
+       "tabla": [
+        [
+         "Rule",
+         "What the law says"
+        ],
+        [
+         "Hours",
+         "No fireworks between 11pm and 7am. On Bonfire Night the limit is midnight"
+        ],
+        [
+         "Later nights",
+         "1am on New Year's Eve, Diwali and Chinese New Year"
+        ],
+        [
+         "Where",
+         "Never in the street or another public place, and that includes sparklers"
+        ],
+        [
+         "Age",
+         "18 or over to buy adult fireworks"
+        ],
+        [
+         "When shops can sell",
+         "15 October to 10 November for registered sellers"
+        ],
+        [
+         "Penalty",
+         "Up to an unlimited fine and six months in prison"
+        ]
+       ]
+      },
+      "Your council can have extra rules, and Scotland and Northern Ireland have their own, so check the local ones there."
+     ]
+    },
+    {
+     "h2": "Which evening will the displays be?",
+     "bloques": [
+      "The date never moves, but organised displays usually go on the nearest Friday or Saturday. That is easy in 2027 and 2032, when the 5th is a Friday, and in 2033, when it is a Saturday. In a midweek year expect displays on the weekends before and after. If you build your own fire, look inside just before lighting it, because hedgehogs shelter in the piles."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is it Bonfire Night, Guy Fawkes Night or Fireworks Night?",
+     "All three names mean 5 November. Bonfire Night is the most common one today."
+    ],
+    [
+     "Is Bonfire Night celebrated in all of the UK?",
+     "It is mostly kept in England, Scotland and Wales. In Northern Ireland the big bonfires are in July, around the Twelfth."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Royal Museums Greenwich: The Gunpowder Plot and the history of Bonfire Night",
+     "https://www.rmg.co.uk/stories/royal-history/gunpowder-plot-what-history-behind-bonfire-night"
+    ],
+    [
+     "GOV.UK: Fireworks, the law",
+     "https://www.gov.uk/fireworks-the-law"
+    ]
+   ]
+  },
+  "thanksgiving": {
+   "secciones": [
+    {
+     "h2": "How November won",
+     "bloques": [
+      "George Washington proclaimed a day of thanksgiving for November 26, 1789, but for decades it was up to each state. Abraham Lincoln set the national date in 1863, on the last Thursday of November, and presidents kept it that way until 1939.",
+      "That year November had five Thursdays. Store owners feared a short shopping season, so Franklin D. Roosevelt moved the holiday a week earlier. Sixteen states refused, and for two years the country had two Thanksgivings. Congress settled it with a law signed on December 26, 1941: the fourth Thursday, whether or not it is the last."
+     ]
+    },
+    {
+     "h2": "How long until Christmas?",
+     "bloques": [
+      "The date moves between November 22 and 28, and that decides how much time is left before December 25.",
+      {
+       "tabla": [
+        [
+         "Year",
+         "Thanksgiving",
+         "Days to Christmas"
+        ],
+        [
+         "2027",
+         "November 25",
+         "30"
+        ],
+        [
+         "2028",
+         "November 23",
+         "32"
+        ],
+        [
+         "2029",
+         "November 22",
+         "33, the longest gap"
+        ],
+        [
+         "2030",
+         "November 28",
+         "27, the shortest gap"
+        ],
+        [
+         "2031",
+         "November 27",
+         "28"
+        ],
+        [
+         "2032",
+         "November 25",
+         "30"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "What is open on the day",
+     "bloques": [
+      "The big chains stopped opening on Thanksgiving. In 2026 Walmart, Target, Costco, Best Buy, Macy's, Aldi and Trader Joe's were all closed, along with banks and post offices. Many supermarkets open with shorter hours, and Walgreens and most Dollar General stores were open. Buy anything the dinner depends on by Wednesday."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is the day after Thanksgiving a holiday?",
+     "Not a federal one: banks and post offices open. Many employers and a good number of states give the day off anyway."
+    ],
+    [
+     "Is Canadian Thanksgiving on the same day?",
+     "No. Canada celebrates on the second Monday in October, more than a month earlier."
+    ]
+   ],
+   "fuentes": [
+    [
+     "National Archives: Congress establishes Thanksgiving",
+     "https://www.archives.gov/legislative/features/thanksgiving"
+    ],
+    [
+     "WCAX News: What's closed on Thanksgiving 2026",
+     "https://www.wcax.com/2026/11/26/whats-closed-thanksgiving-when-stores-reopen-black-friday/"
+    ]
+   ]
+  },
+  "mlk-day": {
+   "secciones": [
+    {
+     "h2": "Fifteen years to pass a bill",
+     "bloques": [
+      "Representative John Conyers proposed the holiday on April 8, 1968, four days after Martin Luther King Jr. was killed. It took until 1979 to reach a vote in the House, on what would have been King's 50th birthday, and it failed by five votes even with 300,000 signatures behind it.",
+      "Stevie Wonder then wrote \"Happy Birthday\" as a campaign song, and a new petition collected six million names. In 1983 the House approved it by 338 votes to 90, the Senate followed, and President Ronald Reagan signed the law on November 2. The first observance was on January 20, 1986. Some states took years to join: only in 2000 was the day recognized in all 50."
+     ]
+    },
+    {
+     "h2": "A day on, not a day off",
+     "bloques": [
+      "In 1994 Congress turned it into a national day of service as well. Food banks, schools and parks look for volunteers for that Monday, and many places fill up the week before, so sign up early."
+     ]
+    },
+    {
+     "h2": "Birthday and holiday",
+     "bloques": [
+      "King was born on January 15, and the holiday is the third Monday, between January 15 and 21. The two match only when January 15 is itself a Monday. It happened in 2018 and 2024, and the next times are 2029 and 2035.",
+      "Some states use a different name. Alabama, for example, combines the day with the birthday of Robert E. Lee. The [state pages](/us-state-holidays/) show the name each one uses."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is the stock market open on Martin Luther King Jr. Day?",
+     "No. The New York Stock Exchange and Nasdaq close, as do banks, federal offices and the post office."
+    ]
+   ],
+   "fuentes": [
+    [
+     "National Museum of African American History and Culture: The 15 year battle for Martin Luther King Jr. Day",
+     "https://nmaahc.si.edu/explore/stories/15-year-battle-martin-luther-king-jr-day"
+    ]
+   ]
+  },
+  "presidents-day": {
+   "secciones": [
+    {
+     "h2": "A holiday the law calls something else",
+     "bloques": [
+      "Look at the list of federal holidays and Presidents' Day is not there. The official name is still Washington's Birthday, as it was in 1879, when Congress made February 22 a day off for federal workers in the District of Columbia. In 1885 it was extended to the rest of the country.",
+      "The Monday came with a law passed in 1968 that took effect in 1971. The new name was discussed at the time but never approved. It was advertisers, with their February sales, who made \"Presidents' Day\" common by the mid-1980s. The story that Richard Nixon renamed it in a proclamation is not true, and the National Archives has looked into it."
+     ]
+    },
+    {
+     "h2": "Never on the real birthday",
+     "bloques": [
+      "The third Monday falls between February 15 and 21, so it always misses February 22 by at least a day. Lincoln's birthday, February 12, always comes before it.",
+      "In 2027 it is on February 15, the earliest date possible. The long weekend includes Valentine's Day and the Super Bowl, both on the Sunday, so hotels and restaurants will be busier than usual. The next one that early is 2038."
+     ]
+    },
+    {
+     "h2": "Each state does it its way",
+     "bloques": [
+      "Some states honor Washington alone, others add Lincoln or Jefferson, and about one in five state governments stays open that day or takes the holiday at another time of the year. Look up yours in the [state holidays list](/us-state-holidays/)."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is it Presidents' Day, President's Day or Presidents Day?",
+     "The form with the apostrophe after the s is the most common in style guides. None of them is official, because federal law says Washington's Birthday."
+    ]
+   ],
+   "fuentes": [
+    [
+     "National Archives, Prologue: By George, it is Washington's Birthday",
+     "https://www.archives.gov/publications/prologue/2004/winter/gw-birthday-1.html"
+    ]
+   ]
+  },
+  "juneteenth": {
+   "secciones": [
+    {
+     "h2": "What happened on June 19, 1865",
+     "bloques": [
+      "The Emancipation Proclamation had declared enslaved people in Confederate states free on January 1, 1863, but it could only be enforced where the Union army was. In Texas, far from most of the fighting, slavery went on. On June 19, 1865, Major General Gordon Granger arrived in Galveston and issued General Order No. 3, which told the people of Texas that all enslaved people were free. Two and a half years had gone by.",
+      "Freed people in Texas celebrated the date the next year, in 1866, and families who moved away took the custom with them. The name joins \"June\" and \"nineteenth\". It became a federal holiday on June 17, 2021, two days before that year's celebration."
+     ]
+    },
+    {
+     "h2": "Saturday, Sunday and the day off",
+     "bloques": [
+      "This is the only federal holiday in June, and it follows the calendar date.",
+      {
+       "tabla": [
+        [
+         "Year",
+         "June 19",
+         "Federal day off"
+        ],
+        [
+         "2027",
+         "Saturday",
+         "Friday, June 18"
+        ],
+        [
+         "2028",
+         "Monday",
+         "The same day, a three-day weekend"
+        ],
+        [
+         "2029",
+         "Tuesday",
+         "The same day"
+        ],
+        [
+         "2030",
+         "Wednesday",
+         "The same day"
+        ],
+        [
+         "2031",
+         "Thursday",
+         "The same day"
+        ],
+        [
+         "2032",
+         "Saturday",
+         "Friday, June 18"
+        ]
+       ]
+      },
+      "Post offices do not follow the Friday rule: when a holiday falls on a Saturday, they close on the Saturday. Many private companies do not give the day at all, so ask before you plan."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Juneteenth a holiday in every state?",
+     "It is a federal holiday everywhere, but each state decides about its own offices. Some close, some make it optional and some do neither. Check your state's page."
+    ]
+   ],
+   "fuentes": [
+    [
+     "National Archives: Juneteenth original document",
+     "https://www.archives.gov/news/articles/juneteenth-original-document"
+    ]
+   ]
+  },
+  "columbus-day": {
+   "secciones": [
+    {
+     "h2": "A date with two names",
+     "bloques": [
+      "New York's Society of St. Tammany marked the anniversary of the 1492 landing in 1792, but it was the 400th anniversary, in 1892, that made it a national event, with a proclamation by President Benjamin Harrison. For Italian Americans, who faced open hostility at the time, it became a day of pride. Franklin D. Roosevelt made it a national holiday in 1934.",
+      "The other name is newer. South Dakota switched to Native American Day in 1990, and Berkeley, California, celebrated Indigenous Peoples' Day in 1992. In 2021 a presidential proclamation marked both on the same date. Federal law still says Columbus Day."
+     ]
+    },
+    {
+     "h2": "A federal holiday many people work",
+     "bloques": [
+      "Banks, post offices and federal offices close. Most private companies do not, and the stock market opens as normal, although the bond market usually closes. Schools depend on the district. If you need a bank branch or a counter, do it the Friday before.",
+      "Among the states, some close on this day under one name or the other, and others swap it for the day after Thanksgiving. The [state holidays list](/us-state-holidays/) shows which."
+     ]
+    },
+    {
+     "h2": "Dates",
+     "bloques": [
+      "The second Monday falls between October 8 and October 14. It is always the same day as Thanksgiving in Canada, which matters if you cross the border that weekend: banks and many shops on the Canadian side are closed too."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Indigenous Peoples' Day a federal holiday?",
+     "Not under that name. It falls on the same Monday as Columbus Day, which is the federal holiday, and many states and cities use the newer name for their own offices."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Smithsonian Magazine: The evolution of Columbus Day celebrations",
+     "https://www.smithsonianmag.com/history/timeline-history-celebrating-and-not-celebrating-columbus-day-180960736/"
+    ]
+   ]
+  },
+  "veterans-day": {
+   "secciones": [
+    {
+     "h2": "The holiday that moved and came back",
+     "bloques": [
+      "The fighting in World War I stopped at the eleventh hour of the eleventh day of the eleventh month of 1918. President Wilson marked the first anniversary in 1919, and Armistice Day became a legal holiday in 1938. After World War II and Korea, Congress changed one word: on June 1, 1954, \"Armistice\" became \"Veterans\", so that the day would honor those who served in any war.",
+      "In 1968 a law moved it, with other holidays, to a Monday. From October 25, 1971, Veterans Day was held on the fourth Monday of October. Many states ignored the change, because the date itself carried the meaning. Congress gave way in 1975, and since 1978 it has been back on November 11."
+     ]
+    },
+    {
+     "h2": "Veterans, Memorial or Armed Forces Day?",
+     "bloques": [
+      {
+       "lista": [
+        "**Veterans Day, November 11:** everyone who has served, above all living veterans.",
+        "**Memorial Day, last Monday in May:** those who died in service.",
+        "**Armed Forces Day, third Saturday in May:** people serving now."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Weekend years",
+     "bloques": [
+      "The next weekend dates are 2028, a Saturday, when federal employees get Friday the 10th, and 2029, a Sunday, when they get Monday the 12th. In 2030 the 11th is a Monday and no rule is needed. Banks are different: when the holiday is on a Saturday, Federal Reserve Banks open the Friday before.",
+      "In the UK the same date is Remembrance Day. It is not a bank holiday, and the main ceremonies are on the second Sunday of November."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is it Veterans Day or Veteran's Day?",
+     "Veterans Day, with no apostrophe. The Department of Veterans Affairs explains that the day does not belong to veterans: it is a day to honor all of them."
+    ]
+   ],
+   "fuentes": [
+    [
+     "US Department of Veterans Affairs: History of Veterans Day",
+     "https://department.va.gov/veterans-day/history-of-veterans-day/"
+    ]
+   ]
+  },
+  "st-patricks-day": {
+   "secciones": [
+    {
+     "h2": "The man and the parade",
+     "bloques": [
+      "Patrick was not Irish. He was born in Roman Britain and lived in the 5th century. At 16 he was taken to Ireland as a slave, escaped, and later went back as a missionary. March 17 is the date given for his death.",
+      "The parade is not Irish by birth either. The oldest one on record was held on March 17, 1601, in a Spanish colony: St. Augustine, in what is now Florida. New York has had one since 1762. In Ireland the day was a quiet religious feast, and pubs were closed by law until 1960.",
+      "Chicago has dyed its river green since 1962. The first time it took about 100 pounds of dye. Today it is about 40, and the color lasts a few hours."
+     ]
+    },
+    {
+     "h2": "When the parades are held",
+     "bloques": [
+      "The day is always March 17, but the parade may not be. Chicago holds its own on the Saturday before. New York keeps to the 17th, unless it is a Sunday, and then it goes on the Saturday. The next Sunday will be in 2030, and the next Saturday, the easiest year for everyone, in 2029.",
+      "If the 17th falls in Holy Week, the Church can move the feast. It last happened in 2008, and by our calculation it will not happen again before 2060."
+     ]
+    },
+    {
+     "h2": "Days off",
+     "bloques": [
+      "It is a public holiday in the Republic of Ireland and a bank holiday in [Northern Ireland](/uk-bank-holidays/northern-ireland/), with a substitute Monday if it falls on a weekend. In Great Britain and the US it is a working day."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is it St. Patty's Day or St. Paddy's Day?",
+     "Paddy, from Pádraig, the Irish form of Patrick. Patty is short for Patricia."
+    ]
+   ],
+   "fuentes": [
+    [
+     "History.com: The history of St. Patrick's Day",
+     "https://www.history.com/articles/history-of-st-patricks-day"
+    ],
+    [
+     "GOV.UK: UK bank holidays",
+     "https://www.gov.uk/bank-holidays"
+    ]
+   ]
+  },
+  "mardi-gras": {
+   "secciones": [
+    {
+     "h2": "Three centuries in Louisiana",
+     "bloques": [
+      "On March 3, 1699, French explorers camped on the Mississippi south of today's New Orleans. It was the eve of Lent, so they named the spot Point du Mardi Gras. The carnival we know was built by the krewes, the private clubs that pay for the parades. Comus rolled first in 1857, and Rex appeared in 1872 with the purple, green and gold that are now everywhere."
+     ]
+    },
+    {
+     "h2": "The last days are the big ones",
+     "bloques": [
+      "Carnival opens on January 6 and grows until the Tuesday. If you can only go for a few days, this is the order in New Orleans:",
+      {
+       "tabla": [
+        [
+         "Day",
+         "Main parades"
+        ],
+        [
+         "Saturday",
+         "Endymion"
+        ],
+        [
+         "Sunday",
+         "Bacchus"
+        ],
+        [
+         "Monday, or Lundi Gras",
+         "Orpheus"
+        ],
+        [
+         "Tuesday, Mardi Gras",
+         "Zulu, then Rex"
+        ]
+       ]
+      },
+      "Parades are free. Most follow St. Charles Avenue towards Canal Street, and the stretches further uptown are the ones families choose. King cake is sold all season, with a small baby hidden inside: whoever finds it buys the next one."
+     ]
+    },
+    {
+     "h2": "A short or a long season",
+     "bloques": [
+      "The start never moves but the end does, so the length changes a lot. In 2027 Mardi Gras is on February 9 and the season lasts five weeks. In 2030, with Easter late, it goes on until March 5, more than eight weeks."
+     ]
+    },
+    {
+     "h2": "Is it a day off?",
+     "bloques": [
+      "In Louisiana the law lists it as a legal holiday, and it names the parishes that can declare it locally. In Alabama it is a state holiday only in Mobile and Baldwin counties, where Mobile has its own carnival. Elsewhere in the US it is an ordinary Tuesday."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "64 Parishes: Mardi Gras in New Orleans",
+     "https://64parishes.org/entry/mardi-gras-in-new-orleans"
+    ],
+    [
+     "Louisiana Revised Statutes 1:55: legal holidays",
+     "https://www.legis.la.gov/legis/Law.aspx?d=74097"
+    ]
+   ]
+  },
+  "black-friday": {
+   "secciones": [
+    {
+     "h2": "The name was a complaint",
+     "bloques": [
+      "The usual explanation, that shops move from red ink to black on this day, came later and was good marketing. The term was used by police in Philadelphia in the 1950s, for the traffic and crowds that filled the city on the day after Thanksgiving. Retailers disliked it at first and then gave it a better story."
+     ]
+    },
+    {
+     "h2": "How the day has changed",
+     "bloques": [
+      "In the early 2010s big stores opened earlier each year, until sales began on Thanksgiving night. That has gone into reverse. In 2026 Walmart, Target and Best Buy closed on Thursday and opened at 6 a.m. on Friday, and Kohl's at 5 a.m. The night queue has mostly been replaced by offers that start online days before."
+     ]
+    },
+    {
+     "h2": "A practical checklist",
+     "bloques": [
+      {
+       "lista": [
+        "**Know the usual price.** Write down what the item costs in October. A discount only means something against that figure.",
+        "**Check the model number.** Some televisions and appliances are made for the sales, with fewer features than the version that looks the same.",
+        "**Read the return date.** Many stores extend returns into January for purchases made in November, but not for every product.",
+        "**Look at the full cost,** with delivery and tax, before comparing two shops."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Where the date sits",
+     "bloques": [
+      "It is the day after the fourth Thursday of November, not the fourth Friday. The two are different when November starts on a Friday, as in 2030: the fourth Friday is the 22nd and Black Friday is the 29th."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Are banks open on Black Friday?",
+     "Yes. It is not a federal holiday, so banks and post offices open. The New York Stock Exchange closes early, at 1 p.m. Eastern."
+    ],
+    [
+     "When is Black Friday in the UK?",
+     "On the same Friday as in the US, even though the UK does not have Thanksgiving."
+    ]
+   ],
+   "fuentes": [
+    [
+     "AARP: Black Friday history",
+     "https://www.aarp.org/money/personal-finance/black-friday-history/"
+    ],
+    [
+     "WCAX News: Thanksgiving closings and Black Friday openings, 2026",
+     "https://www.wcax.com/2026/11/26/whats-closed-thanksgiving-when-stores-reopen-black-friday/"
+    ]
+   ]
+  },
+  "cyber-monday": {
+   "secciones": [
+    {
+     "h2": "A press release that stuck",
+     "bloques": [
+      "Most shopping days have a long past. This one has a birthday: in November 2005, Shop.org, the online arm of the National Retail Federation, used \"Cyber Monday\" to describe something its members had seen in their numbers. People went back to work after the long weekend and ordered online from the office, where the connection was faster than at home.",
+      "The reason disappeared with home broadband and phones, but the day kept growing. Online sales in the US:",
+      {
+       "tabla": [
+        [
+         "Year",
+         "Cyber Monday sales"
+        ],
+        [
+         "2006",
+         "$608 million"
+        ],
+        [
+         "2010",
+         "More than $1 billion"
+        ],
+        [
+         "2020",
+         "$10.8 billion"
+        ],
+        [
+         "2024",
+         "More than $13 billion"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Monday or Friday?",
+     "bloques": [
+      "The line between the two has faded, since most shops run one long sale. As a rule of thumb, large items such as televisions and appliances run out first on Friday, so waiting is a risk. Clothing, software, subscriptions and small electronics often have a second round of codes on Monday. If the price on Friday is already the one you wanted, there is little to gain by waiting."
+     ]
+    },
+    {
+     "h2": "Two things to watch",
+     "bloques": [
+      {
+       "lista": [
+        "**Delivery dates.** Cyber Monday can fall as late as December 2, as it will in 2030. That leaves little more than three weeks before Christmas, and the busiest of the year for couriers.",
+        "**Fake shops.** Type the address yourself instead of following a link in a message, and pay with a card, which gives you a way to dispute the charge."
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Cyber Monday always in November?",
+     "No. It fell in December in 2024 and 2025, and will again in 2030 and 2031. It happens when Thanksgiving is on November 27 or 28."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Technical.ly: Twenty years of Cyber Monday",
+     "https://technical.ly/entrepreneurship/cyber-monday-20-year-history/"
+    ],
+    [
+     "AARP: Black Friday history",
+     "https://www.aarp.org/money/personal-finance/black-friday-history/"
+    ]
+   ]
+  },
+  "super-bowl": {
+   "secciones": [
+    {
+     "h2": "How to watch Super Bowl LXI",
+     "bloques": [
+      "ABC and ESPN show the game at the same time. It is the first Super Bowl for ESPN and the first for ABC since 2006. Joe Buck and Troy Aikman call it, and Peyton and Eli Manning have their alternative broadcast on ESPN2. Online it will be on the ESPN app and Disney+. The five-hour pregame show starts at 1 p.m. Eastern."
+     ]
+    },
+    {
+     "h2": "Halftime and the anthem",
+     "bloques": [
+      "Jay-Z headlines the halftime show. Before kickoff, Alicia Keys performs at the opening ceremony, Mariah Carey sings the national anthem, Lainey Wilson \"America the Beautiful\" and John Legend \"Lift Every Voice and Sing\"."
+     ]
+    },
+    {
+     "h2": "Why it is so late this season",
+     "bloques": [
+      "The game has moved further into February as the season has grown. With a 17-game season, the final no longer fits at the start of the month. In 2027 it reaches February 14 for the first time, and the next day is Presidents' Day. That gives federal employees, banks and many schools the Monday off. It could not have happened before: the holiday is never earlier than February 15, so the game has to be on the 14th or later."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "ESPN: Super Bowl LXI, what to know",
+     "https://www.espn.com/nfl/story/_/id/47819308"
+    ]
+   ]
+  },
+  "chinese-new-year": {
+   "secciones": [
+    {
+     "h2": "Why the date changes",
+     "bloques": [
+      "The traditional Chinese calendar follows both the Moon and the Sun. Months begin with the new moon, and an extra month is added every few years so that the calendar does not drift away from the seasons. New Year is the day of the new moon that opens the first month, and on our calendar that falls between late January and the second half of February: January 26 in 2028, February 13 in 2029. The [full moon calendar](/full-moon-calendar/) shows the other end of the festival: the Lantern Festival comes with the first full moon of the year, on day 15."
+     ]
+    },
+    {
+     "h2": "What people do, day by day",
+     "bloques": [
+      {
+       "lista": [
+        "**The days before:** the house is cleaned to sweep out bad luck, and debts are settled.",
+        "**New Year's Eve:** the most important meal of the year, with the whole family. Fish is served because the word sounds like \"surplus\", and dumplings are common in the north.",
+        "**The first days:** visits to relatives, new clothes, and red envelopes with money, called *hongbao* in Mandarin and *lai see* in Cantonese.",
+        "**Day 15:** the Lantern Festival closes the celebrations."
+       ]
+      },
+      "Firecrackers and the color red come from the legend of Nian, a beast that was afraid of both."
+     ]
+    },
+    {
+     "h2": "More than one country's holiday",
+     "bloques": [
+      "Koreans celebrate Seollal with *tteokguk*, a soup of sliced rice cakes. In Vietnam it is Tết, with sticky rice cakes called *bánh chưng*, and the zodiac is not quite the same: the cat takes the place of the rabbit, and the buffalo that of the ox. That is why many people prefer to say Lunar New Year."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is it Chinese New Year or Lunar New Year?",
+     "Both are correct. Lunar New Year includes Korean, Vietnamese and other celebrations on the same date. In China itself it is called the Spring Festival."
+    ],
+    [
+     "What do you say at Chinese New Year?",
+     "In Mandarin, \"xīn nián kuài lè\" means happy new year. In Cantonese the usual greeting is \"gong hei fat choy\", which wishes prosperity."
+    ]
+   ],
+   "fuentes": [
+    [
+     "Royal Museums Greenwich: Lunar New Year dates and animals of the zodiac",
+     "https://www.rmg.co.uk/stories/topics/when-chinese-new-year"
+    ],
+    [
+     "Horniman Museum: Celebrating Lunar New Year",
+     "https://www.horniman.ac.uk/story/celebrating-lunar-new-year/"
+    ]
+   ]
+  },
+  "groundhog-day": {
+   "secciones": [
+    {
+     "h2": "How good is Phil at it?",
+     "bloques": [
+      "Not very. NOAA, the US weather agency, compares his forecast with the national temperatures of the following weeks and gives him about 30% right over the last ten years. A coin would do better. In 2025 he saw his shadow and called for more winter, and March turned out much warmer than average.",
+      "The agency's point is that a single forecast for a country this size cannot really be right or wrong: February can be mild in Texas and freezing in Maine."
+     ]
+    },
+    {
+     "h2": "The joke in the calendar",
+     "bloques": [
+      "Six weeks after February 2 is March 16, or March 15 in a leap year. The [first day of spring](/first-day-of-spring/) is March 19 or 20. So even with \"six more weeks of winter\", the groundhog promises an end to winter a few days before the astronomical one.",
+      "The date is no accident. February 2 is close to the halfway point between the winter solstice and the spring equinox, and it is also Candlemas, a Christian feast with its own weather sayings. German settlers brought to Pennsylvania the custom of watching an animal come out that day."
+     ]
+    },
+    {
+     "h2": "If you want to go",
+     "bloques": [
+      "Gobbler's Knob is a clearing just outside Punxsutawney, about 80 miles northeast of Pittsburgh. The forecast comes at sunrise, around 7:25 a.m., and people arrive in the middle of the night to get a place. The next time it falls on a weekend is Saturday, February 2, 2030, when the town will be at its fullest. In any other year the live stream is the warm option."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "NOAA National Centers for Environmental Information: Groundhog Day forecasts and climate history",
+     "https://www.ncei.noaa.gov/news/groundhog-day-forecasts-and-climate-history"
+    ]
+   ]
+  },
+  "first-day-of-spring": {
+   "secciones": [
+    {
+     "h2": "What the equinox is",
+     "bloques": [
+      "The Earth's axis is tilted 23.5 degrees, and it points the same way all year. In March neither pole leans towards the Sun, so the Sun stands straight above the equator and light is shared almost equally between north and south. The distance to the Sun has nothing to do with it: we are closest in early January, in the middle of the northern winter."
+     ]
+    },
+    {
+     "h2": "How much daylight you get",
+     "bloques": [
+      "We worked out the time between sunrise and sunset on the equinox for six cities. It is nearly the same everywhere, which is what makes the day special. Compare it with the winter solstice:",
+      {
+       "tabla": [
+        [
+         "City",
+         "December solstice",
+         "March equinox"
+        ],
+        [
+         "Miami",
+         "10 h 32 min",
+         "12 h 07 min"
+        ],
+        [
+         "Los Angeles",
+         "9 h 53 min",
+         "12 h 08 min"
+        ],
+        [
+         "New York",
+         "9 h 15 min",
+         "12 h 09 min"
+        ],
+        [
+         "Seattle",
+         "8 h 25 min",
+         "12 h 10 min"
+        ],
+        [
+         "London",
+         "7 h 49 min",
+         "12 h 11 min"
+        ],
+        [
+         "Anchorage",
+         "5 h 27 min",
+         "12 h 14 min"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "Spring among the other dates",
+     "bloques": [
+      "Spring lasts a little under 93 days, less than summer, because the Earth moves at different speeds along its orbit. Dates to keep close to it: in the US the clocks go forward on the second Sunday in March, before the equinox, and in the UK on the last Sunday, after it. [Easter](/easter/) also depends on this moment, although the Church always counts from March 21."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "National Weather Service: Astronomical seasons",
+     "https://www.weather.gov/dvn/Climate_Astronomical_Seasons"
+    ]
+   ]
+  },
+  "first-day-of-summer": {
+   "secciones": [
+    {
+     "h2": "What a solstice is",
+     "bloques": [
+      "In June the North Pole leans towards the Sun as much as it ever does. At noon the Sun is directly above the Tropic of Cancer, 23.5 degrees north, and that is as far as it goes. The word comes from the Latin for \"sun standing still\", because for a few days the point of sunrise hardly moves."
+     ]
+    },
+    {
+     "h2": "Where the day is longest",
+     "bloques": [
+      "The further north you go, the longer it gets. These are our calculations of the time between sunrise and sunset:",
+      {
+       "tabla": [
+        [
+         "City",
+         "June solstice",
+         "Extra light compared with December"
+        ],
+        [
+         "Miami",
+         "13 h 45 min",
+         "3 h 13 min"
+        ],
+        [
+         "Los Angeles",
+         "14 h 25 min",
+         "4 h 32 min"
+        ],
+        [
+         "New York",
+         "15 h 06 min",
+         "5 h 51 min"
+        ],
+        [
+         "Seattle",
+         "15 h 59 min",
+         "7 h 34 min"
+        ],
+        [
+         "London",
+         "16 h 38 min",
+         "8 h 49 min"
+        ],
+        [
+         "Anchorage",
+         "19 h 22 min",
+         "13 h 55 min"
+        ]
+       ]
+      },
+      "Above the Arctic Circle the Sun does not set at all around this date."
+     ]
+    },
+    {
+     "h2": "The longest day is not the hottest",
+     "bloques": [
+      "Land and above all oceans take weeks to warm up, so in most of the US and the UK the hottest days come in July or August. Summer is also the longest season in the Northern Hemisphere, with almost 94 days, because the Earth is at its farthest from the Sun in early July and moves more slowly."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is the earliest sunrise on the solstice?",
+     "Not exactly. At middle latitudes the earliest sunrise comes about a week before and the latest sunset about a week after. The solstice is the day with the most light in total."
+    ]
+   ],
+   "fuentes": [
+    [
+     "National Weather Service: Astronomical seasons",
+     "https://www.weather.gov/dvn/Climate_Astronomical_Seasons"
+    ]
+   ]
+  },
+  "first-day-of-fall": {
+   "secciones": [
+    {
+     "h2": "What changes at this moment",
+     "bloques": [
+      "From the September equinox until March, the Northern Hemisphere gets less than half of the day's light. Nights win a couple of minutes each day, and the change is at its fastest right now. This is the daylight each city loses between June and September, and what is still to go before December, by our calculation:",
+      {
+       "tabla": [
+        [
+         "City",
+         "Lost since June",
+         "Still to lose"
+        ],
+        [
+         "Miami",
+         "1 h 38 min",
+         "1 h 35 min"
+        ],
+        [
+         "New York",
+         "2 h 57 min",
+         "2 h 54 min"
+        ],
+        [
+         "Seattle",
+         "3 h 49 min",
+         "3 h 45 min"
+        ],
+        [
+         "London",
+         "4 h 27 min",
+         "4 h 22 min"
+        ],
+        [
+         "Anchorage",
+         "7 h 08 min",
+         "6 h 47 min"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "The harvest moon",
+     "bloques": [
+      "The full moon closest to the equinox is the Harvest Moon. For several evenings in a row it rises soon after sunset, which gave farmers extra light to bring in the crop. It usually falls in September and sometimes in October: the [full moon calendar](/full-moon-calendar/) gives this year's date."
+     ]
+    },
+    {
+     "h2": "Why leaves turn",
+     "bloques": [
+      "Shorter days are the signal. Trees stop making chlorophyll, the green fades and the yellow that was already in the leaf shows through. Reds are made at the end, mostly in weeks with sunny days and cool nights. Color starts in the north and on high ground in late September and reaches the southern states in November."
+     ]
+    },
+    {
+     "h2": "A short season",
+     "bloques": [
+      "Fall lasts just under 90 days, about four days less than summer. In that time the clocks go back, on the last Sunday in October in the UK and the first Sunday in November in the US."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "National Weather Service: Astronomical seasons",
+     "https://www.weather.gov/dvn/Climate_Astronomical_Seasons"
+    ]
+   ]
+  },
+  "first-day-of-winter": {
+   "secciones": [
+    {
+     "h2": "The shortest day, city by city",
+     "bloques": [
+      "In December the North Pole leans away from the Sun, which at noon is directly above the Tropic of Capricorn, 23.5 degrees south. How short the day gets depends on how far north you are. We calculated the time between sunrise and sunset:",
+      {
+       "tabla": [
+        [
+         "City",
+         "December solstice",
+         "June solstice"
+        ],
+        [
+         "Miami",
+         "10 h 32 min",
+         "13 h 45 min"
+        ],
+        [
+         "Los Angeles",
+         "9 h 53 min",
+         "14 h 25 min"
+        ],
+        [
+         "New York",
+         "9 h 15 min",
+         "15 h 06 min"
+        ],
+        [
+         "Seattle",
+         "8 h 25 min",
+         "15 h 59 min"
+        ],
+        [
+         "London",
+         "7 h 49 min",
+         "16 h 38 min"
+        ],
+        [
+         "Anchorage",
+         "5 h 27 min",
+         "19 h 22 min"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "When you will notice the light coming back",
+     "bloques": [
+      "The first days after the solstice add only seconds. In New York the gain passes one minute a day in the first half of January and two minutes a day in February. Evenings improve first: the earliest sunset is already behind you by December 21, while mornings go on getting darker until early January."
+     ]
+    },
+    {
+     "h2": "The coldest weeks are still to come",
+     "bloques": [
+      "The ground and the sea keep losing heat for weeks, so in most of the country January is colder than December. Winter is the shortest season in the Northern Hemisphere, with 89 days, because the Earth is closest to the Sun in early January and moves faster. That surprises many people: the cold comes from the angle of the light, not from the distance."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "National Weather Service: Astronomical seasons",
+     "https://www.weather.gov/dvn/Climate_Astronomical_Seasons"
+    ]
+   ]
+  }
+ },
+ "portadas": {
+  "portada": {
+   "secciones": [
+    {
+     "h2": "Three ways a date can work",
+     "bloques": [
+      "Every holiday on this site belongs to one of three groups, and knowing which one saves a lot of searching.",
+      {
+       "lista": [
+        "**Fixed dates** never move. Christmas, Halloween, Valentine's Day and Juneteenth keep the same number and only change weekday.",
+        "**Fixed weekdays** move within one week. [Thanksgiving](/thanksgiving/) is the fourth Thursday in November, so it can be anywhere from the 22nd to the 28th.",
+        "**Dates tied to the sky** move the most. [Easter](/easter/) depends on a full moon and drags Mardi Gras, Pancake Day and Mothering Sunday with it. [Ramadan](/ramadan/) and the [Lunar New Year](/chinese-new-year/) follow the Moon too."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "The holiday and the day off are not always the same",
+     "bloques": [
+      "When a fixed holiday lands on a weekend, the celebration stays and the day off moves, and each country moves it in its own way. US federal offices close on Friday for a Saturday holiday and on Monday for a Sunday one. In the UK the substitute is normally the next working Monday. In Canada it depends on the province. That is why there are separate pages for [US federal holidays](/us-federal-holidays/), [each US state](/us-state-holidays/), [UK bank holidays](/uk-bank-holidays/) and [Canadian provinces](/statutory-holidays/)."
+     ]
+    },
+    {
+     "h2": "Where our dates come from",
+     "bloques": [
+      "The rule for each holiday is taken from an official source where there is one: the Office of Personnel Management in the US, GOV.UK in the UK, state and provincial laws, and the US Naval Observatory for equinoxes, solstices and the Moon. A program then works out the date for every year and rebuilds the site each day. Each page lists its sources at the bottom, and [How we verify dates](/how-we-verify-dates/) explains the checks. If you find a mistake, [tell us](/contact/) and we will correct it."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": []
+  },
+  "uk-bank-holidays": {
+   "secciones": [
+    {
+     "h2": "Why the three lists are different",
+     "bloques": [
+      "Bank holidays are not set for the UK as a whole. England and Wales share one list, and Scotland and Northern Ireland have their own.",
+      {
+       "lista": [
+        "**Easter Monday** is a bank holiday everywhere except Scotland.",
+        "**2 January** and **St Andrew's Day**, 30 November, are only in Scotland.",
+        "**The summer bank holiday** is the first Monday of August in Scotland and the last Monday of August in the rest of the UK.",
+        "**St Patrick's Day**, 17 March, and **the Battle of the Boyne**, 12 July, are only in Northern Ireland, which is why its list is the longest."
+       ]
+      }
+     ]
+    },
+    {
+     "h2": "What happens at the weekend",
+     "bloques": [
+      "If a bank holiday falls on a Saturday or Sunday, a weekday takes its place, normally the following Monday. At Christmas two days can need a substitute at once. In 2027 Christmas Day is a Saturday and Boxing Day a Sunday, so the days off are Monday 27 and Tuesday 28 December, and most people get four days in a row. A few days later 1 January 2028 is also a Saturday, and the day off is Monday 3 January."
+     ]
+    },
+    {
+     "h2": "Do you have the right to the day off?",
+     "bloques": [
+      "Not automatically. GOV.UK is clear that an employer does not have to give paid leave on a bank holiday. It depends on your contract, which can also count bank holidays as part of your annual leave. Check it before you book, above all if you work part time or do not usually work on Mondays, when most of these holidays fall.",
+      "Two more things change on these days: benefit payments due on a bank holiday can arrive on a different date, and buses and trains often run a reduced timetable."
+     ]
+    }
+   ],
+   "faq": [],
+   "fuentes": [
+    [
+     "GOV.UK: UK bank holidays",
+     "https://www.gov.uk/bank-holidays"
+    ]
+   ]
+  }
+ }
+}

@@ -87,6 +87,12 @@
       120
      ]
     ]
+   },
+   "seo": {
+    "2027": {
+     "titulo": "Days Until Christmas 2027: Live Countdown to Saturday, Dec 25",
+     "desc": "Live countdown to Saturday, December 25, 2027, in days, hours and minutes, what is closed on Christmas Day, its weekday in coming years and a calendar file."
+    }
    }
   },
   {
@@ -674,13 +680,7 @@
    "nombre": "Father's Day",
    "enfoque": "cuando",
    "reglas": {
-    "us": {
-     "tipo": "enesimo",
-     "mes": 6,
-     "dia_semana": 6,
-     "n": 3
-    },
-    "uk": {
+    "todos": {
      "tipo": "enesimo",
      "mes": 6,
      "dia_semana": 6,
@@ -2042,8 +2042,12 @@
      "texto": "on the Sunday the NFL sets each season, in early or mid February"
     }
    },
-   "texto": "Super Bowl LXI is on Sunday, February 14, 2027, at SoFi Stadium in Inglewood, California, and will be shown on ABC and ESPN. It is the first Super Bowl played on Valentine's Day and the latest in the calendar so far. The two teams are decided in the conference championship games on January 31. Super Bowl LXII follows on February 13, 2028, in Atlanta.",
+   "texto": "Super Bowl LXI is on Sunday, February 14, 2027, at SoFi Stadium in Inglewood, California, and will be shown on ABC and ESPN. It is the first Super Bowl played on Valentine's Day and the latest in the calendar so far. The road there: Wild Card weekend is January 16-18, the Divisional round January 23-24 and the conference championship games, which decide the two teams, January 31. Super Bowl LXII follows on February 13, 2028, in Atlanta.",
    "fuentes": [
+    [
+     "NFL Football Operations: 2026 NFL schedule announced",
+     "https://edge-operations.nfl.com/updates/the-game/2026-nfl-schedule-announced/"
+    ],
     [
      "NBC: When and where is Super Bowl 61",
      "https://www.nbcnewyork.com/news/sports/nfl/super-bowl-61-location-2027-host-stadium-date-time-watch-tv-stream/"
@@ -2065,6 +2069,14 @@
     [
      "Is the Super Bowl on Valentine's Day in 2027?",
      "Yes. February 14, 2027 is a Sunday, so for the first time the game and Valentine's Day fall on the same day."
+    ],
+    [
+     "When are the 2027 NFL playoffs?",
+     "Wild Card weekend runs January 16-18, 2027, the Divisional round January 23-24 and the AFC and NFC championship games are on Sunday, January 31. Super Bowl LXI follows two weeks later, on February 14."
+    ],
+    [
+     "What time does Super Bowl LXI start?",
+     "The NFL has not announced the kickoff time yet. This page will add it when it is official, together with the halftime show."
     ]
    ],
    "tema": {
@@ -2359,7 +2371,7 @@
      "texto": "on the March equinox, March 19, 20 or 21 depending on the year and your time zone"
     }
    },
-   "texto": "Astronomical spring starts with the March equinox, the moment the Sun crosses the celestial equator heading north. In 2027 that is Saturday, March 20, at 4:25 p.m. Eastern time (8:25 p.m. in the UK). Dates on this page use US Eastern time; the equinox happens at the same instant everywhere, so in far western or eastern time zones the calendar date can differ by one day.",
+   "texto": "Astronomical spring starts with the March equinox, the moment the Sun crosses the celestial equator heading north. In 2027 that is Saturday, March 20, at 4:25 p.m. Eastern time (8:25 p.m. in the UK). Across the US: 3:25 p.m. Central, 2:25 p.m. Mountain, 1:25 p.m. Pacific and Arizona, 12:25 p.m. Alaska and 10:25 a.m. Hawaii. Dates on this page use US Eastern time; the equinox happens at the same instant everywhere, so in far western or eastern time zones the calendar date can differ by one day.",
    "fuentes": [
     [
      "US Naval Observatory: Earth's seasons, equinoxes and solstices",
@@ -2375,6 +2387,10 @@
     "todos": "2027-03-21"
    },
    "faq_extra": [
+    [
+     "What time is the 2027 equinox in each US time zone?",
+     "Saturday, March 20, 2027: 4:25 p.m. Eastern (EDT), 3:25 p.m. Central (CDT), 2:25 p.m. Mountain (MDT), 1:25 p.m. in Arizona (MST, no daylight saving time), 1:25 p.m. Pacific (PDT), 12:25 p.m. Alaska (AKDT) and 10:25 a.m. Hawaii (HST). Clocks spring forward on March 14, so every zone except Arizona and Hawaii is already on daylight time."
+    ],
     [
      "Isn't spring on March 1?",
      "That is meteorological spring, which weather services use to keep statistics by whole months: March, April and May. Astronomical spring, the one on calendars, starts at the equinox."
@@ -2467,7 +2483,7 @@
    "seo": {
     "2027": {
      "titulo": "First Day of Spring 2027 (March 20): Exact Equinox Time and Countdown",
-     "desc": "The March equinox arrives Saturday, March 20, 2027, at 4:25 p.m. Eastern (1:25 p.m. Pacific, 8:25 p.m. UK). Countdown, why the date moves, and dates through 2031."
+     "desc": "The March equinox arrives Saturday, March 20, 2027, at 4:25 p.m. Eastern (1:25 p.m. Pacific, 8:25 p.m. UK)."
     }
    }
   },
@@ -2588,7 +2604,7 @@
    "seo": {
     "2027": {
      "titulo": "First Day of Summer 2027 (June 21): Exact Solstice Time and Countdown",
-     "desc": "The June solstice arrives Monday, June 21, 2027, at 10:11 a.m. Eastern (7:11 a.m. Pacific, 3:11 p.m. UK). Countdown, why the date moves, and dates through 2031."
+     "desc": "The June solstice arrives Monday, June 21, 2027, at 10:11 a.m. Eastern (7:11 a.m. Pacific, 3:11 p.m. UK)."
     }
    }
   },
