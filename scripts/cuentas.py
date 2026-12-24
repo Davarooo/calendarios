@@ -2455,6 +2455,56 @@ def _estados_comparados_html(anio, resumen, cierran, u):
             'Each state page gives the rule and the law behind it.</p></section></div>')
 
 
+def lista_estado(e, y):
+    """Festivos de un estado en un año, con el día en que cierran las oficinas (None si no cierran)."""
+    out = []
+    if "lista" in e:  # estados con calendario oficial publicado: fechas tal cual
+        notas = {"pase": "Saturday pass day; offices open, employees earn holiday leave",
+                 "flotante": "floating holiday; offices open", "opcional": "optional holiday", "guardia": "skeleton crew; offices open"}
+        for r in e["lista"].get(str(y), []):
+            fe, c = date.fromisoformat(r["f"]), (date.fromisoformat(r["c"]) if r["c"] else None)
+            out.append({"n": r["n"], "f": fe, "cierre": c, "nota": r.get("nota") or notas.get(r["e"], ""), "propio": r["p"], "estado": r["e"]})
+        return out
+    for h in e["festivos"]:
+        fe = fecha_de(h["r"], y)
+        est = h.get("estado", "cierre")
+        if est == "cierre":
+            cierre, nota = _estado_dia(fe, e["fin_de_semana"], h.get("sab_viernes"))
+        else:
+            cierre, nota = None, ("skeleton crew; offices open" if est == "guardia" else "optional holiday")
+        out.append({"n": h["n"], "f": fe, "cierre": cierre, "nota": nota, "propio": h.get("propio"), "estado": est})
+    if e["fin_de_semana"] == "sab_viernes" and date(y + 1, 1, 1).weekday() == 5:  # el 1 de enero en sábado se libra el 31 de diciembre
+        out.append({"n": f"New Year's Day {y + 1}", "f": date(y + 1, 1, 1), "cierre": date(y, 12, 31), "nota": "observed Friday", "propio": None, "estado": "cierre"})
+    return out
+
+
+# Estados que comparten frontera (Alaska y Hawái no tienen vecinos)
+VECINOS_US = {k: v.split() for k, v in {
+    "AL": "FL GA MS TN", "AZ": "CA NV NM UT", "AR": "LA MS MO OK TN TX", "CA": "AZ NV OR", "CO": "KS NE NM OK UT WY",
+    "CT": "MA NY RI", "DE": "MD NJ PA", "FL": "AL GA", "GA": "AL FL NC SC TN", "ID": "MT NV OR UT WA WY", "IL": "IN IA KY MO WI",
+    "IN": "IL KY MI OH", "IA": "IL MN MO NE SD WI", "KS": "CO MO NE OK", "KY": "IL IN MO OH TN VA WV", "LA": "AR MS TX", "ME": "NH",
+    "MD": "DE PA VA WV", "MA": "CT NH NY RI VT", "MI": "IN OH WI", "MN": "IA ND SD WI", "MS": "AL AR LA TN",
+    "MO": "AR IL IA KS KY NE OK TN", "MT": "ID ND SD WY", "NE": "CO IA KS MO SD WY", "NV": "AZ CA ID OR UT", "NH": "ME MA VT",
+    "NJ": "DE NY PA", "NM": "AZ CO OK TX", "NY": "CT MA NJ PA VT", "NC": "GA SC TN VA", "ND": "MN MT SD", "OH": "IN KY MI PA WV",
+    "OK": "AR CO KS MO NM TX", "OR": "CA ID NV WA", "PA": "DE MD NJ NY OH WV", "RI": "CT MA", "SC": "GA NC",
+    "SD": "IA MN MT NE ND WY", "TN": "AL AR GA KY MS MO NC VA", "TX": "AR LA NM OK", "UT": "AZ CO ID NV WY", "VT": "MA NH NY",
+    "VA": "KY MD NC TN WV", "WA": "ID OR", "WV": "KY MD OH PA VA", "WI": "IL IA MI MN", "WY": "CO ID MT NE SD UT"}.items()}
+
+
+def vecinos_html(e, anio, por_abrev, cierres, base, corta):
+    """Tabla con los estados fronterizos: cuántos días cierran y en qué fechas no coinciden con este estado."""
+    vec = [por_abrev[a] for a in VECINOS_US.get(e["abrev"], []) if a in por_abrev]
+    if not vec:
+        return ""
+    aqui = cierres[e["abrev"]]
+    fechas = lambda ds: ", ".join(corta(d).split(", ")[1] for d in sorted(ds)) or "None"
+    filas = "".join(f'<tr><th scope="row"><a href="{base}/{o["slug"]}/">{esc(o["nombre"])}</a></th><td>{len(cierres[o["abrev"]])}</td>'
+                    f'<td>{fechas(set(cierres[o["abrev"]]) - set(aqui))}</td><td>{fechas(set(aqui) - set(cierres[o["abrev"]]))}</td></tr>' for o in vec)
+    return (CSS_TXT + f'<section class="txt"><h2>{esc(e["nombre"])} and its {"neighbor" if len(vec) == 1 else "neighbors"} in {anio}</h2><div class="txt-t"><table><thead><tr>'
+            f'<th scope="col">State</th><th scope="col">Days</th><th scope="col">Closed there, open in {esc(e["nombre"])}</th><th scope="col">Closed only in {esc(e["nombre"])}</th>'
+            f'</tr></thead><tbody>{filas}</tbody></table></div></section>')
+
+
 def generar_estados(cfg, args, salida_raiz):
     set_idioma("en")
     u = rutas(cfg, args)
@@ -2470,26 +2520,15 @@ def generar_estados(cfg, args, salida_raiz):
     anio = hoy.year + 1 if hoy.month >= 10 else hoy.year
     corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
     estilo = '<style>.est-t{width:100%}.est-t td.no{color:var(--suave)}.est-t small{display:block;color:var(--suave);font-size:12.5px}</style>'
+    textos = json.loads((L["datos"] / "contenido-estados.json").read_text(encoding="utf-8"))["estados"]
+    por_abrev = {e["abrev"]: e for e in datos["estados"]}
+    dias_cierre = {a: {x["cierre"] for x in lista_estado(e, anio) if x["cierre"]} for a, e in por_abrev.items()}
     salidas, resumen, cierran = [], [], {}
     for e in datos["estados"]:
+        cont = textos[e["slug"]]
+        cont = {**cont, "secciones": [s for s in cont["secciones"] if s.get("anio", anio) == anio]}
         def lista(y):
-            out = []
-            if "lista" in e:  # estados con calendario oficial publicado: fechas tal cual
-                notas = {"pase": "Saturday pass day; offices open, employees earn holiday leave",
-                         "flotante": "floating holiday; offices open", "opcional": "optional holiday", "guardia": "skeleton crew; offices open"}
-                for r in e["lista"].get(str(y), []):
-                    fe, c = date.fromisoformat(r["f"]), (date.fromisoformat(r["c"]) if r["c"] else None)
-                    out.append({"n": r["n"], "f": fe, "cierre": c, "nota": r.get("nota") or notas.get(r["e"], ""), "propio": r["p"], "estado": r["e"]})
-                return out
-            for h in e["festivos"]:
-                fe = fecha_de(h["r"], y)
-                est = h.get("estado", "cierre")
-                if est == "cierre":
-                    cierre, nota = _estado_dia(fe, e["fin_de_semana"], h.get("sab_viernes"))
-                else:
-                    cierre, nota = None, ("skeleton crew; offices open" if est == "guardia" else "optional holiday")
-                out.append({"n": h["n"], "f": fe, "cierre": cierre, "nota": nota, "propio": h.get("propio"), "estado": est})
-            return out
+            return lista_estado(e, y)
         todas = [x for y in (hoy.year, hoy.year + 1) for x in lista(y)]
         prox = min((x for x in todas if x["cierre"] and x["cierre"] >= hoy), key=lambda x: x["cierre"])
         dias = (prox["cierre"] - hoy).days
@@ -2546,24 +2585,17 @@ def generar_estados(cfg, args, salida_raiz):
             alt=f"{e['nombre']} state holidays {anio} calendar to print, with the {len(marcas)} days state offices close marked",
             titulo_fig=f"Printable {e['nombre']} state holidays {anio} calendar")
         tablas += fig
-        reglas_html = (f'<section><h2>Rules in {e["nombre"]}</h2><p>{esc(e["regla_txt"])}</p><p style="margin-top:10px">{esc(e["opcionales"])}</p>'
+        reglas_html = (f'<section><h2>Weekend rule in {e["nombre"]}</h2><p>{esc(e["regla_txt"])}</p>'
                        + (f'<p style="margin-top:10px">{esc(e["nota_fiscal"])}</p>' if e.get("nota_fiscal") else "")
-                       + '<p style="margin-top:10px">These are the days state government offices close. Private employers in the United States do not have to give paid holidays, '
-                         f'and banks and the post office follow the <a href="{u["en_root"]}/us-federal-holidays/">federal holiday calendar</a>.</p></section>')
+                       + f'<p style="margin-top:10px">Private employers set their own days off. Banks and the mail follow the <a href="{u["en_root"]}/us-federal-holidays/">federal calendar</a>.</p></section>')
         faq = [(f"How many state holidays does {e['nombre']} have in {anio}?",
-                f"State offices close on {len(cierres)} days in {anio}: " + "; ".join(f"{x['n']} ({corta(x['cierre'])})" for x in cierres) + "."),
-               (f"Is {e['nombre']} different from the federal holiday calendar?",
-                (f"Yes. {e['nombre']} adds {_y_lista(propios)}" if propios else f"{e['nombre']} adds no days of its own") +
-                (f", and {nf_txt}." if nf else ".")),
-               (f"What happens when a {e['nombre']} state holiday falls on a weekend?", e["regla_txt"]),
-               (f"Do private employers in {e['nombre']} have to give these days off?",
-                "No. State holidays apply to state government employees. Private companies decide their own paid holidays, unless a contract says otherwise.")]
-        fuentes = "".join(f'<li><a href="{f_[1]}" rel="nofollow noopener">{esc(f_[0])}</a></li>' for f_ in e["fuentes"])
-        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}</div><div>{reglas_html}{faq_html(faq)}'
+                f"State offices close on {len(cierres)} days in {anio}: " + "; ".join(f"{x['n']} ({corta(x['cierre'])})" for x in cierres) + ".")] + [tuple(x) for x in cont["faq"]]
+        fuentes = "".join(f'<li><a href="{f_[1]}" rel="nofollow noopener">{esc(f_[0])}</a></li>' for f_ in con_fuentes(e, cont)["fuentes"])
+        main_html = (hero + f'<div class="papel"><div class="w cuerpo"><div>{tablas}</div>'
+                     f'<div>{secciones_html(cont, u["en_root"])}{vecinos_html(e, anio, por_abrev, dias_cierre, base, corta)}{reglas_html}{faq_html(faq)}'
                      f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Based on {esc(e["ley"])}. Checked on {larga(date.fromisoformat(datos["revisado"]))}. '
                      f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
-                     f'<p style="margin-top:10px">Other states: ' + ", ".join(f'<a href="{base}/{o["slug"]}/">{esc(o["nombre"])}</a>' for o in datos["estados"] if o is not e)
-                     + f'. All states: <a href="{base}/">US state holidays</a>.</p></div></div></div></div>')
+                     f'<p style="margin-top:10px"><a href="{base}/">Compare all 50 states</a>.</p></div></div></div></div>')
         miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/"), (e["nombre"], url)]
         desc = (f"{e['nombre']} state offices close on {len(cierres)} days in {anio}. Next: {prox['n']}, {larga(prox['cierre'])}. "
                 "Full list with weekend rules and the days that differ from federal holidays.")

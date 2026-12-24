@@ -1,4 +1,12 @@
-# Traspaso (24 dic 2026): textos propios en thecalendartoday.com tras el rechazo de AdSense (rama tct-textos-adsense, SIN publicar)
+# Traspaso (24 dic 2026): texto propio en las 50 páginas de estados de thecalendartoday.com (rama estados-tct)
+
+- Textos en `data/cuentas/en/contenido-estados.json` (clave: slug; una sección con `"anio"` solo sale ese año). `estados-us.json` guarda fechas y reglas.
+- `lista_estado()`, `VECINOS_US` y `vecinos_html()` en `scripts/cuentas.py`: tabla con los estados fronterizos en lugar de la lista de 49 enlaces.
+- Correcciones: Farmworkers Day en California (AB 2156, 26 mar 2026), 31 dic 2027 en Florida, Ohio e Illinois, nombre doble de octubre en Montana.
+- Prueba nueva: ningún par de estados supera 0,4 de similitud (antes, hasta 0,66).
+- Pendiente antes de nov 2027: añadir las listas de 2028 y revisar las secciones con `"anio": 2027`. Confirmar los calendarios oficiales de 2027 de Illinois y Tennessee.
+
+# Traspaso (24 dic 2026): textos propios en thecalendartoday.com tras el rechazo de AdSense (PR 19, publicado el 24 dic)
 
 - Motivo: AdSense rechazó TCT el 23 dic por "Contenido de bajo valor". Las 31 páginas de fechas pasan de una mediana de 101 a 331 palabras propias.
 - Textos en data/cuentas/en/contenido.json: "eventos" (clave = id, o slug/país si hay página por país) y "portadas" (portada, uk-bank-holidays). Cada uno con secciones, faq y fuentes abiertas al escribirlo. Los pinta secciones_html() de cuentas.py, solo en inglés: la salida en español es idéntica byte a byte (comparado).
