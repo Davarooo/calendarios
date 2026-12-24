@@ -1,6 +1,6 @@
 {
  "_nota": "Festivos de los empleados del estado (oficinas del gobierno estatal). Fuentes oficiales por estado. Revisar cada año: Texas publica su calendario por año fiscal (sep-ago).",
- "revisado": "2026-12-22",
+ "revisado": "2026-12-24",
  "estados": [
   {
    "slug": "alabama",
@@ -572,7 +572,7 @@
      }
     },
     {
-     "n": "Cesar Chavez Day",
+     "n": "Farmworkers Day",
      "r": {
       "tipo": "fija",
       "mes": 3,
@@ -659,7 +659,7 @@
    "seo": {
     "2027": {
      "titulo": "California State Holidays 2027 (CalHR) + Printable PDF",
-     "desc": "The 10 days California state offices close in 2027, including Cesar Chavez Day, how they differ from federal holidays, weekend rules and a printable PDF."
+     "desc": "The 10 days California state offices close in 2027, including Farmworkers Day (Cesar Chavez Day until 2026), weekend rules and a printable PDF."
     }
    }
   },
@@ -1698,6 +1698,14 @@
       "e": "cierre",
       "p": false,
       "nota": "observed Friday"
+     },
+     {
+      "n": "New Year's Day 2028",
+      "f": "2028-01-01",
+      "c": "2027-12-31",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
      }
     ]
    },
@@ -1714,7 +1722,7 @@
    "seo": {
     "2027": {
      "titulo": "Illinois State Holidays 2027: State Employee Schedule + PDF",
-     "desc": "The 13 days Illinois state offices close in 2027, which ones differ from federal holidays (Lincoln's Birthday), weekend rules and a printable PDF."
+     "desc": "The 14 days Illinois state offices close in 2027, which ones differ from federal holidays (Lincoln's Birthday), weekend rules and a printable PDF."
     }
    }
   },
@@ -3462,7 +3470,7 @@
       "nota": ""
      },
      {
-      "n": "Columbus Day",
+      "n": "Indigenous Peoples' Day and Columbus Day",
       "f": "2027-10-11",
       "c": "2027-10-11",
       "e": "cierre",
@@ -4701,6 +4709,14 @@
       "e": "cierre",
       "p": false,
       "nota": "observed Friday"
+     },
+     {
+      "n": "New Year's Day 2028",
+      "f": "2028-01-01",
+      "c": "2027-12-31",
+      "e": "cierre",
+      "p": false,
+      "nota": "observed Friday"
      }
     ]
    },
@@ -5388,7 +5404,7 @@
      }
     ]
    },
-   "opcionales": "Employees can swap Confederate Memorial Day for another day under state law.",
+   "opcionales": "December 24, 25 and 26 are all legal holidays in South Carolina.",
    "no_federales": [
     "Juneteenth",
     "Columbus Day"

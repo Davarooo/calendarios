@@ -1,4 +1,4 @@
-import json, re, subprocess, sys, tempfile, unittest
+import html, itertools, json, re, subprocess, sys, tempfile, unittest
 from datetime import date, timedelta
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
@@ -475,6 +475,37 @@ class TestContenidoPropio(unittest.TestCase):
     def test_enlaces_del_texto_existen(self):
         for ruta in set(re.findall(r"\]\((/[^)]*)\)", json.dumps([self.cont["eventos"], self.cont["portadas"]]))):
             self.assertTrue((self.en / ruta.strip("/") / "index.html").exists(), ruta)
+
+    def test_estados_con_texto_propio(self):
+        est = json.loads((RAIZ / "data/cuentas/en/estados-us.json").read_text(encoding="utf-8"))["estados"]
+        cont = json.loads((RAIZ / "data/cuentas/en/contenido-estados.json").read_text(encoding="utf-8"))["estados"]
+        self.assertEqual(set(cont), {e["slug"] for e in est})
+        for ruta in set(re.findall(r"\]\((/[^)]*)\)", json.dumps(cont))):
+            self.assertTrue((self.en / ruta.strip("/") / "index.html").exists(), ruta)
+        huellas = {}
+        for e in est:
+            h = (self.en / "us-state-holidays" / e["slug"] / "index.html").read_text(encoding="utf-8")
+            for s in cont[e["slug"]]["secciones"]:
+                self.assertGreater(len(s["bloques"]), 0, e["slug"])
+                if s.get("anio", 2027) == 2027:
+                    self.assertIn(f"<h2>{html.escape(s['h2'], quote=False)}</h2>", html.unescape(h).replace("&", "&amp;"), e["slug"])
+            principal = re.sub(r"<(script|style|svg).*?</\1>", " ", h[h.index("<main"):h.index("</main>")], flags=re.S)
+            self.assertNotIn("**", principal, e["slug"])
+            pal = re.findall(r"\w+", re.sub(r"\d+", "#", re.sub(r"<[^>]+>", " ", principal).lower()))
+            huellas[e["slug"]] = {tuple(pal[i:i + 5]) for i in range(len(pal) - 4)}
+        for a, b in itertools.combinations(huellas, 2):  # antes del texto propio llegaban a 0,66
+            self.assertLess(len(huellas[a] & huellas[b]) / len(huellas[a] | huellas[b]), 0.4, (a, b))
+
+    def test_vecinos_reciprocos_y_uno_de_enero_en_sabado(self):
+        for a, vs in c.VECINOS_US.items():
+            for b in vs:
+                self.assertIn(a, c.VECINOS_US[b])
+        est = {e["slug"]: e for e in json.loads((RAIZ / "data/cuentas/en/estados-us.json").read_text(encoding="utf-8"))["estados"]}
+        cierres = lambda s: {x["cierre"] for x in c.lista_estado(est[s], 2027)}
+        for s in ("florida", "ohio", "illinois"):
+            self.assertIn(date(2027, 12, 31), cierres(s))
+        for s in ("california", "texas"):
+            self.assertNotIn(date(2027, 12, 31), cierres(s))
 
     def test_se_pinta_y_no_deja_marcas(self):
         for f in (self.en / "easter/index.html", self.en / "mothers-day/uk/index.html", self.en / "index.html", self.en / "us-state-holidays/index.html"):
