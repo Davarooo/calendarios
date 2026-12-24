@@ -680,13 +680,7 @@
    "nombre": "Father's Day",
    "enfoque": "cuando",
    "reglas": {
-    "us": {
-     "tipo": "enesimo",
-     "mes": 6,
-     "dia_semana": 6,
-     "n": 3
-    },
-    "uk": {
+    "todos": {
      "tipo": "enesimo",
      "mes": 6,
      "dia_semana": 6,

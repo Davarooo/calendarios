@@ -589,6 +589,78 @@ def fuentes_html(ev, hoy):
             f'{T("Las fechas se calculan con la regla de cada país y se recalculan cada día.", "Dates are calculated from each country’s rule and recalculated every day.")}</p></div>')
 
 
+_CONTENIDO_EN = None
+
+
+def contenido_en(clave, grupo="eventos"):
+    """Texto propio de una página en inglés (data/cuentas/en/contenido.json): secciones, faq y fuentes. {} si no hay o en español."""
+    global _CONTENIDO_EN
+    if LANG != "en":
+        return {}
+    if _CONTENIDO_EN is None:
+        _CONTENIDO_EN = json.loads((RAIZ / "data/cuentas/en/contenido.json").read_text(encoding="utf-8"))
+    return _CONTENIDO_EN[grupo].get(clave, {})
+
+
+def _rico(t, root):
+    """**negrita**, *cursiva* y [enlace](/ruta/) a HTML, con el texto escapado."""
+    t = esc(t)
+    t = re.sub(r"\[([^\]]+)\]\((/[^)]*)\)", lambda m: f'<a href="{root}{m[2]}">{m[1]}</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    return re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
+
+
+CSS_TXT = ('<style>.txt p,.txt li{line-height:1.65}.txt p{margin:0 0 12px}.txt ul{margin:0 0 12px;padding-left:20px}.txt li{margin:0 0 7px}'
+           '.txt-t{overflow-x:auto;margin:4px 0 14px}.txt-t table{border-collapse:collapse;width:100%;font-size:15px}'
+           '.txt-t th,.txt-t td{padding:9px 14px 9px 0;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}'
+           '.txt-t thead th{font-size:13px;color:var(--suave)}.txt-t tbody th{font-weight:600}.papel>.w>.txt{margin-top:36px;max-width:80ch}.papel>.w>.txt .txt-t{max-width:none}</style>')
+
+
+def secciones_html(cont, root, mitad=None):
+    """Secciones de contenido.json: párrafos, listas y tablas (la primera fila es la cabecera).
+    mitad=0 o 1 da la primera o la segunda parte, para repartir el texto entre las dos columnas."""
+    secs = cont.get("secciones", [])
+    if mitad is not None:
+        corte = (len(secs) + 1) // 2
+        secs = secs[corte:] if mitad else secs[:corte]
+    if not secs:
+        return ""
+    out = ""
+    for s in secs:
+        out += f'<section class="txt"><h2>{esc(s["h2"])}</h2>'
+        for b in s["bloques"]:
+            if isinstance(b, str):
+                out += f"<p>{_rico(b, root)}</p>"
+            elif "lista" in b:
+                out += "<ul>" + "".join(f"<li>{_rico(x, root)}</li>" for x in b["lista"]) + "</ul>"
+            else:
+                cab, *filas = b["tabla"]
+                out += ('<div class="txt-t"><table><thead><tr>' + "".join(f'<th scope="col">{_rico(c, root)}</th>' for c in cab) + "</tr></thead><tbody>"
+                        + "".join(f'<tr><th scope="row">{_rico(f[0], root)}</th>' + "".join(f"<td>{_rico(c, root)}</td>" for c in f[1:]) + "</tr>" for f in filas)
+                        + "</tbody></table></div>")
+        out += "</section>"
+    return CSS_TXT + out
+
+
+def con_fuentes(ev, cont):
+    """Evento con las fuentes del texto propio añadidas a las de la fecha (sin repetir URL)."""
+    if not cont.get("fuentes"):
+        return ev
+    vistas = {x[1] for x in ev.get("fuentes", [])}
+    return {**ev, "fuentes": ev.get("fuentes", []) + [x for x in cont["fuentes"] if x[1] not in vistas]}
+
+
+def redireccion_html(destino, titulo):
+    """Página puente para una URL fusionada (GitHub Pages no permite un 301)."""
+    return (f'<!DOCTYPE html>\n<html lang="{L["html_lang"]}"><head><meta charset="utf-8"><title>{esc(titulo)}</title>{PINTEREST_META}'
+            f'<link rel="canonical" href="{destino}"><meta http-equiv="refresh" content="0; url={destino}"></head>'
+            f'<body><p>This page has moved: <a href="{destino}">{esc(titulo)}</a></p></body></html>\n')
+
+
+# Páginas por país fusionadas en la del evento: mismo día en los dos países (dic 2026)
+FUSIONADAS_EN = {"fathers-day": ["us", "uk"]}
+
+
 def hitos_html(hitos, hoy):
     """Fechas clave como fichas: etiqueta, día y mes, y cuánto falta."""
     if not hitos:
@@ -941,6 +1013,7 @@ def generar(lang, cfg, args, salida_raiz):
         en_pais = (f" en {pais_n}" if LANG == "es" else f" in {pais_n}") if p else ""
         nombre_cap = ev["nombre"][0].upper() + ev["nombre"][1:]
         cuando = ev.get("enfoque") == "cuando"
+        cont = contenido_en(pg["ruta"] if p and not pg.get("unico") else ev_base["id"])
         destino = salida / pg["ruta"]
         destino.mkdir(parents=True, exist_ok=True)
         miga = [(L["marca_inicio"], f"{sitio}/" if LANG == "es" else f"{base}/"), (L["marca_seccion"], f"{base}/"), (ev_base["corto"], f"{base}/{ev['slug']}/")]
@@ -963,14 +1036,14 @@ def generar(lang, cfg, args, salida_raiz):
                    (T(f"¿Qué país {ev.get('verbo_primero', 'celebra primero')} {ev['nombre']}?", f"Which country celebrates {ev['nombre']} first?"),
                     T(f"De los países de esta página, el primero es {nombre_p(orden[0][0])}: {larga(orden[0][1])}.",
                       f"Of the countries on this page, {nombre_p(orden[0][0])} is first: {larga(orden[0][1])}."))] + \
-                  [tuple(x) for x in ev.get("faq_extra", [])]
+                  [tuple(x) for x in ev.get("faq_extra", []) + cont.get("faq", [])]
             main_html = (f'<section class="w heroe"><h1>{esc(h1)}</h1>'
                          f'<p class="num" id="num">{esc(ev["corto"])}</p>'
                          f'<p class="detalle respuesta">{esc(respuesta)}</p>{extra_sec}<p class="aviso" id="aviso"></p></section>'
                          + escena_html(tema, i) +
                          f'<div class="papel"><div class="w cuerpo"><div><section><h2>{T("Fecha en cada país", "Date in each country")}</h2>{lista_html(filas)}</section>'
-                         f'{_resumen_extra(ev, orden, anio, nombre_p)}</div>'
-                         f'<div>{faq_html(faq)}{fuentes_html(ev, hoy)}</div></div>'
+                         f'{_resumen_extra(ev, orden, anio, nombre_p)}{secciones_html(cont, u["en_root"])}</div>'
+                         f'<div>{faq_html(faq)}{fuentes_html(con_fuentes(ev, cont), hoy)}</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None
         else:
@@ -1067,7 +1140,9 @@ def generar(lang, cfg, args, salida_raiz):
                    (T(f"¿Cómo se calcula la fecha de {ev['nombre']}{en_pais}?", f"How is the date of {ev['nombre']}{en_pais} worked out?"),
                     T(f"{ev.get('verbo_regla', 'Se celebra')} {regla_txt}. Por eso " + ("no cambia de día del mes." if fija else "cambia de día cada año."),
                       f"It is held {regla_txt}. That is why it " + ("is always on the same date." if fija else "moves every year.")))]
-            if ev.get("plural"):
+            if cont:  # el día y la regla ya están en la cabecera y en "Key facts": no repetirlos como preguntas en 30 páginas
+                faq = faq[0 if ev["id"] == "easter" else 1:2]  # la fecha de Pascua la cita llms.txt (geo.py)
+            elif ev.get("plural"):
                 faq = faq[1:2] if not estado else []
             if nota_traslado:
                 faq.append((f"¿{nombre_cap} es festivo{en_pais}?", nota_traslado))
@@ -1083,7 +1158,7 @@ def generar(lang, cfg, args, salida_raiz):
                 if ev["id"] == "christmas":
                     faq.append(("How many sleeps until Christmas?",
                                 f"{n} sleeps, counting tonight, until Christmas morning on {larga(f)}." ))
-            faq += [tuple(x) for x in ev.get("faq_extra", [])]
+            faq += [tuple(x) for x in ev.get("faq_extra", []) + cont.get("faq", [])]
             an_html = ""
             if ev["id"] in ("new-year", "anio-nuevo") and not estado:
                 an_html, an_faq = _anio_nuevo_html(f)
@@ -1108,6 +1183,7 @@ def generar(lang, cfg, args, salida_raiz):
                          f'<div class="papel"><div class="w cuerpo"><div><section><h2>{T("Datos", "Key facts")}</h2><ul class="datos">'
                          + "".join(f"<li><span>{esc(k)}</span>{esc(v)}</li>" for k, v in datos)
                          + f'</ul><p style="margin-top:16px">{esc(texto)}</p></section>'
+                         + secciones_html(cont, u["en_root"], 0)
                          + (f'<section><h2>{esc(ev["corto"])}{esc(en_pais)} {T("en los próximos años", "in the coming years")}</h2><ul class="datos">{filas_anios}</ul></section>' if len(anios) > 1 else "")
                          + (_US_CSS + cierres if (cierres := _us_cierres_html(ev["slug"], anios, u, hoy_general)) else "")
                          + (f'<section><h2>Days off around Christmas and New Year</h2><p>Is Christmas Eve a holiday? Are banks open on December 26 or New Year’s Eve? '
@@ -1118,13 +1194,15 @@ def generar(lang, cfg, args, salida_raiz):
                             if LANG == "es" and ev["slug"] in ("navidad", "ano-nuevo", "dia-de-reyes") and p in (None, "es") else "")
                          + an_html
                          + buscador_anio_html(regla, ev["nombre"], en_pais, anio, _ESTILO_FECHA == "uk")
-                         + otras + relacionadas_html(ev["id"], p, por_ev, base, u["en_root"]) + '</div><div>' + faq_html(faq) + fuentes_html(ev, hoy) + '</div></div>'
+                         + otras + relacionadas_html(ev["id"], p, por_ev, base, u["en_root"]) + '</div><div>' + secciones_html(cont, u["en_root"], 1) + faq_html(faq) + fuentes_html(con_fuentes(ev, cont), hoy) + '</div></div>'
                          + f'<section class="w proximas"><h2>{T("Próximas cuentas regresivas", "Upcoming countdowns")}</h2>{tacos_html([x for x in proximas if x["url"] != pg["url"]], 6)}</section>' + '</div>')
             fecha_js = None if estado else f
             wid = ev["slug"] + (f"-{paises[p]['slug']}" if p and not pg.get("unico") else "")
             if not estado:
                 datos_widget[wid] = {"nombre": pg["corto"], "fecha": f.isoformat(), "url": pg["url"], "fondo": tema["fondo"], "texto": tema["texto"],
                                      "acento": tema["acento"], "frase": T(f"para {ev['nombre']}{en_pais}: {larga(f)}", f"until {ev['nombre']}{en_pais}: {larga(f)}")}
+                for viejo in FUSIONADAS_EN.get(ev["id"], []) if LANG == "en" else []:  # contadores ya insertados en otras webs
+                    datos_widget[f"{wid}-{viejo}"] = {**datos_widget[wid], "alias": wid}
         alternativas = {}
         if not pg.get("unico") and len(ev["reglas"]) > 1:
             alternativas = {q: [nombre_p(q), f"{base}/{ev['slug']}/{paises[q]['slug']}/"] for q in ev["reglas"]}
@@ -1134,6 +1212,9 @@ def generar(lang, cfg, args, salida_raiz):
         (destino / "index.html").write_text(
             pagina(ctx, tema, titulo, desc, pg["url"], cuerpo, miga, faq, fecha_js, p or "", alternativas, pagina_web=pagina_web), encoding="utf-8")
         urls.append([pg["url"], hoy_general.isoformat()])
+        for viejo in FUSIONADAS_EN.get(ev["id"], []) if LANG == "en" else []:
+            (destino / viejo).mkdir(exist_ok=True)
+            (destino / viejo / "index.html").write_text(redireccion_html(pg["url"], h1), encoding="utf-8")
     _ESTILO_FECHA = None
 
     # Portada de la sección
@@ -1175,7 +1256,8 @@ def generar(lang, cfg, args, salida_raiz):
                  + f'</section><section><h2>{T("Ponla en tu web", "Add a countdown to your site")}</h2><p>'
                  + T(f'Copia el código y muestra cualquiera de estas cuentas regresivas en tu página. <a href="{base}/insertar/">Ver el código</a>.',
                      f'Copy the code and show any of these countdowns on your own page. <a href="{base}/embed/">Get the code</a>.')
-                 + '</p></section></div></div></div>')
+                 + '</p></section></div></div>'
+                 + (f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{txt}</div>' if (txt := secciones_html(contenido_en("portada", "portadas"), u["en_root"])) else "") + '</div>')
     miga = [(L["marca_inicio"], f"{sitio}/" if LANG == "es" else f"{base}/")] + ([(L["marca_seccion"], f"{base}/")] if f"{base}/" != (f"{sitio}/" if LANG == "es" else f"{base}/") else [])
     titulo = T("Cuenta regresiva: cuándo es y cuántos días faltan para Navidad, el Día del Padre y más",
                f"How Many Days Until? Countdowns to Christmas and Every Holiday {hoy_general.year}-{hoy_general.year + 1}")
@@ -1191,6 +1273,8 @@ def generar(lang, cfg, args, salida_raiz):
     (salida / ins).mkdir(exist_ok=True)
     bloques = []
     for wid, d in sorted(datos_widget.items(), key=lambda kv: kv[1]["fecha"]):
+        if d.get("alias"):
+            continue
         cod = snippet(ctx, wid, d["url"], T(f"Cuenta regresiva: {d['nombre']}", f"Countdown: {d['nombre']}"))
         bloques.append(f'<li class="ins"><h3>{esc(d["nombre"])}</h3><div class="ins-prev">{cod.split(chr(10))[0]}</div>'
                        f'<label>{T("Código para copiar", "Code to copy")}<textarea readonly rows="4" onclick="this.select()">{esc(cod)}</textarea></label></li>')
@@ -1202,8 +1286,10 @@ def generar(lang, cfg, args, salida_raiz):
                  f'<div class="papel"><div class="w texto-p"><ul class="ins-lista">{"".join(bloques)}</ul></div></div>'
                  f'<script src="{ctx["assets"]}/contador.js" async></script>')
     miga_i = miga + [(h1, f"{base}/{ins}/")]
-    (salida / ins / "index.html").write_text(pagina(ctx, tema, h1, intro, f"{base}/{ins}/", {"cielo": "", "main": main_html}, miga_i, None, extra_head=css_ins), encoding="utf-8")
-    urls.append([f"{base}/{ins}/", hoy_general.isoformat()])
+    (salida / ins / "index.html").write_text(pagina(ctx, tema, h1, intro, f"{base}/{ins}/", {"cielo": "", "main": main_html}, miga_i, None,
+                                                    extra_head=css_ins + ('<meta name="robots" content="noindex, follow">' if LANG == "en" else "")), encoding="utf-8")
+    if LANG == "es":  # en inglés es solo una herramienta para otras webs: fuera de Google y del sitemap (dic 2026)
+        urls.append([f"{base}/{ins}/", hoy_general.isoformat()])
     (salida / "urls.json").write_text(json.dumps(urls, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"{lang}: {len(urls)} páginas en {salida}")
     return urls
@@ -2330,6 +2416,45 @@ def _y_lista(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
+def _estados_comparados_html(anio, resumen, cierran, u):
+    """Comparación de los estados calculada con nuestros datos: cuántos cierran cada día y dónde hay más y menos festivos."""
+    _enesimo = lambda y, mes, dia, n: fecha_de({"tipo": "enesimo", "mes": mes, "dia_semana": dia, "n": n}, y)
+    por_n = {}
+    for e, n, _, _ in resumen:
+        por_n.setdefault(n, []).append(e)
+    enlaza = lambda es_: _y_lista([f'<a href="{u["en_root"]}/us-state-holidays/{e["slug"]}/">{esc(e["nombre"])}</a>' for e in es_])
+    mas, menos = max(por_n), min(por_n)
+    comun = max(por_n, key=lambda n: len(por_n[n]))
+    gracias = _enesimo(anio, 11, 3, 4)
+    obs = lambda d: d - timedelta(days=1) if d.weekday() == 5 else d + timedelta(days=1) if d.weekday() == 6 else d
+    navidad = obs(date(anio, 12, 25))
+    dias = [("Presidents’ Day", _enesimo(anio, 2, 0, 3)), ("Good Friday", pascua(anio) - timedelta(days=2)), ("Juneteenth", obs(date(anio, 6, 19))),
+            ("Columbus Day / Indigenous Peoples’ Day", _enesimo(anio, 10, 0, 2)), ("Veterans Day", obs(date(anio, 11, 11))),
+            ("Day after Thanksgiving", gracias + timedelta(days=1)),
+            ("Christmas Eve" if navidad.day != 24 else "Christmas, observed on the Friday", date(anio, 12, 24))]
+    total = len(resumen)
+    filas = ""
+    for nombre, d in dias:
+        no = [e for e, *_ in resumen if d not in cierran[e["nombre"]]]
+        si = [e for e, *_ in resumen if d in cierran[e["nombre"]]]
+        corto = "All of them" if not no else "None" if not si else f"Only {enlaza(si)}" if len(si) <= len(no) else f"All except {enlaza(no)}"
+        filas += (f'<tr><th scope="row">{nombre}<small style="display:block;font-weight:400;color:var(--suave)">{larga(d)}</small></th>'
+                  f'<td style="white-space:nowrap">{len(si)} of {total}</td><td>{corto}</td></tr>')
+    return (CSS_TXT + '<div class="w" style="padding-bottom:72px;position:relative;z-index:1">'
+            f'<section class="txt"><h2>How the {total} states compare in {anio}</h2>'
+            f'<p>We counted the weekdays on which state offices close in {anio}, one state at a time. The most common number is {comun} days. '
+            f'{enlaza(por_n[mas])} {"have" if len(por_n[mas]) > 1 else "has"} the most, with {mas}, and {enlaza(por_n[menos])} the fewest, with {menos}.</p>'
+            '<p>New Year’s Day, Memorial Day, Labor Day and Thanksgiving are the easy ones. These are the dates where the answer depends on the state:</p>'
+            f'<div class="txt-t"><table><thead><tr><th scope="col">Date</th><th scope="col">States that close</th><th scope="col">Which</th></tr></thead><tbody>{filas}</tbody></table></div></section>'
+            '<section class="txt"><h2>What a state holiday does and does not close</h2>'
+            '<ul><li><b>State offices</b> such as the DMV, tax offices and most state courts follow the state list.</li>'
+            '<li><b>Banks and the mail</b> follow the federal calendar, not the state one. On a state-only holiday they open.</li>'
+            '<li><b>Public schools</b> are decided by each district, which can open on a state holiday or close when the offices are open.</li>'
+            '<li><b>Private employers</b> choose their own days. A state holiday does not by itself give anyone paid time off.</li></ul>'
+            '<p>Weekends are the other trap. Most states move a Saturday holiday to Friday and a Sunday one to Monday, as the federal government does, but some do not move the Saturday ones at all. '
+            'Each state page gives the rule and the law behind it.</p></section></div>')
+
+
 def generar_estados(cfg, args, salida_raiz):
     set_idioma("en")
     u = rutas(cfg, args)
@@ -2345,7 +2470,7 @@ def generar_estados(cfg, args, salida_raiz):
     anio = hoy.year + 1 if hoy.month >= 10 else hoy.year
     corta = lambda d: f"{L['dias'][d.weekday()][:3]}, {L['meses'][d.month - 1][:3]} {d.day}"
     estilo = '<style>.est-t{width:100%}.est-t td.no{color:var(--suave)}.est-t small{display:block;color:var(--suave);font-size:12.5px}</style>'
-    salidas, resumen = [], []
+    salidas, resumen, cierran = [], [], {}
     for e in datos["estados"]:
         def lista(y):
             out = []
@@ -2449,6 +2574,7 @@ def generar_estados(cfg, args, salida_raiz):
                                                  prox["cierre"], extra_head=CSS_CA + estilo + head_img, pagina_web=pagina_web), encoding="utf-8")
         salidas.append([url, hoy.isoformat()])
         resumen.append((e, len(cierres), propios, prox))
+        cierran[e["nombre"]] = {x["cierre"] for x in cierres}
     # Índice
     filas = [fila(f"{base}/{e['slug']}/", f"{e['nombre']} state holidays {anio}", f"{n} days off" + (f", including {_y_lista(pr)}" if pr else ""),
                          dias_txt((px["cierre"] - hoy).days)) for e, n, pr, px in resumen]
@@ -2460,6 +2586,7 @@ def generar_estados(cfg, args, salida_raiz):
                  f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose a state</h2>{lista_html(filas)}</section></div>'
                  f'<div><section><h2>How these lists are made</h2><p>Each state is checked against its own law or the official schedule its government publishes. When a state has not published its 2027 schedule yet, the page says so and follows the law. '
                  f'For federal holidays, see <a href="{u["en_root"]}/us-federal-holidays/">US federal holidays</a>.</p></section></div></div></div>')
+    main_html = main_html[:-len("</div>")] + _estados_comparados_html(anio, resumen, cierran, u) + "</div>"
     miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/")]
     desc = (f"State holidays {anio} for state employees in all {len(resumen)} states: days state offices close, weekend rules and the days that differ from the federal calendar."
             if len(resumen) > 12 else
@@ -3688,7 +3815,7 @@ def generar_uk(cfg, args, salida_raiz):
                  f'<div class="papel"><div class="w cuerpo"><div><section><h2>Choose your nation</h2>{filas_n}</section></div>'
                  f'<div>{faq_html(faq)}<div class="fuentes"><h2>Sources and updates</h2><p><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK bank holidays</a>, '
                  f'checked on {_uk_larga(revisado)}.</p></div></div></div>'
-                 f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{matriz}</div></div>')
+                 f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{matriz}{secciones_html(contenido_en("uk-bank-holidays", "portadas"), u["en_root"])}</div></div>')
     miga = [inicio, ("UK bank holidays", f"{base}/")]
     pagina_web = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "url": f"{base}/", "inLanguage": "en-GB",
                   "dateModified": hoy.isoformat(), "description": respuesta}

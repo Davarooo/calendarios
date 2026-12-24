@@ -1,3 +1,15 @@
+# Traspaso (24 dic 2026): textos propios en thecalendartoday.com tras el rechazo de AdSense (rama contenido-tct-adsense, SIN publicar)
+
+- Motivo: AdSense rechazó TCT el 23 dic por "Contenido de bajo valor". Las 31 páginas de fechas pasan de una mediana de 101 a 331 palabras propias.
+- Textos en data/cuentas/en/contenido.json: "eventos" (clave = id, o slug/país si hay página por país) y "portadas" (portada, uk-bank-holidays). Cada uno con secciones, faq y fuentes abiertas al escribirlo. Los pinta secciones_html() de cuentas.py, solo en inglés: la salida en español es idéntica byte a byte (comparado).
+- Con texto propio se quitan las preguntas repetidas "What day is" y "How is the date worked out" (Pascua conserva la primera: la usa llms.txt).
+- /us-state-holidays/: comparación de los 50 estados calculada con estados-us.json (_estados_comparados_html).
+- Father's Day: /fathers-day/us/ y /uk/ redirigen a /fathers-day/ (FUSIONADAS_EN). Los contadores ya insertados con los nombres antiguos siguen funcionando (alias en datos.json).
+- /embed/ con noindex y fuera del sitemap; la página sigue.
+- Revisar en 2027: Super Bowl (después del 14 feb), Thanksgiving y Black Friday (horarios de tiendas de 2026), portada del Reino Unido (ejemplo de Navidad 2027).
+- Aviso previo a esta rama: estados-us.json no llega a 2028 en los estados con lista fija; el build del inglés falla con fecha 26 nov 2027. Añadir 2028 antes de noviembre de 2027.
+- Pendiente: decidir si About dice quién hace el sitio; segunda tanda, los 40 estados.
+
 # Traspaso (23 dic 2026): archivos para buscadores e IA (GEO)
 
 - scripts/geo.py escribe al final del build llms.txt, robots.txt (permite a todos y nombra a los rastreadores de IA y a Mediapartners-Google) y un JSON-LD Organization + WebSite en la portada. Sirve a los dos sitios: lo llaman scripts/sitio.py y sitio_propio_en() de scripts/cuentas.py.
