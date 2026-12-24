@@ -476,6 +476,18 @@ class TestContenidoPropio(unittest.TestCase):
         for ruta in set(re.findall(r"\]\((/[^)]*)\)", json.dumps([self.cont["eventos"], self.cont["portadas"]]))):
             self.assertTrue((self.en / ruta.strip("/") / "index.html").exists(), ruta)
 
+    def test_navidad_2026_orden_ejecutiva_y_50_estados(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run([sys.executable, str(RAIZ / "scripts/cuentas.py"), "--forzar", "--idioma", "en", "--hoy", "2026-12-24", "--salida", tmp],
+                           check=True, capture_output=True)
+            leer = lambda p: (Path(tmp) / p / "index.html").read_text(encoding="utf-8")
+            nav, hoy_ = leer("christmas-holidays"), leer("is-today-a-holiday")
+            self.assertIn("15 of 50", nav)
+            self.assertNotRegex(nav + hoy_, r"of 10<|ten largest|10 largest")
+            self.assertIn("federal offices are closed by executive order", nav)
+            self.assertIn('id="h-r" aria-live="polite">Yes.', hoy_)
+            self.assertIn("Banks that follow the Federal Reserve schedule are open.", hoy_)
+
     def test_estados_con_texto_propio(self):
         est = json.loads((RAIZ / "data/cuentas/en/estados-us.json").read_text(encoding="utf-8"))["estados"]
         cont = json.loads((RAIZ / "data/cuentas/en/contenido-estados.json").read_text(encoding="utf-8"))["estados"]

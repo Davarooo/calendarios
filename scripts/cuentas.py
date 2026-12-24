@@ -778,6 +778,21 @@ _US_SIN_BOLSA = {"columbus", "veterans"}  # NYSE y Nasdaq abren (calendario NYSE
 _CIERRES_CACHE = {}
 
 
+def _estados_txt(si, no):
+    """'in 15 states: A, B…' / 'in 41 states, all except A…' según cuál de las dos listas sea corta; '' si no cierra ninguno."""
+    y_ = lambda lst: lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " and " + lst[-1]
+    total = len(si) + len(no)
+    if not si:
+        return ""
+    if not no:
+        return f"in all {total} states"
+    if len(no) <= 12 and len(no) < len(si):
+        return f"in {len(si)} states, all except {y_(no)}"
+    if len(si) <= 16:
+        return f"in {y_(si)}" if len(si) <= 3 else f"in {len(si)} states: {y_(si)}"
+    return f"in {len(si)} of the {total} states"
+
+
 def _us_cierres_html(ev_slug, anios, u, hoy):
     """Qué cierra en un festivo federal de EE. UU.: oficinas federales, bancos (Fed K.8), bolsa (NYSE), correo y oficinas estatales."""
     fed = next((x for x in US_FEDERALES if x[4] == ev_slug), None)
@@ -808,16 +823,12 @@ def _us_cierres_html(ev_slug, anios, u, hoy):
         if not k.startswith("us-") or k == "us-banks":
             continue
         (cerrados if any(i in v["d"] for i in {f0.isoformat(), fo0.isoformat()}) else abiertos).append(v["c"])
-    y_ = lambda lst: lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " and " + lst[-1]
     if not cerrados and not abiertos:
         estados = ""
-    elif not abiertos:
-        estados = f"In {f0.year}, state government offices close in all ten of the largest states."
     elif not cerrados:
-        estados = f"In {f0.year}, none of the ten largest states closes its state offices for it."
+        estados = f"In {f0.year}, no state closes its state offices for it."
     else:
-        estados = (f"In {f0.year}, among the ten largest states, state government offices close in {y_(cerrados)}, "
-                   f"and stay open in {y_(abiertos)}.")
+        estados = f"In {f0.year}, state government offices close {_estados_txt(cerrados, abiertos)}."
     bolsa_txt = ("The New York Stock Exchange and Nasdaq stay open: it is one of the federal holidays that Wall Street does not observe."
                  if fid in _US_SIN_BOLSA else "The New York Stock Exchange and Nasdaq close on the same weekday as federal offices.")
     texto = (f"{comun} is a federal holiday (its legal name is {legal}). Federal offices close, and the U.S. Postal Service does not deliver regular mail. "
@@ -1961,6 +1972,9 @@ def generar_us(cfg, args, salida_raiz):
             "There are 11: " + ", ".join(x[0] for x in lista(ult)) + "."),
            ("What is the next federal holiday?",
             f"{sig}, on {larga(prox[3])}" + ("." if dias <= 0 else f", {dias_txt(dias)} from {larga(hoy)}.")),
+           *[(f"Are federal offices closed on {larga(date.fromisoformat(i_))}?",
+              f"Yes. {x_[0]} is not one of the 11 federal holidays, but the President closed federal offices that day by executive order. "
+              "Banks and the stock market follow their own calendars.") for i_, x_ in FED_ORDEN.items() if i_ >= hoy.isoformat()],
            ("What happens when a federal holiday falls on a weekend?",
             "If it falls on a Saturday, most federal employees get the Friday before off (5 U.S.C. 6103(b)). If it falls on a Sunday, they get the Monday after "
             "(Executive Order 11582)." + (f" In these years: {'; '.join(f'{x[0]} {x[2].year}, observed {corta(x[3])}' for x in sabados + domingos)}." if sabados or domingos else "")),
@@ -2908,7 +2922,7 @@ function pinta(){var k=sel.value,J=D[k],h=hoyISO(),x=J.d[h],dw=new Date().getDay
  if(prox){var n=dif(h,prox);p+=' Next: <b>'+J.d[prox][0]+'</b>, '+larga(prox)+(n===1?', tomorrow.':', in '+n+' days.')}
  $('h-p').innerHTML=p;
  var otros=[];for(var q in D){if(q!==k&&D[q].d[h])otros.push(D[q].c+' ('+D[q].d[h][0]+')')}
- $('h-o').innerHTML=otros.length?'<b>Holiday today elsewhere:</b> '+otros.slice(0,8).join('; ')+(otros.length>8?' and '+(otros.length-8)+' more':'')+'.':'No holiday today in any US state on this page, Canadian province or UK nation.';
+ $('h-o').innerHTML=otros.length?'<b>Holiday today elsewhere:</b> '+otros.slice(0,8).join('; ')+(otros.length>8?' and '+(otros.length-8)+' more':'')+'.':'No holiday today in any US state, Canadian province or UK nation.';
  $('t-m').textContent=f(h,{month:'long',year:'numeric'});$('t-d').textContent=+h.split('-')[2];$('t-s').textContent=f(h,{weekday:'long'});$('t-f').textContent=x?x[0]:'Regular day';
  $('h-ln').textContent=sel.options[sel.selectedIndex].text; $('h-link').href=J.u;$('h-link').textContent='All '+J.c+' holidays';
  try{localStorage.setItem('hoy-lugar',k)}catch(e){}
@@ -2916,6 +2930,12 @@ function pinta(){var k=sel.value,J=D[k],h=hoyISO(),x=J.d[h],dw=new Date().getDay
 var q=(location.search.match(/[?&]in=([a-z-]+)/)||[])[1],g='';try{g=localStorage.getItem('hoy-lugar')||''}catch(e){}
 sel.value=(q&&D[q])?q:((g&&D[g])?g:porZona());if(!sel.value)sel.value='us';
 sel.addEventListener('change',pinta);pinta()})();</script>"""
+
+
+# Días sueltos en que el Presidente cierra las oficinas federales por orden ejecutiva. No son uno de los 11 festivos de la ley:
+# bancos, bolsa y correo siguen su propio calendario. Se añaden a mano al publicarse en el Federal Register (suele ser en diciembre).
+FED_ORDEN = {"2026-12-24": ("Christmas Eve", "https://www.federalregister.gov/documents/2026/12/17/2026-25792/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on")}
+FED_ORDEN_NOTA = "closed by executive order; it is not one of the 11 federal holidays"
 
 
 def _hoy_datos(u, hoy):
@@ -2947,6 +2967,8 @@ def _hoy_datos(u, hoy):
                 pon("us-banks", f + timedelta(days=1), comun, "observed")
             elif f.weekday() < 5:
                 pon("us-banks", f, comun)
+    for iso, (nombre, _url) in FED_ORDEN.items():
+        pon("us", date.fromisoformat(iso), nombre, FED_ORDEN_NOTA)
     # Estados: días en que cierran las oficinas estatales
     est = json.loads((L["datos"] / "estados-us.json").read_text(encoding="utf-8"))
     for e in est["estados"]:
@@ -3018,7 +3040,7 @@ def generar_hoy(cfg, args, salida_raiz):
     prox = date.fromisoformat(prox_iso)
     n_prox = (prox - hoy).days
     if x:
-        resp_txt = f"{larga_c(hoy)} is {x[0]}. {us['si']}." + (" Banks are closed too." if hoy.isoformat() in datos["us-banks"]["d"] else " Banks that follow the Federal Reserve schedule are open.")
+        resp_txt = f"{larga_c(hoy)} is {x[0]}{f' ({x[1]})' if x[1] == FED_ORDEN_NOTA else ''}. {us['si']}." + (" Banks are closed too." if hoy.isoformat() in datos["us-banks"]["d"] else " Banks that follow the Federal Reserve schedule are open.")
     else:
         resp_txt = f"{larga_c(hoy)} is not a holiday in the United States." + (f" It is a {Dn[hoy.weekday()]}, so many offices are closed anyway." if hoy.weekday() >= 5 else f" {us['no']}.")
     resp_txt += f" Next: {us['d'][prox_iso][0]}, {larga_c(prox)}, in {n_prox} day{'s' if n_prox != 1 else ''}."
@@ -3033,7 +3055,7 @@ def generar_hoy(cfg, args, salida_raiz):
             f'<p class="hh-r{" si" if x else ""}" id="h-r" aria-live="polite">{"Yes." if x else "No."}</p>'
             f'<form class="hh-q" action="#" onsubmit="return false">Today, in <label class="hh-l" for="h-lugar"><span id="h-ln">the United States</span><select id="h-lugar" aria-label="Place">{opciones}</select></label></form>'
             f'<p class="hh-p" id="h-p">{esc(resp_txt)}</p>'
-            f'<p class="hh-o" id="h-o">' + (f"<b>Holiday today elsewhere:</b> {esc('; '.join(otros_hoy[:8]))}." if otros_hoy else "No holiday today in any US state on this page, Canadian province or UK nation.") + '</p>'
+            f'<p class="hh-o" id="h-o">' + (f"<b>Holiday today elsewhere:</b> {esc('; '.join(otros_hoy[:8]))}." if otros_hoy else "No holiday today in any US state, Canadian province or UK nation.") + '</p>'
             f'<p class="hh-o"><a id="h-link" href="{us["u"]}">All US federal holidays</a></p></div>'
             f'<div class="ct" aria-hidden="true"><span><i id="t-m">{M[hoy.month - 1]} {hoy.year}</i><b id="t-d">{hoy.day}</b><em id="t-s">{Dn[hoy.weekday()]}</em>'
             f'<small id="t-f">{esc(x[0]) if x else "Regular day"}</small></span></div></section>')
@@ -3059,10 +3081,11 @@ def generar_hoy(cfg, args, salida_raiz):
                 enl = None  # p. ej. Georgia pasa el Washington's Birthday a diciembre
             nm_html = f'<a href="{u["en_root"]}/{enl}/">{esc(nm)}</a>' if enl else esc(nm)
             filas += f'<tr><td>{esc(larga_c(f))}<small>{cuando}</small></td><td>{nm_html}</td><td>{donde}</td></tr>'
-    proximos = (f'<section><h2>Holidays in the next six weeks</h2><p>Every holiday on the calendar of the United States, the ten largest US states, '
+    proximos = (f'<section><h2>Holidays in the next six weeks</h2><p>Every holiday on the calendar of the United States, all 50 US states, '
                 f'every Canadian province and territory, and the UK, counted from {esc(larga(hoy))}.</p>'
                 f'<table class="ht"><thead><tr><th>Date</th><th>Holiday</th><th>Where</th></tr></thead><tbody>{filas}</tbody></table></section>')
-    fed_txt = (f"Yes. {larga_c(hoy)} is {x[0]}." if x else f"No. The next one is {us['d'][prox_iso][0]}, on {larga_c(prox)}.")
+    fed_txt = (f"Not one of the 11 in the law, but federal offices are closed: the President gave {larga_c(hoy)} off by executive order." if x and hoy.isoformat() in FED_ORDEN
+               else f"Yes. {larga_c(hoy)} is {x[0]}." if x else f"No. The next one is {us['d'][prox_iso][0]}, on {larga_c(prox)}.")
     faq = [("Is today a federal holiday?", fed_txt + " The answer at the top of this page uses the date on your device, so it is right wherever you are."),
            ("Are banks open today?",
             "Most US banks follow the Federal Reserve schedule: they close on the 11 federal holidays. When a holiday falls on a Sunday, banks close the "
@@ -3080,6 +3103,8 @@ def generar_hoy(cfg, args, salida_raiz):
     fuentes = (f'<div class="fuentes"><h2>Sources</h2><ul>'
                f'<li><a href="https://www.law.cornell.edu/uscode/text/5/6103" rel="nofollow noopener">5 U.S.C. 6103: federal holidays</a></li>'
                f'<li><a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve: holidays observed (K.8)</a></li>'
+               + "".join(f'<li><a href="{x_[1]}" rel="nofollow noopener">Federal Register: executive order closing federal offices on {larga(date.fromisoformat(i_))}</a></li>'
+                         for i_, x_ in FED_ORDEN.items() if i_ >= hoy.isoformat()) +
                f'<li><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK: UK bank holidays</a></li>'
                f'<li>State and provincial laws listed on each <a href="{u["en_root"]}/us-state-holidays/">state</a> and '
                f'<a href="{u["en_root"]}/statutory-holidays/">province</a> page.</li></ul>'
@@ -3491,13 +3516,13 @@ def generar_navidad(cfg, args, salida_raiz):
         uk_txt = "<b>All UK</b>" if len(uk) == len(uks) else ("<b>" + esc(", ".join(uk)) + "</b>" if uk else ("Weekend" if finde else "Working day"))
         ca_txt = ("<b>Every province</b>" if len(ca) >= len(provs) - 1 else
                   ("<b>" + esc(", ".join(c_ if c_ != "Canada federal" else "Federal" for c_ in ca)) + "</b>" if ca else ("Weekend" if finde else "Working day")))
-        est_txt = (f"<b>All 10</b>" if len(est) == len(estados) else (f"<b>{len(est)} of 10</b><small>{esc(', '.join(est))}</small>" if est else ("Weekend" if finde else "Open")))
+        est_txt = (f"<b>All {len(estados)}</b>" if len(est) == len(estados) else (f"<b>{len(est)} of {len(estados)}</b><small>{esc(', '.join(est))}</small>" if est else ("Weekend" if finde else "Open")))
         bolsa_txt = f"<b>{bolsa}</b>" if bolsa not in ("Open", "Weekend") else bolsa
         return (f'<tr{" class=\"fin\"" if finde else ""}><th scope="row">{esc(corta(d))}<small>{esc(nombre)}</small></th><td>{celda(fed)}</td><td>{celda(ban)}</td>'
                 f'<td>{bolsa_txt}</td><td>{est_txt}</td><td>{uk_txt}</td><td>{ca_txt}</td></tr>')
 
     tabla = ('<div class="res-t"><table class="nv"><thead><tr><th>Day</th><th>US federal offices</th><th>US banks</th><th>Stock market</th>'
-             '<th>State offices (10 largest states)</th><th>UK bank holiday</th><th>Canada stat holiday</th></tr></thead><tbody>'
+             '<th>State offices (50 states)</th><th>UK bank holiday</th><th>Canada stat holiday</th></tr></thead><tbody>'
              + "".join(fila(d) for d in dias) + "</tbody></table></div>")
     # Respuestas cortas, calculadas con los mismos datos
     d24, d26, d28, d31, e2, e4 = date(y, 12, 24), date(y, 12, 26), date(y, 12, 28), date(y, 12, 31), date(y + 1, 1, 2), date(y + 1, 1, 4)
@@ -3510,11 +3535,13 @@ def generar_navidad(cfg, args, salida_raiz):
     uk_box = next((date.fromisoformat(i) for i, x in datos["uk-england-and-wales"]["d"].items() if "Boxing" in x[0] and i.startswith(str(y))), None)
     sc2 = next((date.fromisoformat(i) for i, x in datos["uk-scotland"]["d"].items() if "2nd January" in x[0] and i.startswith(str(y + 1))), None)
     nyse24 = NYSE_NAVIDAD.get(d24.isoformat())
+    orden24 = FED_ORDEN.get(d24.isoformat())
     faq = [
         (f"Is Christmas Eve, {larga_c(d24)}, {y}, a public holiday?",
          "It is not a federal holiday in the United States, a bank holiday in the UK or a statutory holiday in Canada. "
-         + (f"Among the ten largest US states, state offices close in {y_(est24)}. " if est24 else "")
-         + "In some years the President gives federal employees the day off by executive order, usually announced in December."),
+         + (f"State offices close {_estados_txt(est24, [v['c'] for _, v in estados if v['c'] not in est24])}. " if est24 else "")
+         + (f"In {y} federal offices are closed too, because the President gave employees the day off by executive order." if orden24 else
+            "In some years the President gives federal employees the day off by executive order, usually announced in December.")),
         ("Are banks and the stock market open on Christmas Eve?",
          "Banks that follow the Federal Reserve schedule are open, although each bank sets its own branch hours and many close early. "
          + (f"The New York Stock Exchange and Nasdaq close early, at 1 p.m. Eastern, on {larga_c(d24)}." if nyse24 == "Closes 1 p.m." else
@@ -3523,7 +3550,7 @@ def generar_navidad(cfg, args, salida_raiz):
          ("Boxing Day falls on a " + Dn[d26.weekday()] + f" in {y}. " if d26.weekday() >= 5 else "")
          + (f"In the UK the bank holiday is {larga_c(uk_box)}. " if uk_box else "")
          + (f"In Canada it is a statutory holiday only in {y_([c_ if c_ != 'Canada federal' else 'federally regulated workplaces' for c_ in ca26])}. " if ca26 else "")
-         + "It is not a US federal holiday" + (f"; among the ten largest states, state offices close in {y_(est26)}." if est26 else ".")),
+         + "It is not a US federal holiday" + (f"; state offices close {_estados_txt(est26, [v['c'] for _, v in estados if v['c'] not in est26])}." if est26 else ".")),
         (f"Is December 28, {y}, a bank holiday?",
          (f"Yes in the UK: it is the substitute day for Boxing Day, which falls on a {Dn[d26.weekday()]}. Banks and many businesses close in England, Wales, Scotland and Northern Ireland."
           if uk_box == d28 else "No. It is a regular working day in the US, the UK and Canada.")),
@@ -3538,11 +3565,12 @@ def generar_navidad(cfg, args, salida_raiz):
           ("Only in Scotland, where 2 January is a bank holiday." if sc2 else "No, except in Scotland when it falls on a weekday."))),
         (f"What is the next US holiday after New Year's Day {y + 1}?",
          f"Martin Luther King Jr. Day, on {larga_c(_mlk)}. It is a federal holiday: federal offices, banks and the stock market are closed. "
-         + (("State offices close in all ten of the largest states." if len(est_mlk) == len(estados) else f"State offices close in {y_(est_mlk)}.") if est_mlk else "")),
+         + (f"State offices close {_estados_txt(est_mlk, [v['c'] for _, v in estados if v['c'] not in est_mlk])}." if est_mlk else "")),
     ]
     fuentes = (f'<div class="fuentes"><h2>Sources</h2><ul>'
                f'<li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM: federal holidays</a></li>'
                f'<li><a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve: holidays observed (K.8)</a></li>'
+               + (f'<li><a href="{orden24[1]}" rel="nofollow noopener">Federal Register: executive order closing federal offices on December 24, {y}</a></li>' if orden24 else "") +
                f'<li><a href="https://www.nyse.com/markets/hours-calendars" rel="nofollow noopener">NYSE: holidays and trading hours</a></li>'
                f'<li><a href="https://www.gov.uk/bank-holidays" rel="nofollow noopener">GOV.UK: bank holidays</a></li>'
                f'<li>State and provincial laws listed on each <a href="{u["en_root"]}/us-state-holidays/">state</a> and <a href="{u["en_root"]}/statutory-holidays/">province</a> page.</li></ul>'
@@ -3552,7 +3580,7 @@ def generar_navidad(cfg, args, salida_raiz):
            '.nv-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}'
            '.nv-a li{background:#fff;border-top:4px solid var(--acento);padding:12px 14px;border-radius:3px;font-size:15px;line-height:1.45}.nv-a li b{display:block;font-family:var(--serif);font-size:19px;font-weight:400;margin-bottom:4px}</style>')
     rapidas = [
-        ("Christmas Eve", f"{corta(d24)}: not a federal, UK or Canadian holiday." + (f" State offices close in {len(est24)} of the 10 largest states." if est24 else "")),
+        ("Christmas Eve", f"{corta(d24)}: " + ("not a legal holiday, but federal offices are closed by executive order." if orden24 else "not a federal, UK or Canadian holiday.") + (f" State offices close in {len(est24)} of the 50 states." if est24 else "")),
         ("Christmas Day", f"{corta(date(y, 12, 25))}: holiday in the US, UK and Canada. Banks and markets closed."),
         ("Boxing Day", (f"UK bank holiday on {corta(uk_box)}." if uk_box else "UK bank holiday.") + (" Falls on a weekend in " + str(y) + "." if d26.weekday() >= 5 else "")),
         ("New Year's Eve", f"{corta(d31)}: not a holiday. Markets open as usual."),
@@ -3563,7 +3591,7 @@ def generar_navidad(cfg, args, salida_raiz):
             f'federal offices, banks, the stock market and state offices.</p>'
             f'<ul class="nv-a">' + "".join(f"<li><b>{esc(a)}</b>{esc(b)}</li>" for a, b in rapidas) + '</ul></section>')
     cuerpo = (f'<div class="papel"><div class="w hx"><section><h2>Day by day, {esc(corta(dias[0]))} to {esc(corta(dias[-1]))}</h2>'
-              f'<p>Bold means closed or a holiday. Weekend days are shaded. State offices cover the ten largest states on this site; '
+              f'<p>Bold means closed or a holiday. Weekend days are shaded. State offices cover all 50 states; '
               f'private employers and schools set their own schedules.</p>{tabla}</section></div>'
               f'<div class="w cuerpo"><div>{faq_html(faq)}</div><div>{fuentes}'
               f'<section><h2>More</h2><ul><li><a href="{u["en_base"]}/christmas/">Christmas countdown</a></li><li><a href="{u["en_base"]}/new-year/">New Year countdown</a></li>'
