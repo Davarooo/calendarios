@@ -1255,6 +1255,7 @@ def generar(lang, cfg, args, salida_raiz):
                  + ("" if LANG == "es" else '</section><section><h2>Public holidays by country</h2>' + lista_html([
                      fila(f"{u["en_root"]}/is-today-a-holiday/", "Is today a holiday?", "Live answer for the US, banks, Canada and the UK", ""),
                      fila(f"{u["en_root"]}/christmas-holidays/", "Christmas and New Year holidays", "Is Dec 24, 26 or 31 a holiday? What is open, day by day", ""),
+                     fila(f"{u["en_root"]}/long-weekends/", "Long weekend planner", "Which days to take off to get the longest breaks", ""),
                      fila(f"{u["en_root"]}/days-until-calculator/", "Days until calculator", "Count the days to any date or between two dates", ""),
                      fila(f"{u["en_root"]}/us-federal-holidays/", "US federal holidays", "All 11, with the days off when they fall on a weekend", ""),
                      fila(f"{u["en_root"]}/social-security-payment-schedule/", "Social Security payment schedule", "Every payment date by birthday, with SSI", ""),
@@ -1326,12 +1327,18 @@ def _info_en_html(slug, u):
     r = u["en_root"]
     if slug == "about":
         secciones = [
+            ("Who makes this site",
+             f"<p>Calendar Today is made by the <b>Calendars team</b>, an independent project. It is not part of a government, a bank or a payroll company. "
+             f"The site is free and may show ads. You can write to us at {ENLACE_CORREO}.</p>"
+             "<p>On the same Friday the federal office can be closed, the bank open and the state office on a schedule of its own. A list with one date for the whole country hides that. "
+             "Our pages keep those calendars apart and say who each one applies to.</p>"),
             ("What you will find here",
              f'<ul><li><a href="{r}/is-today-a-holiday/">Is today a holiday?</a> answers for your own date, for US federal offices, US banks, all 50 states, every Canadian province and the UK.</li>'
              f'<li>Full holiday calendars: <a href="{r}/us-federal-holidays/">US federal holidays</a>, <a href="{r}/us-state-holidays/">US state holidays</a>, '
              f'<a href="{r}/statutory-holidays/">Canadian statutory holidays</a> and <a href="{r}/uk-bank-holidays/">UK bank holidays</a>, with the observed day when a holiday falls on a weekend.</li>'
              f'<li>Payment calendars: <a href="{r}/social-security-payment-schedule/">Social Security and SSI</a>, <a href="{r}/military-pay-dates/">military pay</a>, <a href="{r}/va-payment-dates/">VA benefits</a>, <a href="{r}/canada-benefit-payment-dates/">Canada benefit payment dates</a>, <a href="{r}/aish-payment-dates/">AISH</a>, <a href="{r}/odsp-payment-dates/">ODSP</a> and <a href="{r}/ontario-works-payment-dates/">Ontario Works</a>.</li>'
              f'<li><a href="{u["en_base"]}/">Countdowns</a> to nearly thirty holidays and events, from Christmas to the first day of spring, each with the dates for the next few years.</li>'
+             f'<li>A <a href="{r}/long-weekends/">long weekend planner</a> that works out which days to take off in your state, province or nation.</li>'
              f'<li>A <a href="{r}/days-until-calculator/">days until calculator</a> and a free <a href="{u["en_base"]}/embed/">countdown widget</a> for your own website.</li></ul>'),
             ("How the dates are worked out",
              "<p>Most holidays follow a written rule: a fixed date (July 4), a weekday of a month (the fourth Thursday of November) or a distance from Easter. "
@@ -1354,7 +1361,7 @@ def _info_en_html(slug, u):
         filas = [
             ("US federal holidays", '<a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartE-chap61-subchapII-sec6103.htm" rel="nofollow noopener">5 U.S.C. 6103</a> and the <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="nofollow noopener">OPM federal holiday schedule</a>', "The eleven holidays and the rule that moves a weekend holiday to Friday or Monday"),
             ("US banks", '<a href="https://www.federalreserve.gov/aboutthefed/k8.htm" rel="nofollow noopener">Federal Reserve holiday schedule (K.8)</a>', "Bank closings, which differ from federal offices when a holiday falls on a Saturday"),
-            ("US states", "The personnel office or law of each state: CalHR, Texas State Auditor’s Office, Florida Statutes 110.117, New York Department of Civil Service, Pennsylvania, Ohio Revised Code 124.19, Georgia, North Carolina OSHR, Michigan Civil Service and Illinois", "State office closings, linked on each state page"),
+            ("US states", f'The law or personnel office of each of the 50 states, linked on <a href="{r}/us-state-holidays/">its own page</a>. Examples: <a href="{r}/us-state-holidays/california/">CalHR in California</a>, the <a href="{r}/us-state-holidays/texas/">State Auditor’s Office in Texas</a> and <a href="{r}/us-state-holidays/ohio/">Revised Code 124.19 in Ohio</a>', "Days when state offices close"),
             ("Social Security and SSI", '<a href="https://www.ssa.gov/pubs/EN-05-10031-2027.pdf" rel="nofollow noopener">SSA schedule of payments</a>', "Payment days by birth date and the SSI first-of-month rule"),
             ("Canada", "The Canada Labour Code and the employment standards law of each province and territory, linked on each province page", "Statutory holidays for federally regulated workplaces and for each province"),
             ("Canada benefits", '<a href="https://www.canada.ca/en/services/benefits/calendar.html" rel="nofollow noopener">canada.ca benefit payment dates</a>', "CPP, OAS, Canada Child Benefit and the other federal payments"),
@@ -1377,6 +1384,21 @@ def _info_en_html(slug, u):
              "<li>Those tests run automatically before every daily update. If any of them fails, nothing is published that day.</li>"
              "<li>Weekend rules are checked separately, because they are where most calendars go wrong: for example, US federal offices close on Friday, December 24, 2027 for Christmas, but banks stay open.</li>"
              "<li>When two sources disagree, the legal text wins and the page explains the difference.</li></ul>"),
+            ("One date, step by step",
+             "<p>Take a question that many calendars get wrong: is Friday, December 24, 2027 a day off?</p>"
+             "<ul><li><b>The rule.</b> Christmas is December 25, which is a Saturday in 2027.</li>"
+             "<li><b>Federal offices.</b> 5 U.S.C. 6103 moves a Saturday holiday to Friday, so they close on the 24th.</li>"
+             "<li><b>Banks.</b> The Federal Reserve does not move Saturday holidays, so they open on the 24th.</li>"
+             "<li><b>States.</b> Each one has its own weekend rule. We apply it state by state and compare the result with the published schedule when there is one.</li>"
+             "<li><b>United Kingdom.</b> GOV.UK gives substitute days after the weekend: Monday 27 and Tuesday 28 December.</li></ul>"
+             "<p>The same date ends up with a different answer on four pages, and all four are right.</p>"),
+            ("Corrections we have made",
+             "<p>When a date or a name was wrong, we say so here.</p>"
+             '<table class="ca-t"><thead><tr><th>Date</th><th>Page</th><th>What changed</th></tr></thead><tbody>'
+             f'<tr><td>Dec 24, 2026</td><td><a href="{r}/christmas-holidays/">Christmas and New Year holidays</a></td><td>Federal offices close on December 24, 2026 by executive order. The page said that they were open.</td></tr>'
+             f'<tr><td>Dec 24, 2026</td><td><a href="{r}/us-state-holidays/california/">California</a></td><td>Cesar Chavez Day is now Farmworkers Day, after the state changed the name in March 2026.</td></tr>'
+             f'<tr><td>Dec 24, 2026</td><td><a href="{r}/us-state-holidays/florida/">Florida</a>, <a href="{r}/us-state-holidays/ohio/">Ohio</a> and <a href="{r}/us-state-holidays/illinois/">Illinois</a></td><td>Added the closing on December 31, 2027 for New Year’s Day 2028, which falls on a Saturday.</td></tr>'
+             "</tbody></table>"),
             ("Reviews",
              "<p>Each page shows the date it was last updated. Dates loaded by hand have a scheduled review, for example the day after each equinox or solstice, "
              "and every December the next year’s official lists are checked as they come out.</p>"),
@@ -1413,10 +1435,17 @@ def _info_en_html(slug, u):
         ]
         return "".join(f"<h2>{esc(t)}</h2>{c}" for t, c in partes)
     if slug == "contact":
-        return (f"<p>Calendar Today is an independent project. The fastest way to reach us is email: {ENLACE_CORREO}.</p>"
-                "<h2>Report a wrong date</h2><p>Send the page address, the date you expected and the source you are using, such as a government page or your employer’s official calendar. "
-                "Every report is checked against the rule and its sources, and confirmed errors are fixed as soon as they are verified.</p>"
-                f'<h2>Widget and partnerships</h2><p>The <a href="{u["en_base"]}/embed/">countdown widget</a> is free to use on any site. For anything else, write to the same address.</p>')
+        return (f"<p>Email the Calendars team at {ENLACE_CORREO}. It is the only address for this site: we do not have a phone line, and we never ask for money, passwords or identity documents.</p>"
+                "<h2>Report a wrong date</h2><p>These three things let us check it quickly:</p>"
+                "<ul><li>The address of the page.</li><li>The date or name that you think is wrong, and the one you expected.</li>"
+                "<li>Where you saw it: a law, a government page or an official schedule. A photo of an official notice helps too.</li></ul>"
+                f'<p>We compare every report with the official source. If you are right, we correct the page and add it to the <a href="{r}/how-we-verify-dates/">list of corrections</a>.</p>'
+                "<h2>What we cannot help with</h2>"
+                "<ul><li><b>A payment that has not arrived.</b> We publish the calendar, but we cannot see any account. Contact the agency that pays it: "
+                f'<a href="{r}/social-security-payment-schedule/">Social Security</a>, <a href="{r}/va-payment-dates/">VA</a>, <a href="{r}/canada-benefit-payment-dates/">Canada benefits</a>, <a href="{r}/odsp-payment-dates/">ODSP</a> and the others have their official link on each page.</li>'
+                "<li><b>Your own days off.</b> Your contract, your union agreement or your employer decides them.</li>"
+                "<li><b>Opening hours.</b> We know when government offices and banks close, not the hours of a particular branch or shop.</li></ul>"
+                f'<h2>Using our dates or the widget</h2><p>Dates are public facts and you can use them. If you quote a table or a text, please link to the page. The <a href="{u["en_base"]}/embed/">countdown widget</a> is free on any site, and every holiday page has a calendar file that you can add to your phone.</p>')
     return None
 
 
@@ -1440,7 +1469,7 @@ def paginas_en(cfg, args, salida_raiz):
                      f'<div class="papel"><div class="w texto-p">{cuerpo}</div></div>')
         css_info = ('<style>.texto-p table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}'
                     '.texto-p th,.texto-p td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--linea)}'
-                    '.texto-p th{font-size:13px;color:var(--suave);font-weight:600;border-bottom:2px solid currentColor}'
+                    '.texto-p p+p{margin-top:12px}.texto-p th{font-size:13px;color:var(--suave);font-weight:600;border-bottom:2px solid currentColor}'
                     '.texto-p td:first-child{font-weight:600;white-space:nowrap}.texto-p ul{padding-left:20px}.texto-p li{margin:0 0 8px}'
                     '@media (max-width:700px){.texto-p td:first-child{white-space:normal}}</style>')
         miga = [(L["marca_inicio"], f"{base}/"), (titulo, url)]
@@ -1712,7 +1741,8 @@ def generar_canada(cfg, args, salida_raiz):
                         f'<table class="ca-t"><thead><tr><th>Long weekend</th><th>Days off</th><th>Vacation days to take</th></tr></thead>'
                         f'<tbody>{filas_p}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">Vacation days are a suggestion '
                         f'to link the holiday with the weekend; they depend on your employer. When a holiday falls on a Saturday or Sunday, a substitute day off '
-                        f'may apply under {esc(_ca_ley(j))}; it is not counted here.</p></section>') if puentes else ""
+                        f'may apply under {esc(_ca_ley(j))}; it is not counted here. '
+                        f'<a href="{u["en_root"]}/long-weekends/?in=ca-{j["slug"]}">Plan your year with your own days of leave</a>.</p></section>') if puentes else ""
         pronto_html, faq_largo, nat_prox = _ca_pronto(puentes, fest_f, hoy, lugar, corta)
         resumen[-1] = resumen[-1] + (nat_prox,)
         no_html = ""
@@ -2621,7 +2651,7 @@ def generar_estados(cfg, args, salida_raiz):
                      f'<div>{secciones_html(cont, u["en_root"])}{vecinos_html(e, anio, por_abrev, dias_cierre, base, corta)}{reglas_html}{faq_html(faq)}'
                      f'<div class="fuentes"><h2>Sources and updates</h2><ul>{fuentes}</ul><p>Based on {esc(e["ley"])}. Checked on {larga(date.fromisoformat(datos["revisado"]))}. '
                      f'Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p>'
-                     f'<p style="margin-top:10px"><a href="{base}/">Compare all 50 states</a>.</p></div></div></div></div>')
+                     f'<p style="margin-top:10px"><a href="{base}/">Compare all 50 states</a> or <a href="{u["en_root"]}/long-weekends/?in=us-{e["slug"]}">plan your long weekends in {esc(e["nombre"])}</a>.</p></div></div></div></div>')
         miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("US state holidays", f"{base}/"), (e["nombre"], url)]
         desc = (f"{e['nombre']} state offices close on {len(cierres)} days in {anio}. Next: {prox['n']}, {larga(prox['cierre'])}. "
                 "Full list with weekend rules and the days that differ from federal holidays.")
@@ -3486,6 +3516,241 @@ def generar_habiles_es(cfg, args, salida_raiz):
 
 
 # ---------- Navidad y Año Nuevo día por día (dic 2026): qué es festivo y qué abre ----------
+# ---------- Planificador de puentes: /long-weekends/ ----------
+# Un "descanso" es un tramo seguido de días libres (fines de semana, festivos y días pedidos) con al menos un festivo entre semana.
+TEMA_PUENTES = {"fondo": "#DCEBE8", "texto": "#10302F", "suave": "#46615E", "acento": "#B5432A", "suelo": "#BFD9D3", "fuente": "serif"}
+PUENTES_MAX = 10  # días pedidos como mucho en un solo descanso
+
+
+def puentes_candidatos(festivos, desde, hasta):
+    """Descansos posibles entre dos fechas: [(inicio, fin, días libres, días a pedir)]. Empiezan y acaban en día libre."""
+    libre = lambda d: d.weekday() >= 5 or d in festivos
+    uno = timedelta(days=1)
+    out, a = [], desde
+    while a <= hasta:
+        if libre(a) and (a == desde or not libre(a - uno)):
+            pedir, d, hay = 0, a, False
+            while pedir <= PUENTES_MAX:
+                if libre(d):
+                    hay = hay or (d.weekday() < 5)
+                    if not libre(d + uno) and hay and (d - a).days >= 2:
+                        out.append((a, d, (d - a).days + 1, pedir))
+                else:
+                    pedir += 1
+                d += uno
+        a += uno
+    return out
+
+
+def puentes_plan(cands, dias):
+    """Combinación de descansos que da más días libres pidiendo como mucho `dias`; a igualdad, la que pide menos y tiene menos tramos.
+    El mismo cálculo está en PUENTES_JS: si se cambia uno, hay que cambiar el otro (lo comprueba la prueba)."""
+    cs = sorted(cands, key=lambda c: (c[1], c[0]))
+    mejor = [[(0, [])] * (dias + 1)]
+    for i, (a, b, total, k) in enumerate(cs):
+        j = i
+        while j > 0 and cs[j - 1][1] >= a:
+            j -= 1
+        fila = list(mejor[i])
+        for n in range(k, dias + 1):
+            v = mejor[j][n - k][0] + total * 10000 - k * 100 - 1
+            if v > fila[n][0]:
+                fila[n] = (v, mejor[j][n - k][1] + [i])
+        mejor.append(fila)
+    return [cs[i] for i in mejor[-1][dias][1]]
+
+
+CSS_PUENTES = ('<style>'
+    '.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 56px;align-items:center;padding-top:34px;padding-bottom:46px}'
+    '.pp h1{margin:0 0 6px;font:500 clamp(16px,1.6vw,18px)/1.3 "Fira Sans",system-ui,sans-serif;color:var(--suave)}'
+    '.pp-q{margin:0;font:400 clamp(27px,3.7vw,46px)/1.28 var(--serif);color:var(--texto)}'
+    '.pp-l{position:relative;display:inline-block;max-width:100%;cursor:pointer;color:var(--acento);border-bottom:3px dashed var(--acento)}'
+    '.pp-l:focus-within{outline:3px solid var(--acento);outline-offset:4px}'
+    '.pp-l select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:400 16px/1.4 "Fira Sans",sans-serif;color:#10302F;border:0;margin:0}'
+    '.pp-n{margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--suave);max-width:52ch}.pp-n b{color:var(--texto)}'
+    '.pp svg{width:100%;height:auto;display:block}'
+    '.ps{padding-top:44px;padding-bottom:12px}.ps h2{margin-bottom:8px}.ps>p{margin:0 0 20px;color:var(--gris,#566277);max-width:64ch}'
+    '.pl{list-style:none;margin:0;padding:0;border-top:2px solid #10302F}'
+    '.pl li{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:16px 0;border-bottom:1px solid #D3DFDB}'
+    '.pl h3{margin:0;font:400 21px/1.25 var(--serif)}.pl p+p{margin-top:0;color:#10302F}.pl p{margin:4px 0 0;font-size:14.5px;color:var(--gris,#566277)}'
+    '.pd{display:flex;flex-wrap:wrap;gap:4px}.pd span{width:37px;text-align:center;border-radius:3px;font:400 18px/1 var(--serif);padding:5px 0 6px;background:#E8EFED;color:#10302F}'
+    '.pd i{display:block;font:600 9.5px/1 "Fira Sans",sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;opacity:.75}'
+    '.pd .f{background:#B5432A;color:#fff}.pd .v{background:#F2C14E}'
+    '.pz{font:400 34px/1 var(--serif);text-align:right;white-space:nowrap}.pz small{display:block;margin-top:9px;font:400 13px/1.4 "Fira Sans",sans-serif;color:var(--gris,#566277)}'
+    '.pk{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 14px;font-size:14px;color:var(--gris,#566277)}.pk span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px;background:#E8EFED}'
+    '.pk .f::before{background:#B5432A}.pk .v::before{background:#F2C14E}'
+    '.ps>p.pb{margin:24px 0 0}.pb button{font:600 16px/1 "Fira Sans",sans-serif;color:#fff;background:#10302F;border:0;border-radius:3px;padding:14px 20px;cursor:pointer}.pb button:hover{background:#B5432A}.pb button:focus-visible{outline:3px solid #B5432A;outline-offset:3px}'
+    '@media (max-width:860px){.pp{grid-template-columns:1fr;padding-bottom:30px}.pp svg{max-width:420px}.pl li{grid-template-columns:minmax(0,1fr) auto}.pd{grid-column:1/-1;order:3}.pd span{width:33px}}'
+    '</style>')
+
+# Dos hojas de calendario hacen de torres y el viernes, de tablero: el puente que se construye pidiendo un día.
+PUENTES_SVG = ('<svg viewBox="0 0 440 270" role="img" aria-label="A bridge between a Thursday holiday and the weekend, with Friday as the deck">'
+    '<path d="M0 206q28-10 55 0t55 0 55 0 55 0 55 0 55 0 55 0 55 0v64H0z" fill="#8FBDB4"/><path d="M0 226q28-10 55 0t55 0 55 0 55 0 55 0 55 0 55 0 55 0v44H0z" fill="#6FA59B"/>'
+    '<circle cx="222" cy="58" r="30" fill="#F2C14E"/>'
+    '<g fill="none" stroke="#10302F" stroke-width="4"><path d="M0 150Q50 120 88 62Q220 226 352 62Q392 120 440 150"/></g>'
+    '<g stroke="#10302F" stroke-width="2"><path d="M130 110v64M165 138v36M200 151v23M240 151v23M275 138v36M310 110v64M30 134v40M58 106v68M382 106v68M410 134v40"/></g>'
+    '<rect y="172" width="440" height="12" fill="#10302F"/>'
+    '<rect x="150" y="164" width="140" height="28" rx="3" fill="#F2C14E"/><text x="220" y="184" text-anchor="middle" font-family="Fira Sans,sans-serif" font-weight="600" font-size="16" fill="#10302F">FRI: one day off</text>'
+    + "".join(f'<g transform="translate({x},38)"><rect width="84" height="178" rx="4" fill="#fff" stroke="#10302F" stroke-width="3"/><path d="M0 4a4 4 0 014-4h76a4 4 0 014 4v26H0z" fill="{c}"/>'
+              f'<text x="42" y="21" text-anchor="middle" font-family="Fira Sans,sans-serif" font-weight="600" font-size="15" fill="#fff" letter-spacing="1.5">{d}</text>'
+              f'<text x="42" y="{82 if len(n) < 3 else 74}" text-anchor="middle" font-family="Young Serif,Georgia,serif" font-size="{44 if len(n) < 3 else 25}" fill="#10302F">{n}</text>'
+              f'<text x="42" y="108" text-anchor="middle" font-family="Fira Sans,sans-serif" font-size="13" fill="#46615E">{s}</text></g>'
+              for x, c, d, n, s in ((46, "#B5432A", "THU", "11", "holiday"), (310, "#10302F", "SAT", "13", "weekend"))) + '</svg>')
+
+PUENTES_JS = r"""<script>(function(){
+var D=%DATOS%,Y=%ANIO%,MAX=%MAX%,W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function $(i){return document.getElementById(i)}
+function t(iso){var p=iso.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5}
+function iso(n){return new Date(n*864e5).toISOString().slice(0,10)}
+function dw(n){return new Date(n*864e5).getUTCDay()}
+function f(n){return new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(n*864e5))}
+function cand(F,desde,hasta){var o=[];function L(n){var w=dw(n);return w===0||w===6||F[n]!==undefined}
+ for(var a=desde;a<=hasta;a++){if(!L(a)||(a!==desde&&L(a-1)))continue;var k=0,d=a,h=false;
+  while(k<=MAX){if(L(d)){var w=dw(d);h=h||(w>0&&w<6);if(!L(d+1)&&h&&d-a>=2)o.push([a,d,d-a+1,k])}else k++;d++}}return o}
+function plan(c,N){c=c.slice().sort(function(x,y){return x[1]-y[1]||x[0]-y[0]});var M=[[]],n,i;for(n=0;n<=N;n++)M[0].push([0,[]]);
+ for(i=0;i<c.length;i++){var x=c[i],j=i;while(j>0&&c[j-1][1]>=x[0])j--;var r=M[i].slice();
+  for(n=x[3];n<=N;n++){var v=M[j][n-x[3]][0]+x[2]*10000-x[3]*100-1;if(v>r[n][0])r[n]=[v,M[j][n-x[3]][1].concat(i)]}M.push(r)}
+ return M[c.length][N][1].map(function(i){return c[i]})}
+function calc(k,N,desde){var F={},d=D[k].d;for(var i in d)F[t(i)]=d[i];return {F:F,P:plan(cand(F,Math.max(t(Y+'-01-01'),desde||0),t(Y+'-12-31')),N)}}
+if(typeof window==='undefined'){module.exports=calc;return}
+var sp=$('p-lugar'),sd=$('p-dias'),R;
+function porZona(){var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ return {'Europe/London':'uk-england-and-wales','Europe/Belfast':'uk-northern-ireland','America/Toronto':'ca-ontario','America/Vancouver':'ca-british-columbia','America/Edmonton':'ca-alberta','America/Regina':'ca-saskatchewan','America/Winnipeg':'ca-manitoba','America/Halifax':'ca-nova-scotia','America/Moncton':'ca-new-brunswick','America/St_Johns':'ca-newfoundland-and-labrador','America/Whitehorse':'ca-yukon','America/Yellowknife':'ca-northwest-territories','America/Iqaluit':'ca-nunavut'}[z]||'us'}
+function nombres(b){var o=[];for(var d=b[0];d<=b[1];d++){var w=dw(d);if(R.F[d]!==undefined&&w>0&&w<6&&o.indexOf(R.F[d])<0)o.push(R.F[d])}return o.join(' + ')}
+function pinta(){var k=sp.value,N=+sd.value,a=new Date(),h=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())/864e5;R=calc(k,N,h);
+ $('p-ln').textContent=sp.options[sp.selectedIndex].text;$('p-dn').textContent=sd.options[sd.selectedIndex].text;
+ var ul=$('p-lista'),T=0,U=0;ul.textContent='';
+ R.P.forEach(function(b){T+=b[2];U+=b[3];var li=document.createElement('li'),x=document.createElement('div'),e=document.createElement('h3'),q=document.createElement('p');
+  e.textContent=nombres(b);var pide=[];var g=document.createElement('div');g.className='pd';
+  for(var d=b[0];d<=b[1];d++){var s=document.createElement('span'),i=document.createElement('i'),w=dw(d),fe=R.F[d]!==undefined;i.textContent=W[w];s.appendChild(i);s.appendChild(document.createTextNode(+iso(d).slice(8)));
+   if(fe)s.className='f';else if(w>0&&w<6){s.className='v';pide.push(d)}g.appendChild(s)}
+  q.textContent=f(b[0])+' to '+f(b[1]);var q2=document.createElement('p');q2.textContent=b[3]?'Take '+(b[3]<3?pide.map(f).join(' and '):b[3]+' days'):'No leave needed';
+  x.appendChild(e);x.appendChild(q);x.appendChild(q2);var c=document.createElement('div');c.className='pz';c.textContent=b[2];var m=document.createElement('small');m.textContent='days off';c.appendChild(m);
+  li.appendChild(x);li.appendChild(g);li.appendChild(c);ul.appendChild(li)});
+ $('p-n').innerHTML='With <b>'+U+' day'+(U===1?'':'s')+' of leave</b> you get <b>'+T+' days off</b>, in '+R.P.length+' breaks of three days or more.';
+ $('p-link').href=D[k].u;$('p-link').textContent='Every '+D[k].c+' holiday, with sources';
+ try{localStorage.setItem('hoy-lugar',k)}catch(e){}
+ try{history.replaceState(null,'','?in='+k+'&days='+N+location.hash)}catch(e){}}
+var q=location.search,ql=(q.match(/[?&]in=([a-z-]+)/)||[])[1],qd=(q.match(/[?&]days=(\d+)/)||[])[1],g='';try{g=localStorage.getItem('hoy-lugar')||''}catch(e){}
+sp.value=D[ql]?ql:(D[g]?g:porZona());if(!sp.value)sp.value='us';if(qd){sd.value=qd;if(!sd.value)sd.value='10'}
+sp.addEventListener('change',pinta);sd.addEventListener('change',pinta);
+$('p-ics').addEventListener('click',function(){var z=function(n){return iso(n).replace(/-/g,'')},o='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Calendar Today//Long weekends//EN\r\n';
+ R.P.forEach(function(b){o+='BEGIN:VEVENT\r\nUID:'+z(b[0])+'-'+sp.value+'@calendartoday\r\nDTSTAMP:'+z(b[0])+'T000000Z\r\nDTSTART;VALUE=DATE:'+z(b[0])+'\r\nDTEND;VALUE=DATE:'+z(b[1]+1)+'\r\nSUMMARY:'+b[2]+' days off: '+nombres(b).replace(/[,;]/g,'')+'\r\nEND:VEVENT\r\n'});
+ var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([o+'END:VCALENDAR\r\n'],{type:'text/calendar'}));l.download='long-weekends-'+Y+'.ics';l.click();setTimeout(function(){URL.revokeObjectURL(l.href)},1e3)});
+pinta()})();</script>"""
+
+
+def _puentes_lista_html(plan, fest):
+    """El mismo dibujo que hace PUENTES_JS, para que la página se lea sin JavaScript."""
+    D, M = L["dias"], L["meses"]
+    c = lambda d: f"{D[d.weekday()][:3]}, {M[d.month - 1][:3]} {d.day}"
+    out = ""
+    for a, b, total, k in plan:
+        ds = [a + timedelta(days=i) for i in range(total)]
+        nombres = list(dict.fromkeys(fest[d] for d in ds if d in fest and d.weekday() < 5))
+        pedir = [d for d in ds if d.weekday() < 5 and d not in fest]
+        cel = "".join(f'<span{" class=\"f\"" if d in fest else (" class=\"v\"" if d.weekday() < 5 else "")}><i>{D[d.weekday()][:3]}</i>{d.day}</span>' for d in ds)
+        pide = f"Take {' and '.join(c(d) for d in pedir) if k < 3 else f'{k} days'}" if k else "No leave needed"
+        out += (f'<li><div><h3>{esc(" + ".join(nombres))}</h3><p>{c(a)} to {c(b)}</p><p>{pide}</p></div><div class="pd">{cel}</div>'
+                f'<div class="pz">{total}<small>days off</small></div></li>')
+    return out
+
+
+def generar_puentes(cfg, args, salida_raiz):
+    """/long-weekends/: qué días pedir en cada estado, provincia o nación para juntar más días libres, y la comparación entre todos."""
+    set_idioma("en")
+    u = rutas(cfg, args)
+    base = f"{u['en_root']}/long-weekends"
+    salida = (salida_raiz if u["separado"] else salida_raiz / "en") / "long-weekends"
+    if salida.exists():
+        shutil.rmtree(salida)
+    salida.mkdir(parents=True)
+    ctx = {"sitio": u["sitio"], "base": u["en_base"], "base_es": u["es_base"], "rutas": u, "assets": u["en_assets"], "css_v": cfg["_css_v"], "zonas": {}}
+    hoy = _hoy(args, "America/New_York")
+    # Desde octubre, el año siguiente; si faltan listas oficiales de los estados, se queda en el actual hasta que estén.
+    for y in ([hoy.year + 1] if hoy.month >= 10 else []) + [hoy.year]:
+        ini, fin = date(y, 1, 1), date(y, 12, 31)
+        datos = {k: v for k, v in _hoy_datos(u, ini).items() if sum(i.startswith(str(y)) for i in v["d"]) >= 5}
+        if len(datos) >= 60:
+            break
+    D, M = L["dias"], L["meses"]
+    c = lambda d: f"{D[d.weekday()][:3]}, {M[d.month - 1][:3]} {d.day}"
+    y_ = lambda lst: lst[0] if len(lst) == 1 else ", ".join(lst[:-1]) + " and " + lst[-1]
+    nombre = lambda k: {"us": "US federal employees", "us-banks": "US banks"}.get(k, "Canada (federal)" if k == "ca-federal" else datos[k]["c"])
+    fest, cand, res = {}, {}, {}
+    for k, v in datos.items():
+        fest[k] = {date.fromisoformat(i): x[0] for i, x in v["d"].items()}
+        cand[k] = puentes_candidatos(fest[k], ini, fin)
+        gratis = [x for x in cand[k] if x[3] == 0]
+        mejor5 = max((x for x in cand[k] if x[3] <= 5), key=lambda x: (x[2], -x[3], -x[0].toordinal()))
+        res[k] = (sum(1 for d in fest[k] if d.year == y and d.weekday() < 5), len(gratis), mejor5, sum(x[2] for x in puentes_plan(cand[k], 10)))
+    plan = puentes_plan([x for x in cand["us"] if x[0] >= hoy], 10)
+    total, usados = sum(x[2] for x in plan), sum(x[3] for x in plan)
+    grupos = {"us": "United States", "ca": "Canada", "uk": "United Kingdom"}
+    opciones = "".join(f'<optgroup label="{gn}">' + "".join(f'<option value="{k}"{" selected" if k == "us" else ""}>{esc(nombre(k))}</option>' for k, v in datos.items() if v["g"] == g) + "</optgroup>"
+                       for g, gn in grupos.items())
+    dias_op = "".join(f'<option value="{n}"{" selected" if n == 10 else ""}>{n} {"day" if n == 1 else "days"}</option>' for n in [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25])
+    hero = (f'<section class="w pp"><div><h1>Long weekend planner {y}</h1>'
+            f'<form class="pp-q" action="#" onsubmit="return false">I follow the calendar of <label class="pp-l" for="p-lugar"><span id="p-ln">US federal employees</span><select id="p-lugar" aria-label="Place">{opciones}</select></label>'
+            f' and I have <label class="pp-l" for="p-dias"><span id="p-dn">10 days</span><select id="p-dias" aria-label="Days of leave">{dias_op}</select></label> of leave.</form>'
+            f'<p class="pp-n" id="p-n" aria-live="polite">With <b>{usados} days of leave</b> you get <b>{total} days off</b>, in {len(plan)} breaks of three days or more.</p></div>{PUENTES_SVG}</section>')
+    lista = (f'<section class="w ps"><h2>The days to ask for in {y}</h2><p>The plan picks the combination that gives the most days off for the leave you have. Change the place or the days above and it is worked out again.</p>'
+             f'<div class="pk"><span>Weekend</span><span class="f">Holiday</span><span class="v">Leave to ask for</span></div><ul class="pl" id="p-lista">{_puentes_lista_html(plan, fest["us"])}</ul>'
+             f'<p class="pb"><button type="button" id="p-ics">Add this plan to my calendar</button></p><p style="margin-top:14px"><a id="p-link" href="{datos["us"]["u"]}">Every US federal holiday, with sources</a></p></section>')
+    # Comparación entre todos los lugares (dato propio, calculado con las listas de cada página)
+    por10 = sorted(res, key=lambda k: (-res[k][3], nombre(k)))
+    lug = [k for k in res if k not in ("us", "us-banks", "ca-federal")]
+    mas = max(res[k][3] for k in lug)
+    menos = min(res[k][3] for k in lug)
+    empate = lambda n: [nombre(k) for k in sorted(lug, key=nombre) if res[k][3] == n]
+    corto = lambda xs: y_(xs) if len(xs) <= 6 else f"{len(xs)} places"
+    filas = "".join(f'<tr><th scope="row"><a href="{datos[k]["u"]}">{esc(nombre(k))}</a></th><td>{res[k][0]}</td><td>{res[k][1]}</td>'
+                    f'<td>{res[k][2][2]} days<br><small>{c(res[k][2][0])} to {c(res[k][2][1])}, {res[k][2][3]} of leave</small></td><td>{res[k][3]}</td></tr>' for k in por10)
+    semana = {i: [] for i in range(5)}
+    for d, nm in sorted(fest["us"].items()):
+        if d.year == y and d.weekday() < 5:
+            semana[d.weekday()].append(nm)
+    jueves = semana[3]
+    comp = (CSS_TXT + f'<section class="txt"><h2>Who gets the most out of 10 days of leave in {y}</h2>'
+            f'<p>We ran the same calculation for {len(res)} calendars. With 10 days of leave, {esc(corto(empate(mas)))} {"reaches" if len(empate(mas)) == 1 else "reach"} {mas} days off in breaks of three days or more. '
+            f'At the other end, {esc(corto(empate(menos)))} {"gets" if len(empate(menos)) == 1 else "get"} {menos}. The gap comes from the number of holidays and, above all, from where they fall in the week.</p>'
+            f'<div class="txt-t"><table><thead><tr><th scope="col">Calendar</th><th scope="col">Weekday holidays</th><th scope="col">Long weekends without leave</th><th scope="col">Longest break with up to 5 days</th><th scope="col">Days off with 10 days</th></tr></thead><tbody>{filas}</tbody></table></div></section>')
+    texto = ('<section class="txt"><h2>How to read a holiday calendar</h2>'
+             '<ul><li><b>Monday or Friday holidays</b> give three days without asking for anything. Four more days of leave, the rest of that week, make nine.</li>'
+             '<li><b>Tuesday or Thursday holidays</b> are the best trade: one day of leave gives four days off.</li>'
+             '<li><b>Wednesday holidays</b> need two days for a break of five. They are worth it when nobody else in the team wants them.</li>'
+             '<li><b>Two holidays close together</b> beat everything else, because the same leave joins both. Christmas and New Year is the usual case, and Easter in the UK.</li></ul>'
+             + (f'<p>On the US federal calendar for {y}, {esc(y_(jueves))} {"falls" if len(jueves) == 1 else "fall"} on a Thursday, so {"that is" if len(jueves) == 1 else "those are"} the first {"Friday" if len(jueves) == 1 else "Fridays"} to ask for.</p>' if jueves else "")
+             + '</section><section class="txt"><h2>Before you book</h2>'
+             '<ul><li><b>US states:</b> the dates are the days when state offices close. Private companies choose their own holidays, so compare the list with your employer’s.</li>'
+             '<li><b>Canada:</b> a holiday that falls on a weekend may give you another day off that depends on the employer. It is not counted here, so your real total can be higher.</li>'
+             '<li><b>UK:</b> many employers take bank holidays out of the 28 days of leave. Subtract them before you choose your number.</li>'
+             '<li><b>Shifts:</b> the planner assumes that you work Monday to Friday.</li></ul></section>')
+    faq = [("How does the planner choose the days?",
+            f"It lists every stretch of days off that contains a weekday holiday and needs up to {PUENTES_MAX} days of leave, then finds the combination with the most days off for your number of days. If two combinations tie, it keeps the one that uses less leave."),
+           (f"How many long weekends are there in {y} without using leave?",
+            f"US federal employees have {res['us'][1]}. By state, the number goes from {min(res[k][1] for k in lug if k.startswith('us-'))} to {max(res[k][1] for k in lug if k.startswith('us-'))}; in Canada, from {min(res[k][1] for k in lug if k.startswith('ca-'))} to {max(res[k][1] for k in lug if k.startswith('ca-'))}."),
+           (f"What is the longest break with five days of leave in {y}?",
+            f"On the US federal calendar, {res['us'][2][2]} days: {c(res['us'][2][0])} to {c(res['us'][2][1])}, with {res['us'][2][3]} days of leave."),
+           ("Can I share my plan?", "Yes. The address of the page changes with your choices, so a copied link opens the same place and the same number of days. Nothing you choose is sent to us: the calculation runs in your browser.")]
+    fuentes = ('<div class="fuentes"><h2>Where the dates come from</h2><p>The same lists as the rest of the site, each with its law or official schedule: '
+               f'<a href="{u["en_root"]}/us-federal-holidays/">US federal</a>, <a href="{u["en_root"]}/us-state-holidays/">US states</a>, <a href="{u["en_root"]}/statutory-holidays/">Canada</a> and <a href="{u["en_root"]}/uk-bank-holidays/">UK</a>. '
+               f'<a href="{u["en_root"]}/how-we-verify-dates/">How we verify dates</a>.</p><p style="margin-top:10px">Page updated on <time datetime="{hoy.isoformat()}">{larga(hoy)}</time>.</p></div>')
+    js_datos = {k: {"c": v["c"], "u": v["u"], "d": {i: x[0] for i, x in v["d"].items()}} for k, v in datos.items()}
+    js = (PUENTES_JS.replace("%DATOS%", json.dumps(js_datos, ensure_ascii=False, separators=(",", ":"))).replace("%ANIO%", str(y)).replace("%MAX%", str(PUENTES_MAX)))
+    main_html = (hero + f'<div class="papel">{lista}<div class="w cuerpo"><div>{texto}</div><div>{faq_html(faq)}{fuentes}</div></div>'
+                 f'<div class="w" style="padding-bottom:72px;position:relative;z-index:1">{comp}</div></div>' + js)
+    titulo = f"Long Weekend Planner {y}: Which Days to Take Off (US, Canada, UK)"
+    desc = f"Choose your state, province or nation and your days of leave, and see which days to ask for in {y}. With 10 days, US federal employees get {res['us'][3]} days off."
+    miga = [(L["marca_inicio"], f"{u['en_base']}/"), ("Long weekend planner", f"{base}/")]
+    pagina_web = {"@context": "https://schema.org", "@type": "WebApplication", "name": f"Long weekend planner {y}", "url": f"{base}/", "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": desc}
+    (salida / "index.html").write_text(pagina(ctx, TEMA_PUENTES, titulo, desc, f"{base}/", {"cielo": "", "main": main_html}, miga, faq, None,
+                                              extra_head=CSS_PUENTES, pagina_web=pagina_web), encoding="utf-8")
+    print(f"Planificador de puentes {y}: 1 página, {len(datos)} calendarios")
+    return [[f"{base}/", hoy.isoformat()]]
+
+
 NYSE_NAVIDAD = {"2026-12-24": "Closes 1 p.m.", "2026-12-25": "Closed", "2026-12-31": "Open", "2027-01-01": "Closed",
                 "2027-12-24": "Closed", "2027-12-31": "Open"}  # calendario NYSE 2026-2028
 
@@ -3834,7 +4099,8 @@ def generar_uk(cfg, args, salida_raiz):
                           f'<td>{esc(" and ".join(corta(d) for d in pd)) if pd else "None"}</td></tr>' for nm, a, b, tot, pd in puentes)
         puentes_html = (f'<section class="ca-anio"><h2>Long weekends {esc(n["en"])} in the next 12 months</h2><table class="ca-t"><thead><tr><th>Long weekend</th>'
                         f'<th>Days off</th><th>Annual leave to book</th></tr></thead><tbody>{filas_p}</tbody></table><p style="margin-top:8px;font-size:14px;color:var(--suave)">'
-                        f'Annual leave days are a suggestion to join the bank holiday to the weekend; whether you get them depends on your employer.</p></section>') if puentes else ""
+                        f'Annual leave days are a suggestion to join the bank holiday to the weekend; whether you get them depends on your employer. '
+                        f'<a href="{u["en_root"]}/long-weekends/?in=uk-{n["slug"]}">Plan your year with your own days of leave</a>.</p></section>') if puentes else ""
         subs = [(nm, f) for y in anios for nm, f in por_anio[y] if "substitute" in nm]
         ultimo = anios[-1]
         faq = [(f"How many bank holidays are there {n['en']} in {ultimo}?",
@@ -4349,7 +4615,7 @@ def main():
         todas += generar("es", cfg, args, raiz) + generar_hoy_es(cfg, args, raiz) + generar_habiles_es(cfg, args, raiz) + generar_navidad_es(cfg, args, raiz)
         recursos(raiz / "cuenta-regresiva")
     if "en" in idiomas:
-        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_luna_en(cfg, args, raiz) + generar_ramadan(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz)
+        urls_en = generar("en", cfg, args, raiz) + paginas_en(cfg, args, raiz) + generar_canada(cfg, args, raiz) + generar_uk(cfg, args, raiz) + generar_us(cfg, args, raiz) + generar_ssa(cfg, args, raiz) + generar_ca_pagos(cfg, args, raiz) + generar_beneficios(cfg, args, raiz) + generar_dst(cfg, args, raiz) + generar_luna_en(cfg, args, raiz) + generar_ramadan(cfg, args, raiz) + generar_estados(cfg, args, raiz) + generar_calculadora(cfg, args, raiz) + generar_hoy(cfg, args, raiz) + generar_navidad(cfg, args, raiz) + generar_puentes(cfg, args, raiz)
         if u["separado"]:
             sys.path.insert(0, str(RAIZ / "scripts"))
             from fechas import estabilizar  # lastmod y dateModified con la fecha del último cambio real, no la del build

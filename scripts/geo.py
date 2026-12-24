@@ -50,7 +50,7 @@ SITIOS = {
                    ("Holidays: United Kingdom", ["uk-bank-holidays", "uk-bank-holidays/*"]),
                    ("Holidays: Canada", ["statutory-holidays", "statutory-holidays/*"]),
                    ("Payment dates", ["*-payment-dates", "*-payment-schedule", "military-pay-dates"]),
-                   ("Tools", ["is-today-a-holiday", "days-until-calculator", "daylight-saving-time", "full-moon-calendar", "christmas-holidays"]),
+                   ("Tools", ["is-today-a-holiday", "long-weekends", "days-until-calculator", "daylight-saving-time", "full-moon-calendar", "christmas-holidays"]),
                    ("Countdowns", ["", "*"]),
                    ("About the site", ["about", "how-we-verify-dates", "contact", "terms"])],
     },
