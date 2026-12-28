@@ -79,6 +79,17 @@ def parsear(xml_bytes, anio):
     return {"anio": anio, "regiones": regiones, "leyenda": leyenda, "fiestas": fiestas}
 
 
+def _clave(f):
+    return (f["fecha"], f["nombre"].casefold(), tuple(sorted(f["marcas"].items())))
+
+
+def conservar_nombres(previas, nuevas):
+    """Si una fiesta del BOE solo cambia en mayusculas respecto a la publicada,
+    conserva el nombre publicado: no es un cambio de dato."""
+    por_clave = {_clave(f): f for f in previas}
+    return [por_clave.get(_clave(f), f) for f in nuevas]
+
+
 def main():
     anio = int(sys.argv[1]) if len(sys.argv) > 1 else 2027
     doc = DOCS[anio]
@@ -89,6 +100,7 @@ def main():
     print(f"Leido del BOE: {len(datos['fiestas'])} fiestas, {len(datos['regiones'])} regiones")
     if salida.exists():
         previo = json.loads(salida.read_text(encoding="utf-8"))
+        datos["fiestas"] = conservar_nombres(previo.get("fiestas", []), datos["fiestas"])
         cambios = [k for k in ("regiones", "fiestas", "leyenda") if previo.get(k) != datos[k]]
         if not cambios:
             print("OK: los datos publicados coinciden con el BOE")
