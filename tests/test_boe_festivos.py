@@ -34,5 +34,17 @@ class TestDatosPublicados(unittest.TestCase):
         self.assertEqual(sorted(set(cuenta.values())), [11, 12])  # Canarias completa con la insular
 
 
+class TestConservarNombres(unittest.TestCase):
+    def test_solo_mayusculas_no_es_cambio(self):
+        previas = [{"fecha": "2027-06-09", "nombre": "Día de La Rioja", "marcas": {"La Rioja": "***"}}]
+        nuevas = [{"fecha": "2027-06-09", "nombre": "Día de la Rioja", "marcas": {"La Rioja": "***"}}]
+        self.assertEqual(b.conservar_nombres(previas, nuevas), previas)
+
+    def test_cambio_real_se_mantiene(self):
+        previas = [{"fecha": "2027-06-09", "nombre": "Día de La Rioja", "marcas": {"La Rioja": "***"}}]
+        nuevas = [{"fecha": "2027-06-10", "nombre": "Día de la Rioja", "marcas": {"La Rioja": "***"}}]
+        self.assertEqual(b.conservar_nombres(previas, nuevas), nuevas)
+
+
 if __name__ == "__main__":
     unittest.main()

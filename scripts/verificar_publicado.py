@@ -19,6 +19,17 @@ def estado(url):
         return 0, ""
 
 
+def responde(url, intentos=3, espera=10):
+    """Un enlace cuenta como roto solo si falla en todos los intentos: un 429,
+    un timeout o un 5xx pasajero de un boletin no es un enlace roto."""
+    for i in range(intentos):
+        if estado(url)[0] == 200:
+            return True
+        if i < intentos - 1:
+            time.sleep(espera)
+    return False
+
+
 def pagespeed(url):
     import os
     params = {"url": url, "strategy": "mobile", "category": "performance"}
@@ -37,7 +48,7 @@ def main():
         code, html = estado(f["url_publicada"])
         cuerpo = html.split("<div class=\"ch\"", 1)[-1]
         enlaces = sorted(set(re.findall(r'href="(https?://[^"]+)"', cuerpo)))
-        rotos = [u for u in enlaces if estado(u)[0] != 200]
+        rotos = [u for u in enlaces if not responde(u)]
         visibles = [m for m in ("post-timestamp", "post-author", "post-labels") if m in html]
         try:
             lcp, cls = pagespeed(f["url_publicada"])
