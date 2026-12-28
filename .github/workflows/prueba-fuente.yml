@@ -19,7 +19,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Pruebas del lector y del generador
-        run: python -m unittest discover -s tests -v
+        # Solo las pruebas del BOE y del generador en español: la bateria completa
+        # (test_cuentas genera el sitio en ingles ~18 veces, 6-10 min) ya corre a diario en publicar-sitio.yml
+        run: python -m unittest tests.test_boe_festivos tests.test_generar -v
       - name: Descargar y leer la resolucion de fiestas 2027
         run: python scripts/boe_festivos.py 2027
       - name: Guardar datos si cambiaron
